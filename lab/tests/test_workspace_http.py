@@ -13,6 +13,7 @@ from threading import Thread
 from unittest.mock import Mock, patch
 from urllib.parse import urlencode
 
+from lab import APP_NAME
 from lab.library import Library
 from lab.ollama import Ollama
 from lab.server import Server
@@ -70,6 +71,13 @@ class WorkspaceHttpTests(unittest.TestCase):
             if expected >= 400:
                 self.assertTrue(result["error"])
             return result
+
+    def test_served_page_uses_application_name(self) -> None:
+        with closing(HTTPConnection("127.0.0.1", self.server.server_port, timeout=5)) as conn:
+            conn.request("GET", "/")
+            response = conn.getresponse()
+            self.assertEqual(response.status, 200)
+            self.assertIn(f"<title>{APP_NAME}</title>", response.read().decode("utf-8"))
 
     def story(self) -> dict:
         result = self.api("sync", {"ids": ["qbitai"]})

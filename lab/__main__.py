@@ -10,6 +10,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Iterator
 
+from . import APP_NAME
 from .library import Library
 from .ollama import Ollama
 from .server import Server
@@ -50,7 +51,7 @@ def local_engine(models: Path | None, port: int) -> Iterator[Ollama]:
 
 def main() -> None:
     """启动本地工作台。"""
-    parser = argparse.ArgumentParser(description="拾页 · 个人知识工作台")
+    parser = argparse.ArgumentParser(description=f"{APP_NAME}  个人知识工作台")
     parser.add_argument("--port", type=int, default=8766)
     parser.add_argument("--models", type=Path, help="用已有模型目录启动离线 Ollama")
     parser.add_argument("--ollama-port", type=int, help="默认 11434，独立启动时 11435")
@@ -60,7 +61,7 @@ def main() -> None:
     with local_engine(args.models, port) as engine:
         with Server(args.port, Library(engine)) as server:
             url = f"http://127.0.0.1:{server.server_port}/"
-            print(f"拾页   {url}   按 Ctrl+C 退出。知识库保存在本机。", flush=True)
+            print(f"{APP_NAME}   {url}   按 Ctrl+C 退出。知识库保存在本机。", flush=True)
             if args.open:
                 webbrowser.open(url)
             try:

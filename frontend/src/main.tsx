@@ -403,7 +403,10 @@ function App() {
       <div className="mb-8 flex items-center justify-between px-2.5">
         <button aria-label="拾页首页" className="flex items-center gap-2.5" onClick={() => toPage("vault")}>
           <img src="/mark.svg" alt="" className="size-7"/>
-          <span className="text-[21px] font-medium tracking-[-.025em]">拾页</span>
+          <span className="flex flex-col items-start leading-tight">
+            <span className="text-[21px] font-medium tracking-[-.025em]">拾页</span>
+            <span aria-hidden="true" className="mt-0.5 whitespace-nowrap text-[11px] font-normal tracking-normal text-neutral-500">Library of Babel</span>
+          </span>
         </button>
         <Button
           aria-label="收起侧边栏"
