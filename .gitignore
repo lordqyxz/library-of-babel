@@ -1,0 +1,36 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+.pytest_cache/
+.playwright-cli/
+frontend/node_modules/
+.newsroom/
+tmp/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.db
+*.db-*
+*.log
+
+# Personal course material, previews and delivery artifacts
+/*.wav
+/output/
+*.zip
+/.workspace-package-*.tmp
+/docs/*报告*.html
+/docs/*报告草稿*.md
+/docs/*报告*.pdf
+
+# Retired frontends kept locally. The active build is lab/workspace_static/.
+/lab/static/
+/lab/terra_static/
+/lab/web/

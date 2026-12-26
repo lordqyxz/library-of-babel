@@ -1,0 +1,4 @@
+# Optional, for text-based PDF files.
+pypdf==6.10.0
+# Optional, for isolated public source reading with Edge or Chromium.
+playwright==1.66.1

@@ -1,0 +1,493 @@
+import { useEffect, useRef, useState } from "react"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Switch } from "@/components/ui/switch"
+import { Textarea } from "@/components/ui/textarea"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import {
+  Dialog,
+  DialogTitle,
+  DialogHeader,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+} from "@/components/ui/dialog"
+import { ChevronDown, ExternalLink, KeyRound, RefreshCw } from "lucide-react"
+import { cloudName, fields, problem, request, type Desk, type Library } from "./desk"
+export type Prefs = {
+  method: string
+  generator: string
+  limit: number
+  feeds: string[]
+  auto: boolean
+  browse?: boolean
+}
+export function Choice({
+  value,
+  items,
+  change,
+  label,
+  disabled,
+}: {
+  value: string
+  items: [string, string][]
+  change: (v: string) => void
+  label: string
+  disabled?: boolean
+}) {
+  return (
+    <Select value={value} onValueChange={change} disabled={disabled}>
+      <SelectTrigger aria-label={label} className="w-full min-w-0 rounded-xl shadow-none">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent className="rounded-xl">
+        {items.map(([key, name]) => (
+          <SelectItem key={key} value={key}>
+            {name}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  )
+}
+
+const providers = {
+  openai: { name: "OpenAI", model: "gpt-4.1-mini" },
+  deepseek: { name: "DeepSeek", model: "deepseek-flash" },
+}
+type Provider = keyof typeof providers
+
+function ProviderKeys({
+  current,
+  busy,
+  setBusy,
+  rescan,
+  choose,
+}: {
+  current: string
+  busy: boolean
+  setBusy: (value: boolean) => void
+  rescan: () => Promise<void>
+  choose: (name: string) => void
+}) {
+  const [provider, setProvider] = useState<Provider>(cloudName(current) === "DeepSeek" ? "deepseek" : "openai")
+  const [expanded, setExpanded] = useState(() => window.location.hash === "#models")
+  const [notice, setNotice] = useState("")
+  const [error, setError] = useState("")
+  const modelInput = useRef<HTMLInputElement>(null)
+  const password = useRef<HTMLInputElement>(null)
+  const selected = providers[provider]
+
+  useEffect(() => {
+    const openKeys = () => {
+      if (window.location.hash !== "#models") return
+      setExpanded(true)
+      requestAnimationFrame(() => password.current?.closest("details")?.scrollIntoView({ block: "nearest" }))
+    }
+    openKeys()
+    window.addEventListener("hashchange", openKeys)
+    return () => window.removeEventListener("hashchange", openKeys)
+  }, [])
+
+  function erase() {
+    if (password.current) password.current.value = ""
+  }
+
+  async function configure(clear: boolean) {
+    if (busy) return
+    const key = clear ? "" : password.current?.value.trim() || ""
+    erase()
+    setNotice("")
+    setError("")
+    const model = modelInput.current?.value.trim() || ""
+    if (!clear) {
+      if (!model || /^sk-/i.test(model) || model === key) {
+        if (modelInput.current) modelInput.current.value = selected.model
+        setError("请检查模型名，密钥只能填在下方的密码框。")
+        return
+      }
+      if (!key) {
+        setError("请填写 " + selected.name + " 的 API 密钥。")
+        return
+      }
+      if (provider === "deepseek" && /^sk-(proj|svcacct)-/.test(key)) {
+        setError("这是 OpenAI 项目密钥，请切换到 OpenAI 或填写 DeepSeek 密钥。")
+        return
+      }
+    }
+    setBusy(true)
+    try {
+      if (clear) {
+        await request("provider", { provider, clear: true })
+        await rescan()
+        if (cloudName(current) === selected.name) choose("")
+        setNotice("已清除 " + selected.name + " 临时密钥。环境变量中的配置仍可使用。")
+      } else {
+        const { name } = await request<{ name: string }>("provider", { provider, model, key })
+        await rescan()
+        choose(name)
+        setNotice("已载入 " + selected.name + "，尚未验证密钥。点击「应用设置」选用该模型。")
+      }
+    } catch {
+      // 只显示固定文案，避免异常响应把提交的内容带回页面。
+      setError(clear ? "未能清除密钥，请检查本机服务后重试。" : "载入失败，请检查本机服务、模型名和密钥是否完整。")
+    } finally {
+      erase()
+      setBusy(false)
+    }
+  }
+
+  return (
+    <details
+      className="group border-y py-3"
+      open={expanded}
+      onToggle={(e) => {
+        setExpanded(e.currentTarget.open)
+        if (!e.currentTarget.open) erase()
+      }}
+    >
+      <summary className="flex list-none items-center gap-2 font-medium">
+        <KeyRound size={16} />配置云端 API
+        <ChevronDown size={16} className="ml-auto transition-transform group-open:rotate-180" />
+      </summary>
+      <form
+        autoComplete="off"
+        className="mt-3 grid min-w-0 gap-3"
+        onSubmit={e => { e.preventDefault(); void configure(false) }}
+      >
+        <div className="grid min-w-0 gap-3 sm:grid-cols-[145px_minmax(0,1fr)]">
+          <div className="grid gap-1.5">
+            <span>服务商</span>
+            <Choice
+              label="服务商"
+              value={provider}
+              disabled={busy}
+              items={[["openai", "OpenAI"], ["deepseek", "DeepSeek"]]}
+              change={v => {
+                erase()
+                setProvider(v === "deepseek" ? "deepseek" : "openai")
+                setError("")
+                setNotice("")
+              }}
+            />
+          </div>
+          <label className="grid min-w-0 gap-1.5">
+            模型名
+            <Input key={provider} ref={modelInput} defaultValue={selected.model} spellCheck={false}
+              autoComplete="off" disabled={busy} maxLength={128} />
+          </label>
+        </div>
+        <label className="grid gap-1.5">
+          {selected.name} API 密钥
+          <Input ref={password} type="password" autoComplete="off" spellCheck={false} disabled={busy}
+            placeholder={provider === "openai" ? "粘贴 OpenAI Platform 密钥" : "粘贴 DeepSeek 密钥"} />
+        </label>
+        <p className="text-xs leading-5 text-muted-foreground">
+          OpenAI 和 DeepSeek 各用自己的密钥。临时密钥仅存于本机服务内存，重启服务即清除。
+          载入时不会请求云端，只有主动提交分析或问题时才会调用所选服务。
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <Button type="submit" disabled={busy} size="sm" className="rounded-full">载入本次服务</Button>
+          <Button type="button" disabled={busy} size="sm" variant="ghost" className="rounded-full"
+            onClick={() => void configure(true)}>清除临时密钥</Button>
+        </div>
+        {busy && <p role="status" className="text-xs text-muted-foreground">正在更新本机服务…</p>}
+        {notice && <p role="status" className="text-xs leading-5 text-emerald-800">{notice}</p>}
+        {error && <p role="alert" className="text-xs leading-5 text-red-700">{error}</p>}
+      </form>
+    </details>
+  )
+}
+
+export function Preferences({
+  close,
+  mode,
+  value,
+  desk,
+  library,
+  apply,
+  rescan,
+}: {
+  close: () => void
+  mode: "feeds" | "models"
+  value: Prefs
+  desk: Desk
+  library: Library
+  apply: (p: Prefs) => void
+  rescan: () => Promise<void>
+}) {
+  const [form, setForm] = useState(value)
+  const [configuring, setConfiguring] = useState(false)
+  const update = (v: Partial<Prefs>) => setForm((f) => ({ ...f, ...v }))
+  const feeds = mode === "feeds"
+  return (
+    <Dialog
+      open
+      onOpenChange={(v) => {
+        if (!v) close()
+      }}
+    >
+      <DialogContent className="sm:max-w-[500px]">
+        <DialogHeader>
+          <DialogTitle>{feeds ? "订阅来源" : "模型与检索"}</DialogTitle>
+          <DialogDescription>
+            {feeds
+              ? "订阅时收录所选来源的标题、摘要与链接。关闭来源后保留已收录的内容。"
+              : "向量计算始终在本机完成。只有主动选择生成模型并提交分析时才会调用它。"}
+          </DialogDescription>
+        </DialogHeader>
+        {feeds ? (
+          <div>
+            <label className="mb-3 flex items-center justify-between gap-3 rounded-xl bg-muted p-3.5 text-sm">
+              页面打开时每 30 分钟刷新
+              <Switch checked={form.auto} onCheckedChange={(auto) => update({ auto })} />
+            </label>
+            <label className="mb-3 flex items-center justify-between gap-3 rounded-xl border p-3.5 text-sm">
+              <span>
+                刷新后自动核查一条重点进展
+                <span className="mt-1 block text-xs leading-5 text-neutral-500">
+                  本次打开期间，从近 7
+                  天所选来源中挑选。独立浏览器只读访问，最多尝试两个网页，不调用生成模型。回看历史日期时暂停。
+                </span>
+              </span>
+              <Switch
+                aria-label="自动核查一条重点进展"
+                checked={!!form.browse}
+                onCheckedChange={(browse) => update({ browse })}
+              />
+            </label>
+            <div className="max-h-[48dvh] space-y-2 overflow-y-auto pr-2">
+              {Array.from(new Set(desk.sources.map((s) => s.category))).map((c) => (
+                <div key={c}>
+                  <h4 className="pt-2 text-xs text-neutral-500">{c}</h4>
+                  {desk.sources
+                    .filter((s) => s.category === c)
+                    .map((s) => {
+                      const error = desk.sync?.errors.find((e) => e.id === s.id)?.error
+                      const count = desk.sync?.counts[s.id]
+                      return (
+                        <div
+                          key={s.id}
+                          className="flex items-center gap-3 border-b py-3 text-sm last:border-0"
+                        >
+                          <div className="mr-auto">
+                            <a
+                              href={s.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 hover:underline"
+                            >
+                              {s.name}
+                              <ExternalLink size={12} />
+                            </a>
+                            {error && <p className="text-xs text-amber-700">{error}</p>}
+                          </div>
+                          <span className="text-xs text-neutral-500">
+                            {s.lang === "zh" ? "中文" : "英文"}
+                            {count !== undefined && " · " + count + " 条"}
+                          </span>
+                          <Switch
+                            aria-label={s.name}
+                            checked={form.feeds.includes(s.id)}
+                            onCheckedChange={(v) =>
+                              update({
+                                feeds: v ? [...form.feeds, s.id] : form.feeds.filter((k) => k !== s.id),
+                              })
+                            }
+                          />
+                        </div>
+                      )
+                    })}
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="grid min-w-0 gap-4 text-sm">
+            <div className="flex items-center justify-between rounded-xl bg-muted px-4 py-3">
+              <span>{library.embedder ? "BGE-M3 · 本机向量检索可用" : "未连接 BGE-M3，使用 BM25"}</span>
+              <Button variant="ghost" size="icon-sm" aria-label="重新扫描模型" onClick={rescan} disabled={configuring}>
+                <RefreshCw />
+              </Button>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-2">
+                <span>检索方法</span>
+                <Choice
+                  label="检索方法"
+                  value={form.method}
+                  change={(method) => update({ method })}
+                  items={[
+                    ["hybrid", "混合排序 · RRF"],
+                    ["vector", "向量检索"],
+                    ["bm25", "关键词 · BM25"],
+                  ]}
+                />
+              </div>
+              <div className="space-y-2">
+                <span>候选片段</span>
+                <Choice
+                  label="候选片段"
+                  value={String(form.limit)}
+                  change={(n) => update({ limit: +n })}
+                  items={[1, 3, 5, 8].map((n) => ["" + n, "前 " + n + " 条"])}
+                />
+              </div>
+            </div>
+            <div className="space-y-2">
+              <span>生成模型</span>
+              <Choice
+                label="生成模型"
+                disabled={configuring}
+                value={form.generator || "none"}
+                change={(v) => update({ generator: v === "none" ? "" : v })}
+                items={[
+                  ["none", "关闭 · 只看证据和摘录"],
+                  ...library.generators.map((n): [string, string] => [n, n]),
+                ]}
+              />
+            </div>
+            <p className="text-sm leading-6 text-muted-foreground">
+              {cloudName(form.generator)
+                ? "提交时会将问题、摘要或相关片段发送给 " + cloudName(form.generator) + "。"
+                : form.generator
+                  ? "问题和相关片段只发往本机模型服务。"
+                  : "无需生成模型即可订阅、筛选、检索和导出。"}
+            </p>
+            <ProviderKeys
+              current={form.generator}
+              busy={configuring}
+              setBusy={setConfiguring}
+              rescan={rescan}
+              choose={generator => update({ generator })}
+            />
+            <details className="text-sm">
+              <summary>本机模型与环境变量</summary>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground [overflow-wrap:anywhere]">
+                自动识别本机 Ollama 生成模型。其他本机服务可在启动前设置 LOCAL_BASE_URL 与 LOCAL_MODEL。
+                使用环境变量时，OpenAI 对应 OPENAI_API_KEY 和 OPENAI_MODEL，DeepSeek 对应 DEEPSEEK_API_KEY 和
+                DEEPSEEK_MODEL。修改后重启本机服务。请勿将密钥粘贴到提问框。
+              </p>
+            </details>
+          </div>
+        )}
+        <DialogFooter>
+          <Button variant="outline" className="rounded-full" onClick={close}>
+            取消
+          </Button>
+          <Button className="rounded-full" disabled={configuring || (feeds && !form.feeds.length)} onClick={() => apply(form)}>
+            {feeds ? "保存并刷新" : "应用设置"}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+export function AddArticle({
+  desk,
+  close,
+  done,
+}: {
+  desk: Desk
+  close: () => void
+  done: (day: string) => void
+}) {
+  const [topic, setTopic] = useState("auto"),
+    [lang, setLang] = useState("zh"),
+    [error, setError] = useState(""),
+    [busy, setBusy] = useState(false)
+  return (
+    <Dialog
+      open
+      onOpenChange={(o) => {
+        if (!o) close()
+      }}
+    >
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>收录报道</DialogTitle>
+          <DialogDescription>
+            录入订阅源外的论文或新闻。只保存你填写的内容，不自动请求链接。
+          </DialogDescription>
+        </DialogHeader>
+        <form
+          className="grid min-w-0 gap-4 text-sm"
+          onSubmit={async (e) => {
+            e.preventDefault()
+            const row = Object.fromEntries(new FormData(e.currentTarget))
+            setBusy(true)
+            try {
+              await request("article/add", { ...row, lang, topic: topic === "auto" ? "" : topic })
+              done(String(row.published).slice(0, 10))
+            } catch (e) {
+              setError(problem(e))
+            } finally {
+              setBusy(false)
+            }
+          }}
+        >
+          <label className="grid gap-1.5">
+            报道标题
+            <Input name="title" required maxLength={400} />
+          </label>
+          <div className="grid grid-cols-2 gap-3">
+            <label className="grid gap-1.5">
+              来源名称
+              <Input name="source" required maxLength={100} />
+            </label>
+            <label className="grid min-w-0 gap-1.5">
+              发布日期
+              <Input name="published" type="date" max={desk.today} defaultValue={desk.day} required />
+            </label>
+          </div>
+          <label className="grid gap-1.5">
+            原文链接
+            <Input name="url" type="url" placeholder="https://…" />
+          </label>
+          <label className="grid gap-1.5">
+            内容摘要
+            <Textarea
+              name="summary"
+              className="min-h-24 max-h-40 resize-y rounded-xl"
+              maxLength={5000}
+              required
+              placeholder="粘贴摘要、实验结果或引用片段"
+            />
+          </label>
+          <div className="grid grid-cols-2 gap-3">
+            <Choice
+              label="研究方向"
+              items={[["auto", "自动识别方向"], ...fields.map((f): [string, string] => [f, f])]}
+              value={topic}
+              change={setTopic}
+            />
+            <Choice
+              label="语言"
+              items={[
+                ["zh", "中文"],
+                ["en", "英文"],
+              ]}
+              value={lang}
+              change={setLang}
+            />
+          </div>
+          <label className="grid gap-1.5">
+            事件标识（可选）
+            <Input name="thread" maxLength={150} placeholder="同一研究的多次进展可填相同标识" />
+          </label>
+          {error && (
+            <p role="alert" className="text-sm text-red-700">
+              {error}
+            </p>
+          )}
+          <DialogFooter>
+            <Button type="submit" disabled={busy} className="rounded-full">
+              确认收录
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  )
+}
