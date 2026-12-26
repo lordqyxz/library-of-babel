@@ -22,7 +22,7 @@ import {
   Target,
   X,
   Sparkles,
-  LibraryBig, Network, MessagesSquare, Boxes, ListChecks, HardDrive
+  LibraryBig, Network, MessagesSquare, Boxes, ListChecks, HardDrive, Route
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet"
@@ -43,6 +43,7 @@ import { RelationMap } from "./RelationMap"
 import { Automation } from "./Automation"
 import { Compare } from "./Compare"
 import { Topics } from "./Topics"
+import { Concepts } from "./Concepts"
 import { spacesOf, type Catalog, type KnowledgeDetail } from "./knowledge"
 import { Forecasts } from "./Forecasts"
 import { History } from "./History"
@@ -68,6 +69,7 @@ import "./style.css"
 const sections = [
   { id: "vault", label: "知识库", icon: LibraryBig },
   { id: "topics", label: "研究专题", icon: BookOpenText },
+  { id: "concepts", label: "概念沿革", icon: Route },
   { id: "graph", label: "关系图谱", icon: Network },
   { id: "answer", label: "知识问答", icon: MessagesSquare },
   { id: "compare", label: "研究对照", icon: Layers },
@@ -526,7 +528,7 @@ function App() {
             </Button>
           )}
           <span className="text-base font-medium sm:hidden">拾页</span>
-          {!newsSection&&<><span className="hidden items-center gap-2.5 text-[13px] text-neutral-500 sm:flex">{management?"管理":page==="vault"||page==="graph"||page==="topics"?"工作空间":"应用"}<span className="text-neutral-300">/</span><span className="text-neutral-800">{nav.label}</span></span>
+          {!newsSection&&<><span className="hidden items-center gap-2.5 text-[13px] text-neutral-500 sm:flex">{management?"管理":page==="vault"||page==="graph"||page==="topics"||page==="concepts"?"工作空间":"应用"}<span className="text-neutral-300">/</span><span className="text-neutral-800">{nav.label}</span></span>
             <button className="ml-auto flex items-center gap-2 rounded-full px-2.5 py-2 text-xs text-neutral-500 hover:bg-muted" onClick={()=>setPopup("models")} title="配置模型和检索"><HardDrive size={15}/>{options.generator||"本机 · 仅摘录"}<ChevronDown size={14}/></button></>}
           {newsSection&&desk && (
             <button
@@ -584,7 +586,7 @@ function App() {
             </div>
           )}
           {page==="topics"&&<h1 className="sr-only">研究专题</h1>}
-          {page!=="vault"&&page!=="topics"&&<div className="mb-6 flex flex-wrap items-center justify-between gap-4 sm:mb-8">
+          {page!=="vault"&&page!=="topics"&&page!=="concepts"&&<div className="mb-6 flex flex-wrap items-center justify-between gap-4 sm:mb-8">
             <h1 className="text-[30px] leading-[1.2] font-medium tracking-[-0.025em] sm:text-[32px]">
               {nav.label}
             </h1>
@@ -618,6 +620,7 @@ function App() {
           {page==="vault"&&loaded&&<Vault catalog={catalog} open={setPanel} space={space} setSpace={setSpace} refresh={async()=>{await loadKnowledge()}} ask={askItems} compare={ids=>compareItems(ids)} notify={notify} news={desk?[...desk.events,...desk.recent].filter(s=>fields.includes(s.topic)).sort((a,b)=>b.signal.score-a.signal.score):[]} goNews={()=>toPage("feed")} story={setDetail}/>}
           {page==="answer"&&loaded&&<KnowledgeAsk catalog={catalog} ids={askIds??catalog.items.slice(0,100).map(i=>i.id)} choose={setAskIds} open={setPanel} settings={sets} back={()=>toPage("vault")}/>}
           {topicReturn&&(page==="answer"||page==="compare")&&<Button className="mb-5 rounded-full" size="sm" variant="ghost" onClick={()=>{const back=topicReturn;toPage("topics");window.history.replaceState(null,"",back)}}>← 返回专题</Button>}
+          {page==="concepts"&&<Concepts open={setPanel} compare={compareItems} notify={notify} refreshToken={topicRefresh}/>}
           {page==="topics"&&<Topics open={setPanel} ask={ids=>{const back=window.location.hash;askItems(ids);setTopicReturn(back)}} compare={(ids,focus,question)=>{const back=window.location.hash;compareItems(ids,focus,question);setTopicReturn(back)}} refreshKnowledge={async()=>{await loadKnowledge()}} refreshToken={topicRefresh} notify={notify}/>}
           {page==="compare"&&loaded&&<Compare key={JSON.stringify(compareStart)} catalog={catalog} initialIds={compareStart.ids} initialFocus={compareStart.focus} initialQuestion={compareStart.question} method={options.method} generator={options.generator} refresh={async()=>{await loadKnowledge()}} openVault={()=>toPage("vault")} notify={notify}/>}
           {page==="graph"&&loaded&&<RelationMap catalog={catalog} open={setPanel} ask={askItems}/>}
@@ -912,7 +915,7 @@ function App() {
           {page === "research" && <Research {...sets} />}
         </div>
       </main>
-      {panel!==undefined&&<ItemPanel key={panel||"new"} itemId={panel} items={catalog.items} edges={catalog.edges} spaces={spacesOf(catalog.items)} initialSpace={space||"默认空间"} onClose={()=>setPanel(undefined)} onChanged={async()=>{await loadKnowledge();if(page==="topics")setTopicRefresh(v=>v+1)}} onAsk={id=>{const back=page==="topics"?window.location.hash:"";askItems([id]);if(back)setTopicReturn(back)}} onCompare={id=>{const back=page==="topics"?window.location.hash:"";compareItems([id],id);if(back)setTopicReturn(back)}} onOpen={setPanel} notify={notify}/>}
+      {panel!==undefined&&<ItemPanel key={panel||"new"} itemId={panel} items={catalog.items} edges={catalog.edges} spaces={spacesOf(catalog.items)} initialSpace={space||"默认空间"} onClose={()=>setPanel(undefined)} onChanged={async()=>{await loadKnowledge();if(page==="topics"||page==="concepts")setTopicRefresh(v=>v+1)}} onAsk={id=>{const back=page==="topics"?window.location.hash:"";askItems([id]);if(back)setTopicReturn(back)}} onCompare={id=>{const back=page==="topics"?window.location.hash:"";compareItems([id],id);if(back)setTopicReturn(back)}} onOpen={setPanel} notify={notify}/>}
       {detail && (
         <StoryView
           capture={()=>void startCapture(detail)}

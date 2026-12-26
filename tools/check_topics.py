@@ -90,8 +90,12 @@ def main():
     try:
      page.goto(base,wait_until='networkidle')
      page.get_by_role('navigation').get_by_role('button',name='研究专题',exact=True).click()
-     expect(tab('物理 AI')).to_have_attribute('aria-selected','true')
+     expect(tab('全部课题')).to_have_attribute('aria-selected','true')
      expect(page.get_by_text('当前没有待处理候选',exact=False)).to_be_visible()
+     assert page.evaluate('location.hash')=='#topics'
+     shot('00-default-topics')
+     tab('物理 AI').click()
+     expect(tab('物理 AI')).to_have_attribute('aria-selected','true')
      assert not get('knowledge/topic?id=physical')['candidates']
      shot('01-empty');done('empty state')
      question='sim-to-real 机械臂抓取积木的实验条件如何变化？'
@@ -125,6 +129,22 @@ def main():
      assert titles=={ROWS[0][0],ROWS[2][0]},titles
      expect(card(ROWS[2][0])).to_be_visible(); assert card(ROWS[1][0]).count()==0
      shot('03-embodied');done('distinct and overlapping topic candidates')
+     tab('全部课题').click()
+     combined=card(ROWS[0][0]);expect(combined).to_have_count(1)
+     physical=combined.get_by_role('group',name='课题操作 物理 AI')
+     embodied=combined.get_by_role('group',name='课题操作 具身智能')
+     expect(physical.get_by_role('button',name='跳过',exact=True)).to_be_visible()
+     expect(embodied.get_by_role('button',name='收录',exact=True)).to_be_visible()
+     with page.expect_response(lambda r:'/api/knowledge/topic/action' in r.url) as ri: physical.get_by_role('button',name='跳过',exact=True).click()
+     assert ri.value.ok,ri.value.text()
+     expect(physical.get_by_role('button',name='撤销跳过',exact=True)).to_be_visible()
+     physical_data=get('knowledge/topic?id=physical');embodied_data=get('knowledge/topic?id=embodied')
+     assert any(c['title']==ROWS[0][0] for c in physical_data['dismissed'])
+     assert any(c['title']==ROWS[0][0] for c in embodied_data['candidates'])
+     with page.expect_response(lambda r:'/api/knowledge/topic/action' in r.url) as ri: physical.get_by_role('button',name='撤销跳过',exact=True).click()
+     assert ri.value.ok,ri.value.text()
+     expect(physical.get_by_role('button',name='跳过',exact=True)).to_be_visible()
+     done('combined deduplication and explicit topic actions')
      tab('物理 AI').click(); card(ROWS[1][0]).get_by_role('button',name='跳过',exact=True).click()
      expect(page.get_by_text('已跳过 1')).to_be_visible()
      stop();base=start()
@@ -156,7 +176,7 @@ def main():
      details=get('knowledge/topic?id=physical'); material=next(m for m in details['materials'] if m['item']['id']==new['id'])
      assert any(b['id']==old['id'] and '发布日期' in b['reason'] for b in material['baselines']),material
      page.locator('button[aria-pressed]').filter(has_text='专题材料').click()
-     new_card=page.locator('article').filter(has=page.get_by_role('button',name=new['title'],exact=False))
+     new_card=page.locator('article > button').filter(has_text=new['title']).locator('xpath=..')
      expect(new_card.get_by_role('button',name=old['title'],exact=True)).to_be_visible()
      expect(new_card.get_by_label('选择基线 '+old['title'])).to_be_checked()
      expect(new_card.get_by_text('发布日期',exact=False)).to_be_visible()
@@ -166,7 +186,7 @@ def main():
      expect(page.get_by_label('选择对照材料 '+old['title'])).not_to_be_checked()
      btn('← 返回专题').click()
      expect(page.locator('button[aria-pressed]').filter(has_text='专题材料')).to_have_attribute('aria-pressed','true')
-     new_card=page.locator('article').filter(has=page.get_by_role('button',name=new['title'],exact=False))
+     new_card=page.locator('article > button').filter(has_text=new['title']).locator('xpath=..')
      new_card.get_by_label('选择基线 '+old['title']).check()
      new_card.get_by_role('button',name='研究对照',exact=True).click()
      expect(page.get_by_label('设为新材料 '+new['title'])).to_be_checked()
@@ -185,6 +205,48 @@ def main():
      assert page.evaluate('location.hash')=='#topics/physical/materials'
      expect(page.get_by_role('button',name=new['title'],exact=False)).to_be_visible()
      done('return to selected topic and materials tab')
+     tab('全部课题').click()
+     expect(page.locator('button[aria-pressed]').filter(has_text='专题材料')).to_have_attribute('aria-pressed','true')
+     page.locator('button[aria-pressed]').filter(has_text='研究记忆').click()
+     btn('新建判断').click();memory_dialog=page.get_by_role('dialog',name='新建判断')
+     expect(memory_dialog.get_by_label('记忆所属课题')).to_have_value('')
+     memory_dialog.get_by_label('记忆所属课题').select_option('physical')
+     memory_dialog.get_by_label('研究判断').fill('同任务抓取成功率需要按环境核对')
+     memory_dialog.get_by_label('选择证据 '+new['title']).check()
+     memory_dialog.get_by_label('证据页码 '+new['title']).fill('1')
+     memory_dialog.get_by_label('证据摘录 '+new['title']).fill(new['pages'][0]['text'])
+     memory_dialog.get_by_label('选择证据 '+new['title']).locator('..').get_by_role('button',name='预览').click()
+     expect(memory_dialog.get_by_text(new['pages'][0]['text'],exact=True)).to_be_visible()
+     memory_dialog.get_by_role('button',name='检查并确认').click()
+     assert not get('knowledge/topic?id=physical')['memories']
+     with page.expect_response(lambda r:'/api/knowledge/topic/memory' in r.url) as ri: memory_dialog.get_by_role('button',name='确认保存').click()
+     assert ri.value.ok,ri.value.text()
+     expect(page.get_by_role('heading',name='同任务抓取成功率需要按环境核对')).to_be_visible()
+     physical_mem=get('knowledge/topic?id=physical')['memories'];assert len(physical_mem)==1 and physical_mem[0]['revision']==1
+     assert not get('knowledge/topic?id=embodied')['memories']
+     later=store.create(kind='note',title='教学后续 sim-to-real 机械臂抓取积木 真机实验',pages=[(1,'sim-to-real 机械臂抓取积木真机成功率为85%。')],tags=[],published='2025-02-01')
+     page.reload(wait_until='networkidle')
+     expect(page.get_by_role('heading',name='同任务抓取成功率需要按环境核对')).to_be_visible()
+     physical_mem=get('knowledge/topic?id=physical')['memories']
+     memory_card=page.locator('article').filter(has=page.get_by_role('heading',name='同任务抓取成功率需要按环境核对'))
+     memory_card.get_by_text('当前证据 1').click();expect(memory_card.get_by_text(new['pages'][0]['text'],exact=True).first).to_be_visible()
+     assert any(e['id']==later['id'] for e in physical_mem[0]['pending'])
+     memory_card.get_by_text(re.compile('^待复核材料 ')).click();expect(memory_card.get_by_text(later['pages'][0]['text'],exact=True)).to_be_visible()
+     memory_card.get_by_role('button',name='更新判断').click();memory_dialog=page.get_by_role('dialog',name='更新判断')
+     memory_dialog.get_by_label('复核结果').select_option('limit')
+     memory_dialog.get_by_label('修改理由').fill('测试环境与统计口径仍需核对')
+     memory_dialog.get_by_label('选择证据 '+old['title']).check()
+     memory_dialog.get_by_role('button',name='检查并确认').click()
+     assert get('knowledge/topic?id=physical')['memories'][0]['revision']==1
+     with page.expect_response(lambda r:'/api/knowledge/topic/memory' in r.url) as ri: memory_dialog.get_by_role('button',name='确认保存').click()
+     assert ri.value.ok,ri.value.text()
+     revised=get('knowledge/topic?id=physical')['memories'][0]
+     assert revised['revision']==2 and revised['history'][0]['impact']=='limit' and revised['history'][0]['statement']==revised['history'][1]['statement']
+     memory_card=page.locator('article').filter(has=page.get_by_role('heading',name='同任务抓取成功率需要按环境核对'))
+     memory_card.get_by_text('历史版本 2').click();expect(memory_card.get_by_text('原因：测试环境与统计口径仍需核对',exact=True)).to_be_visible()
+     tab('物理 AI').click();expect(page.locator('button[aria-pressed]').filter(has_text='研究记忆')).to_have_attribute('aria-pressed','true')
+     page.locator('button[aria-pressed]').filter(has_text='专题材料').click()
+     done('evidence-backed topic memory and revision history')
      btn('向专题材料提问').click()
      expect(page.get_by_label('输入问题')).to_be_visible();done('ask topic materials')
      # Mock the rankings only; the cited items and version lookup remain in the isolated store.
@@ -226,7 +288,7 @@ def main():
      expect(candidate.get_by_role('link',name='打开原始来源')).to_be_visible()
      shot('07-desktop-candidates')
      page.locator('button[aria-pressed]').filter(has_text='专题材料').click()
-     desktop_new=page.locator('article').filter(has=page.get_by_role('button',name=new['title'],exact=False))
+     desktop_new=page.locator('article > button').filter(has_text=new['title']).locator('xpath=..')
      expect(desktop_new.get_by_role('button',name=old['title'],exact=True)).to_be_visible()
      expect(desktop_new.get_by_label('选择基线 '+old['title'])).to_be_checked()
      expect(desktop_new.get_by_role('button',name='研究对照')).to_be_visible()
@@ -321,12 +383,9 @@ def main():
      kind('预印本').click()
      with page.expect_response(lambda r:'/api/knowledge/topic?id=embodied' in r.url) as ri: tab('具身智能').click()
      assert ri.value.ok,ri.value.text()
-     expect(card(ROWS[2][0])).to_be_visible()
      groups=page.get_by_role('group',name='候选类型')
-     expect(groups.get_by_role('button',name=re.compile(r'^全部 \d+$'))).to_have_attribute('aria-pressed','true')
-     expect(page.get_by_label('候选时间')).to_have_value('30')
-     page.get_by_label('候选时间').select_option(label='近 7 天')
-     groups.get_by_role('button',name=re.compile(r'^预印本 \d+$')).click()
+     expect(groups.get_by_role('button',name=re.compile(r'^预印本 \d+$'))).to_have_attribute('aria-pressed','true')
+     expect(page.get_by_label('候选时间')).to_have_value('7')
      expect(page.get_by_text('此类型暂无待筛选候选',exact=False)).to_be_visible()
      btn('显示全部').click()
      expect(page.get_by_label('候选时间')).to_have_value('30')
@@ -362,7 +421,7 @@ def main():
      expect(card(PREPRINT_ROWS[3][0])).to_have_count(0)
      page.get_by_label('候选时间').select_option(label='近 30 天')
      page.locator('button[aria-pressed]').filter(has_text='专题材料').click()
-     contextual=page.locator('article').filter(has=page.get_by_role('button',name=new['title'],exact=False))
+     contextual=page.locator('article > button').filter(has_text=new['title']).locator('xpath=..')
      expect(contextual.get_by_text('研究语境：机器人技能学习',exact=False)).to_be_visible()
      page.locator('button[aria-pressed]').filter(has_text='待筛选').click()
      groups=page.get_by_role('group',name='候选类型')
@@ -371,6 +430,44 @@ def main():
      page.unroute('**/api/knowledge/topic?id=physical',legacy)
      page.wait_for_load_state('networkidle')
      done('source categories, time boundaries, alias, warning and filter actions')
+     # Deliberately interleave two mocked topic rankings, including a shared article and equal-rank ties.
+     def ranked(route):
+      response=route.fetch();payload=response.json()
+      key='embodied' if 'id=embodied' in route.request.url else 'physical'
+      day=payload['topic']['asOf']
+      def row(id,title):
+       return {'id':id,'title':title,'url':'https://example.com/'+id,'source':'测试来源','feed':'qbitai','published':day+'T12:00:00+08:00','summary':'隔离排序资料','reasons':[]}
+      shared=row('rank-z','共享首位')
+      payload['candidates']=[shared,row('rank-p','物理第二')] if key=='physical' else [row('rank-a','具身首位'),shared]
+      payload['dismissed']=[];route.fulfill(response=response,json=payload)
+     page.route('**/api/knowledge/topic?id=*',ranked)
+     page.goto(base+'/#topics/all',wait_until='networkidle')
+     page.get_by_label('候选排序').select_option(label='研究优先')
+     page.get_by_role('group',name='候选类型').get_by_role('button',name=re.compile(r'^全部 \d+$')).click()
+     expect(page.locator('article > h3')).to_have_count(3)
+     headings=page.locator('article > h3').all_text_contents()
+     assert headings==['具身首位','共享首位','物理第二'],headings
+     assert card('共享首位').count()==1
+     btn('课题操作').click()
+     for label in ('编辑物理 AI','更新物理 AI','编辑具身智能','更新具身智能'):
+      expect(page.get_by_role('menuitem',name=label,exact=True)).to_be_visible()
+     page.get_by_role('menuitem',name='编辑物理 AI',exact=True).click()
+     expect(page.get_by_role('dialog',name='编辑专题')).to_be_visible()
+     page.get_by_role('dialog',name='编辑专题').get_by_role('button',name='取消').click()
+     page.get_by_label('候选时间').select_option(label='近 7 天')
+     page.get_by_role('group',name='候选类型').get_by_role('button',name=re.compile(r'^新闻与博客 \d+$')).click()
+     tab('物理 AI').click()
+     expect(page.get_by_label('候选时间')).to_have_value('7')
+     expect(page.get_by_role('group',name='候选类型').get_by_role('button',name=re.compile(r'^新闻与博客 \d+$'))).to_have_attribute('aria-pressed','true')
+     tab('具身智能').click()
+     expect(page.get_by_label('候选时间')).to_have_value('7')
+     expect(page.get_by_role('group',name='候选类型').get_by_role('button',name=re.compile(r'^新闻与博客 \d+$'))).to_have_attribute('aria-pressed','true')
+     page.go_back()
+     expect(tab('物理 AI')).to_have_attribute('aria-selected','true')
+     expect(page.get_by_label('候选时间')).to_have_value('7')
+     expect(page.get_by_role('group',name='候选类型').get_by_role('button',name=re.compile(r'^新闻与博客 \d+$'))).to_have_attribute('aria-pressed','true')
+     page.unroute('**/api/knowledge/topic?id=*',ranked)
+     done('interleaved topic ranking, scope menu and retained filters')
     except Exception:
      shot('failure');print('FAILED after: '+', '.join(completed),flush=True);raise
     finally: browser.close()

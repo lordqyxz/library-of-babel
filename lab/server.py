@@ -90,7 +90,7 @@ class Handler(BaseHTTPRequestHandler):
             if not (WEB / filename).exists():
                 return self._json({"error": "缺少前端，请先在 frontend 目录执行 npm run build。"}, 503)
             return self._reply((WEB / filename).read_bytes(), kind)
-        if path in {"/api/knowledge", "/api/knowledge/item", "/api/knowledge/history", "/api/knowledge/search", "/api/knowledge/topics", "/api/knowledge/topic", "/api/runtime"} and self.headers.get("X-Lab") == "1":
+        if path in {"/api/knowledge", "/api/knowledge/item", "/api/knowledge/history", "/api/knowledge/search", "/api/knowledge/topics", "/api/knowledge/topic", "/api/knowledge/concepts", "/api/runtime"} and self.headers.get("X-Lab") == "1":
             try:
                 self._json(self.server.workspace.get(path, parse_qs(uri.query, keep_blank_values=True)))
             except ValueError as exc:
@@ -166,4 +166,3 @@ class Handler(BaseHTTPRequestHandler):
             return lib.search(data.get("query"), data.get("keys"), data.get("method", "hybrid"),
                               data.get("limit", 3), data.get("generator", ""))
         return self.server.news.mutate(path, data)
-

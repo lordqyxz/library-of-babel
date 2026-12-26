@@ -15,6 +15,8 @@ from .robot_eval import CASES
 from .runtime import Runtime
 from .signals import analyze
 from .topics import Topics
+from .topic_memory import TopicMemory
+from .concepts import Concepts, build_trace
 
 
 def _space(data: dict) -> str:
@@ -32,6 +34,8 @@ class Workspace:
         self.runtime = Runtime(folder / "runtime.sqlite3")
         self.library, self.news = library, news
         self.topics = Topics(folder / "topics.sqlite3", self.store, news)
+        self.memories = TopicMemory(self.topics)
+        self.concepts = Concepts(folder / "concepts.sqlite3", self.store)
         self._archive_lock = Lock()
         self._cache: dict[tuple[str, int], Document] = {}
         rt = self.runtime
@@ -247,12 +251,16 @@ class Workspace:
         key = params.get("id", [""])[0]
         if path == "/api/knowledge":
             return self.catalog()
+        if path == "/api/knowledge/concepts":
+            return self.concepts.list()
         if path == "/api/knowledge/topics":
             return self.topics.all()
         if path == "/api/knowledge/topic":
             if len(params.get("id", [])) != 1:
                 raise ValueError("请选择一个专题。")
-            return self.topics.view(key)
+            view = self.topics.view(key)
+            view["memories"] = self.memories.list(key, view["materials"], view["topic"]["asOf"])
+            return view
         if path == "/api/knowledge/search":
             query, archived = params.get("q", []), params.get("archived", [])
             if len(query) != 1 or len(archived) != 1 or archived[0] not in ("0", "1"):
@@ -268,6 +276,23 @@ class Workspace:
 
     def post(self, path: str, data: dict[str, Any]) -> dict:
         run = self.runtime.run
+        if path == "/api/knowledge/concept/trace":
+            return self.concepts.run(data)
+        if path == "/api/knowledge/concept/save":
+            return self.concepts.run(data, save=True)
+        if path == "/api/knowledge/concept/demo":
+            from .concept_example import example_items, example_notes
+            return build_trace("仿真到现实迁移", ["Sim-to-Real", "Sim2Real", "仿真迁移"],
+                               example_items(), example_notes())
+        if path == "/api/knowledge/topic/memory":
+            key = data.get("id")
+            with self.topics.guard(key, data.get("revision")) as db:
+                view = self.topics.view(key, with_baselines=False)
+                material_ids = {m["item"]["id"] for m in view["materials"]}
+                memory_id = self.memories.append(db, key, data, self.store, material_ids, view["topic"])
+            view = self.topics.view(key, with_baselines=False)
+            memories = self.memories.list(key, view["materials"], view["topic"]["asOf"])
+            return {"memory": next(m for m in memories if m["id"] == memory_id)}
         if path == "/api/knowledge/topic/settings":
             self.topics.update(data)
             return self.topics.view(data["id"])
@@ -373,4 +398,3 @@ class Workspace:
                          ("store", {"kind":"news","space":_space(data),"batch":True})])
             return run("新闻情报", "研究资料收录", plan, background=True)
         raise ValueError("未知操作。")
-

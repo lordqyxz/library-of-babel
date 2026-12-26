@@ -11,6 +11,12 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "拾页-个人知识工作台-v1.1.zip"
+WALKTHROUGHS = (
+    "知识库与修订", "异构文档导入", "研究专题", "研究记忆", "概念沿革", "关系图谱",
+    "知识问答", "研究对照", "新闻情报", "原文核查", "新闻问答", "我的收藏",
+    "预测追踪", "事件回放", "研究日报", "临时资料", "研究任务", "插件管理",
+    "订阅来源", "模型与检索", "跨领域检索实验",
+)
 REQUIRED = (
     "README.md", "start.ps1", "requirements.txt", ".gitignore", "news.md",
     "frontend/components.json", "frontend/index.html", "frontend/package.json",
@@ -18,6 +24,10 @@ REQUIRED = (
     "frontend/vite.config.ts", "tools/package_workspace.py", "tools/check_workspace.py",
     "tools/check_compare.py", "tools/evaluate_compare.py", "tools/check_topics.py", "docs/研究对照实验.md",
     "tools/evaluate_topics.py", "docs/长期专题实测.md", "docs/专题-物理AI.png",
+    "tools/evaluate_documents.py", "tools/evaluate_transfer.py", "tools/check_concepts.py",
+    "tools/replay_memory.py", "docs/研究记忆与概念沿革.md", "docs/异构文档实测.md", "docs/跨领域自然提问.md",
+    "docs/功能验收视频/index.html", "docs/功能验收视频/README.md",
+    *(f"docs/功能验收视频/{number:02d}-{title}.mp4" for number, title in enumerate(WALKTHROUGHS, 1)),
     "docs/专题-具身智能.png", "docs/专题-检索分歧.png",
     "docs/产品与架构.md", "docs/作业要求.md", "docs/具身智能检索实验.md",
     "docs/检索对照实验.md", "docs/新闻场景实验.md",
