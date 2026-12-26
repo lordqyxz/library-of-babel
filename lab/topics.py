@@ -6,6 +6,7 @@ import sqlite3
 from contextlib import closing, contextmanager
 from datetime import date, datetime, timedelta
 from pathlib import Path
+from uuid import uuid4
 
 from .feeds import SOURCES, _PROMO
 from .ledger import BEIJING
@@ -66,7 +67,7 @@ def _now() -> str:
 
 
 def _validate_id(key: object) -> str:
-    if not isinstance(key, str) or key not in _DEFAULTS:
+    if not isinstance(key, str) or (key not in _DEFAULTS and not re.fullmatch(r"user-[0-9a-f]{32}", key)):
         raise ValueError("专题不存在。")
     return key
 
@@ -78,12 +79,12 @@ def _valid_text(value: object, label: str, limit: int) -> str:
     return value.strip()
 
 
-def _matches(text: str, words: list[str]) -> list[str]:
+def _matches(text: str, words: list[str], *, allow_generic: bool = False) -> list[str]:
     text = _normalize(text)
     found, seen = [], set()
     for word in words:
         term = _keyword(word)
-        if not term or word.casefold() in _GENERIC:
+        if not term or (not allow_generic and word.casefold() in _GENERIC):
             continue
         # English keywords match word boundaries, not fragments of longer words.
         pattern = re.escape(term)
@@ -135,13 +136,15 @@ def _reasons(matches: list[str]) -> list[str]:
 
 
 def _default_profile(key: str, topic: dict) -> bool:
+    if key not in _DEFAULTS:
+        return False
     selected = {_keyword(w) for w in topic["keywords"]}
     return selected in [{_keyword(w) for w in profile}
                         for profile in (_DEFAULTS[key][2], _EARLY_DEFAULTS[key])]
 
 
 def _topic_hits(key: str, topic: dict, text: str, default_profile: bool) -> list[str]:
-    hits = _matches(text, topic["keywords"])
+    hits = _matches(text, topic["keywords"], allow_generic=key not in _DEFAULTS)
     if not default_profile:
         return hits
     normalized = _normalize(text)
@@ -231,7 +234,10 @@ class Topics:
     def settings(self, key: str) -> dict:
         key = _validate_id(key)
         with closing(self._connect()) as db:
-            row = dict(db.execute("SELECT * FROM topics WHERE id=?", (key,)).fetchone())
+            found = db.execute("SELECT * FROM topics WHERE id=?", (key,)).fetchone()
+            if not found:
+                raise ValueError("专题不存在。")
+            row = dict(found)
             refresh = db.execute("SELECT time,errors FROM topic_refreshes WHERE topic=?", (key,)).fetchone()
         row["keywords"], row["feeds"] = json.loads(row["keywords"]), json.loads(row["feeds"])
         row["lastRefresh"] = refresh["time"] if refresh else ""
@@ -252,25 +258,48 @@ class Topics:
         with closing(self._connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute("SELECT revision FROM topics WHERE id=?", (key,)).fetchone()
+            if not row:
+                raise ValueError("专题不存在。")
             if row["revision"] != revision:
                 raise ValueError("专题设置已更新，请刷新后重试。")
             yield db
 
-    def update(self, data: dict) -> None:
-        key = _validate_id(data.get("id"))
+    def _validate_settings(self, data: dict, key: str):
         question = _valid_text(data.get("question"), "研究问题", 400)
         words, feeds = data.get("keywords"), data.get("feeds")
-        if not isinstance(words, list) or not 1 <= len(words) <= 30:
-            raise ValueError("请提供 1 至 30 个关键词。")
+        if not isinstance(words, list) or len(words) > 30 or (key in _DEFAULTS and not words):
+            raise ValueError("请提供有效的关键词列表，最多 30 个。")
         words = [_valid_text(word, "关键词", 64) for word in words]
         normalized = [_keyword(w) for w in words]
         if (not all(normalized) or len(set(normalized)) != len(words)
-                or not any(w.casefold() not in _GENERIC for w in words)):
+                or (key in _DEFAULTS and words and not any(w.casefold() not in _GENERIC for w in words))):
             raise ValueError("关键词不能重复或仅含分隔符，单个字符无效，且须包含具体研究词。")
-        if (not isinstance(feeds, list) or not feeds or len(feeds) > len(_SOURCE_IDS)
+        if (not isinstance(feeds, list) or (key in _DEFAULTS and not feeds) or len(feeds) > len(_SOURCE_IDS)
                 or any(not isinstance(f, str) or f not in _SOURCE_IDS for f in feeds)
                 or len(set(feeds)) != len(feeds)):
             raise ValueError("请选择有效且不重复的订阅源。")
+        return question, words, feeds
+
+    def create(self, data: dict) -> str:
+        name = _valid_text(data.get("name"), "专题名称", 64)
+        key = "user-" + uuid4().hex
+        default_words = [name] if _keyword(name) else []
+        question, words, feeds = self._validate_settings({
+            "question": data.get("question", f"{name}有哪些值得关注的进展？"),
+            "keywords": data.get("keywords", default_words), "feeds": data.get("feeds", []),
+        }, key)
+        with closing(self._connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            if any(row[0].strip().casefold() == name.casefold()
+                   for row in db.execute("SELECT name FROM topics")):
+                raise ValueError("已有同名专题，请打开现有专题或换一个名称。")
+            db.execute("INSERT INTO topics VALUES (?,?,?,?,?,1,?)", (key, name, question,
+                       json.dumps(words, ensure_ascii=False), json.dumps(feeds), _now()))
+        return key
+
+    def update(self, data: dict) -> None:
+        key = _validate_id(data.get("id"))
+        question, words, feeds = self._validate_settings(data, key)
         revision = data.get("revision")
         if type(revision) is not int:
             raise ValueError("专题设置已更新，请刷新后重试。")
@@ -337,7 +366,7 @@ class Topics:
             research = list(dict.fromkeys(m.group(0).casefold() for m in _RESEARCH.finditer(combined)))
             if research:
                 candidate["reasons"].append("研究信号：" + "、".join(research[:3]))
-            title_hits = len(_matches(article["title"], topic["keywords"]))
+            title_hits = len(_matches(article["title"], topic["keywords"], allow_generic=key not in _DEFAULTS))
             title_research = bool(_RESEARCH.search(article["title"]))
             score = (min(len(research), 4) * 2 + min(title_hits, 2) * 3
                      + 3 * title_research + max(0, 3 - (end - day).days // 10) - (2 if not title_hits else 0))
@@ -402,6 +431,8 @@ class Topics:
         topic.update(pending=len(candidates), saved=len(materials))
         return {"topic": topic, "candidates": candidates, "dismissed": hidden, "materials": materials}
 
-    def all(self) -> dict:
-        return {"topics": [self.view(key, with_baselines=False)["topic"] for key in _DEFAULTS],
+    def all(self, *, index: bool = False) -> dict:
+        with closing(self._connect()) as db:
+            keys = [row[0] for row in db.execute("SELECT id FROM topics ORDER BY rowid")]
+        return {"topics": [self.settings(key) if index else self.view(key, with_baselines=False)["topic"] for key in keys],
                 "feeds": [{"id": s["id"], "name": s["name"]} for s in SOURCES]}

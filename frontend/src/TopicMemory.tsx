@@ -14,7 +14,7 @@ import {
 import { problem, request } from "./desk"
 import type { KnowledgeDetail, KnowledgeItem } from "./knowledge"
 
-export type TopicId = "physical" | "embodied"
+export type TopicId = "physical" | "embodied" | `user-${string}`
 export type MemoryEvidence = {
   id: string
   revision: number
@@ -54,7 +54,9 @@ type Props = {
   scope: TopicId | "all"
   topics: MemoryTopic[]
   open: (id: string) => void
-  reload: () => Promise<void>
+  reload: (memory?: Memory) => Promise<void>
+  compact?: boolean
+  initialDraft?: { token: number; memoryId?: string; evidenceId?: string }
 }
 const impacts: Record<Impact, string> = {
   initial: "初始判断",
@@ -72,10 +74,11 @@ type Draft = {
   reason: string
   impact: Impact
   ids: string[]
+  versions: Record<string, number>
   page: Record<string, string>
   excerpt: Record<string, string>
 }
-export function TopicMemory({ scope, topics, open, reload }: Props) {
+export function TopicMemory({ scope, topics, open, reload, compact = false, initialDraft }: Props) {
   const [draft, setDraft] = useState<Draft | null>(null),
     [confirm, setConfirm] = useState(false),
     [busy, setBusy] = useState(false),
@@ -91,7 +94,8 @@ export function TopicMemory({ scope, topics, open, reload }: Props) {
   )
   const visible = topics.filter((t) => scope === "all" || t.id === scope)
   const current = topics.find((t) => t.id === draft?.topic)
-  const selected = current?.items.filter((i) => draft?.ids.includes(i.id)) || []
+  const selected = current?.items.filter((i) => draft?.ids.includes(i.id) && draft.versions[i.id] === i.revision) || []
+  const staleSelection = !!draft && selected.length !== draft.ids.length
   function start(memory?: Memory) {
     previewVersion.current++
     setDraft({
@@ -101,6 +105,7 @@ export function TopicMemory({ scope, topics, open, reload }: Props) {
       reason: "",
       impact: memory ? "support" : "initial",
       ids: [],
+      versions: {},
       page: {},
       excerpt: {},
     })
@@ -135,7 +140,7 @@ export function TopicMemory({ scope, topics, open, reload }: Props) {
     }
   }
   async function save() {
-    if (!draft || !current || busy) return
+    if (!draft || !current || busy || staleSelection) return
     setBusy(true)
     setError("")
     try {
@@ -145,7 +150,7 @@ export function TopicMemory({ scope, topics, open, reload }: Props) {
         ...(draft.page[i.id]?.trim() ? { page: Number(draft.page[i.id]) } : {}),
         ...(draft.excerpt[i.id]?.trim() ? { excerpt: draft.excerpt[i.id] } : {}),
       }))
-      await request("knowledge/topic/memory", {
+      const saved = await request<{ memory: Memory }>("knowledge/topic/memory", {
         id: current.id,
         revision: current.revision,
         ...(draft.memory ? { memoryId: draft.memory.id, memoryRevision: draft.memory.revision } : {}),
@@ -156,13 +161,30 @@ export function TopicMemory({ scope, topics, open, reload }: Props) {
       })
       setDraft(null)
       setConfirm(false)
-      await reload()
+      await reload(saved.memory)
     } catch (e) {
       setError(problem(e))
     } finally {
       setBusy(false)
     }
   }
+  useEffect(() => {
+    if (!initialDraft || !initialDraft.token) return
+    const topic = topics.find((t) => t.id === scope)
+    if (!topic) return
+    const memory = initialDraft.memoryId ? topic.memories.find((m) => m.id === initialDraft.memoryId) : undefined
+    if (initialDraft.memoryId && !memory) return
+    start(memory)
+    const available = new Map(topic.items.map(item => [item.id, item]))
+    const original = (memory?.history[0]?.evidence || [])
+      .filter(e => !e.stale && !e.archived && available.get(e.id)?.revision === e.revision)
+      .map(e => e.id)
+    const suggestion = initialDraft.evidenceId && available.has(initialDraft.evidenceId) ? initialDraft.evidenceId : undefined
+    const ids = [...new Set([...original.filter(id => id !== suggestion).slice(0, suggestion ? 19 : 20), ...(suggestion ? [suggestion] : [])])]
+    const versions = Object.fromEntries(ids.map(id => [id, available.get(id)!.revision]))
+    setDraft(old => old ? { ...old, ids, versions } : old)
+  }, [initialDraft?.token])
+
   function evidence(e: MemoryEvidence) {
     const item = topics.flatMap((t) => t.items).find((i) => i.id === e.id)
     return (
@@ -202,7 +224,8 @@ export function TopicMemory({ scope, topics, open, reload }: Props) {
     )
   }
   return (
-    <section className="pt-5">
+    <section className={compact ? "" : "pt-5"}>
+      {!compact && <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm leading-6 text-neutral-500">
           记录有证据的判断。新材料仅提示复核，不会自动改写判断。
@@ -264,6 +287,7 @@ export function TopicMemory({ scope, topics, open, reload }: Props) {
           )),
         )
       )}
+      </div>}
       <Dialog
         open={!!draft}
         onOpenChange={(v) => {
@@ -290,7 +314,7 @@ export function TopicMemory({ scope, topics, open, reload }: Props) {
                     disabled={!!draft.memory}
                     className="rounded-lg border bg-white px-3 py-2"
                     onChange={(e) => {
-                      change({ topic: e.target.value as TopicId | "", ids: [], page: {}, excerpt: {} })
+                      change({ topic: e.target.value as TopicId | "", ids: [], versions: {}, page: {}, excerpt: {} })
                       setPreview(null)
                     }}
                   >
@@ -339,6 +363,7 @@ export function TopicMemory({ scope, topics, open, reload }: Props) {
                 </label>
                 <fieldset>
                   <legend className="mb-2">选择证据（1–20 份）</legend>
+                  {staleSelection && <div role="alert" className="mb-2 text-amber-800">所选证据版本已变化或不可用，请清除失效选择后重新选择。 <button type="button" className="underline" onClick={() => { const valid = new Set(selected.map(i => i.id)); change({ ids: selected.map(i => i.id), versions: Object.fromEntries(selected.map(i => [i.id, i.revision])), page: Object.fromEntries(Object.entries(draft?.page || {}).filter(([id]) => valid.has(id))), excerpt: Object.fromEntries(Object.entries(draft?.excerpt || {}).filter(([id]) => valid.has(id))) }) }}>清除失效选择</button></div>}
                   {!current ? (
                     <p className="text-neutral-500">请先选择课题。</p>
                   ) : !current.items.length ? (
@@ -357,6 +382,9 @@ export function TopicMemory({ scope, topics, open, reload }: Props) {
                                   ids: draft.ids.includes(i.id)
                                     ? draft.ids.filter((x) => x !== i.id)
                                     : [...draft.ids, i.id],
+                                  versions: { ...draft.versions, [i.id]: i.revision },
+                                  page: draft.ids.includes(i.id) ? Object.fromEntries(Object.entries(draft.page).filter(([id]) => id !== i.id)) : draft.page,
+                                  excerpt: draft.ids.includes(i.id) ? Object.fromEntries(Object.entries(draft.excerpt).filter(([id]) => id !== i.id)) : draft.excerpt,
                                 })
                               }
                             />
@@ -457,7 +485,7 @@ export function TopicMemory({ scope, topics, open, reload }: Props) {
               {confirm ? "返回编辑" : "取消"}
             </Button>
             {confirm ? (
-              <Button disabled={busy} onClick={() => void save()}>
+              <Button disabled={busy || staleSelection} onClick={() => void save()}>
                 确认保存
               </Button>
             ) : (
@@ -467,6 +495,7 @@ export function TopicMemory({ scope, topics, open, reload }: Props) {
                   !draft.statement.trim() ||
                   (!!draft.memory && !draft.reason.trim()) ||
                   !selected.length ||
+                  staleSelection ||
                   selected.some((i) => {
                     const p = draft.page[i.id]
                     return !!p && (!/^\d+$/.test(p) || Number(p) < 1)

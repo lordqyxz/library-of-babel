@@ -62,7 +62,7 @@ def main():
                 def button(name):
                     return page.get_by_role('button', name=name, exact=True)
                 try:
-                    page.goto(base, wait_until='networkidle')
+                    page.goto(base+'/?classic=1', wait_until='networkidle')
                     button('导入示例资料').click()
                     expect(page.get_by_text('3 条资料 · 最近更新')).to_be_visible()
                     done('three samples'); shot('01-samples')
@@ -121,7 +121,7 @@ def main():
                     page.get_by_label('清除搜索').click()
                     done('long document full-text search')
                     stop(); base = start()
-                    page.goto(base, wait_until='networkidle')
+                    page.goto(base+'/?classic=1', wait_until='networkidle')
                     expect(page.get_by_role('button', name='验收持久文件.md', exact=False)).to_be_visible()
                     done('markdown persists after restart'); shot('05-restart')
                     # Populate the real subscription ledger from the mocked RSS, then use the GUI.

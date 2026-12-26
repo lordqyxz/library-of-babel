@@ -88,13 +88,13 @@ def main():
      assert ri.value.ok,ri.value.text()
      expect(dialog).to_be_hidden()
     try:
-     page.goto(base,wait_until='networkidle')
+     page.goto(base+'/?classic=1',wait_until='networkidle')
      manage=btn('管理');expect(manage).to_have_attribute('aria-expanded','false')
      manage.focus();page.keyboard.press('Enter');expect(manage).to_have_attribute('aria-expanded','true')
      for label in ('研究任务','插件管理','模型与检索'): expect(btn(label)).to_be_visible()
      expect(page.get_by_role('button',name=re.compile(r'^订阅来源'))).to_be_visible()
      manage.click();expect(manage).to_have_attribute('aria-expanded','false')
-     page.goto(base+'/#runs',wait_until='networkidle')
+     page.goto(base+'/?classic=1#runs',wait_until='networkidle')
      expect(manage).to_have_attribute('aria-expanded','true')
      manage.click();expect(manage).to_have_attribute('aria-expanded','false')
      page.get_by_role('navigation').get_by_role('button',name='研究专题',exact=True).click()
@@ -159,7 +159,7 @@ def main():
      tab('物理 AI').click(); card(ROWS[1][0]).get_by_role('button',name='跳过',exact=True).click()
      expect(page.get_by_text('已跳过 1')).to_be_visible()
      stop();base=start()
-     page.goto(base+'/#topics/physical',wait_until='networkidle')
+     page.goto(base+'/?classic=1#topics/physical',wait_until='networkidle')
      expect(page.get_by_text('已跳过 1')).to_be_visible()
      page.get_by_text('已跳过 1').click()
      expect(card(ROWS[1][0])).to_be_visible();shot('04-persisted-dismissal')
@@ -183,7 +183,7 @@ def main():
      store=server.workspace.store
      old=store.create(kind='note',title='教学基线 sim-to-real 机械臂抓取积木：不同接触条件下的长期真机抓取操作实验与重复性研究资料',pages=[(1,'sim-to-real 机械臂抓取积木真机成功率为72%。')],tags=[],published='2024-01-01')
      new=store.create(kind='note',title='教学新材料 sim-to-real 机械臂抓取积木：不同接触条件下的长期真机抓取操作实验与重复性研究资料',pages=[(1,'sim-to-real 机械臂抓取积木真机成功率为81%。')],tags=[],published='2025-01-01')
-     page.goto(base+'/#topics/physical',wait_until='networkidle')
+     page.goto(base+'/?classic=1#topics/physical',wait_until='networkidle')
      details=get('knowledge/topic?id=physical'); material=next(m for m in details['materials'] if m['item']['id']==new['id'])
      assert any(b['id']==old['id'] and '发布日期' in b['reason'] for b in material['baselines']),material
      page.locator('button[aria-pressed]').filter(has_text='专题材料').click()
@@ -301,7 +301,7 @@ def main():
      page.unroute('**/api/query',mock_query)
      done('hybrid disagreement, cited preview and exclusion conditions')
      page.set_viewport_size({'width':1280,'height':800})
-     page.goto(base+'/#topics/physical',wait_until='networkidle')
+     page.goto(base+'/?classic=1#topics/physical',wait_until='networkidle')
      expect(card(ROWS[1][0])).to_be_visible()
      dims=page.evaluate('({scroll:document.documentElement.scrollWidth,width:document.documentElement.clientWidth})')
      assert dims['scroll']<=dims['width'],dims
@@ -462,7 +462,7 @@ def main():
       payload['candidates']=[shared,row('rank-p','物理第二')] if key=='physical' else [row('rank-a','具身首位'),shared]
       payload['dismissed']=[];route.fulfill(response=response,json=payload)
      page.route('**/api/knowledge/topic?id=*',ranked)
-     page.goto(base+'/#topics/all',wait_until='networkidle')
+     page.goto(base+'/?classic=1#topics/all',wait_until='networkidle')
      page.get_by_label('候选排序').select_option(label='研究优先')
      page.get_by_role('group',name='候选类型').get_by_role('button',name=re.compile(r'^全部 \d+$')).click()
      expect(page.locator('article > h3')).to_have_count(3)

@@ -16,6 +16,7 @@ WALKTHROUGHS = (
     "知识问答", "研究对照", "新闻情报", "原文核查", "新闻问答", "我的收藏",
     "预测追踪", "事件回放", "研究日报", "临时资料", "研究任务", "插件管理",
     "订阅来源", "模型与检索", "跨领域检索实验",
+    "极简版收录", "极简版研究复核", "极简版证据问答", "极简版沿革与对照", "极简版自建专题",
 )
 REQUIRED = (
     "README.md", "start.ps1", "requirements.txt", ".gitignore", "news.md",
@@ -27,6 +28,7 @@ REQUIRED = (
     "tools/evaluate_documents.py", "tools/evaluate_transfer.py", "tools/check_concepts.py",
     "tools/evaluate_blind.py", "docs/检索盲测.md", "docs/fixtures/holdout.json",
     "docs/fixtures/reserve.json", "docs/fixtures/natural.json", "docs/fixtures/retrieval-results.tsv",
+    "tools/check_minimal.py", "tools/replay_minimal.py", "docs/极简版实测.md",
     "tools/replay_memory.py", "docs/研究记忆与概念沿革.md", "docs/异构文档实测.md", "docs/跨领域自然提问.md",
     "docs/功能验收视频/index.html", "docs/功能验收视频/README.md",
     *(f"docs/功能验收视频/{number:02d}-{title}.mp4" for number, title in enumerate(WALKTHROUGHS, 1)),

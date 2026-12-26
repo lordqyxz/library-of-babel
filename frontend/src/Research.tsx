@@ -34,6 +34,8 @@ type AskProps = ResearchProps & {
   knowledgeSources?: Record<string, string>
   body: Record<string, unknown>
   examples: string[]
+  initialQuery?: string
+  initialGenerate?: boolean
   title: string
 }
 type Doc = { id: string; name: string; sample: boolean; pages: number; count: number }
@@ -371,8 +373,8 @@ export function Ask(props: AskProps) {
   return <Question key={JSON.stringify(props.body)} {...props} />
 }
 
-function Question({ generator, method, limit, body, examples, title, onOpenItem, knowledgeSources }: AskProps) {
-  const [query, setQuery] = useState("")
+function Question({ generator, method, limit, body, examples, title, onOpenItem, knowledgeSources, initialQuery, initialGenerate }: AskProps) {
+  const [query, setQuery] = useState(initialQuery || "")
   const [result, setResult] = useState<Result | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
@@ -386,8 +388,8 @@ function Question({ generator, method, limit, body, examples, title, onOpenItem,
     setResult(null)
     setError("")
   }
-  async function submit() {
-    if (!query.trim() || noDocs || pending.current) return
+  async function submit(value = query, automatic = false) {
+    if (!value.trim() || noDocs || pending.current) return
     const controller = new AbortController()
     pending.current = controller
     setBusy(true)
@@ -398,10 +400,10 @@ function Question({ generator, method, limit, body, examples, title, onOpenItem,
         "query",
         {
           ...body,
-          query: query.trim(),
+          query: value.trim(),
           method,
           limit,
-          generator,
+          generator: automatic ? "" : generator,
         },
         controller.signal,
       )
@@ -413,6 +415,7 @@ function Question({ generator, method, limit, body, examples, title, onOpenItem,
       setBusy(false)
     }
   }
+  useEffect(() => { if (initialQuery?.trim()) void submit(initialQuery, !initialGenerate) }, [])
   return (
     <section className="min-w-0">
       {title && <h2 className="mb-3 text-base font-semibold">{title}</h2>}

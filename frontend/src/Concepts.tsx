@@ -44,9 +44,12 @@ type Trace = {
 type Saved = { id: string; name: string; aliases: string[]; revision: number }
 type Props = {
   open: (id: string) => void
-  compare: (ids: string[], focus: string, question: string) => void
+  compare: (ids: string[], focus: string, question: string, conceptName?: string) => void
   notify: (text: string) => void
   refreshToken: number
+  initialName?: string
+  back?: () => void
+  backLabel?: string
 }
 const splitAliases = (text: string) =>
   text
@@ -81,8 +84,8 @@ function validDate(value: string) {
   return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
 }
 
-export function Concepts({ open, compare, notify, refreshToken }: Props) {
-  const [name, setName] = useState("")
+export function Concepts({ open, compare, notify, refreshToken, initialName, back, backLabel }: Props) {
+  const [name, setName] = useState(initialName || "")
   const [aliases, setAliases] = useState("")
   const [saved, setSaved] = useState<Saved[]>([])
   const [trace, setTrace] = useState<Trace | null>(null)
@@ -114,8 +117,19 @@ export function Concepts({ open, compare, notify, refreshToken }: Props) {
     }
   }
   useEffect(() => {
-    void loadSaved()
+    let active = true
+    void request<{ concepts: Saved[] }>("knowledge/concepts")
+      .then(({ concepts }) => {
+        if (!active) return
+        setSaved(concepts)
+        if (initialName?.trim()) {
+          const found = concepts.find((c) => c.name === initialName.trim())
+          return execute("knowledge/concept/trace", found ? { id: found.id } : { name: initialName.trim(), aliases: [], notes: [] })
+        }
+      })
+      .catch((e) => { if (active) setError(problem(e)) })
     return () => {
+      active = false
       seq.current++
     }
   }, [])
@@ -378,9 +392,16 @@ export function Concepts({ open, compare, notify, refreshToken }: Props) {
   }
   return (
     <div className="min-w-0 max-w-[960px]">
+      {back && (
+        <Button variant="ghost" className="mb-4" onClick={() => navigate(back)}>
+          {backLabel || "返回知识库"}
+        </Button>
+      )}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-[30px] leading-[1.2] font-medium tracking-[-0.025em] sm:text-[32px]">概念沿革</h1>
+          <h1 className="text-[30px] leading-[1.2] font-medium tracking-[-0.025em] sm:text-[32px]">
+            概念沿革
+          </h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-neutral-500">
             从知识库里的材料出发，沿时间查看概念的描述与关注点，逐条核对来源。
           </p>
@@ -406,9 +427,15 @@ export function Concepts({ open, compare, notify, refreshToken }: Props) {
         <>
           <section className="mt-7 flex flex-wrap items-center justify-between gap-3 border-y border-neutral-200 py-4">
             <p className="text-sm leading-6 text-neutral-600">选编示例 · 只读，不导入资料或写入知识库。</p>
-            <Button variant="outline" className="rounded-full" disabled={!!busy}
-              onClick={() => navigate(() => void execute("knowledge/concept/demo", {}, true))}>
-              <BookOpen />查看仿真到现实迁移示例<ArrowRight />
+            <Button
+              variant="outline"
+              className="rounded-full"
+              disabled={!!busy}
+              onClick={() => navigate(() => void execute("knowledge/concept/demo", {}, true))}
+            >
+              <BookOpen />
+              查看仿真到现实迁移示例
+              <ArrowRight />
             </Button>
           </section>
           <section className="mt-8 max-w-[760px]">
@@ -644,7 +671,14 @@ export function Concepts({ open, compare, notify, refreshToken }: Props) {
                 className="rounded-full"
                 disabled={chosen.length !== 2 || !focus}
                 onClick={() =>
-                  navigate(() => compare([focus, ...selected.filter((id) => id !== focus)], focus, `${trace.name}如何变化？`))
+                  navigate(() =>
+                    compare(
+                      [focus, ...selected.filter((id) => id !== focus)],
+                      focus,
+                      `${trace.name}如何变化？`,
+                      trace.name,
+                    ),
+                  )
                 }
               >
                 研究对照

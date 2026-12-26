@@ -22,10 +22,10 @@ export function SpaceField({space, setSpace, catalog}:{space:string;setSpace:(s:
 type Props={
  catalog:Catalog; open:(id:string|null)=>void; refresh:()=>Promise<void>; notify:(s:string)=>void
  ask:(ids:string[])=>void; compare:(ids:string[])=>void; news:Story[]; goNews:()=>void; story:(s:Story)=>void
- space:string; setSpace:(s:string)=>void
+ space:string; setSpace:(s:string)=>void; minimal?:boolean;onAdd?:()=>void
 }
 
-export function Vault({catalog,open,refresh,notify,ask,compare,news,goNews,story,space,setSpace}:Props){
+export function Vault({catalog,open,refresh,notify,ask,compare,news,goNews,story,space,setSpace,minimal,onAdd}:Props){
  const [filter,setFilter]=useState("all"),[search,setSearch]=useState(""),[limit,setLimit]=useState(35)
  const [checked,setChecked]=useState<string[]>([]),[samples,setSamples]=useState(false)
  const [files,setFiles]=useState<File[]>([]),[target,setTarget]=useState("默认空间"),[busy,setBusy]=useState(false),[errors,setErrors]=useState<string[]>([])
@@ -81,13 +81,13 @@ export function Vault({catalog,open,refresh,notify,ask,compare,news,goNews,story
  return <>
   <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
     <h1 className="text-[30px] leading-tight font-medium tracking-tight sm:text-[32px]">知识库</h1>
-    <div className="flex gap-2">
+    {!minimal&&<div className="flex gap-2">
     <input ref={ref} className="hidden" type="file" multiple accept=".pdf,.md,.txt" onChange={e=>{setFiles(Array.from(e.target.files||[]));setTarget(space||"默认空间");setErrors([]);e.target.value=""}}/>
     <Button variant="outline" className="rounded-full" onClick={()=>ref.current?.click()}><FileUp/>导入文件</Button>
     <Button className="rounded-full" onClick={()=>open(null)}><Plus/>新建笔记</Button>
-    </div>
+    </div>}
   </div>
-  {initial&&<div className="mb-7 border-y border-neutral-200 py-5"><div className="flex flex-wrap items-center justify-between gap-4"><div><p className="font-medium">从资料开始</p><p className="mt-1 text-sm leading-6 text-neutral-500">导入文件、新建笔记，或试用机器人研究示例。</p></div><Button variant="outline" className="rounded-full" onClick={example} disabled={samples}>{samples?<LoaderCircle className="animate-spin"/>:null}导入示例资料<ArrowRight/></Button></div></div>}
+  {initial&&!minimal&&<div className="mb-7 border-y border-neutral-200 py-5"><div className="flex flex-wrap items-center justify-between gap-4"><div><p className="font-medium">从资料开始</p><p className="mt-1 text-sm leading-6 text-neutral-500">导入文件、新建笔记，或试用机器人研究示例。</p></div><Button variant="outline" className="rounded-full" onClick={example} disabled={samples}>{samples?<LoaderCircle className="animate-spin"/>:null}导入示例资料<ArrowRight/></Button></div></div>}
   <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
    <div className="flex flex-wrap gap-1">
     {Object.entries({all:"全部",...kinds,archived:"已归档"}).map(([k,v])=>
@@ -120,7 +120,7 @@ export function Vault({catalog,open,refresh,notify,ask,compare,news,goNews,story
        <ArrowUpRight size={18} className="mt-1 shrink-0 text-neutral-400 group-hover:text-black"/>
        </button></div>})}
     {list.length>limit&&<Button className="mx-auto mt-6 flex rounded-full" variant="outline" onClick={()=>setLimit(limit+35)}>加载更多</Button>}
-  </div>:initial&&!search&&filter==="all"&&!space?<section className="mt-7">
+  </div>:initial&&!search&&filter==="all"&&!space&&minimal?<div className="border-t py-24 text-center"><p className="text-neutral-600">还没有资料</p><p className="mt-2 text-sm text-neutral-500">添加文件或笔记，开始建立知识库。</p><div className="mt-5 flex justify-center gap-2"><Button onClick={onAdd}>添加资料</Button><Button variant="outline" onClick={goNews}>进入待阅读</Button></div></div>:initial&&!search&&filter==="all"&&!space?<section className="mt-7">
     <div className="flex items-center justify-between border-b pb-3"><h2 className="text-base font-semibold">来自新闻情报</h2><Button size="sm" variant="ghost" className="rounded-full font-normal" onClick={goNews}>浏览全部<ArrowRight/></Button></div>
     {suggestions.map(s=><button key={s.id} className="group flex w-full items-center gap-4 border-b py-5 text-left" onClick={()=>story(s)}>
       <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#f5f5f4]"><Newspaper size={19}/></span>
@@ -138,7 +138,7 @@ export function Vault({catalog,open,refresh,notify,ask,compare,news,goNews,story
  </>
 }
 
-export function KnowledgeAsk({catalog,ids,choose,open,back,settings}:{catalog:Catalog;ids:string[];choose:(v:string[])=>void;open:(id:string)=>void;back:()=>void;settings:ResearchProps}){
+export function KnowledgeAsk({catalog,ids,choose,open,back,settings,initialQuery,initialGenerate,backLabel}:{catalog:Catalog;ids:string[];choose:(v:string[])=>void;open:(id:string)=>void;back:()=>void;settings:ResearchProps;initialQuery?:string;initialGenerate?:boolean;backLabel?:string}){
  const [keyword,setKeyword]=useState("")
  const [picker,setPicker]=useState(false)
  const selected=catalog.items.filter(i=>ids.includes(i.id))
@@ -149,7 +149,7 @@ export function KnowledgeAsk({catalog,ids,choose,open,back,settings}:{catalog:Ca
    <div className="mb-5 rounded-2xl border px-4 py-3">
     <div className="flex flex-wrap items-center gap-2">
       <FolderOpen size={17}/><strong className="mr-auto text-sm font-medium">已选 {selected.length} / {catalog.items.length} 条知识</strong>
-      <Button variant="ghost" size="sm" className="rounded-full" onClick={back}>返回知识库</Button>
+      <Button variant="ghost" size="sm" className="rounded-full" onClick={back}>{backLabel||"返回知识库"}</Button>
       {catalog.items.length>0&&<Button variant="outline" size="sm" className="rounded-full" onClick={()=>setPicker(!picker)}>{picker?"完成选择":"更改范围"}<ChevronDown/></Button>}
     </div>
     {picker?<div className="pt-4">
@@ -163,6 +163,6 @@ export function KnowledgeAsk({catalog,ids,choose,open,back,settings}:{catalog:Ca
       <div className="mt-2 flex flex-wrap gap-2">{selected.slice(0,5).map(i=><button key={i.id} onClick={()=>open(i.id)} className="max-w-56 truncate rounded-lg bg-neutral-100 px-2.5 py-1.5 text-xs hover:bg-neutral-200">{i.title}</button>)}{selected.length>5&&<span className="self-center text-xs">另有 {selected.length-5} 份</span>}</div>}
     {!catalog.items.length&&<p className="mt-2 text-sm text-neutral-500">在知识库新建笔记、导入文件或保存新闻后即可提问。</p>}
    </div>
-   <Ask {...settings} title="" onOpenItem={open} knowledgeSources={Object.fromEntries(selected.map(i=>[i.id,i.source]))} body={{knowledge:true,keys:keyList,versions}} examples={examples}/>
+   <Ask {...settings} initialQuery={initialQuery} initialGenerate={initialGenerate} title="" onOpenItem={open} knowledgeSources={Object.fromEntries(selected.map(i=>[i.id,i.source]))} body={{knowledge:true,keys:keyList,versions}} examples={examples}/>
   </section>
 }

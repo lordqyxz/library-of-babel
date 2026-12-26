@@ -40,6 +40,93 @@ class TopicTests(unittest.TestCase):
         return self.workspace.post("/api/knowledge/topic/action", {"id": key, "revision": revision,
                                      "article": article, "action": action})
 
+    def test_custom_topic_link_memory_query_and_restart(self):
+        created = self.workspace.post("/api/knowledge/topic/create", {"name": "古籍保护"})
+        key = created["topic"]["id"]
+        self.assertRegex(key, r"^user-[0-9a-f]{32}$")
+        self.assertEqual(created["topic"]["keywords"], ["古籍保护"])
+        self.assertEqual(created["topic"]["feeds"], [])
+        self.assertEqual(created["memories"], [])
+        item = self.workspace.store.create(kind="note", title="纸张保养", tags=[],
+                                           pages=[(1, "检查纸张时先清理灰尘，再记录破损。")])
+        payload = {"id": key, "revision": 1, "item": item["id"], "itemRevision": 1}
+        for _ in range(2):
+            view = self.workspace.post("/api/knowledge/topic/link", payload)
+            self.assertEqual([m["item"]["id"] for m in view["materials"]], [item["id"]])
+        self.workspace.post("/api/knowledge/topic/link", {**payload, "id": "physical"})
+        self.assertEqual(len(self.workspace.catalog()["items"]), 1)
+        memory = self.workspace.post("/api/knowledge/topic/memory", {"id": key, "revision": 1,
+            "statement": "检查前先清理灰尘", "reason": "", "impact": "initial",
+            "evidence": [{"id": item["id"], "revision": 1}]})["memory"]
+        self.engine.models.return_value = ("", [])
+        answer = self.workspace.post("/api/query", {"keys": [item["id"]], "versions": {item["id"]: 1},
+                    "query": "检查纸张时先做什么？", "method": "bm25", "generator": ""})
+        self.assertEqual(answer["method"], "bm25")
+        settings = self.workspace.post("/api/knowledge/topic/settings", {"id": key, "revision": 1,
+                    "question": "如何保护纸张？", "keywords": ["纸张"], "feeds": ["qbitai"]})
+        self.assertEqual(settings["topic"]["revision"], 2)
+        story = self.add("纸张保护的新研究", summary="纸张修复实验。")
+        self.assertIn(story["id"], [c["id"] for c in self.view(key)["candidates"]])
+        self.action(story["id"], "dismiss", key=key, revision=2)
+        self.workspace = Workspace(self.folder, Library(self.engine), self.news)
+        reopened = self.view(key)
+        self.assertEqual(reopened["memories"][0]["id"], memory["id"])
+        self.assertEqual(reopened["dismissed"][0]["id"], story["id"])
+        self.assertIn(key, [t["id"] for t in self.workspace.get("/api/knowledge/topics", {})["topics"]])
+
+    def test_custom_topic_validation_and_no_invalid_writes(self):
+        for data in ({"name": ""}, {"name": "档案", "keywords": ["a"]},
+                     {"name": "档案", "feeds": ["not-a-feed"]}):
+            with self.assertRaises(ValueError):
+                self.workspace.post("/api/knowledge/topic/create", data)
+        created = self.workspace.post("/api/knowledge/topic/create", {"name": "档案"})
+        key = created["topic"]["id"]
+        item = self.workspace.store.create(kind="note", title="条目", tags=[], pages=[(1, "原文")])
+        payload = {"id": key, "revision": 1, "item": item["id"], "itemRevision": 1}
+        for changes in ({"id": "user-" + "0" * 32}, {"id": "../physical"},
+                        {"revision": 2}, {"itemRevision": 2}, {"item": "missing"}):
+            with self.assertRaises(ValueError):
+                self.workspace.post("/api/knowledge/topic/link", {**payload, **changes})
+        with self.assertRaises(ValueError):
+            self.view("user-" + "0" * 32)
+        self.assertEqual(self.view(key)["materials"], [])
+        self.workspace.store.archive(item["id"], True)
+        with self.assertRaises(ValueError):
+            self.workspace.post("/api/knowledge/topic/link", {**payload, "itemRevision": 2})
+        with closing(sqlite3.connect(self.folder / "topics.sqlite3")) as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM topic_materials").fetchone()[0], 0)
+
+    def test_custom_explicit_keyword_is_not_a_default_profile(self):
+        created = self.workspace.post("/api/knowledge/topic/create", {"name": "机器人", "feeds": ["qbitai"]})
+        story = self.add("机器人文化展览", summary="展览信息。")
+        self.assertEqual(created["topic"]["keywords"], ["机器人"])
+        self.assertIn(story["id"], [c["id"] for c in self.view(created["topic"]["id"])["candidates"]])
+
+    def test_topic_name_duplicates_are_rejected_atomically(self):
+        def create(name):
+            try:
+                return self.workspace.post("/api/knowledge/topic/create", {"name": name})
+            except ValueError as exc:
+                return str(exc)
+        for name in (" 物理 AI ", "物理 ai"):
+            self.assertIn("已有同名专题", create(name))
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            results = list(pool.map(create, (" Archives ", "archives")))
+        self.assertEqual(sum(isinstance(result, dict) for result in results), 1)
+        self.assertEqual(sum(isinstance(result, str) and "已有同名专题" in result for result in results), 1)
+        self.assertEqual(len(self.workspace.get("/api/knowledge/topics", {})["topics"]), 3)
+        self.assertEqual(len(create("档" * 64)["topic"]["name"]), 64)
+        self.assertIn("64", create("档" * 65))
+
+    def test_empty_sources_refresh_does_not_start_runtime_or_network(self):
+        topic = self.workspace.post("/api/knowledge/topic/create", {"name": "城市档案"})["topic"]
+        with patch.object(self.workspace.runtime, "run") as run, patch("lab.newsroom.fetch_feeds") as fetch:
+            with self.assertRaisesRegex(ValueError, "专题设置.*订阅来源"):
+                self.workspace.post("/api/knowledge/topic/refresh", {"id": topic["id"], "revision": 1})
+            run.assert_not_called()
+            fetch.assert_not_called()
+        self.assertEqual(self.view(topic["id"])["topic"]["lastRefresh"], "")
+
     def test_local_candidates_ignore_restore_and_reopen(self):
         story = self.add("具身智能：机械臂抓取积木的实验验证")
         self.add("人工智能产业动态", summary="人工智能的行业动态。")
@@ -127,6 +214,32 @@ class TopicTests(unittest.TestCase):
         self.assertNotIn(future["id"], {x["id"] for x in baselines})
         self.assertIn("共同术语", baselines[0]["reason"])
         self.assertNotIn(new["id"], {x["id"] for x in baselines})
+
+    def test_index_and_compact_skip_scans_and_preserve_visible_data(self):
+        old = self.workspace.store.create(kind="note", title="具身智能抓取积木旧实验", tags=[],
+                pages=[(1, "机械臂抓取积木并校准夹爪。")], published="2026-10-01")
+        new = self.workspace.store.create(kind="note", title="具身智能抓取积木新实验", tags=[],
+                pages=[(1, "机械臂抓取积木并校准夹爪。")], published="2026-10-19")
+        self.add("机械臂抓取积木实验")
+        self.workspace.post("/api/knowledge/topic/memory", {"id": "embodied", "revision": 1,
+            "statement": "抓取积木需要校准夹爪", "reason": "", "impact": "initial",
+            "evidence": [{"id": old["id"], "revision": old["revision"]}]})
+        regular_index = self.workspace.get("/api/knowledge/topics", {})
+        with patch.object(self.workspace.topics, "view", side_effect=AssertionError("unexpected view")), \
+             patch.object(self.workspace.store, "list_items", side_effect=AssertionError("unexpected scan")), \
+             patch.object(self.news.ledger, "articles", side_effect=AssertionError("unexpected scan")):
+            index = self.workspace.get("/api/knowledge/topics", {"index": ["1"]})
+        self.assertEqual(index["feeds"], regular_index["feeds"])
+        for compact, full in zip(index["topics"], regular_index["topics"]):
+            self.assertEqual(compact, {k: v for k, v in full.items() if k not in ("asOf", "pending", "saved")})
+        full = self.view()
+        self.assertTrue(next(m for m in full["materials"] if m["item"]["id"] == new["id"])["baselines"])
+        with patch("lab.topics._material_words", side_effect=AssertionError("unexpected baseline extraction")), \
+             patch.object(self.workspace.store, "links", side_effect=AssertionError("unexpected baseline links")):
+            compact = self.workspace.get("/api/knowledge/topic", {"id": ["embodied"], "compact": ["1"]})
+        for field in ("topic", "candidates", "dismissed", "memories"):
+            self.assertEqual(compact[field], full[field])
+        self.assertEqual([{**m, "baselines": []} for m in full["materials"]], compact["materials"])
 
     def test_simultaneous_save_deduplicates(self):
         story = self.add("具身智能与物理智能：机械臂抓取积木实验")

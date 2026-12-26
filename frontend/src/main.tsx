@@ -44,6 +44,7 @@ import { Automation } from "./Automation"
 import { Compare } from "./Compare"
 import { Topics } from "./Topics"
 import { Concepts } from "./Concepts"
+import { MinimalApp } from "./MinimalApp"
 import { spacesOf, type Catalog, type KnowledgeDetail } from "./knowledge"
 import { Forecasts } from "./Forecasts"
 import { History } from "./History"
@@ -1016,4 +1017,4 @@ function App() {
     </>
   )
 }
-createRoot(document.getElementById("root")!).render(<App />)
+createRoot(document.getElementById("root")!).render(new URLSearchParams(location.search).get("classic") === "1" ? <App /> : <MinimalApp />)

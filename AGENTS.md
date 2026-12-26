@@ -31,7 +31,7 @@
 | `lab/` | Python 服务、业务模块和本地模型适配 | 保持 HTTP、应用编排、领域规则与存储的边界，详见下表 |
 | `lab/tests/` | 单元测试和本机 HTTP 集成测试 | 新增规则同时补正常、失败和重试或重复操作用例。使用临时数据库和模拟服务 |
 | `frontend/` | Vite 工程、依赖锁、TypeScript 与 shadcn/ui 配置 | 依赖变更同步 `package-lock.json`，保留组件许可 |
-| `frontend/src/` | `main.tsx` 管导航与页面组装，`style.css` 管全局样式，`desk.ts` 和 `knowledge.ts` 管请求与数据类型 | 在对应功能组件实现交互。跨页共享状态和请求再提取到公共模块 |
+| `frontend/src/` | `MinimalApp.tsx` 管极简版导航与页面组装，`main.tsx` 选择入口并保留经典版，`style.css` 管全局样式，`desk.ts` 和 `knowledge.ts` 管请求与数据类型 | 在对应功能组件实现交互。跨页共享状态和请求再提取到公共模块 |
 | `frontend/src/components/ui/`、`frontend/src/lib/` | shadcn/ui 基础组件与通用工具 | 保持组件可复用，专题和新闻规则留在业务层 |
 | `frontend/public/` | 图标和封面等源素材 | 从这里更新原始资源，随 Vite 构建复制 |
 | `lab/workspace_static/` | 服务实际读取的预构建页面及 `assets/` | 由 Vite 清空并重建。与前端源码一起提交，避免手改，确保无 Node.js 也能启动 |
@@ -49,12 +49,12 @@
 | --- | --- | --- |
 | 启动、HTTP、应用编排、工具与任务记录 | `__main__.py`、`server.py`、`workspace.py`、`runtime.py` | `main.tsx`、`Automation.tsx` |
 | 文件提取、知识条目、版本与关系 | `importer.py`、`knowledge.py` | `Vault.tsx`、`ItemEditor.tsx`、`ItemPanel.tsx`、`RelationMap.tsx` |
-| 长期专题与研究对照 | `topics.py`、`compare.py` | `Topics.tsx`、`Compare.tsx` |
+| 长期专题与研究对照 | `topics.py`、`topic_memory.py`、`concepts.py`、`compare.py` | `ResearchSpace.tsx`、`TopicMemory.tsx`、`Concepts.tsx`、`Compare.tsx`，经典版专题在 `Topics.tsx` |
 | 分块、检索、证据检查、向量缓存与生成 | `ranking.py`、`library.py`、`evidence.py`、`ollama.py`、`chat.py` | `Vault.tsx`、`Research.tsx`、`Settings.tsx` |
 | 订阅、归档、筛选、原文核查与日报 | `feeds.py`、`newsroom.py`、`ledger.py`、`signals.py`、`reader.py`、`investigate.py`、`analysis.py`、`brief.py` | `main.tsx`、`Reading.tsx`、`Research.tsx`、`Forecasts.tsx` |
 | 历史回放、样例与检索评测 | `history.py`、`samples.py`、`evaluate.py`、`robot_eval.py`、`news_eval.py` | `History.tsx` 与命令行实验 |
 
-**新增功能时先判断谁拥有数据。** 例如添加一个研究方向，在 `lab/topics.py` 中扩展专题定义，复用知识条目的 ID 和修订。同步更新 `frontend/src/Topics.tsx` 的 `TopicId`、路由解析和切换列表，测试直接打开专题链接和刷新页面。若要加入新的原文核查动作，在 `workspace.py` 登记允许的步骤，通过 `runtime.py` 检查开关、取消和失败状态，并从 `server.py` 暴露必要参数。前端负责展示范围、进度、证据和可恢复的错误。
+**新增功能时先判断谁拥有数据。** 极简版保留知识库与研究空间两个主要界面，待阅读按专题筛选，问答、对照与沿革从上下文进入。用户通过侧栏新建专题，路由使用稳定的专题 ID。不要在极简导航中写死内置专题列表。测试直接打开专题、刷新、返回、显式关联和版本冲突。经典版用 `?classic=1` 单独验收。若要加入新的原文核查动作，在 `workspace.py` 登记允许的步骤，通过 `runtime.py` 检查开关、取消和失败状态，并从 `server.py` 暴露必要参数。前端负责展示范围、进度、证据和可恢复的错误。
 
 ## 近期规划
 
@@ -74,11 +74,12 @@
 npm --prefix frontend ci
 npm --prefix frontend run check
 npm --prefix frontend run build
+.\.venv\Scripts\python.exe tools/check_minimal.py
 .\.venv\Scripts\python.exe tools/check_topics.py
 ```
 
 - `npm ci` 用于首次安装或锁文件变更。前端修改后构建并核对当前首页引用的脚本、样式都存在。桌面验收覆盖 1440 × 900 和 1280 × 800，检查长标题、空状态、错误恢复、键盘操作与横向溢出。
-- `tools/check_topics.py`、`tools/check_concepts.py`、`tools/check_compare.py` 和 `tools/check_workspace.py` 使用隔离数据检查桌面操作。`tools/evaluate_compare.py` 会改写已有实验记录，复测时先在独立副本中运行。
+- `tools/check_minimal.py` 检查默认入口和双桌面布局。`tools/replay_minimal.py` 用指定本地快照对照两版流程。`tools/check_topics.py`、`tools/check_concepts.py`、`tools/check_compare.py` 和 `tools/check_workspace.py` 使用隔离数据检查桌面操作。`tools/evaluate_compare.py` 会改写已有实验记录，复测时先在独立副本中运行。
 - 检索改动应分开统计原始排名、正确首条且已展示、误拒和无答案误报。已公布的 `docs/fixtures/` 题集用于回归，新的盲测要在开发者接触题目之前冻结材料和评分规则。步骤见[检索盲测](docs/检索盲测.md)。
 - 服务默认绑定 `127.0.0.1:8766`，保留同源与 `X-Lab` 校验。只读浏览限于受支持的公开来源。使用真实订阅、外部模型或付费接口时，明确说明实际验证范围。
 - 生成服务可选本机、OpenAI 或 DeepSeek。只在用户主动发起时发送所需材料。临时密钥仅留在后端进程内存中，亦可从环境变量读取。禁止把密钥、用户资料、浏览器状态、课堂录音或本机数据库带入提交、日志、截图和测试样例。

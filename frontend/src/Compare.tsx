@@ -38,6 +38,7 @@ type Props = {
   initialIds: string[]
   initialFocus: string
   initialQuestion: string
+  minimal?: boolean
   method: string
   generator: string
   refresh: () => Promise<void>
@@ -112,6 +113,7 @@ export function Compare({
   initialIds,
   initialFocus,
   initialQuestion,
+  minimal,
   method,
   generator,
   refresh,
@@ -280,28 +282,30 @@ export function Compare({
           <p className="max-w-3xl leading-6 text-neutral-600">
             选择一份新材料和 1–3 份基线，对照其中的证据、条件和待核实的问题。请检查原始来源。
           </p>
-          <section className="rounded-2xl bg-neutral-50 p-5 sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="max-w-2xl">
-                <p className="text-xs font-medium tracking-wide text-neutral-600">教学模拟 · 本机运行</p>
-                <h2 className="mt-2 text-base font-semibold">先试一次研究对照</h2>
-                <p className="mt-2 leading-6 text-neutral-600">
-                  同一场抓取任务，真机成功率从 76% 变为 84%，能和仿真里的 96% 直接比吗？
-                </p>
-                <p className="mt-1 text-xs leading-5 text-neutral-500">
-                  仅在内存中运行，不调用云端，也不写入知识库。
-                </p>
+          {(!minimal || !catalog.items.length) && (
+            <section className="rounded-2xl bg-neutral-50 p-5 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="max-w-2xl">
+                  <p className="text-xs font-medium tracking-wide text-neutral-600">教学模拟 · 本机运行</p>
+                  <h2 className="mt-2 text-base font-semibold">先试一次研究对照</h2>
+                  <p className="mt-2 leading-6 text-neutral-600">
+                    同一场抓取任务，真机成功率从 76% 变为 84%，能和仿真里的 96% 直接比吗？
+                  </p>
+                  <p className="mt-1 text-xs leading-5 text-neutral-500">
+                    仅在内存中运行，不调用云端，也不写入知识库。
+                  </p>
+                </div>
+                <Button className="rounded-full" disabled={busy} onClick={() => void demo()}>
+                  试用教学示例
+                </Button>
               </div>
-              <Button className="rounded-full" disabled={busy} onClick={() => void demo()}>
-                试用教学示例
-              </Button>
-            </div>
-            {demoError && (
-              <p role="alert" className="mt-3 text-red-700">
-                教学示例未能运行：{demoError}
-              </p>
-            )}
-          </section>
+              {demoError && (
+                <p role="alert" className="mt-3 text-red-700">
+                  教学示例未能运行：{demoError}
+                </p>
+              )}
+            </section>
+          )}
           {!catalog.items.length ? (
             <div className="border-t border-neutral-100 pt-5">
               <p className="leading-6 text-neutral-500">也可以添加自己的材料，再进行研究对照。</p>
@@ -321,7 +325,11 @@ export function Compare({
             </div>
           ) : (
             <>
-              <section className="rounded-2xl border p-4 sm:p-6">
+              <section
+                className={
+                  minimal && initialIds.length ? "rounded-2xl border p-4" : "rounded-2xl border p-4 sm:p-6"
+                }
+              >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h2 className="text-base font-semibold">选择对照范围</h2>
                   <span className="text-xs text-neutral-500">
@@ -335,7 +343,12 @@ export function Compare({
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                 />
-                <div className="mt-3 max-h-72 divide-y overflow-y-auto rounded-xl border">
+                <div
+                  className={
+                    "mt-3 divide-y overflow-y-auto rounded-xl border " +
+                    (minimal && initialIds.length ? "max-h-48" : "max-h-72")
+                  }
+                >
                   {shown.map((i) => (
                     <div key={i.id} className="flex min-w-0 items-start gap-3 px-3 py-3">
                       <Checkbox

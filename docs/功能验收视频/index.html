@@ -52,10 +52,10 @@ h2 { margin: 6px 0 5px; font-size: 19px; font-weight: 600; letter-spacing: -.02e
     <nav aria-label="选择演示视频" id="navigation"></nav>
   </aside>
   <main><div class="inner">
-    <div class="heading"><h1>功能验收视频</h1><div class="count" id="counter">05 / 21</div></div>
+    <div class="heading"><h1>功能验收视频</h1><div class="count" id="counter">01 / 26</div></div>
     <div class="stage">
-      <div class="player"><video id="player" controls preload="metadata" src="05-概念沿革.mp4" aria-label="概念沿革视频">浏览器无法播放此视频。</video></div>
-      <div class="detail"><div><div class="meta"><span id="number">05</span><span id="group" class="badge">知识组织</span></div><h2 id="title">概念沿革</h2><p id="description">以五篇论文的中文选编和临时笔记，查看概念的时间线、来源与阶段解读。</p></div><button id="next" class="next" type="button">下一个　→</button></div>
+      <div class="player"><video id="player" controls preload="metadata" src="22-极简版收录.mp4" aria-label="一篇报道，两个专题视频">浏览器无法播放此视频。</video></div>
+      <div class="detail"><div><div class="meta"><span id="number">22</span><span id="group" class="badge">极简版</span></div><h2 id="title">一篇报道，两个专题</h2><p id="description">从待阅读核对 AWKN-Mark 摘要，收录到物理 AI，再从具身智能找到同一条资料。</p></div><button id="next" class="next" type="button">下一个　→</button></div>
       <p class="status" id="status" role="status" aria-live="polite"></p>
     </div>
   </div></main>
@@ -63,33 +63,38 @@ h2 { margin: 6px 0 5px; font-size: 19px; font-weight: 600; letter-spacing: -.02e
 <script>
 "use strict";
 const videos = [
-  {group:"知识组织", title:"知识库与修订", file:"01-知识库与修订.mp4", description:"使用教学记录，查看知识条目的创建、修订与历史版本。"},
-  {group:"知识组织", title:"异构文档导入", file:"02-异构文档导入.mp4", description:"导入合成文件，查看不同文档的文字提取和来源定位。"},
-  {group:"知识组织", title:"研究专题", file:"03-研究专题.mp4", description:"基于真实订阅快照与人工复核，筛选研究专题中的候选材料。"},
-  {group:"知识组织", title:"研究记忆", file:"04-研究记忆.mp4", description:"结合真实订阅快照与人工复核，记录专题中的判断和证据。"},
-  {group:"知识组织", title:"概念沿革", file:"05-概念沿革.mp4", description:"以五篇论文的中文选编和临时笔记，查看概念的时间线、来源与阶段解读。"},
-  {group:"知识组织", title:"关系图谱", file:"06-关系图谱.mp4", description:"使用教学记录，查看资料之间的关联并切换图谱中心。"},
-  {group:"阅读与对照", title:"知识问答", file:"07-知识问答.mp4", description:"基于教学记录提问，并查看回答所对应的资料片段。"},
-  {group:"阅读与对照", title:"研究对照", file:"08-研究对照.mp4", description:"使用教学记录对照新旧材料，检查变化、条件和双侧证据。"},
-  {group:"新闻与研究", title:"新闻情报", file:"09-新闻情报.mp4", description:"浏览真实订阅快照中的新闻线索及其来源。"},
-  {group:"新闻与研究", title:"原文核查", file:"10-原文核查.mp4", description:"在线核查公开报道，查看原文中的相关内容。"},
-  {group:"新闻与研究", title:"新闻问答", file:"11-新闻问答.mp4", description:"对真实新闻快照提问，并回看回答依据。"},
-  {group:"新闻与研究", title:"我的收藏", file:"12-我的收藏.mp4", description:"在真实新闻快照中收藏报道并集中回看。"},
-  {group:"新闻与研究", title:"预测追踪", file:"13-预测追踪.mp4", description:"使用教学记录查看预测、结果与后续追踪。"},
-  {group:"新闻与研究", title:"事件回放", file:"14-事件回放.mp4", description:"使用内置历史资料，回看不同时间点可见的信息。"},
-  {group:"新闻与研究", title:"研究日报", file:"15-研究日报.mp4", description:"依据真实订阅快照生成并查看研究日报。"},
-  {group:"工作台设置", title:"临时资料", file:"16-临时资料.mp4", description:"使用临时笔记进行一次资料检索和阅读。"},
-  {group:"工作台设置", title:"研究任务", file:"17-研究任务.mp4", description:"基于真实快照运行研究任务并查看过程记录。"},
-  {group:"工作台设置", title:"插件管理", file:"18-插件管理.mp4", description:"查看插件状态并操作插件开关。"},
-  {group:"工作台设置", title:"订阅来源", file:"19-订阅来源.mp4", description:"使用同一批快照回放刷新过程；本段没有发起真实订阅请求。"},
-  {group:"工作台设置", title:"模型与检索", file:"20-模型与检索.mp4", description:"在没有密钥的情况下调整模型与检索设置。"},
-  {group:"实验与边界", title:"跨领域检索实验", file:"21-跨领域检索实验.mp4", description:"用旧题回归新版混合检索。对照赤道仪问题的三种排名，核查英文水泵记录，检查缺少租金信息时的提示。"}
+  {group:"极简版", title:"一篇报道，两个专题", file:"22-极简版收录.mp4", description:"从待阅读核对 AWKN-Mark 摘要，收录到物理 AI，再从具身智能找到同一条资料。"},
+  {group:"极简版", title:"新证据怎样改变判断", file:"23-极简版研究复核.mp4", description:"用 COLD 复核此前基于 DexTrust 写下的判断，检查证据后保存第二版，再回看第一版。"},
+  {group:"极简版", title:"采样频率与真机成功率", file:"24-极简版证据问答.mp4", description:"在具身智能专题提问，核实 400 Hz 的出处。追问真机成功率时，检查证据不足的提示。"},
+  {group:"极简版", title:"灵巧操作的沿革与对照", file:"25-极简版沿革与对照.mp4", description:"沿三份资料梳理采集、估计和执行的差异，指定 COLD 为新材料并与 DexTrust 对照。"},
+  {group:"极简版", title:"给已有资料建新专题", file:"26-极简版自建专题.mp4", description:"创建“视频学习复核”，关联已有的 DexTrust 条目，保留原资料的版本与来源。"},
+  {group:"经典版 · 知识组织", title:"知识库与修订", file:"01-知识库与修订.mp4", description:"使用教学记录，查看知识条目的创建、修订与历史版本。"},
+  {group:"经典版 · 知识组织", title:"异构文档导入", file:"02-异构文档导入.mp4", description:"导入合成文件，查看不同文档的文字提取和来源定位。"},
+  {group:"经典版 · 知识组织", title:"研究专题", file:"03-研究专题.mp4", description:"基于真实订阅快照与人工复核，筛选研究专题中的候选材料。"},
+  {group:"经典版 · 知识组织", title:"研究记忆", file:"04-研究记忆.mp4", description:"结合真实订阅快照与人工复核，记录专题中的判断和证据。"},
+  {group:"经典版 · 知识组织", title:"概念沿革", file:"05-概念沿革.mp4", description:"以五篇论文的中文选编和临时笔记，查看概念的时间线、来源与阶段解读。"},
+  {group:"经典版 · 知识组织", title:"关系图谱", file:"06-关系图谱.mp4", description:"使用教学记录，查看资料之间的关联并切换图谱中心。"},
+  {group:"经典版 · 阅读与对照", title:"知识问答", file:"07-知识问答.mp4", description:"基于教学记录提问，并查看回答所对应的资料片段。"},
+  {group:"经典版 · 阅读与对照", title:"研究对照", file:"08-研究对照.mp4", description:"使用教学记录对照新旧材料，检查变化、条件和双侧证据。"},
+  {group:"经典版 · 新闻与研究", title:"新闻情报", file:"09-新闻情报.mp4", description:"浏览真实订阅快照中的新闻线索及其来源。"},
+  {group:"经典版 · 新闻与研究", title:"原文核查", file:"10-原文核查.mp4", description:"在线核查公开报道，查看原文中的相关内容。"},
+  {group:"经典版 · 新闻与研究", title:"新闻问答", file:"11-新闻问答.mp4", description:"对真实新闻快照提问，并回看回答依据。"},
+  {group:"经典版 · 新闻与研究", title:"我的收藏", file:"12-我的收藏.mp4", description:"在真实新闻快照中收藏报道并集中回看。"},
+  {group:"经典版 · 新闻与研究", title:"预测追踪", file:"13-预测追踪.mp4", description:"使用教学记录查看预测、结果与后续追踪。"},
+  {group:"经典版 · 新闻与研究", title:"事件回放", file:"14-事件回放.mp4", description:"使用内置历史资料，回看不同时间点可见的信息。"},
+  {group:"经典版 · 新闻与研究", title:"研究日报", file:"15-研究日报.mp4", description:"依据真实订阅快照生成并查看研究日报。"},
+  {group:"经典版 · 工作台设置", title:"临时资料", file:"16-临时资料.mp4", description:"使用临时笔记进行一次资料检索和阅读。"},
+  {group:"经典版 · 工作台设置", title:"研究任务", file:"17-研究任务.mp4", description:"基于真实快照运行研究任务并查看过程记录。"},
+  {group:"经典版 · 工作台设置", title:"插件管理", file:"18-插件管理.mp4", description:"查看插件状态并操作插件开关。"},
+  {group:"经典版 · 工作台设置", title:"订阅来源", file:"19-订阅来源.mp4", description:"使用同一批快照回放刷新过程；本段没有发起真实订阅请求。"},
+  {group:"经典版 · 工作台设置", title:"模型与检索", file:"20-模型与检索.mp4", description:"在没有密钥的情况下调整模型与检索设置。"},
+  {group:"经典版 · 实验与边界", title:"跨领域检索实验", file:"21-跨领域检索实验.mp4", description:"用旧题回归新版混合检索。对照赤道仪问题的三种排名，核查英文水泵记录，检查缺少租金信息时的提示。"}
 ];
 const navigation = document.getElementById('navigation');
 const player = document.getElementById('player');
 const next = document.getElementById('next');
 const status = document.getElementById('status');
-let current = 4;
+let current = 0;
 let previousGroup = '';
 videos.forEach((video, index) => {
   if (video.group !== previousGroup) {
@@ -100,7 +105,7 @@ videos.forEach((video, index) => {
   const button = document.createElement('button');
   button.type = 'button'; button.className = 'item'; button.dataset.index = String(index);
   button.setAttribute('aria-current', String(index === current));
-  const number = document.createElement('span'); number.className = 'number'; number.textContent = String(index + 1).padStart(2, '0');
+  const number = document.createElement('span'); number.className = 'number'; number.textContent = video.file.slice(0, 2);
   const label = document.createElement('span'); label.textContent = video.title;
   const arrow = document.createElement('span'); arrow.className = 'arrow'; arrow.setAttribute('aria-hidden', 'true'); arrow.textContent = '→';
   button.append(number, label, arrow); button.addEventListener('click', () => select(index)); navigation.appendChild(button);
@@ -113,7 +118,7 @@ function select(index) {
   document.getElementById('title').textContent = video.title;
   document.getElementById('description').textContent = video.description;
   document.getElementById('group').textContent = video.group;
-  document.getElementById('number').textContent = String(index + 1).padStart(2, '0');
+  document.getElementById('number').textContent = video.file.slice(0, 2);
   document.getElementById('counter').textContent = String(index + 1).padStart(2, '0') + ' / ' + videos.length;
   const buttons = navigation.querySelectorAll('button');
   buttons.forEach((button, i) => button.setAttribute('aria-current', String(i === index)));

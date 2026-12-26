@@ -254,11 +254,11 @@ class Workspace:
         if path == "/api/knowledge/concepts":
             return self.concepts.list()
         if path == "/api/knowledge/topics":
-            return self.topics.all()
+            return self.topics.all(index=params.get("index") == ["1"])
         if path == "/api/knowledge/topic":
             if len(params.get("id", [])) != 1:
                 raise ValueError("请选择一个专题。")
-            view = self.topics.view(key)
+            view = self.topics.view(key, with_baselines=params.get("compact") != ["1"])
             view["memories"] = self.memories.list(key, view["materials"], view["topic"]["asOf"])
             return view
         if path == "/api/knowledge/search":
@@ -276,6 +276,22 @@ class Workspace:
 
     def post(self, path: str, data: dict[str, Any]) -> dict:
         run = self.runtime.run
+        if path == "/api/knowledge/topic/create":
+            key = self.topics.create(data)
+            return self.get("/api/knowledge/topic", {"id": [key]})
+        if path == "/api/knowledge/topic/link":
+            from .knowledge import _get
+            key, item, revision = data.get("id"), data.get("item"), data.get("itemRevision")
+            if type(revision) is not int:
+                raise ValueError("资料版本无效，请刷新后重试。")
+            with self.topics.guard(key, data.get("revision")) as db:
+                with self.store._db(write=True) as knowledge_db:
+                    current = _get(knowledge_db, item)
+                    if current["archived"] or current["revision"] != revision:
+                        raise ValueError("资料已归档或版本已更新，请刷新后重试。")
+                    db.execute("INSERT OR IGNORE INTO topic_materials VALUES (?,?)", (key, item))
+                    db.commit()  # 保持资料写锁直到引用提交，避免并发归档或编辑。
+            return self.get("/api/knowledge/topic", {"id": [key]})
         if path == "/api/knowledge/concept/trace":
             return self.concepts.run(data)
         if path == "/api/knowledge/concept/save":
@@ -300,6 +316,8 @@ class Workspace:
             key, revision = data.get("id"), data.get("revision")
             with self.topics.guard(key, revision):
                 before = self.topics.view(key, with_baselines=False)
+                if not before["topic"]["feeds"]:
+                    raise ValueError("请先在专题设置中选择订阅来源，再更新专题。")
                 prior = {item["id"] for item in before["candidates"]}
                 existing_articles = {item["id"] for item in self.news.ledger.articles()}
             response = run("长期专题", "刷新专题订阅", [("feeds", {"ids": before["topic"]["feeds"]})])["result"]

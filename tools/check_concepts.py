@@ -45,7 +45,7 @@ def main():
                 def done(name): completed.append(name); print('PASS ' + name, flush=True)
                 def card(title): return page.locator('article').filter(has=page.get_by_role('heading', name=title, exact=True))
                 try:
-                    page.goto(base + '/#concepts', wait_until='networkidle')
+                    page.goto(base + '/?classic=1#concepts', wait_until='networkidle')
                     expect(btn('查看仿真到现实迁移示例')).to_be_visible()
                     before = server.workspace.catalog()
                     btn('查看仿真到现实迁移示例').click()

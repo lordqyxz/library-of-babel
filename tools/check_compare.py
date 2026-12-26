@@ -47,7 +47,7 @@ def main():
                     expect(page.get_by_role('heading',name='研究对照',exact=True)).to_be_visible()
                 def check_title(name): page.get_by_label('选择对照材料 '+name).check()
                 try:
-                    page.goto(base,wait_until='networkidle')
+                    page.goto(base+'/?classic=1',wait_until='networkidle')
                     open_compare()
                     assert store.list_items()==[]
                     expect(page.get_by_text('也可以添加自己的材料，再进行研究对照。')).to_be_visible()

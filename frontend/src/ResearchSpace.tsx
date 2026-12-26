@@ -1,0 +1,658 @@
+import { useCallback, useEffect, useRef, useState } from "react"
+import { ArrowRight, BookOpenText, Check, FileText, MessageCircle, Plus, Settings2 } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
+import { Textarea } from "@/components/ui/textarea"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
+import { problem, request } from "./desk"
+import type { KnowledgeItem } from "./knowledge"
+import { TopicMemory, type Memory, type MemoryEvidence, type MemoryTopic, type TopicId } from "./TopicMemory"
+import "./research-space.css"
+type Topic = {
+  id: string
+  name: string
+  question: string
+  keywords: string[]
+  feeds: string[]
+  revision: number
+  pending: number
+  asOf?: string
+  refreshErrors?: {
+    id: string
+    error: string
+  }[]
+}
+type Material = {
+  item: KnowledgeItem
+  reasons: string[]
+}
+type Data = {
+  topic: Topic
+  materials: Material[]
+  memories?: Memory[]
+  candidates: {
+    id: string
+  }[]
+}
+type Feed = {
+  id: string
+  name: string
+}
+type Concept = {
+  id: string
+  name: string
+  aliases: string[]
+}
+type Props = {
+  topicId: string
+  refreshToken: number
+  open: (id: string) => void
+  inbox: (id: string) => void
+  ask: (ids: string[], question: string) => void
+  compare: (ids: string[]) => void
+  concept: (name?: string) => void
+  refresh: () => void
+  notify: (message: string) => void
+}
+const date = (value: string) => (value ? value.replace("T", " ").slice(0, 10) : "日期未知")
+const sourceLink = (value: string) => {
+  try {
+    const u = new URL(value)
+    return (u.protocol === "http:" || u.protocol === "https:") && !u.username && !u.password
+      ? u.href
+      : undefined
+  } catch {
+    return undefined
+  }
+}
+export function ResearchSpace({
+  topicId,
+  refreshToken,
+  open,
+  inbox,
+  ask,
+  compare,
+  concept,
+  refresh,
+  notify,
+}: Props) {
+  const [data, setData] = useState<Data | null>(null)
+  const [feeds, setFeeds] = useState<Feed[]>([])
+  const [concepts, setConcepts] = useState<Concept[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState("")
+  const [editing, setEditing] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const [question, setQuestion] = useState("")
+  const [keywords, setKeywords] = useState("")
+  const [allowed, setAllowed] = useState<string[]>([])
+  const [askText, setAskText] = useState("")
+  const [selected, setSelected] = useState<
+    {
+      id: string
+      revision: number
+    }[]
+  >([])
+  const [showAllChanges, setShowAllChanges] = useState(false)
+  const [draft, setDraft] = useState<{
+    token: number
+    memoryId?: string
+    evidenceId?: string
+  }>()
+  const seq = useRef(0)
+  const activeTopic = useRef(topicId)
+  activeTopic.current = topicId
+  const draftSeq = useRef(0)
+  const seenRefresh = useRef(refreshToken)
+  const skipSavedRefresh = useRef(false)
+  const load = useCallback(async () => {
+    const marker = ++seq.current
+    setError("")
+    try {
+      const [detail, list, existing] = await Promise.all([
+        request<Data>("knowledge/topic?id=" + encodeURIComponent(topicId) + "&compact=1"),
+        request<{
+          feeds: Feed[]
+        }>("knowledge/topics?index=1"),
+        request<{
+          concepts: Concept[]
+        }>("knowledge/concepts"),
+      ])
+      if (marker !== seq.current) return
+      setData(detail)
+      setFeeds(list.feeds)
+      setConcepts(existing.concepts)
+    } catch (e) {
+      if (marker === seq.current) setError(problem(e))
+    } finally {
+      if (marker === seq.current) setLoading(false)
+    }
+  }, [topicId])
+  useEffect(() => {
+    seenRefresh.current = refreshToken
+    skipSavedRefresh.current = false
+    setData(null)
+    setLoading(true)
+    setEditing(false)
+    setSaving(false)
+    setSelected([])
+    setShowAllChanges(false)
+    setAskText("")
+    setDraft(undefined)
+    void load()
+    return () => {
+      seq.current++
+    }
+  }, [load])
+  useEffect(() => {
+    if (seenRefresh.current === refreshToken) return
+    seenRefresh.current = refreshToken
+    if (skipSavedRefresh.current) {
+      skipSavedRefresh.current = false
+      return
+    }
+    void load()
+  }, [refreshToken, load])
+  useEffect(() => {
+    if (!data || data.topic.id !== topicId) return
+    const versions = new Map(data.materials.map((row) => [row.item.id, row.item.revision]))
+    setSelected((old) => old.filter((item) => versions.get(item.id) === item.revision))
+  }, [data, topicId])
+  const items = data?.materials.map((row) => row.item) || []
+  const validSelected = selected.filter((entry) =>
+    items.some((item) => item.id === entry.id && item.revision === entry.revision),
+  )
+  const memories = data?.memories || []
+  const ordered = [...memories].sort((a, b) =>
+    (b.history[0]?.created || "").localeCompare(a.history[0]?.created || ""),
+  )
+  const pending = ordered.flatMap((memory) => memory.pending.map((evidence) => ({ memory, evidence })))
+  const keywordsContext = (
+    data ? [data.topic.name, data.topic.question, ...data.topic.keywords, ...items.map((i) => i.title)] : []
+  )
+    .join(" ")
+    .toLocaleLowerCase()
+  const related = concepts.filter((c) =>
+    [c.name, ...c.aliases].some(
+      (term) => term.length >= 2 && keywordsContext.includes(term.toLocaleLowerCase()),
+    ),
+  )
+  const memoryTopic: MemoryTopic | null = data
+    ? {
+        id: topicId as TopicId,
+        name: data.topic.name,
+        revision: data.topic.revision,
+        asOf: data.topic.asOf,
+        items,
+        memories,
+      }
+    : null
+  function startMemory(memoryId?: string, evidenceId?: string) {
+    setDraft({ token: ++draftSeq.current, memoryId, evidenceId })
+  }
+  function toggle(item: KnowledgeItem) {
+    setSelected((old) =>
+      old.some((x) => x.id === item.id)
+        ? old.filter((x) => x.id !== item.id)
+        : old.length < 4
+          ? [...old, { id: item.id, revision: item.revision }]
+          : old,
+    )
+  }
+  function startSettings() {
+    if (!data) return
+    setQuestion(data.topic.question)
+    setKeywords(data.topic.keywords.join("\n"))
+    setAllowed(data.topic.feeds)
+    setError("")
+    setEditing(true)
+  }
+  async function saveSettings() {
+    if (!data || saving) return
+    const targetTopic = topicId
+    setSaving(true)
+    setError("")
+    try {
+      await request("knowledge/topic/settings", {
+        id: targetTopic,
+        revision: data.topic.revision,
+        question: question.trim(),
+        keywords: keywords
+          .split(/[\n,，]/)
+          .map((v) => v.trim())
+          .filter(Boolean),
+        feeds: allowed,
+      })
+      if (activeTopic.current !== targetTopic) return
+      setEditing(false)
+      refresh()
+      notify("专题设置已保存")
+    } catch (e) {
+      if (activeTopic.current === targetTopic) setError(problem(e))
+    } finally {
+      if (activeTopic.current === targetTopic) setSaving(false)
+    }
+  }
+  function evidence(row: MemoryEvidence) {
+    const url = sourceLink(row.url)
+    return (
+      <div className="rs-evidence" key={`${row.id}:${row.revision}:${row.page}`}>
+        <button type="button" onClick={() => open(row.id)} className="rs-text-button">
+          {row.title}
+        </button>
+        <span className="rs-muted">
+          {" "}
+          · v{row.revision} · 第 {row.page} 页 · {date(row.published)}
+        </span>
+        {(row.stale || row.archived) && (
+          <span className="rs-warning"> · {row.archived ? "已归档" : "版本已更新"}</span>
+        )}
+        {row.match && <p className="rs-muted rs-evidence-reason">{row.match}</p>}
+        <p className="rs-excerpt">{row.excerpt}</p>
+        {url && (
+          <a href={url} target="_blank" rel="noopener noreferrer" className="rs-link">
+            查看来源 ↗
+          </a>
+        )}
+      </div>
+    )
+  }
+  if (loading || (data && data.topic.id !== topicId))
+    return (
+      <div className="rs-loading" role="status">
+        正在读取研究空间…
+      </div>
+    )
+  if (!data)
+    return (
+      <div className="rs-loading">
+        <p role="alert">{error || "无法读取研究空间。"}</p>
+        <Button
+          variant="outline"
+          className="mt-4 rounded-full"
+          onClick={() => {
+            setLoading(true)
+            void load()
+          }}
+        >
+          重试
+        </Button>
+      </div>
+    )
+  return (
+    <div className="research-space">
+      <header className="rs-header">
+        <div>
+          <div className="rs-eyebrow">研究空间</div>
+          <h1>{data.topic.name}</h1>
+          <p className="rs-question">{data.topic.question}</p>
+        </div>
+        <Button variant="ghost" size="sm" className="rounded-full" onClick={startSettings}>
+          <Settings2 />
+          专题设置
+        </Button>
+      </header>
+      {error && !editing && (
+        <div role="alert" className="rs-error">
+          {error}
+          <Button variant="outline" size="sm" onClick={() => void load()}>
+            重新加载
+          </Button>
+        </div>
+      )}
+      {!!data.topic.refreshErrors?.length && (
+        <details className="rs-muted rs-refresh-note">
+          <summary>上次更新有 {data.topic.refreshErrors.length} 个来源未完全成功</summary>
+          <ul>
+            {data.topic.refreshErrors.map((row, index) => (
+              <li key={row.id + index}>
+                {row.id} · {row.error}
+              </li>
+            ))}
+          </ul>
+          <button className="rs-link" onClick={() => inbox(topicId)}>
+            前往待阅读查看并重试
+          </button>
+        </details>
+      )}
+      <section className="rs-section">
+        <div className="rs-section-head">
+          <div>
+            <h2>当前认识</h2>
+          </div>
+          <Button size="sm" variant="outline" className="rounded-full" onClick={() => startMemory()}>
+            <Plus />
+            新建判断
+          </Button>
+        </div>
+        {ordered.length === 0 ? (
+          <p className="rs-empty">还没有记录判断。先阅读材料，再写下有证据支持的认识。</p>
+        ) : (
+          ordered.map((memory) => {
+            const current = memory.history[0]
+            if (!current) return null
+            return (
+              <article className="rs-judgment" key={memory.id}>
+                <div className="rs-judgment-top">
+                  <div className="rs-muted">
+                    第 {current.revision} 版 · {date(current.created)}
+                  </div>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="rounded-full"
+                    onClick={() => startMemory(memory.id)}
+                  >
+                    更新判断
+                  </Button>
+                </div>
+                <p className="rs-statement">{current.statement}</p>
+                {current.reason && <p className="rs-secondary">{current.reason}</p>}
+                <details className="rs-details">
+                  <summary>依据与历史 · {memory.history.length} 版</summary>
+                  {memory.history.map((entry) => (
+                    <div key={entry.revision} className="rs-history">
+                      <p className="rs-muted">
+                        第 {entry.revision} 版 · {date(entry.created)} ·{" "}
+                        {
+                          (
+                            {
+                              initial: "初始判断",
+                              support: "支持",
+                              limit: "限制",
+                              refute: "推翻",
+                              insufficient: "依据不足",
+                            } as const
+                          )[entry.impact]
+                        }
+                      </p>
+                      <p className="rs-history-text">{entry.statement}</p>
+                      {entry.reason && <p className="rs-secondary">{entry.reason}</p>}
+                      {entry.evidence.map(evidence)}
+                    </div>
+                  ))}
+                </details>
+              </article>
+            )
+          })
+        )}
+      </section>
+      <section className="rs-section">
+        <div className="rs-section-head">
+          <div>
+            <h2>最近变化</h2>
+          </div>
+          <Button variant="ghost" size="sm" className="rounded-full" onClick={() => inbox(topicId)}>
+            待阅读 {data.topic.pending}
+            <ArrowRight />
+          </Button>
+        </div>
+        {!pending.length ? (
+          <p className="rs-empty">
+            {memories.length
+              ? "暂无需要复核的新证据。新材料不会自动改写你的判断。"
+              : "建立判断后，相关新材料会在这里提示复核。"}
+          </p>
+        ) : (
+          <div className="rs-changes">
+            {(showAllChanges ? pending : pending.slice(0, 2)).map(({ memory, evidence: item }) => (
+              <article className="rs-change" key={memory.id + ":" + item.id + ":" + item.revision}>
+                <div className="rs-muted">
+                  待复核 · {date(item.published)} · v{item.revision} · 第 {item.page} 页
+                </div>
+                <button className="rs-change-title" onClick={() => open(item.id)}>
+                  {item.title} ↗
+                </button>
+                <p className="rs-secondary">{item.match || "新材料可能与已有判断相关，请核对。"}</p>
+                <p className="rs-excerpt">{item.excerpt}</p>
+                <div className="rs-actions">
+                  <span className="rs-muted">关联判断：{memory.history[0]?.statement}</span>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="rounded-full"
+                    onClick={() => startMemory(memory.id, item.id)}
+                  >
+                    复核并更新判断
+                  </Button>
+                </div>
+              </article>
+            ))}
+            {pending.length > 2 && (
+              <Button
+                variant="ghost"
+                size="sm"
+                className="rounded-full"
+                onClick={() => setShowAllChanges(!showAllChanges)}
+              >
+                {showAllChanges ? "收起" : `查看全部 ${pending.length} 条`}
+              </Button>
+            )}
+          </div>
+        )}
+      </section>
+      <section className="rs-section">
+        <div className="rs-section-head">
+          <div>
+            <h2>概念沿革</h2>
+          </div>
+          <Button variant="ghost" size="sm" className="rounded-full" onClick={() => concept()}>
+            打开全库概念
+            <ArrowRight />
+          </Button>
+        </div>
+        <p className="rs-muted rs-intro">概念沿革检索整个知识库，关联依据仅供参考。</p>
+        {related.length ? (
+          <div className="rs-concepts">
+            {related.map((c) => (
+              <button key={c.id} onClick={() => concept(c.name)}>
+                <BookOpenText size={16} />
+                <span>{c.name}</span>
+                <ArrowRight size={14} />
+              </button>
+            ))}
+          </div>
+        ) : (
+          <p className="rs-empty">暂无匹配的已保存概念。可打开全库概念，自行选择要追踪的词。</p>
+        )}
+      </section>
+      <section className="rs-section">
+        <div className="rs-section-head">
+          <div>
+            <h2>
+              相关材料 <span className="rs-count">{items.length}</span>
+            </h2>
+          </div>
+          {validSelected.length >= 2 && (
+            <Button
+              variant="outline"
+              size="sm"
+              className="rounded-full"
+              onClick={() => compare(validSelected.map((item) => item.id))}
+            >
+              对照所选材料
+              <ArrowRight />
+            </Button>
+          )}
+        </div>
+        {!items.length ? (
+          <p className="rs-empty">还没有专题材料。可从待阅读收录报道，或在知识库中关联资料。</p>
+        ) : (
+          <div className="rs-materials">
+            {data.materials.map(({ item, reasons }) => (
+              <div className="rs-material" key={item.id}>
+                <Checkbox
+                  aria-label={"选择材料 " + item.title}
+                  checked={validSelected.some((x) => x.id === item.id)}
+                  disabled={!validSelected.some((x) => x.id === item.id) && validSelected.length >= 4}
+                  onCheckedChange={() => toggle(item)}
+                />
+                <FileText size={17} className="rs-file-icon" />
+                <div className="rs-material-body">
+                  <button onClick={() => open(item.id)}>
+                    <strong>{item.title}</strong>
+                    <span>
+                      {item.source || "来源未知"} · {date(item.published)} · v{item.revision}
+                      {reasons.length
+                        ? " · " +
+                          (reasons.some((reason) => reason.includes("明确收录"))
+                            ? "已收录"
+                            : reasons.some((reason) => reason.startsWith("命中关键词"))
+                              ? "关键词匹配"
+                              : "相关线索")
+                        : ""}
+                    </span>
+                  </button>
+                  {reasons.length > 0 && (
+                    <details className="rs-material-reasons">
+                      <summary>查看匹配依据</summary>
+                      <p>{reasons.join("、")}</p>
+                    </details>
+                  )}
+                </div>
+                <ArrowRight size={16} />
+              </div>
+            ))}
+          </div>
+        )}
+        {validSelected.length > 0 && (
+          <p className="rs-muted rs-selection">
+            已选择 {validSelected.length} / 4 份材料。选择至少两份可进行对照。
+          </p>
+        )}
+      </section>
+      <section className="rs-ask">
+        <div className="rs-ask-head">
+          <MessageCircle size={17} />
+          <strong>向专题材料提问</strong>
+        </div>
+        <Textarea
+          aria-label="向专题材料提问"
+          placeholder="基于这组材料，你想了解什么？"
+          value={askText}
+          maxLength={400}
+          onChange={(e) => setAskText(e.target.value)}
+        />
+        <div className="rs-ask-footer">
+          <span>
+            {items.length
+              ? `范围：${Math.min(items.length, 100)} 份专题材料${items.length > 100 ? "（前 100 份）" : ""}`
+              : "先添加专题材料，再开始提问。"}
+          </span>
+          <Button
+            className="rounded-full"
+            size="sm"
+            disabled={!items.length || !askText.trim()}
+            onClick={() =>
+              ask(
+                items.slice(0, 100).map((i) => i.id),
+                askText.trim(),
+              )
+            }
+          >
+            提问
+            <ArrowRight />
+          </Button>
+        </div>
+      </section>
+      {memoryTopic && (
+        <TopicMemory
+          key={topicId}
+          compact
+          scope={topicId as TopicId}
+          topics={[memoryTopic]}
+          open={open}
+          reload={async (memory) => {
+            if (memory && activeTopic.current === memory.topic) {
+              setData((old) => {
+                if (!old || old.topic.id !== memory.topic) return old
+                const existing = old.memories || []
+                return {
+                  ...old,
+                  memories: existing.some((item) => item.id === memory.id)
+                    ? existing.map((item) => (item.id === memory.id ? memory : item))
+                    : [memory, ...existing],
+                }
+              })
+              skipSavedRefresh.current = true
+            }
+            refresh()
+          }}
+          initialDraft={draft}
+        />
+      )}
+      <Dialog
+        open={editing}
+        onOpenChange={(v) => {
+          if (!saving) {
+            setEditing(v)
+            setError("")
+          }
+        }}
+      >
+        <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-xl">
+          <DialogHeader>
+            <DialogTitle>专题设置</DialogTitle>
+            <DialogDescription>调整研究问题、关键词和来源，保存后重新匹配已有资料。</DialogDescription>
+          </DialogHeader>
+          <label className="grid gap-2 text-sm">
+            研究问题
+            <Textarea
+              aria-label="研究问题"
+              value={question}
+              maxLength={400}
+              onChange={(e) => setQuestion(e.target.value)}
+            />
+          </label>
+          <label className="grid gap-2 text-sm">
+            关键词 <span className="text-xs text-neutral-500">每行一项，也可用逗号分隔</span>
+            <Textarea
+              aria-label="专题关键词"
+              value={keywords}
+              onChange={(e) => setKeywords(e.target.value)}
+            />
+          </label>
+          <fieldset>
+            <legend className="mb-2 text-sm">订阅来源</legend>
+            <div className="grid max-h-44 gap-2 overflow-y-auto sm:grid-cols-2">
+              {feeds.map((feed) => (
+                <label key={feed.id} className="flex items-center gap-2 text-sm">
+                  <Checkbox
+                    checked={allowed.includes(feed.id)}
+                    onCheckedChange={() =>
+                      setAllowed((old) =>
+                        old.includes(feed.id) ? old.filter((id) => id !== feed.id) : [...old, feed.id],
+                      )
+                    }
+                  />
+                  {feed.name}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          {error && (
+            <p role="alert" className="text-sm text-red-700">
+              {error}
+            </p>
+          )}
+          <DialogFooter>
+            <Button variant="outline" disabled={saving} onClick={() => setEditing(false)}>
+              取消
+            </Button>
+            <Button disabled={saving || !question.trim()} onClick={() => void saveSettings()}>
+              <Check />
+              保存设置
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </div>
+  )
+}

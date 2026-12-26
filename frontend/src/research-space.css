@@ -1,0 +1,301 @@
+.research-space {
+  max-width: 850px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 12px 0 80px;
+  color: #252a26;
+}
+.rs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 12px 0 32px;
+  border-bottom: 1px solid #e8eae7;
+}
+.rs-eyebrow,
+.rs-kicker {
+  color: #9aa19b;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+.rs-header h1 {
+  margin: 8px 0 10px;
+  font-size: 31px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+.rs-question {
+  max-width: 660px;
+  color: #656d66;
+  font-size: 15px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.rs-section {
+  padding: 35px 0 8px;
+}
+.rs-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 15px;
+}
+.rs-section h2 {
+  margin: 5px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.rs-count {
+  color: #9ca59d;
+  font-size: 13px;
+  font-weight: 400;
+}
+.rs-muted {
+  color: #929a93;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.rs-empty {
+  border-top: 1px solid #eff1ee;
+  padding: 19px 0;
+  color: #969e97;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.rs-judgment {
+  padding: 17px 0 20px;
+  border-top: 1px solid #e8eae7;
+}
+.rs-judgment-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.rs-statement {
+  margin: 5px 0 0;
+  max-width: 720px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 17px;
+  line-height: 1.85;
+}
+.rs-secondary {
+  margin: 6px 0 0;
+  color: #737c74;
+  font-size: 13px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.rs-details {
+  margin-top: 13px;
+  color: #7d867f;
+  font-size: 12px;
+}
+.rs-details summary {
+  cursor: pointer;
+}
+.rs-history {
+  margin-top: 12px;
+  padding: 13px 15px;
+  border-radius: 10px;
+  background: #f8f9f7;
+}
+.rs-history-text {
+  margin-top: 7px;
+  color: #414a42;
+  white-space: pre-wrap;
+  line-height: 1.75;
+}
+.rs-evidence {
+  border-top: 1px solid #e9ede8;
+  padding: 11px 0;
+  margin-top: 9px;
+  overflow-wrap: anywhere;
+}
+.rs-text-button {
+  color: #3c4940;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+}
+.rs-text-button:hover,
+.rs-link:hover,
+.rs-change-title:hover {
+  text-decoration: underline;
+}
+.rs-evidence-reason {
+  margin-top: 4px;
+}
+.rs-excerpt {
+  margin-top: 7px;
+  color: #667067;
+  font-size: 13px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.rs-link {
+  display: inline-block;
+  margin-top: 6px;
+  color: #6c7b6f;
+  font-size: 12px;
+  text-decoration: underline;
+}
+.rs-warning {
+  color: #9b6c36;
+  font-size: 12px;
+}
+.rs-changes {
+  border-top: 1px solid #e8eae7;
+}
+.rs-change {
+  padding: 18px 0;
+  border-bottom: 1px solid #eef0ed;
+}
+.rs-change-title {
+  margin-top: 5px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.rs-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 12px;
+}
+.rs-actions .rs-muted {
+  min-width: 0;
+  max-width: 580px;
+}
+.rs-intro {
+  margin: -3px 0 12px;
+}
+.rs-concepts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rs-concepts button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  border: 1px solid #e7ebe5;
+  border-radius: 10px;
+  color: #59685b;
+  font-size: 13px;
+}
+.rs-concepts button:hover {
+  background: #f5f7f4;
+}
+.rs-materials {
+  border-top: 1px solid #e8eae7;
+}
+.rs-material {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px 2px;
+  border-bottom: 1px solid #eef0ed;
+  color: #a2aaa2;
+}
+.rs-file-icon {
+  margin-top: 2px;
+  flex: none;
+}
+.rs-material strong {
+  display: block;
+  color: #343e35;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.rs-material-body > button:hover strong {
+  text-decoration: underline;
+}
+.rs-material button span {
+  display: block;
+  margin-top: 4px;
+  color: #9aa29a;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.rs-selection {
+  margin-top: 10px;
+}
+.rs-ask {
+  margin-top: 40px;
+  border: 1px solid #e4e8e3;
+  border-radius: 17px;
+  padding: 15px;
+}
+.rs-ask-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 2px 10px;
+  font-size: 13px;
+}
+.rs-ask textarea {
+  min-height: 70px;
+  border: 0;
+  box-shadow: none;
+  resize: vertical;
+}
+.rs-ask-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  color: #9aa29a;
+  font-size: 12px;
+}
+.rs-loading {
+  padding: 80px 0;
+  color: #818a82;
+  font-size: 14px;
+}
+.rs-error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  color: #a94739;
+  font-size: 13px;
+}
+.rs-refresh-note {
+  margin-top: 14px;
+}
+
+.rs-material-body {
+  min-width: 0;
+  flex: 1;
+}
+.rs-material-body > button {
+  width: 100%;
+  text-align: left;
+}
+.rs-material-reasons {
+  margin-top: 6px;
+  color: #929a93;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.rs-material-reasons summary {
+  cursor: pointer;
+}
+.rs-material-reasons p {
+  margin-top: 5px;
+}
