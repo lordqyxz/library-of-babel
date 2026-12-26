@@ -50,7 +50,7 @@
 | 启动、HTTP、应用编排、工具与任务记录 | `__main__.py`、`server.py`、`workspace.py`、`runtime.py` | `main.tsx`、`Automation.tsx` |
 | 文件提取、知识条目、版本与关系 | `importer.py`、`knowledge.py` | `Vault.tsx`、`ItemEditor.tsx`、`ItemPanel.tsx`、`RelationMap.tsx` |
 | 长期专题与研究对照 | `topics.py`、`compare.py` | `Topics.tsx`、`Compare.tsx` |
-| 分块、检索、向量缓存与生成 | `ranking.py`、`library.py`、`ollama.py`、`chat.py` | `Vault.tsx`、`Research.tsx`、`Settings.tsx` |
+| 分块、检索、证据检查、向量缓存与生成 | `ranking.py`、`library.py`、`evidence.py`、`ollama.py`、`chat.py` | `Vault.tsx`、`Research.tsx`、`Settings.tsx` |
 | 订阅、归档、筛选、原文核查与日报 | `feeds.py`、`newsroom.py`、`ledger.py`、`signals.py`、`reader.py`、`investigate.py`、`analysis.py`、`brief.py` | `main.tsx`、`Reading.tsx`、`Research.tsx`、`Forecasts.tsx` |
 | 历史回放、样例与检索评测 | `history.py`、`samples.py`、`evaluate.py`、`robot_eval.py`、`news_eval.py` | `History.tsx` 与命令行实验 |
 
@@ -78,7 +78,8 @@ npm --prefix frontend run build
 ```
 
 - `npm ci` 用于首次安装或锁文件变更。前端修改后构建并核对当前首页引用的脚本、样式都存在。桌面验收覆盖 1440 × 900 和 1280 × 800，检查长标题、空状态、错误恢复、键盘操作与横向溢出。
-- `tools/check_topics.py` 使用 Edge、临时数据和模拟订阅。`tools/check_compare.py` 与 `tools/check_workspace.py` 整体运行会包含旧的 390 px 手机用例，当前只参考其中的桌面步骤。`tools/evaluate_compare.py` 会改写已有实验记录，复测时先在独立副本中运行。
+- `tools/check_topics.py`、`tools/check_concepts.py`、`tools/check_compare.py` 和 `tools/check_workspace.py` 使用隔离数据检查桌面操作。`tools/evaluate_compare.py` 会改写已有实验记录，复测时先在独立副本中运行。
+- 检索改动应分开统计原始排名、正确首条且已展示、误拒和无答案误报。已公布的 `docs/fixtures/` 题集用于回归，新的盲测要在开发者接触题目之前冻结材料和评分规则。步骤见[检索盲测](docs/检索盲测.md)。
 - 服务默认绑定 `127.0.0.1:8766`，保留同源与 `X-Lab` 校验。只读浏览限于受支持的公开来源。使用真实订阅、外部模型或付费接口时，明确说明实际验证范围。
 - 生成服务可选本机、OpenAI 或 DeepSeek。只在用户主动发起时发送所需材料。临时密钥仅留在后端进程内存中，亦可从环境变量读取。禁止把密钥、用户资料、浏览器状态、课堂录音或本机数据库带入提交、日志、截图和测试样例。
 

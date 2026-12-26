@@ -89,10 +89,21 @@ def main():
      expect(dialog).to_be_hidden()
     try:
      page.goto(base,wait_until='networkidle')
+     manage=btn('管理');expect(manage).to_have_attribute('aria-expanded','false')
+     manage.focus();page.keyboard.press('Enter');expect(manage).to_have_attribute('aria-expanded','true')
+     for label in ('研究任务','插件管理','模型与检索'): expect(btn(label)).to_be_visible()
+     expect(page.get_by_role('button',name=re.compile(r'^订阅来源'))).to_be_visible()
+     manage.click();expect(manage).to_have_attribute('aria-expanded','false')
+     page.goto(base+'/#runs',wait_until='networkidle')
+     expect(manage).to_have_attribute('aria-expanded','true')
+     manage.click();expect(manage).to_have_attribute('aria-expanded','false')
      page.get_by_role('navigation').get_by_role('button',name='研究专题',exact=True).click()
      expect(tab('全部课题')).to_have_attribute('aria-selected','true')
      expect(page.get_by_text('当前没有待处理候选',exact=False)).to_be_visible()
      assert page.evaluate('location.hash')=='#topics'
+     assert page.get_by_text('查看跟踪问题',exact=True).locator('..').get_attribute('open') is None
+     page.get_by_text('查看跟踪问题',exact=True).click()
+     expect(page.locator('details').filter(has_text='查看跟踪问题').locator('p')).to_have_count(2)
      shot('00-default-topics')
      tab('物理 AI').click()
      expect(tab('物理 AI')).to_have_attribute('aria-selected','true')
@@ -252,13 +263,13 @@ def main():
      # Mock the rankings only; the cited items and version lookup remain in the isolated store.
      mock_case={'name':'different'}
      sources={
-      '0':{'id':new['id'],'name':new['title']+' · v1','sample':False,'page':1,'number':1,'text':new['pages'][0]['text'],'revision':1,'kind':'note'},
+      '0':{'id':new['id'],'name':new['title']+' · v1','sample':False,'page':1,'number':1,'text':new['title']+'\n'+new['pages'][0]['text'],'revision':1,'kind':'note'},
       '1':{'id':old['id'],'name':old['title']+' · v1','sample':False,'page':1,'number':1,'text':old['pages'][0]['text'],'revision':1,'kind':'note'},
      }
      def mock_query(route):
       case=mock_case['name']
       vector=[] if case=='no-vector' else [{'index':0 if case=='same' else 1,'score':0.7}]
-      payload={'query':'测试排名','method':'vector' if case=='vector-method' else 'hybrid','total':2,'limit':3,'elapsed':1,'answer':'测试摘录','mode':'insufficient' if case=='insufficient' else 'extract','generator':'','scores':{'bm25':[{'index':0,'score':1}],'vector':vector,'hybrid':[] if case=='no-hybrid' else [{'index':0,'score':0.03}]},'sources':({'0':sources['0']} if case=='missing-source' else {'1':sources['1']} if case=='missing-hybrid' else sources),'warnings':[]}
+      payload={'query':'测试排名','method':'vector' if case=='vector-method' else 'hybrid','total':2,'limit':3,'elapsed':1,'answer':'测试摘录','mode':'insufficient' if case=='insufficient' else 'generated' if case in ('status-insufficient','status-without-reason') else 'extract','evidenceStatus':'insufficient' if case in ('status-insufficient','status-without-reason') else 'sufficient','evidenceReason':'证据不足的测试原因' if case=='status-insufficient' else '', 'generator':'','scores':{'bm25':[{'index':0,'score':1}],'vector':vector,'hybrid':[] if case=='no-hybrid' else [{'index':0,'score':0.03}]},'sources':({'0':sources['0']} if case=='missing-source' else {'1':sources['1']} if case=='missing-hybrid' else sources),'warnings':[]}
       route.fulfill(json=payload)
      page.route('**/api/query',mock_query)
      def ask_mock(case, label='输入问题'):
@@ -267,13 +278,23 @@ def main():
       btn('提交问题').click()
       expect(page.get_by_role('region',name='问答结果')).to_be_visible()
      hint=page.get_by_role('button',name=re.compile('^向量检索的首位片段不同'))
-     ask_mock('different');expect(hint).to_be_visible();hint.click()
+     ask_mock('different')
+     expect(page.get_by_text(new['pages'][0]['text'],exact=True)).to_be_visible()
+     first_citation=page.get_by_role('button',name='查看出处 [1]')
+     first_citation.focus();page.keyboard.press('Enter')
+     first_preview=page.get_by_role('dialog',name='笔记')
+     expect(first_preview.get_by_text(new['title']+'\n'+new['pages'][0]['text'],exact=True)).to_be_visible()
+     first_preview.get_by_role('button',name='Close').click();expect(first_preview).to_be_hidden()
+     expect(hint).to_be_visible();hint.click()
      preview=page.get_by_role('dialog',name='笔记')
      expect(preview.get_by_text(old['pages'][0]['text'],exact=True)).to_be_visible()
      expect(preview.get_by_text('与当前版本一致',exact=False)).to_be_visible()
      preview.get_by_role('button',name='Close').click();expect(preview).to_be_hidden()
-     for case in ('same','no-vector','no-hybrid','insufficient','missing-source','missing-hybrid','vector-method'):
+     for case in ('same','no-vector','no-hybrid','insufficient','status-insufficient','status-without-reason','missing-source','missing-hybrid','vector-method'):
       ask_mock(case);expect(hint).to_have_count(0)
+      if case in ('status-insufficient','status-without-reason'):
+       expect(page.get_by_text('证据不足的测试原因' if case=='status-insufficient' else '暂无足够证据。')).to_be_visible()
+       expect(page.get_by_text('测试摘录',exact=True)).to_have_count(0)
      page.get_by_role('navigation').get_by_role('button',name='临时资料',exact=True).click()
      expect(page.get_by_label('向所选资料提问')).to_be_visible()
      ask_mock('different','向所选资料提问');expect(hint).to_have_count(0)

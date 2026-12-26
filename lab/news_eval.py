@@ -22,7 +22,7 @@ NEGATIVES = (
     "Meta 给数据中心实际采购了多少块 GPU？",
     "珊瑚礁白化和海水温度有什么关系？",
 )
-METHODS = {"bm25": "BM25", "vector": "BGE-M3", "hybrid": "RRF"}
+METHODS = {"bm25": "BM25", "vector": "BGE-M3", "hybrid": "自适应混合"}
 QUESTION = "Meta 全年实际支出是多少亿美元？"
 RELEASE = next(item for item in META if item.actual)
 
@@ -62,7 +62,7 @@ def _retrieval(library: Library) -> list[str]:
         _row("问题", "目标公告", "核对要点", *METHODS.values()),
         "| --- | --- | --- | --- | --- | --- |", *rows, "",
         "BM25 依据词项匹配打分，BGE-M3 按向量余弦相似度排序。"
-        "RRF 把两份排名中同一条目的 1 / (60 + 名次) 相加，缺席项记零。"
+        "混合检索以向量相似度为基础，按查询词项的覆盖情况加分。"
         "各方法共享候选集，单独计算命中率。", "",
     ]
 
@@ -88,7 +88,7 @@ def _rejections(library: Library) -> list[str]:
         "## 相关材料能否支持回答", "",
         f"两题的答案均不在这五段摘要中，系统实际拒答 **{rejected}/{len(NEGATIVES)}**。"
         "按默认混合检索取前三项，模型不可用时回退到 BM25。"
-        "判断依据是原系统的 insufficient 标记，未调整阈值。", "",
+        "拒答以问答接口返回的 insufficient 标记为准。", "",
         "| 问题 | 实际方法 | 首位公告日期 | 是否拒答 |", "| --- | --- | --- | --- |",
         *rows, "",
     ]

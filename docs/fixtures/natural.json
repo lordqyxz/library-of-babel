@@ -1,0 +1,415 @@
+{
+  "schema": "blind-study-v1",
+  "documents": [
+    {
+      "id": "natural-c1d64b2d4cb3",
+      "name": "d0d04b6bb919.txt",
+      "pages": [
+        "周六的社区游泳馆人很多。前台的伞架已经清空，剩下的物品放进了两个布箱。",
+        "蓝色水壶盖子有一道裂纹。小周说要等失主回来确认后再交出去，不能直接放到门口。",
+        "失物箱的钥匙由晚班前台保管。手套已经由本人领走，不在这批待认领物品里。"
+      ]
+    },
+    {
+      "id": "natural-39200d1e8a8d",
+      "name": "9963e60c33d2.txt",
+      "pages": [
+        "合唱团换了练习地点，大家要从侧门进。节目的顺序还没最终确定。",
+        "阿岚问迟到的人怎么找房间。会议决定先到的成员在侧门等候，带后来者上楼。",
+        "钢琴旁的凳子要留给伴奏。上次有人把谱架搬走了，这次请练完后放回墙边。"
+      ]
+    },
+    {
+      "id": "natural-0c2746399367",
+      "name": "4679eac3d19e.txt",
+      "pages": [
+        "周六小组原打算沿旧河堤骑行。阿树提醒大家，河堤入口本周施工。",
+        "路线因此改走北面的公园道。集合时间不变，仍在早餐店外碰头。",
+        "别把备用内胎留在终点车里：维修包由小陶随队携带。天气预报只提到多云。"
+      ]
+    },
+    {
+      "id": "natural-9e135ab95482",
+      "name": "434adcf8e102.txt",
+      "pages": [
+        "爸爸下周去复诊，我把菜单贴在冰箱上。先把现有食材吃完，再去买菜。",
+        "星期二的汤别加盐。医生上次提醒爸爸暂时减少钠摄入，因此这锅的调味留到分碗后。",
+        "小朋友那份可以另外加几滴酱油；爸爸那碗不要加。纸条没有记录其他调料的用量。"
+      ]
+    },
+    {
+      "id": "natural-49ead2b1066b",
+      "name": "0755d3ed8684.txt",
+      "pages": [
+        "水彩课改到二楼，窗边的位置留给需要自然光的同学。",
+        "练习用的纸要先打湿，再用夹子固定四角；直接铺在桌上容易起皱。",
+        "颜料盒由每人自己带走，公共水桶留给下一班。老师说本节课不评选作品。"
+      ]
+    },
+    {
+      "id": "natural-c5220b3c4266",
+      "name": "9554afd88acd.txt",
+      "pages": [
+        "摄影社准备迎新活动，宣传板上的旧活动日期已经擦掉。",
+        "场地确认邮件由小齐回复。报名表请放到门口的桌上，不要贴在玻璃门上。",
+        "社长想先看看新人熟悉什么设备，再安排下一次室外练习。"
+      ]
+    },
+    {
+      "id": "natural-c5924fae9356",
+      "name": "537c68d848fc.txt",
+      "pages": [
+        "明天坐长途列车去看展。箱子外面系一根黄丝带，方便在行李架上辨认。",
+        "雨衣放在背包最上层，因为到站后需要步行，拿出来不用打开行李箱。",
+        "随身的小袋里有车票、充电线和一盒饼干。相机电池留在家里充电。"
+      ]
+    },
+    {
+      "id": "natural-8a0e7f923a4d",
+      "name": "f85cc677c2f9.txt",
+      "pages": [
+        "这周请邻居帮忙照看猫。猫不喜欢陌生人刚进门就抱它，可以先坐一会儿。",
+        "药片要夹在湿粮里，单独放在碗里它会挑出来。每天早上喂一次，晚上不用再喂药。",
+        "阳台窗户保持关闭。饮水碗每天换水；小球掉在沙发下面，不必特意拿出来。"
+      ]
+    },
+    {
+      "id": "natural-b62f3b3b1b40",
+      "name": "c28006bb1584.txt",
+      "pages": [
+        "The neighborhood repair group meets in the back room. The display table is borrowed and must go back after the session.",
+        "The cracked radio was left unplugged because its cord has exposed copper. Maya will inspect the cord before anyone tests the set.",
+        "A visitor offered a replacement knob, but the group has not decided whether to use it. No inspection result is recorded yet."
+      ]
+    },
+    {
+      "id": "natural-da454b02b470",
+      "name": "3b6dc47e40f3.txt",
+      "pages": [
+        "For the study group, the first meeting is reserved for choosing a reading schedule rather than presenting slides.",
+        "Jon suggested a short break halfway through. The group agreed to meet on Thursday, 18 April, because the classroom is unavailable on Wednesday.",
+        "Participants can borrow printed handouts from the front desk. The organizer has not assigned anyone to collect them afterwards."
+      ]
+    },
+    {
+      "id": "natural-548a42517fa2",
+      "name": "a00396063f0f.txt",
+      "pages": [
+        "The community garden has a shared shed and two gates. Members asked that the path beside the fence remain clear.",
+        "To reduce disturbance to seedlings, the committee chose hand tools for the narrow bed. Power equipment remains suitable for the open plot.",
+        "Nora will leave the hand tools on the lower shelf after the work session. No watering timetable was discussed at this meeting."
+      ]
+    },
+    {
+      "id": "natural-d16f06fe255d",
+      "name": "d38bfd2634f9.txt",
+      "pages": [
+        "读书会这次聊短篇小说。有人更喜欢先分享感受，也有人希望先讲背景。",
+        "主持人决定让每人先说一个印象最深的场景，再讨论作者的写法。这样的顺序是为了让没查过背景的成员也能开口。",
+        "下一次读什么还没决定。上次借来的两本书已经归还，桌上只留下空书签。"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "a1",
+      "question": "那个有裂痕的水壶能先放到门口吗？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "natural-c1d64b2d4cb3",
+          "page": 2,
+          "anchor": "不能直接放到门口"
+        }
+      ],
+      "groups": [
+        "negation",
+        "context"
+      ]
+    },
+    {
+      "id": "a2",
+      "question": "如果有人晚到，怎么进排练室？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "natural-39200d1e8a8d",
+          "page": 2,
+          "anchor": "先到的成员在侧门等候，带后来者上楼"
+        }
+      ],
+      "groups": [
+        "method",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "a3",
+      "question": "周六为什么不走原来的河堤了？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "natural-0c2746399367",
+          "page": 1,
+          "anchor": "河堤入口本周施工"
+        }
+      ],
+      "groups": [
+        "reason",
+        "adjacent_page"
+      ]
+    },
+    {
+      "id": "a4",
+      "question": "周二这锅汤为什么要分碗后再调味？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "natural-9e135ab95482",
+          "page": 2,
+          "anchor": "减少钠摄入"
+        }
+      ],
+      "groups": [
+        "reason"
+      ]
+    },
+    {
+      "id": "a5",
+      "question": "水彩纸怎么处理才不容易起皱？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "natural-49ead2b1066b",
+          "page": 2,
+          "anchor": "先打湿，再用夹子固定四角"
+        }
+      ],
+      "groups": [
+        "method"
+      ]
+    },
+    {
+      "id": "a6",
+      "question": "摄影社谁来回场地确认邮件？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "natural-c5220b3c4266",
+          "page": 2,
+          "anchor": "场地确认邮件由小齐回复"
+        }
+      ],
+      "groups": [
+        "actor"
+      ]
+    },
+    {
+      "id": "a7",
+      "question": "到站后要用的雨衣放在哪里？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "natural-c5924fae9356",
+          "page": 2,
+          "anchor": "雨衣放在背包最上层"
+        }
+      ],
+      "groups": [
+        "location",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "a8",
+      "question": "寄养时一天给猫喂几次药？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "natural-8a0e7f923a4d",
+          "page": 2,
+          "anchor": "每天早上喂一次"
+        }
+      ],
+      "groups": [
+        "quantity"
+      ]
+    },
+    {
+      "id": "a9",
+      "question": "那台收音机为什么一直没插电？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "natural-b62f3b3b1b40",
+          "page": 2,
+          "anchor": "its cord has exposed copper"
+        }
+      ],
+      "groups": [
+        "cross_language",
+        "reason"
+      ]
+    },
+    {
+      "id": "a10",
+      "question": "学习小组最后定在几月几日见面？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "natural-da454b02b470",
+          "page": 2,
+          "anchor": "Thursday, 18 April"
+        }
+      ],
+      "groups": [
+        "cross_language",
+        "date"
+      ]
+    },
+    {
+      "id": "a11",
+      "question": "花园窄花坛为何不用电动工具？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "natural-548a42517fa2",
+          "page": 2,
+          "anchor": "reduce disturbance to seedlings"
+        }
+      ],
+      "groups": [
+        "cross_language",
+        "reason"
+      ]
+    },
+    {
+      "id": "a12",
+      "question": "读书会为什么先让大家讲一个场景？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "natural-d16f06fe255d",
+          "page": 2,
+          "anchor": "让没查过背景的成员也能开口"
+        }
+      ],
+      "groups": [
+        "reason"
+      ]
+    },
+    {
+      "id": "a13",
+      "question": "谁带着骑行用的维修包？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "natural-0c2746399367",
+          "page": 3,
+          "anchor": "维修包由小陶随队携带"
+        }
+      ],
+      "groups": [
+        "actor",
+        "adjacent_page"
+      ]
+    },
+    {
+      "id": "a14",
+      "question": "寄养时阳台窗户能打开吗？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "natural-8a0e7f923a4d",
+          "page": 3,
+          "anchor": "阳台窗户保持关闭"
+        }
+      ],
+      "groups": [
+        "negation",
+        "adjacent_page"
+      ]
+    },
+    {
+      "id": "n1",
+      "question": "游泳馆那个水壶是什么牌子的？",
+      "answerable": false,
+      "expected": [],
+      "groups": [
+        "missing_object"
+      ],
+      "missing": "水壶品牌未记录"
+    },
+    {
+      "id": "n2",
+      "question": "合唱团排练什么时候结束？",
+      "answerable": false,
+      "expected": [],
+      "groups": [
+        "missing_time"
+      ],
+      "missing": "排练结束时间未记录"
+    },
+    {
+      "id": "n3",
+      "question": "骑行集合点的早餐店叫什么名字？",
+      "answerable": false,
+      "expected": [],
+      "groups": [
+        "missing_name"
+      ],
+      "missing": "早餐店名称未记录"
+    },
+    {
+      "id": "n4",
+      "question": "爸爸为什么不喜欢酱油的味道？",
+      "answerable": false,
+      "expected": [],
+      "groups": [
+        "missing_reason"
+      ],
+      "missing": "个人口味原因未记录"
+    },
+    {
+      "id": "n5",
+      "question": "水彩课的纸是哪个厂家生产的？",
+      "answerable": false,
+      "expected": [],
+      "groups": [
+        "missing_object"
+      ],
+      "missing": "纸张厂家未记录"
+    },
+    {
+      "id": "n6",
+      "question": "摄影社报名表收完后谁负责整理？",
+      "answerable": false,
+      "expected": [],
+      "groups": [
+        "missing_actor"
+      ],
+      "missing": "报名表整理负责人未记录"
+    },
+    {
+      "id": "n7",
+      "question": "旅行时行李箱的密码是多少？",
+      "answerable": false,
+      "expected": [],
+      "groups": [
+        "missing_number"
+      ],
+      "missing": "行李箱密码未记录"
+    },
+    {
+      "id": "n8",
+      "question": "什么时候会决定是否使用那个替换旋钮？",
+      "answerable": false,
+      "expected": [],
+      "groups": [
+        "cross_language",
+        "missing_condition"
+      ],
+      "missing": "替换旋钮的决定时间未记录"
+    }
+  ]
+}

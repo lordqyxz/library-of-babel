@@ -95,6 +95,7 @@ function App() {
   const [capture,setCapture]=useState<Story|null>(null),[destination,setDestination]=useState("默认空间")
   const [saving,setSaving]=useState(false),[saveError,setSaveError]=useState("")
   const [askIds,setAskIds]=useState<string[]|null>(null)
+  const [managementOpen,setManagementOpen]=useState(()=>["runs","tools"].includes(route()))
   const [topicReturn,setTopicReturn]=useState("")
   const [topicRefresh,setTopicRefresh]=useState(0)
   const [compareStart,setCompareStart]=useState<{ids:string[];focus:string;question:string}>({ids:[],focus:"",question:""})
@@ -321,6 +322,7 @@ function App() {
     const id = setInterval(() => void sync(options.feeds, true), 1800000)
     return () => clearInterval(id)
   }, [options.feeds, options.auto, options.browse, options.method, today,newsSection,!!desk])
+  useEffect(()=>{if(management)setManagementOpen(true)},[management])
   useEffect(() => {
     setLimit(16)
   }, [filter, range, lang, page, search, sort, day])
@@ -422,9 +424,9 @@ function App() {
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto">
         <nav className="grid gap-1">
-          {sections.filter(s=>!["ask","saved","history","forecasts"].includes(s.id)||newsSection).map(({ id, label, icon: Icon }) => (
+          {sections.filter(s=>!["runs","tools"].includes(s.id)&&(!["ask","saved","history","forecasts"].includes(s.id)||newsSection)).map(({ id, label, icon: Icon }) => (
             <div key={id}>
-            {["vault","answer","runs"].includes(id)&&<p className={cn("mb-2 px-3 text-xs text-neutral-500",id!=="vault"&&"mt-6")}>{id==="vault"?"工作空间":id==="answer"?"应用":"管理"}</p>}
+            {["vault","answer"].includes(id)&&<p className={cn("mb-2 px-3 text-xs text-neutral-500",id!=="vault"&&"mt-6")}>{id==="vault"?"工作空间":id==="answer"?"应用":"管理"}</p>}
             <button
               key={id}
               className={cn(
@@ -444,44 +446,28 @@ function App() {
             </div>
           ))}
         </nav>
-        {newsSection&&<p className="mt-6 mb-2 px-3 text-xs text-neutral-500">关注方向</p>}
-        {newsSection&&fields.map((field) => (
-          <button
-            key={field}
-            className={cn("nav-item", page === "feed" && filter === field && "nav-active")}
-            onClick={() => toPage("feed", field)}
-          >
-            <span className="grid w-[19px] place-items-center">
-              <i className="size-2 rounded-full" style={{ background: colors[field] }} />
-            </span>
-            {field}
-          </button>
-        ))}
       </div>
       <div className="grid gap-1 border-t pt-3">
-        <button
-          className="nav-item"
-          onClick={() => void openFeeds()}
-        >
-          <Rss />
-          订阅来源
-          <span className="ml-auto flex items-center gap-2 text-xs text-neutral-500">
-            {sourcesError > 0 && (
-              <i title={sourcesError + " 个来源上次未更新"} className="size-1.5 rounded-full bg-amber-500" />
-            )}
-            {!desk ? (deskLoading ? "…" : "重试") : options.feeds.length}
-          </span>
+        <button className="nav-item" aria-expanded={managementOpen} onClick={() => setManagementOpen(v => !v)}>
+          <Boxes />管理
+          <ChevronDown className={cn("ml-auto transition-transform", managementOpen && "rotate-180")} />
+          {sourcesError > 0 && <span aria-label={sourcesError + " 个来源上次未更新"} className="size-1.5 rounded-full bg-amber-500" />}
         </button>
-        <button
-          className="nav-item"
-          onClick={() => {
-            setSide(false)
-            setPopup("models")
-          }}
-        >
-          <Settings2 />
-          模型与检索
-        </button>
+        {managementOpen && <>
+          {sections.filter(s => s.id === "runs" || s.id === "tools").map(({ id, label, icon: Icon }) => (
+            <button key={id} className={cn("nav-item pl-8!", id === page && "nav-active")}
+              aria-current={id === page ? "page" : undefined} onClick={() => toPage(id)}>
+              <Icon />{label}
+            </button>
+          ))}
+          <button className="nav-item pl-8!" onClick={() => void openFeeds()}>
+            <Rss />订阅来源
+            <span className="ml-auto text-xs text-neutral-500">{!desk ? (deskLoading ? "…" : "重试") : options.feeds.length}</span>
+          </button>
+          <button className="nav-item pl-8!" onClick={() => { setSide(false); setPopup("models") }}>
+            <Settings2 />模型与检索
+          </button>
+        </>}
       </div>
     </div>
   )

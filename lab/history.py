@@ -100,6 +100,8 @@ def as_of(library: Library, day: str, question: str, method: str, limit: int,
     if missing_actual:
         result["mode"] = "insufficient"
         result["answer"] = f"截至 {day}，所选公告只有年度指引，尚无全年实际支出。"
+        result["evidenceStatus"] = "insufficient"
+        result["evidenceReason"] = result["answer"]
     lookup = {item.day: item.url for item in META}
     for source in result["sources"].values():
         source["url"] = lookup[source["id"]]

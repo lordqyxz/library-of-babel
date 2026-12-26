@@ -1,0 +1,1035 @@
+{
+  "schema": "blind-study-v1",
+  "documents": [
+    {
+      "id": "doc-01-01",
+      "name": "case-01-01.txt",
+      "pages": [
+        "布景灯光调试·2018年度交接记录\n编号 Q11-R2。本版仅针对北侧干燥工作区，取代上一年的交接版本。潮湿工况另有草案，不属本记录。",
+        "2018年北侧干燥工作区测试表\n项目 | 单位 | 上限 | 校验参考值\n颜温稳定偏差 | 克尔文 | 21 | 30\n校验参考值用于仪器核验，不是允许上限。",
+        "2018年北侧干燥工作区超过上限时，应隔离样件并记录初始值。恢复前由协调员检查记录。"
+      ]
+    },
+    {
+      "id": "doc-01-02",
+      "name": "case-01-02.txt",
+      "pages": [
+        "布景灯光调试·2019年度交接记录\n编号 Q12-R3。本版仅针对北侧干燥工作区，取代上一年的交接版本。潮湿工况另有草案，不属本记录。",
+        "2019年北侧干燥工作区测试表\n项目 | 单位 | 上限 | 校验参考值\n颜温稳定偏差 | 克尔文 | 24 | 33\n校验参考值用于仪器核验，不是允许上限。",
+        "2019年北侧干燥工作区超过上限时，应暂停作业并进行二次标定。恢复前由协调员检查记录。"
+      ]
+    },
+    {
+      "id": "doc-01-03",
+      "name": "case-01-03.txt",
+      "pages": [
+        "布景灯光调试·2020年度交接记录\n编号 Q13-R4。本版仅针对北侧干燥工作区，取代上一年的交接版本。潮湿工况另有草案，不属本记录。",
+        "2020年北侧干燥工作区测试表\n项目 | 单位 | 上限 | 校验参考值\n颜温稳定偏差 | 克尔文 | 27 | 36\n校验参考值用于仪器核验，不是允许上限。",
+        "2020年北侧干燥工作区超过上限时，应保持原状并向管理员报告。恢复前由协调员检查记录。"
+      ]
+    },
+    {
+      "id": "doc-01-04",
+      "name": "case-01-04.txt",
+      "pages": [
+        "布景灯光调试·2021年度交接记录\n编号 Q14-R5。本版仅针对北侧干燥工作区，取代上一年的交接版本。潮湿工况另有草案，不属本记录。",
+        "2021年北侧干燥工作区测试表\n项目 | 单位 | 上限 | 校验参考值\n颜温稳定偏差 | 克尔文 | 30 | 39\n校验参考值用于仪器核验，不是允许上限。",
+        "2021年北侧干燥工作区超过上限时，应更换参考件后重复测量。恢复前由协调员检查记录。"
+      ]
+    },
+    {
+      "id": "doc-01-05",
+      "name": "case-01-05.txt",
+      "pages": [
+        "布景灯光调试·2022年度交接记录\n编号 Q15-R6。本版仅针对北侧干燥工作区，取代上一年的交接版本。潮湿工况另有草案，不属本记录。",
+        "2022年北侧干燥工作区测试表\n项目 | 单位 | 上限 | 校验参考值\n颜温稳定偏差 | 克尔文 | 33 | 42\n校验参考值用于仪器核验，不是允许上限。",
+        "2022年北侧干燥工作区超过上限时，应转交夜班复核并封存记录。恢复前由协调员检查记录。"
+      ]
+    },
+    {
+      "id": "doc-02-01",
+      "name": "case-02-01.txt",
+      "pages": [
+        "纸本修复记录·2018年度交接记录\n编号 Q21-R2。本版仅针对北侧干燥工作区，取代上一年的交接版本。潮湿工况另有草案，不属本记录。",
+        "2018年北侧干燥工作区测试表\n项目 | 单位 | 上限 | 校验参考值\n湿度波动限度 | 百分点 | 28 | 37\n校验参考值用于仪器核验，不是允许上限。",
+        "2018年北侧干燥工作区超过上限时，应隔离样件并记录初始值。恢复前由协调员检查记录。"
+      ]
+    },
+    {
+      "id": "doc-02-02",
+      "name": "case-02-02.txt",
+      "pages": [
+        "纸本修复记录·2019年度交接记录\n编号 Q22-R3。本版仅针对北侧干燥工作区，取代上一年的交接版本。潮湿工况另有草案，不属本记录。",
+        "2019年北侧干燥工作区测试表\n项目 | 单位 | 上限 | 校验参考值\n湿度波动限度 | 百分点 | 31 | 40\n校验参考值用于仪器核验，不是允许上限。",
+        "2019年北侧干燥工作区超过上限时，应暂停作业并进行二次标定。恢复前由协调员检查记录。"
+      ]
+    },
+    {
+      "id": "doc-02-03",
+      "name": "case-02-03.txt",
+      "pages": [
+        "纸本修复记录·2020年度交接记录\n编号 Q23-R4。本版仅针对北侧干燥工作区，取代上一年的交接版本。潮湿工况另有草案，不属本记录。",
+        "2020年北侧干燥工作区测试表\n项目 | 单位 | 上限 | 校验参考值\n湿度波动限度 | 百分点 | 34 | 43\n校验参考值用于仪器核验，不是允许上限。",
+        "2020年北侧干燥工作区超过上限时，应保持原状并向管理员报告。恢复前由协调员检查记录。"
+      ]
+    },
+    {
+      "id": "doc-02-04",
+      "name": "case-02-04.txt",
+      "pages": [
+        "纸本修复记录·2021年度交接记录\n编号 Q24-R5。本版仅针对北侧干燥工作区，取代上一年的交接版本。潮湿工况另有草案，不属本记录。",
+        "2021年北侧干燥工作区测试表\n项目 | 单位 | 上限 | 校验参考值\n湿度波动限度 | 百分点 | 37 | 46\n校验参考值用于仪器核验，不是允许上限。",
+        "2021年北侧干燥工作区超过上限时，应更换参考件后重复测量。恢复前由协调员检查记录。"
+      ]
+    },
+    {
+      "id": "doc-02-05",
+      "name": "case-02-05.txt",
+      "pages": [
+        "纸本修复记录·2022年度交接记录\n编号 Q25-R6。本版仅针对北侧干燥工作区，取代上一年的交接版本。潮湿工况另有草案，不属本记录。",
+        "2022年北侧干燥工作区测试表\n项目 | 单位 | 上限 | 校验参考值\n湿度波动限度 | 百分点 | 40 | 49\n校验参考值用于仪器核验，不是允许上限。",
+        "2022年北侧干燥工作区超过上限时，应转交夜班复核并封存记录。恢复前由协调员检查记录。"
+      ]
+    },
+    {
+      "id": "doc-03-01",
+      "name": "case-03-01.txt",
+      "pages": [
+        "隔声屏障交接·2018年度交接记录\n编号 Q31-R2。本版仅针对北侧干燥工作区，取代上一年的交接版本。潮湿工况另有草案，不属本记录。",
+        "2018年北侧干燥工作区测试表\n项目 | 单位 | 上限 | 校验参考值\n声压增量上限 | 分贝 | 35 | 44\n校验参考值用于仪器核验，不是允许上限。",
+        "2018年北侧干燥工作区超过上限时，应隔离样件并记录初始值。恢复前由协调员检查记录。"
+      ]
+    },
+    {
+      "id": "doc-03-02",
+      "name": "case-03-02.txt",
+      "pages": [
+        "隔声屏障交接·2019年度交接记录\n编号 Q32-R3。本版仅针对北侧干燥工作区，取代上一年的交接版本。潮湿工况另有草案，不属本记录。",
+        "2019年北侧干燥工作区测试表\n项目 | 单位 | 上限 | 校验参考值\n声压增量上限 | 分贝 | 38 | 47\n校验参考值用于仪器核验，不是允许上限。",
+        "2019年北侧干燥工作区超过上限时，应暂停作业并进行二次标定。恢复前由协调员检查记录。"
+      ]
+    },
+    {
+      "id": "doc-03-03",
+      "name": "case-03-03.txt",
+      "pages": [
+        "隔声屏障交接·2020年度交接记录\n编号 Q33-R4。本版仅针对北侧干燥工作区，取代上一年的交接版本。潮湿工况另有草案，不属本记录。",
+        "2020年北侧干燥工作区测试表\n项目 | 单位 | 上限 | 校验参考值\n声压增量上限 | 分贝 | 41 | 50\n校验参考值用于仪器核验，不是允许上限。",
+        "2020年北侧干燥工作区超过上限时，应保持原状并向管理员报告。恢复前由协调员检查记录。"
+      ]
+    },
+    {
+      "id": "doc-03-04",
+      "name": "case-03-04.txt",
+      "pages": [
+        "隔声屏障交接·2021年度交接记录\n编号 Q34-R5。本版仅针对北侧干燥工作区，取代上一年的交接版本。潮湿工况另有草案，不属本记录。",
+        "2021年北侧干燥工作区测试表\n项目 | 单位 | 上限 | 校验参考值\n声压增量上限 | 分贝 | 44 | 53\n校验参考值用于仪器核验，不是允许上限。",
+        "2021年北侧干燥工作区超过上限时，应更换参考件后重复测量。恢复前由协调员检查记录。"
+      ]
+    },
+    {
+      "id": "doc-03-05",
+      "name": "case-03-05.txt",
+      "pages": [
+        "隔声屏障交接·2022年度交接记录\n编号 Q35-R6。本版仅针对北侧干燥工作区，取代上一年的交接版本。潮湿工况另有草案，不属本记录。",
+        "2022年北侧干燥工作区测试表\n项目 | 单位 | 上限 | 校验参考值\n声压增量上限 | 分贝 | 47 | 56\n校验参考值用于仪器核验，不是允许上限。",
+        "2022年北侧干燥工作区超过上限时，应转交夜班复核并封存记录。恢复前由协调员检查记录。"
+      ]
+    },
+    {
+      "id": "doc-04-01",
+      "name": "case-04-01.txt",
+      "pages": [
+        "博物馆展柜交接·2018年度交接记录\n编号 Q41-R2。本版仅针对北侧干燥工作区，取代上一年的交接版本。潮湿工况另有草案，不属本记录。",
+        "2018年北侧干燥工作区测试表\n项目 | 单位 | 上限 | 校验参考值\n照度阈值 | 勒克斯 | 42 | 51\n校验参考值用于仪器核验，不是允许上限。",
+        "2018年北侧干燥工作区超过上限时，应隔离样件并记录初始值。恢复前由协调员检查记录。"
+      ]
+    },
+    {
+      "id": "doc-04-02",
+      "name": "case-04-02.txt",
+      "pages": [
+        "博物馆展柜交接·2019年度交接记录\n编号 Q42-R3。本版仅针对北侧干燥工作区，取代上一年的交接版本。潮湿工况另有草案，不属本记录。",
+        "2019年北侧干燥工作区测试表\n项目 | 单位 | 上限 | 校验参考值\n照度阈值 | 勒克斯 | 45 | 54\n校验参考值用于仪器核验，不是允许上限。",
+        "2019年北侧干燥工作区超过上限时，应暂停作业并进行二次标定。恢复前由协调员检查记录。"
+      ]
+    },
+    {
+      "id": "doc-04-03",
+      "name": "case-04-03.txt",
+      "pages": [
+        "博物馆展柜交接·2020年度交接记录\n编号 Q43-R4。本版仅针对北侧干燥工作区，取代上一年的交接版本。潮湿工况另有草案，不属本记录。",
+        "2020年北侧干燥工作区测试表\n项目 | 单位 | 上限 | 校验参考值\n照度阈值 | 勒克斯 | 48 | 57\n校验参考值用于仪器核验，不是允许上限。",
+        "2020年北侧干燥工作区超过上限时，应保持原状并向管理员报告。恢复前由协调员检查记录。"
+      ]
+    },
+    {
+      "id": "doc-04-04",
+      "name": "case-04-04.txt",
+      "pages": [
+        "博物馆展柜交接·2021年度交接记录\n编号 Q44-R5。本版仅针对北侧干燥工作区，取代上一年的交接版本。潮湿工况另有草案，不属本记录。",
+        "2021年北侧干燥工作区测试表\n项目 | 单位 | 上限 | 校验参考值\n照度阈值 | 勒克斯 | 51 | 60\n校验参考值用于仪器核验，不是允许上限。",
+        "2021年北侧干燥工作区超过上限时，应更换参考件后重复测量。恢复前由协调员检查记录。"
+      ]
+    },
+    {
+      "id": "doc-04-05",
+      "name": "case-04-05.txt",
+      "pages": [
+        "博物馆展柜交接·2022年度交接记录\n编号 Q45-R6。本版仅针对北侧干燥工作区，取代上一年的交接版本。潮湿工况另有草案，不属本记录。",
+        "2022年北侧干燥工作区测试表\n项目 | 单位 | 上限 | 校验参考值\n照度阈值 | 勒克斯 | 54 | 63\n校验参考值用于仪器核验，不是允许上限。",
+        "2022年北侧干燥工作区超过上限时，应转交夜班复核并封存记录。恢复前由协调员检查记录。"
+      ]
+    },
+    {
+      "id": "doc-05-01",
+      "name": "case-05-01.txt",
+      "pages": [
+        "冷链展品运输·2018年度交接记录\n编号 Q51-R2。本版仅针对北侧干燥工作区，取代上一年的交接版本。潮湿工况另有草案，不属本记录。",
+        "2018年北侧干燥工作区测试表\n项目 | 单位 | 上限 | 校验参考值\n振动峰值上限 | 毫米每秒 | 49 | 58\n校验参考值用于仪器核验，不是允许上限。",
+        "2018年北侧干燥工作区超过上限时，应隔离样件并记录初始值。恢复前由协调员检查记录。"
+      ]
+    },
+    {
+      "id": "doc-05-02",
+      "name": "case-05-02.txt",
+      "pages": [
+        "冷链展品运输·2019年度交接记录\n编号 Q52-R3。本版仅针对北侧干燥工作区，取代上一年的交接版本。潮湿工况另有草案，不属本记录。",
+        "2019年北侧干燥工作区测试表\n项目 | 单位 | 上限 | 校验参考值\n振动峰值上限 | 毫米每秒 | 52 | 61\n校验参考值用于仪器核验，不是允许上限。",
+        "2019年北侧干燥工作区超过上限时，应暂停作业并进行二次标定。恢复前由协调员检查记录。"
+      ]
+    },
+    {
+      "id": "doc-05-03",
+      "name": "case-05-03.txt",
+      "pages": [
+        "冷链展品运输·2020年度交接记录\n编号 Q53-R4。本版仅针对北侧干燥工作区，取代上一年的交接版本。潮湿工况另有草案，不属本记录。",
+        "2020年北侧干燥工作区测试表\n项目 | 单位 | 上限 | 校验参考值\n振动峰值上限 | 毫米每秒 | 55 | 64\n校验参考值用于仪器核验，不是允许上限。",
+        "2020年北侧干燥工作区超过上限时，应保持原状并向管理员报告。恢复前由协调员检查记录。"
+      ]
+    },
+    {
+      "id": "doc-05-04",
+      "name": "case-05-04.txt",
+      "pages": [
+        "冷链展品运输·2021年度交接记录\n编号 Q54-R5。本版仅针对北侧干燥工作区，取代上一年的交接版本。潮湿工况另有草案，不属本记录。",
+        "2021年北侧干燥工作区测试表\n项目 | 单位 | 上限 | 校验参考值\n振动峰值上限 | 毫米每秒 | 58 | 67\n校验参考值用于仪器核验，不是允许上限。",
+        "2021年北侧干燥工作区超过上限时，应更换参考件后重复测量。恢复前由协调员检查记录。"
+      ]
+    },
+    {
+      "id": "doc-05-05",
+      "name": "case-05-05.txt",
+      "pages": [
+        "冷链展品运输·2022年度交接记录\n编号 Q55-R6。本版仅针对北侧干燥工作区，取代上一年的交接版本。潮湿工况另有草案，不属本记录。",
+        "2022年北侧干燥工作区测试表\n项目 | 单位 | 上限 | 校验参考值\n振动峰值上限 | 毫米每秒 | 61 | 70\n校验参考值用于仪器核验，不是允许上限。",
+        "2022年北侧干燥工作区超过上限时，应转交夜班复核并封存记录。恢复前由协调员检查记录。"
+      ]
+    },
+    {
+      "id": "doc-06-01",
+      "name": "case-06-01.txt",
+      "pages": [
+        "Bridge Expansion Joint Inspection — technical handover 2018.\nRecord Q61-R2; this edition replaces the preceding annual schedule. The inspection concerns the north test lane under dry conditions. A separate draft for wet conditions is not part of this record.",
+        "Test log for the north dry lane (2018).\nMeasurement | unit | upper bound | reference\ndisplacement limit | mm | 56 | 65\nThe reference value is for instrument verification, not the upper bound.",
+        "If the north dry lane reading exceeds the upper bound in the 2018 edition, isola te the sample and log the original value. Afterwards the coordinator checks the log before reopening the lane."
+      ]
+    },
+    {
+      "id": "doc-06-02",
+      "name": "case-06-02.txt",
+      "pages": [
+        "Bridge Expansion Joint Inspection — technical handover 2019.\nRecord Q62-R3; this edition replaces the preceding annual schedule. The inspection concerns the north test lane under dry conditions. A separate draft for wet conditions is not part of this record.",
+        "Test log for the north dry lane (2019).\nMeasurement | unit | upper bound | reference\ndisplacement limit | mm | 59 | 68\nThe reference value is for instrument verification, not the upper bound.",
+        "If the north dry lane reading exceeds the upper bound in the 2019 edition, pause work and recalibrate. Afterwards the coordinator checks the log before reopening the lane."
+      ]
+    },
+    {
+      "id": "doc-06-03",
+      "name": "case-06-03.txt",
+      "pages": [
+        "Bridge Expansion Joint Inspection — technical handover 2020.\nRecord Q63-R4; this edition replaces the preceding annual schedule. The inspection concerns the north test lane under dry conditions. A separate draft for wet conditions is not part of this record.",
+        "Test log for the north dry lane (2020).\nMeasurement | unit | upper bound | reference\ndisplacement limit | mm | 62 | 71\nThe reference value is for instrument verification, not the upper bound.",
+        "If the north dry lane reading exceeds the upper bound in the 2020 edition, leave the setting unchanged and notify the supervisor. Afterwards the coordinator checks the log before reopening the lane."
+      ]
+    },
+    {
+      "id": "doc-06-04",
+      "name": "case-06-04.txt",
+      "pages": [
+        "Bridge Expansion Joint Inspection — technical handover 2021.\nRecord Q64-R5; this edition replaces the preceding annual schedule. The inspection concerns the north test lane under dry conditions. A separate draft for wet conditions is not part of this record.",
+        "Test log for the north dry lane (2021).\nMeasurement | unit | upper bound | reference\ndisplacement limit | mm | 65 | 74\nThe reference value is for instrument verification, not the upper bound.",
+        "If the north dry lane reading exceeds the upper bound in the 2021 edition, replace the reference and repeat the reading. Afterwards the coordinator checks the log before reopening the lane."
+      ]
+    },
+    {
+      "id": "doc-06-05",
+      "name": "case-06-05.txt",
+      "pages": [
+        "Bridge Expansion Joint Inspection — technical handover 2022.\nRecord Q65-R6; this edition replaces the preceding annual schedule. The inspection concerns the north test lane under dry conditions. A separate draft for wet conditions is not part of this record.",
+        "Test log for the north dry lane (2022).\nMeasurement | unit | upper bound | reference\ndisplacement limit | mm | 68 | 77\nThe reference value is for instrument verification, not the upper bound.",
+        "If the north dry lane reading exceeds the upper bound in the 2022 edition, hand over for night shift review. Afterwards the coordinator checks the log before reopening the lane."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "p-01-01",
+      "question": "编号 Q11-R2 的颜温稳定偏差不得超过多少克尔文？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-01-01",
+          "page": 2,
+          "anchor": "颜温稳定偏差 | 克尔文 | 21 | 30"
+        }
+      ],
+      "groups": [
+        "exact_identifier",
+        "version_number"
+      ]
+    },
+    {
+      "id": "p-01-02",
+      "question": "布景灯光调试2019年北侧干燥工作区，颜温稳定偏差的允许最大值是多少克尔文？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-01-02",
+          "page": 2,
+          "anchor": "颜温稳定偏差 | 克尔文 | 24 | 33"
+        }
+      ],
+      "groups": [
+        "semantic_paraphrase",
+        "version_number"
+      ]
+    },
+    {
+      "id": "p-01-03",
+      "question": "布景灯光调试2020年北侧干燥工作区，颜温稳定偏差的允许最大值是多少克尔文？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-01-03",
+          "page": 2,
+          "anchor": "颜温稳定偏差 | 克尔文 | 27 | 36"
+        }
+      ],
+      "groups": [
+        "semantic_paraphrase",
+        "version_number"
+      ]
+    },
+    {
+      "id": "p-01-action",
+      "question": "布景灯光调试2020年北侧干燥工作区，若读数超限，首先需要如何处理？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-01-03",
+          "page": 3,
+          "anchor": "保持原状并向管理员报告"
+        }
+      ],
+      "groups": [
+        "adjacent_page",
+        "non_numeric"
+      ]
+    },
+    {
+      "id": "p-01-04",
+      "question": "布景灯光调试2021年北侧干燥工作区，颜温稳定偏差的允许最大值是多少克尔文？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-01-04",
+          "page": 2,
+          "anchor": "颜温稳定偏差 | 克尔文 | 30 | 39"
+        }
+      ],
+      "groups": [
+        "semantic_paraphrase",
+        "version_number"
+      ]
+    },
+    {
+      "id": "p-01-05",
+      "question": "布景灯光调试2022年北侧干燥工作区，颜温稳定偏差的允许最大值是多少克尔文？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-01-05",
+          "page": 2,
+          "anchor": "颜温稳定偏差 | 克尔文 | 33 | 42"
+        }
+      ],
+      "groups": [
+        "semantic_paraphrase",
+        "version_number"
+      ]
+    },
+    {
+      "id": "p-02-01",
+      "question": "编号 Q21-R2 的湿度波动限度不得超过多少百分点？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-02-01",
+          "page": 2,
+          "anchor": "湿度波动限度 | 百分点 | 28 | 37"
+        }
+      ],
+      "groups": [
+        "exact_identifier",
+        "version_number"
+      ]
+    },
+    {
+      "id": "p-02-02",
+      "question": "纸本修复记录2019年北侧干燥工作区，湿度波动限度的允许最大值是多少百分点？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-02-02",
+          "page": 2,
+          "anchor": "湿度波动限度 | 百分点 | 31 | 40"
+        }
+      ],
+      "groups": [
+        "semantic_paraphrase",
+        "version_number"
+      ]
+    },
+    {
+      "id": "p-02-03",
+      "question": "纸本修复记录2020年北侧干燥工作区，湿度波动限度的允许最大值是多少百分点？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-02-03",
+          "page": 2,
+          "anchor": "湿度波动限度 | 百分点 | 34 | 43"
+        }
+      ],
+      "groups": [
+        "semantic_paraphrase",
+        "version_number"
+      ]
+    },
+    {
+      "id": "p-02-action",
+      "question": "纸本修复记录2020年北侧干燥工作区，若读数超限，首先需要如何处理？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-02-03",
+          "page": 3,
+          "anchor": "保持原状并向管理员报告"
+        }
+      ],
+      "groups": [
+        "adjacent_page",
+        "non_numeric"
+      ]
+    },
+    {
+      "id": "p-02-04",
+      "question": "纸本修复记录2021年北侧干燥工作区，湿度波动限度的允许最大值是多少百分点？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-02-04",
+          "page": 2,
+          "anchor": "湿度波动限度 | 百分点 | 37 | 46"
+        }
+      ],
+      "groups": [
+        "semantic_paraphrase",
+        "version_number"
+      ]
+    },
+    {
+      "id": "p-02-05",
+      "question": "纸本修复记录2022年北侧干燥工作区，湿度波动限度的允许最大值是多少百分点？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-02-05",
+          "page": 2,
+          "anchor": "湿度波动限度 | 百分点 | 40 | 49"
+        }
+      ],
+      "groups": [
+        "semantic_paraphrase",
+        "version_number"
+      ]
+    },
+    {
+      "id": "p-03-01",
+      "question": "编号 Q31-R2 的声压增量上限不得超过多少分贝？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-03-01",
+          "page": 2,
+          "anchor": "声压增量上限 | 分贝 | 35 | 44"
+        }
+      ],
+      "groups": [
+        "exact_identifier",
+        "version_number"
+      ]
+    },
+    {
+      "id": "p-03-02",
+      "question": "隔声屏障交接2019年北侧干燥工作区，声压增量上限的允许最大值是多少分贝？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-03-02",
+          "page": 2,
+          "anchor": "声压增量上限 | 分贝 | 38 | 47"
+        }
+      ],
+      "groups": [
+        "semantic_paraphrase",
+        "version_number"
+      ]
+    },
+    {
+      "id": "p-03-03",
+      "question": "隔声屏障交接2020年北侧干燥工作区，声压增量上限的允许最大值是多少分贝？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-03-03",
+          "page": 2,
+          "anchor": "声压增量上限 | 分贝 | 41 | 50"
+        }
+      ],
+      "groups": [
+        "semantic_paraphrase",
+        "version_number"
+      ]
+    },
+    {
+      "id": "p-03-action",
+      "question": "隔声屏障交接2020年北侧干燥工作区，若读数超限，首先需要如何处理？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-03-03",
+          "page": 3,
+          "anchor": "保持原状并向管理员报告"
+        }
+      ],
+      "groups": [
+        "adjacent_page",
+        "non_numeric"
+      ]
+    },
+    {
+      "id": "p-03-04",
+      "question": "隔声屏障交接2021年北侧干燥工作区，声压增量上限的允许最大值是多少分贝？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-03-04",
+          "page": 2,
+          "anchor": "声压增量上限 | 分贝 | 44 | 53"
+        }
+      ],
+      "groups": [
+        "semantic_paraphrase",
+        "version_number"
+      ]
+    },
+    {
+      "id": "p-03-05",
+      "question": "隔声屏障交接2022年北侧干燥工作区，声压增量上限的允许最大值是多少分贝？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-03-05",
+          "page": 2,
+          "anchor": "声压增量上限 | 分贝 | 47 | 56"
+        }
+      ],
+      "groups": [
+        "semantic_paraphrase",
+        "version_number"
+      ]
+    },
+    {
+      "id": "p-04-01",
+      "question": "编号 Q41-R2 的照度阈值不得超过多少勒克斯？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-04-01",
+          "page": 2,
+          "anchor": "照度阈值 | 勒克斯 | 42 | 51"
+        }
+      ],
+      "groups": [
+        "exact_identifier",
+        "version_number"
+      ]
+    },
+    {
+      "id": "p-04-02",
+      "question": "博物馆展柜交接2019年北侧干燥工作区，照度阈值的允许最大值是多少勒克斯？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-04-02",
+          "page": 2,
+          "anchor": "照度阈值 | 勒克斯 | 45 | 54"
+        }
+      ],
+      "groups": [
+        "semantic_paraphrase",
+        "version_number"
+      ]
+    },
+    {
+      "id": "p-04-03",
+      "question": "博物馆展柜交接2020年北侧干燥工作区，照度阈值的允许最大值是多少勒克斯？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-04-03",
+          "page": 2,
+          "anchor": "照度阈值 | 勒克斯 | 48 | 57"
+        }
+      ],
+      "groups": [
+        "semantic_paraphrase",
+        "version_number"
+      ]
+    },
+    {
+      "id": "p-04-action",
+      "question": "博物馆展柜交接2020年北侧干燥工作区，若读数超限，首先需要如何处理？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-04-03",
+          "page": 3,
+          "anchor": "保持原状并向管理员报告"
+        }
+      ],
+      "groups": [
+        "adjacent_page",
+        "non_numeric"
+      ]
+    },
+    {
+      "id": "p-04-04",
+      "question": "博物馆展柜交接2021年北侧干燥工作区，照度阈值的允许最大值是多少勒克斯？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-04-04",
+          "page": 2,
+          "anchor": "照度阈值 | 勒克斯 | 51 | 60"
+        }
+      ],
+      "groups": [
+        "semantic_paraphrase",
+        "version_number"
+      ]
+    },
+    {
+      "id": "p-04-05",
+      "question": "博物馆展柜交接2022年北侧干燥工作区，照度阈值的允许最大值是多少勒克斯？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-04-05",
+          "page": 2,
+          "anchor": "照度阈值 | 勒克斯 | 54 | 63"
+        }
+      ],
+      "groups": [
+        "semantic_paraphrase",
+        "version_number"
+      ]
+    },
+    {
+      "id": "p-05-01",
+      "question": "编号 Q51-R2 的振动峰值上限不得超过多少毫米每秒？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-05-01",
+          "page": 2,
+          "anchor": "振动峰值上限 | 毫米每秒 | 49 | 58"
+        }
+      ],
+      "groups": [
+        "exact_identifier",
+        "version_number"
+      ]
+    },
+    {
+      "id": "p-05-02",
+      "question": "冷链展品运输2019年北侧干燥工作区，振动峰值上限的允许最大值是多少毫米每秒？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-05-02",
+          "page": 2,
+          "anchor": "振动峰值上限 | 毫米每秒 | 52 | 61"
+        }
+      ],
+      "groups": [
+        "semantic_paraphrase",
+        "version_number"
+      ]
+    },
+    {
+      "id": "p-05-03",
+      "question": "冷链展品运输2020年北侧干燥工作区，振动峰值上限的允许最大值是多少毫米每秒？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-05-03",
+          "page": 2,
+          "anchor": "振动峰值上限 | 毫米每秒 | 55 | 64"
+        }
+      ],
+      "groups": [
+        "semantic_paraphrase",
+        "version_number"
+      ]
+    },
+    {
+      "id": "p-05-action",
+      "question": "冷链展品运输2020年北侧干燥工作区，若读数超限，首先需要如何处理？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-05-03",
+          "page": 3,
+          "anchor": "保持原状并向管理员报告"
+        }
+      ],
+      "groups": [
+        "adjacent_page",
+        "non_numeric"
+      ]
+    },
+    {
+      "id": "p-05-04",
+      "question": "冷链展品运输2021年北侧干燥工作区，振动峰值上限的允许最大值是多少毫米每秒？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-05-04",
+          "page": 2,
+          "anchor": "振动峰值上限 | 毫米每秒 | 58 | 67"
+        }
+      ],
+      "groups": [
+        "semantic_paraphrase",
+        "version_number"
+      ]
+    },
+    {
+      "id": "p-05-05",
+      "question": "冷链展品运输2022年北侧干燥工作区，振动峰值上限的允许最大值是多少毫米每秒？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-05-05",
+          "page": 2,
+          "anchor": "振动峰值上限 | 毫米每秒 | 61 | 70"
+        }
+      ],
+      "groups": [
+        "semantic_paraphrase",
+        "version_number"
+      ]
+    },
+    {
+      "id": "p-06-01",
+      "question": "编号 Q61-R2 的容许偏移上限不得超过多少毫米？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-06-01",
+          "page": 2,
+          "anchor": "displacement limit | mm | 56 | 65"
+        }
+      ],
+      "groups": [
+        "exact_identifier",
+        "version_number",
+        "cross_language"
+      ]
+    },
+    {
+      "id": "p-06-02",
+      "question": "桥梁伸缩缝巡检2019年北侧干燥工作区，容许偏移上限的允许最大值是多少毫米？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-06-02",
+          "page": 2,
+          "anchor": "displacement limit | mm | 59 | 68"
+        }
+      ],
+      "groups": [
+        "semantic_paraphrase",
+        "version_number",
+        "cross_language"
+      ]
+    },
+    {
+      "id": "p-06-03",
+      "question": "桥梁伸缩缝巡检2020年北侧干燥工作区，容许偏移上限的允许最大值是多少毫米？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-06-03",
+          "page": 2,
+          "anchor": "displacement limit | mm | 62 | 71"
+        }
+      ],
+      "groups": [
+        "semantic_paraphrase",
+        "version_number",
+        "cross_language"
+      ]
+    },
+    {
+      "id": "p-06-action",
+      "question": "桥梁伸缩缝巡检2020年北侧干燥工作区，若读数超限，首先需要如何处理？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-06-03",
+          "page": 3,
+          "anchor": "leave the setting unchanged and notify the supervisor"
+        }
+      ],
+      "groups": [
+        "adjacent_page",
+        "non_numeric",
+        "cross_language"
+      ]
+    },
+    {
+      "id": "p-06-04",
+      "question": "桥梁伸缩缝巡检2021年北侧干燥工作区，容许偏移上限的允许最大值是多少毫米？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-06-04",
+          "page": 2,
+          "anchor": "displacement limit | mm | 65 | 74"
+        }
+      ],
+      "groups": [
+        "semantic_paraphrase",
+        "version_number",
+        "cross_language"
+      ]
+    },
+    {
+      "id": "p-06-05",
+      "question": "桥梁伸缩缝巡检2022年北侧干燥工作区，容许偏移上限的允许最大值是多少毫米？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "doc-06-05",
+          "page": 2,
+          "anchor": "displacement limit | mm | 68 | 77"
+        }
+      ],
+      "groups": [
+        "semantic_paraphrase",
+        "version_number",
+        "cross_language"
+      ]
+    },
+    {
+      "id": "n-01",
+      "question": "布景灯光调试2018年北侧干燥工作区，年度预算是多少？",
+      "answerable": false,
+      "expected": [],
+      "missing": "年度预算",
+      "groups": [
+        "unanswerable_missing_condition",
+        "near_version"
+      ]
+    },
+    {
+      "id": "n-02",
+      "question": "纸本修复记录2019年北侧干燥工作区，设备采购价是多少？",
+      "answerable": false,
+      "expected": [],
+      "missing": "设备采购价",
+      "groups": [
+        "unanswerable_missing_condition",
+        "near_version"
+      ]
+    },
+    {
+      "id": "n-03",
+      "question": "隔声屏障交接2020年北侧干燥工作区，提前预约天数是多少？",
+      "answerable": false,
+      "expected": [],
+      "missing": "提前预约天数",
+      "groups": [
+        "unanswerable_missing_condition",
+        "near_version"
+      ]
+    },
+    {
+      "id": "n-04",
+      "question": "博物馆展柜交接2021年北侧干燥工作区，远程发送周期是多少？",
+      "answerable": false,
+      "expected": [],
+      "missing": "远程发送周期",
+      "groups": [
+        "unanswerable_missing_condition",
+        "near_version"
+      ]
+    },
+    {
+      "id": "n-05",
+      "question": "冷链展品运输2022年北侧干燥工作区，夜间耗电量是多少？",
+      "answerable": false,
+      "expected": [],
+      "missing": "夜间耗电量",
+      "groups": [
+        "unanswerable_missing_condition",
+        "near_version"
+      ]
+    },
+    {
+      "id": "n-06",
+      "question": "桥梁伸缩缝巡检2018年北侧干燥工作区，保险费率是多少？",
+      "answerable": false,
+      "expected": [],
+      "missing": "保险费率",
+      "groups": [
+        "unanswerable_missing_condition",
+        "near_version"
+      ]
+    },
+    {
+      "id": "n-07",
+      "question": "布景灯光调试2019年北侧干燥工作区，租赁费用是多少？",
+      "answerable": false,
+      "expected": [],
+      "missing": "租赁费用",
+      "groups": [
+        "unanswerable_missing_condition",
+        "near_version"
+      ]
+    },
+    {
+      "id": "n-08",
+      "question": "纸本修复记录2020年北侧干燥工作区，参与者年龄是多少？",
+      "answerable": false,
+      "expected": [],
+      "missing": "参与者年龄",
+      "groups": [
+        "unanswerable_missing_condition",
+        "near_version"
+      ]
+    },
+    {
+      "id": "n-09",
+      "question": "隔声屏障交接2021年北侧干燥工作区，车辆续航里程是多少？",
+      "answerable": false,
+      "expected": [],
+      "missing": "车辆续航里程",
+      "groups": [
+        "unanswerable_missing_condition",
+        "near_version"
+      ]
+    },
+    {
+      "id": "n-10",
+      "question": "博物馆展柜交接2022年北侧干燥工作区，产品库存数是多少？",
+      "answerable": false,
+      "expected": [],
+      "missing": "产品库存数",
+      "groups": [
+        "unanswerable_missing_condition",
+        "near_version"
+      ]
+    },
+    {
+      "id": "n-11",
+      "question": "冷链展品运输2018年北侧干燥工作区，包装纸的可回收比例是多少？",
+      "answerable": false,
+      "expected": [],
+      "missing": "包装纸的可回收比例",
+      "groups": [
+        "unanswerable_missing_condition",
+        "near_version"
+      ]
+    },
+    {
+      "id": "n-12",
+      "question": "桥梁伸缩缝巡检2019年北侧干燥工作区，月度客诉数是多少？",
+      "answerable": false,
+      "expected": [],
+      "missing": "月度客诉数",
+      "groups": [
+        "unanswerable_missing_condition",
+        "near_version"
+      ]
+    },
+    {
+      "id": "n-13",
+      "question": "布景灯光调试2020年北侧干燥工作区，电池充电时长是多少？",
+      "answerable": false,
+      "expected": [],
+      "missing": "电池充电时长",
+      "groups": [
+        "unanswerable_missing_condition",
+        "near_version"
+      ]
+    },
+    {
+      "id": "n-14",
+      "question": "纸本修复记录2021年北侧干燥工作区，维护员工资是多少？",
+      "answerable": false,
+      "expected": [],
+      "missing": "维护员工资",
+      "groups": [
+        "unanswerable_missing_condition",
+        "near_version"
+      ]
+    },
+    {
+      "id": "n-15",
+      "question": "隔声屏障交接2022年北侧干燥工作区，发货的船运天数是多少？",
+      "answerable": false,
+      "expected": [],
+      "missing": "发货的船运天数",
+      "groups": [
+        "unanswerable_missing_condition",
+        "near_version"
+      ]
+    },
+    {
+      "id": "n-16",
+      "question": "博物馆展柜交接2018年北侧干燥工作区，设施租期是多少？",
+      "answerable": false,
+      "expected": [],
+      "missing": "设施租期",
+      "groups": [
+        "unanswerable_missing_condition",
+        "near_version"
+      ]
+    }
+  ]
+}

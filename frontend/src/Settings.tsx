@@ -318,7 +318,7 @@ export function Preferences({
                   value={form.method}
                   change={(method) => update({ method })}
                   items={[
-                    ["hybrid", "混合排序 · RRF"],
+                    ["hybrid", "混合排序"],
                     ["vector", "向量检索"],
                     ["bm25", "关键词 · BM25"],
                   ]}

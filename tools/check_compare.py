@@ -140,18 +140,18 @@ def main():
                     expect(page.get_by_text('已选 1 / 4',exact=False)).to_be_visible()
                     check_title(baseline['title'])
                     shot('04-detail-entry'); done('detail entry sets focus')
-                    page.set_viewport_size({'width':390,'height':844})
+                    page.set_viewport_size({'width':1280,'height':800})
                     dims=page.evaluate('({scroll:document.documentElement.scrollWidth,width:document.documentElement.clientWidth})')
                     assert dims['scroll']<=dims['width'],dims
-                    shot('05-mobile')
+                    shot('05-desktop')
                     btn('试用教学示例').click()
                     expect(page.get_by_role('status').filter(has_text='教学模拟 · 对照结果')).to_be_visible()
-                    mobile=page.evaluate('({scroll:document.documentElement.scrollWidth,width:document.documentElement.clientWidth})')
-                    assert mobile['scroll']<=mobile['width'],mobile
-                    shot('06-mobile-demo')
+                    demo=page.evaluate('({scroll:document.documentElement.scrollWidth,width:document.documentElement.clientWidth})')
+                    assert demo['scroll']<=demo['width'],demo
+                    shot('06-desktop-demo')
                     btn('退出教学示例').click()
                     expect(page.get_by_label('设为新材料 '+newest['title'])).to_be_checked()
-                    done('390px comparison and demo width')
+                    done('1280px comparison and demo width')
                 except Exception:
                     shot('failure'); print('FAILED after: '+', '.join(steps),flush=True); raise
                 finally:

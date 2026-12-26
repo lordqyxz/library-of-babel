@@ -82,7 +82,7 @@ def run(engine=None, methods=("bm25",)):
                 row = {"question": question, "expected": DOCUMENTS[doc][0] if doc is not None else None,
                        "expectedPage": page, "actualMethod": result["method"],
                        "hits": [{"title": h["name"], "page": h["page"]} for h in hits],
-                       "abstained": result["answer"].startswith("所选资料中没有找到足够的依据"),
+                       "abstained": result["mode"] == "insufficient",
                        "warnings": result["warnings"]}
                 if expected is not None:
                     row.update(top1=bool(hits and hits[0]["id"] == expected),
@@ -95,6 +95,8 @@ def run(engine=None, methods=("bm25",)):
             available = all(r["actualMethod"] == method for r in rows)
             results[method] = {"methodAvailable": available, "answerable": len(positives), "unanswerable": len(negatives),
                 **{key: sum(r[key] for r in positives) if available else None for key in ("top1", "top3", "pageTop1", "pageTop3")},
+                "shownOnCorrectPage": sum(r["pageTop1"] and not r["abstained"] for r in positives) if available else None,
+                "falseRefusals": sum(r["abstained"] for r in positives) if available else None,
                 "falsePositives": sum(not r["abstained"] for r in negatives) if available else None, "cases": rows}
         return results
 

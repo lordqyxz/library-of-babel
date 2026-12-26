@@ -25,6 +25,8 @@ REQUIRED = (
     "tools/check_compare.py", "tools/evaluate_compare.py", "tools/check_topics.py", "docs/研究对照实验.md",
     "tools/evaluate_topics.py", "docs/长期专题实测.md", "docs/专题-物理AI.png",
     "tools/evaluate_documents.py", "tools/evaluate_transfer.py", "tools/check_concepts.py",
+    "tools/evaluate_blind.py", "docs/检索盲测.md", "docs/fixtures/holdout.json",
+    "docs/fixtures/reserve.json", "docs/fixtures/natural.json", "docs/fixtures/retrieval-results.tsv",
     "tools/replay_memory.py", "docs/研究记忆与概念沿革.md", "docs/异构文档实测.md", "docs/跨领域自然提问.md",
     "docs/功能验收视频/index.html", "docs/功能验收视频/README.md",
     *(f"docs/功能验收视频/{number:02d}-{title}.mp4" for number, title in enumerate(WALKTHROUGHS, 1)),

@@ -36,7 +36,7 @@ class NewsEvaluationTests(unittest.TestCase):
             self.assertIn(fact, report)
         self.assertIn("| BM25 | 5/6（83.3%） | 6/6（100.0%） |", report)
         self.assertIn("| BGE-M3 | 未完整运行 | 未完整运行 |", report)
-        self.assertIn("| RRF | 未完整运行 | 未完整运行 |", report)
+        self.assertIn("| 自适应混合 | 未完整运行 | 未完整运行 |", report)
 
     def test_vector_scores_do_not_reuse_bm25(self) -> None:
         self.models.return_value = ("bge-m3", [])
@@ -48,7 +48,7 @@ class NewsEvaluationTests(unittest.TestCase):
             report = evaluate(self.client)
         self.assertIn("| BGE-M3 | 1/6（16.7%） | 4/6（66.7%） |", report)
         self.assertNotIn("未完整运行", report)
-        self.assertRegex(report, r"\| RRF \| \d/6（")
+        self.assertRegex(report, r"\| 自适应混合 \| \d/6（")
 
     def test_partial_vector_run_has_no_summary_metric(self) -> None:
         self.models.return_value = ("bge-m3", [])

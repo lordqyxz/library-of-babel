@@ -380,7 +380,7 @@ export function Concepts({ open, compare, notify, refreshToken }: Props) {
     <div className="min-w-0 max-w-[960px]">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight">概念沿革</h1>
+          <h1 className="text-[30px] leading-[1.2] font-medium tracking-[-0.025em] sm:text-[32px]">概念沿革</h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-neutral-500">
             从知识库里的材料出发，沿时间查看概念的描述与关注点，逐条核对来源。
           </p>
@@ -404,27 +404,17 @@ export function Concepts({ open, compare, notify, refreshToken }: Props) {
       </div>
       {!trace && (
         <>
-          <section className="mt-7 rounded-2xl bg-[#f2f5f0] p-6 sm:p-7">
-            <p className="text-xs font-medium text-[#546c55]">选编示例 · 只读</p>
-            <h2 className="mt-2 text-lg font-semibold">从仿真到现实，一路发生了什么？</h2>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-neutral-600">
-              根据论文选编中文摘要与编辑解读，不需要导入资料，也不会写入知识库。
-            </p>
-            <Button
-              variant="outline"
-              className="mt-4 rounded-full bg-white"
-              disabled={!!busy}
-              onClick={() => navigate(() => void execute("knowledge/concept/demo", {}, true))}
-            >
-              <BookOpen />
-              查看仿真到现实迁移示例
-              <ArrowRight />
+          <section className="mt-7 flex flex-wrap items-center justify-between gap-3 border-y border-neutral-200 py-4">
+            <p className="text-sm leading-6 text-neutral-600">选编示例 · 只读，不导入资料或写入知识库。</p>
+            <Button variant="outline" className="rounded-full" disabled={!!busy}
+              onClick={() => navigate(() => void execute("knowledge/concept/demo", {}, true))}>
+              <BookOpen />查看仿真到现实迁移示例<ArrowRight />
             </Button>
           </section>
           <section className="mt-8 max-w-[760px]">
             <h2 className="font-semibold">梳理自己的概念</h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              <label className="grid gap-2 text-sm">
+              <label className="flex flex-col gap-2 text-sm">
                 概念名称
                 <Input
                   aria-label="概念名称"
@@ -438,8 +428,8 @@ export function Concepts({ open, compare, notify, refreshToken }: Props) {
                   placeholder="例如：仿真到现实迁移"
                 />
               </label>
-              <label className="grid gap-2 text-sm">
-                中英文别名 <span className="text-xs text-neutral-500">用逗号分隔</span>
+              <label className="flex flex-col gap-2 text-sm">
+                中英文别名
                 <Input
                   aria-label="概念别名"
                   value={aliases}
@@ -450,6 +440,7 @@ export function Concepts({ open, compare, notify, refreshToken }: Props) {
                   }}
                   placeholder="例如：sim-to-real"
                 />
+                <span className="text-xs text-neutral-500">用逗号分隔</span>
               </label>
             </div>
             <Button
@@ -653,7 +644,7 @@ export function Concepts({ open, compare, notify, refreshToken }: Props) {
                 className="rounded-full"
                 disabled={chosen.length !== 2 || !focus}
                 onClick={() =>
-                  compare([focus, ...selected.filter((id) => id !== focus)], focus, `${trace.name}如何变化？`)
+                  navigate(() => compare([focus, ...selected.filter((id) => id !== focus)], focus, `${trace.name}如何变化？`))
                 }
               >
                 研究对照

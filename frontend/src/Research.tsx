@@ -48,6 +48,8 @@ type Result = {
   limit: number
   elapsed: number
   answer: string
+  evidenceStatus?: "sufficient" | "insufficient"
+  evidenceReason?: string
   mode: "extract" | "generated" | "insufficient"
   generator: string
   scores: Record<string, Hit[]>
@@ -100,6 +102,13 @@ function score(hit: Hit, method: string) {
   return hit.score.toFixed(method === "hybrid" ? 5 : 3)
 }
 
+function isInsufficient(result: Result) {
+  return result.evidenceStatus === "insufficient" || result.mode === "insufficient"
+}
+function insufficientReason(result: Result) {
+  return result.evidenceReason?.trim() || (result.mode === "insufficient" ? result.answer?.trim() : "") || "暂无足够证据。"
+}
+
 function download(result: Result, label: string, scope: string, summary: boolean, knowledge: boolean, knowledgeSources?: Record<string, string>) {
   const escape = (value: string) =>
     value.replace(/[\\\x60*_{}[\]()#!|~<>]/g, "\\$&").replace(/\r?\n/g, "\n\n")
@@ -107,10 +116,10 @@ function download(result: Result, label: string, scope: string, summary: boolean
     "# " + escape(result.query),
     scope,
     "## " + escape(label),
-    escape(result.answer),
+    ...(isInsufficient(result) ? [escape(insufficientReason(result))] : result.mode === "generated" ? [escape(result.answer)] : []),
     ...result.warnings.map(escape),
     ...(knowledge ? ["摘自知识库材料，摘要与笔记请回到原始来源核实。"] : []),
-    "## 检索片段",
+    isInsufficient(result) ? "## 检索候选（证据不足）" : "## 检索片段",
     methods[result.method] + " · 检索 " + result.total + " 个片段 · 用时 " + result.elapsed + " ms",
   ]
   ;(result.scores[result.method] ?? []).forEach((hit, index) => {
@@ -179,12 +188,11 @@ function Answer({ result, body, onOpenItem, knowledgeSources }: { result: Result
     : summary
       ? "截至 " + body.cutoff + " · 依据整理的公告摘要"
       : body.knowledge ? "依据所选知识的本次版本 · 点击引用查看片段" : "依据所选资料"
+  const insufficient = isInsufficient(result)
   const label =
-    result.mode === "generated"
+    insufficient ? "证据不足" : result.mode === "generated"
       ? "生成回答 · " + result.generator
-      : result.mode === "insufficient"
-        ? "证据不足"
-        : kind + "摘录"
+      : kind + "摘录"
   const hits = result.scores[result.method] ?? []
   const vectorTop = result.scores.vector?.[0]
   const hybridTop = result.scores.hybrid?.[0]
@@ -195,11 +203,20 @@ function Answer({ result, body, onOpenItem, knowledgeSources }: { result: Result
       typeof source.name === "string" && source.name.trim() &&
       typeof source.text === "string" && source.text.trim() ? source : undefined
   }
-  const vectorAlternative = knowledge && result.method === "hybrid" && result.mode !== "insufficient" &&
+  const vectorAlternative = knowledge && result.method === "hybrid" && !insufficient &&
     vectorTop && hybridTop && vectorTop.index !== hybridTop.index && validSource(hybridTop)
       ? validSource(vectorTop) : undefined
-  const parts = result.mode === "generated" ? result.answer.split(/(\[\d+\])/g) : [result.answer]
-  if (result.mode === "extract" && hits.length) parts.push("[1]")
+  const primary = !insufficient && result.mode === "extract" ? validSource(hits[0]) : undefined
+  const primaryText = (() => {
+    if (!primary || !knowledge || !primary.revision) return primary?.text || ""
+    const suffix = " · v" + primary.revision
+    if (!primary.name.endsWith(suffix)) return primary.text
+    const prefix = primary.name.slice(0, -suffix.length) + "\n"
+    return primary.text.startsWith(prefix) ? primary.text.slice(prefix.length) : primary.text
+  })()
+  const parts = insufficient ? [insufficientReason(result)] : result.mode === "generated" ? result.answer.split(/(\[\d+\])/g) : !primary && result.answer ? [result.answer] : []
+  const candidates = hits.map((hit,index)=>({hit,index,source:validSource(hit)}))
+    .filter(row=>!!row.source && !(primary && row.index === 0))
   return (
     <section aria-label="问答结果" className="mt-7 min-w-0 text-sm [overflow-wrap:anywhere]">
       <div className="flex items-center justify-between gap-3">
@@ -216,6 +233,10 @@ function Answer({ result, body, onOpenItem, knowledgeSources }: { result: Result
       </div>
       {summary && <p className="mt-1 text-xs text-neutral-500">{scope}</p>}
       <div className="mt-3 whitespace-pre-wrap text-[15px] leading-7 text-neutral-800">
+        {primary && <><span>{primaryText}</span><div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+          <button type="button" aria-label="查看出处 [1]" onClick={()=>setPreview(primary)} className="min-w-0 text-left leading-5 text-neutral-600 hover:underline [overflow-wrap:anywhere]">[1] {location(primary, summary, knowledge)}</button>
+          {linkOf(primary) && <a href={linkOf(primary)} target="_blank" rel="noopener noreferrer" aria-label={"打开来源 " + primary.name} className="shrink-0 text-neutral-500 hover:text-neutral-900"><ArrowUpRight size={15}/></a>}
+        </div></>}
         {parts.map((part, index) => {
           const citation = (result.mode === "generated" || index > 0) && /^\[(\d+)\]$/.exec(part)
           const hit = citation && hits[Number(citation[1]) - 1]
@@ -245,57 +266,26 @@ function Answer({ result, body, onOpenItem, knowledgeSources }: { result: Result
           {warning}
         </p>
       ))}
-      <div className="mt-6 mb-2 flex flex-wrap items-baseline justify-between gap-1">
-        <h4 className="font-medium">
-          {result.mode === "insufficient" ? "检索候选" : "参考片段"} · {hits.length}
-        </h4>
-        <span className="text-xs text-neutral-500">
-          {methods[result.method]} · 共 {result.total} 个片段 · {result.elapsed} ms
-        </span>
-      </div>
-      <ol className="divide-y divide-neutral-100">
-        {hits.map((hit, index) => {
-          const source = validSource(hit)
-          if (!source) return null
-          return (
-            <li key={hit.index} className="flex items-start gap-2 py-2.5">
-              <button
-                type="button"
-                onClick={() => setPreview(source)}
-                className="flex min-w-0 flex-1 cursor-pointer gap-3 text-left hover:underline hover:underline-offset-4"
-              >
-                <span className="mt-0.5 shrink-0 whitespace-nowrap text-xs tabular-nums text-neutral-500">[{index + 1}]</span>
-                <span className="min-w-0">
-                  <span className="line-clamp-2 font-medium">{location(source, summary, knowledge)}</span>
-                  <span className="mt-1 line-clamp-2 text-[13px] leading-5 text-neutral-500">
-                    {source.text}
-                  </span>
-                </span>
-              </button>
-              {linkOf(source) && (
-                <Button asChild variant="ghost" size="icon-sm">
-                  <a
-                    href={linkOf(source)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={"打开来源 " + source.name}
-                    title="打开来源"
-                  >
-                    <ArrowUpRight />
-                  </a>
-                </Button>
-              )}
-            </li>
-          )
-        })}
-      </ol>
+      <p className="mt-4 text-xs text-neutral-500">{methods[result.method]}</p>
+      {candidates.length > 0 && <>
+        <h4 className="mt-5 mb-2 font-medium">{insufficient ? "检索候选" : primary ? "其他候选" : "参考片段"}</h4>
+        <ol className="divide-y divide-neutral-100">
+          {candidates.map(({hit,index,source}) => source && <li key={hit.index} className="flex items-start gap-2 py-2.5">
+            <button type="button" onClick={()=>setPreview(source)} className="flex min-w-0 flex-1 cursor-pointer gap-3 text-left hover:underline hover:underline-offset-4">
+              <span className="mt-0.5 shrink-0 whitespace-nowrap text-xs tabular-nums text-neutral-500">[{index+1}]</span>
+              <span className="min-w-0 line-clamp-2 font-medium">{location(source, summary, knowledge)}</span>
+            </button>
+            {linkOf(source) && <Button asChild variant="ghost" size="icon-sm"><a href={linkOf(source)} target="_blank" rel="noopener noreferrer" aria-label={"打开来源 " + source.name} title="打开来源"><ArrowUpRight/></a></Button>}
+          </li>)}
+        </ol>
+      </>}
       <details className="group mt-2 border-y border-neutral-200">
         <summary className="flex cursor-pointer list-none items-center justify-between py-3 font-medium">
           对照检索排名
           <ChevronDown className="size-4 transition-transform group-open:rotate-180" />
         </summary>
         <p className="mb-4 text-xs leading-5 text-neutral-500">
-          关键词按 BM25 得分排序，向量按余弦相似度排序。混合检索用 RRF 合并两份排名，各列分数不能直接比较。
+          混合检索在向量相似度上为匹配具体词项的片段加分。各列分数不能直接比较。本次显示 {hits.length} 条，共 {result.total} 个片段，检索用时 {result.elapsed} ms。
         </p>
         <div className="grid gap-4 pb-4 sm:grid-cols-3">
           {Object.entries(methods).map(([method, name]) => (

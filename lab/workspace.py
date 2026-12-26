@@ -43,7 +43,7 @@ class Workspace:
         rt.register("capture", "新闻摘录", "从收件区提取稳定来源、发布日期和研究标签。", self._capture)
         rt.register("store", "知识入库", "校验来源、内容和版本，保存到本机知识库。", self._save, optional=False)
         rt.register("scope", "范围与版本", "读取选定的未归档资料，记录本次使用的版本号。", self._scope, optional=False)
-        rt.register("retrieve", "证据检索", "按 BM25、BGE-M3 和 RRF 排名，可使用选定模型回答。",
+        rt.register("retrieve", "证据检索", "按 BM25、BGE-M3 和自适应混合排名，可使用选定模型回答。",
                     self._retrieve, optional=False, access="按模型设置")
         rt.register("feeds", "订阅采集", "按订阅设置读取 RSS 与 Atom，关闭后保留已收录报道。",
                     self._sync, access="公开网络")

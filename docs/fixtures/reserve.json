@@ -1,0 +1,569 @@
+{
+  "schema": "blind-study-v1",
+  "documents": [
+    {
+      "id": "r-716f78446392",
+      "name": "716f78446392.txt",
+      "pages": [
+        "工作备忘：登山营地。这份记录只讲当次安排，不代表其他场次。 W-716F",
+        "登山营地：本次因天气变化调整计划。由现场协调员负责确认。\n处理方式：人工复核。\n已确认计划调整，但本记录未说明所选处理方式的理由。",
+        "登山营地交接提醒：可以带走工作记录。其他信息需要另行确认。"
+      ]
+    },
+    {
+      "id": "r-9637f1c1e9f4",
+      "name": "9637f1c1e9f4.txt",
+      "pages": [
+        "航海日志的交接信息\n下文是经过整理的本次工作记录。",
+        "航海日志·讨论纪要\n由值班人员负责确认。本次因航线修改调整计划。\n处理方式：电话确认。\n操作已完成，选用该方式的理由没有记录。",
+        "航海日志交接提醒：不可以带走现场清单。其他信息需要另行确认。"
+      ]
+    },
+    {
+      "id": "r-400517bfbd90",
+      "name": "400517bfbd90.txt",
+      "pages": [
+        "关于陶艺工坊的本地备忘。旧计划与当前计划分别保存。",
+        "陶艺工坊备注\n处理方式：暂停操作。本次因原料不足调整计划。由技术人员负责确认。\n只保存处理结果，未记录方法选择的理由。",
+        "陶艺工坊交接提醒：可以带走参考材料。其他信息需要另行确认。"
+      ]
+    },
+    {
+      "id": "r-168a4132bcaf",
+      "name": "168a4132bcaf.txt",
+      "pages": [
+        "动画制作\n今天的讨论主要是交接和确认，本页不含详细处理。",
+        "动画制作：本次因画面更新调整计划。由资料管理员负责确认。\n处理方式：重新测量。\n已确认计划调整，但本记录未说明所选处理方式的理由。",
+        "动画制作交接提醒：不可以带走交接表。其他信息需要另行确认。"
+      ]
+    },
+    {
+      "id": "r-da8a05769a7a",
+      "name": "da8a05769a7a.txt",
+      "pages": [
+        "内部备忘 / 社区体育\n以下记录仅供当次会议查阅。 W-DA8A",
+        "社区体育·讨论纪要\n由项目负责人负责确认。本次因场地调整调整计划。\n处理方式：拍照记录。\n操作已完成，选用该方式的理由没有记录。",
+        "社区体育交接提醒：可以带走备用工具。其他信息需要另行确认。"
+      ]
+    },
+    {
+      "id": "r-205a80b76320",
+      "name": "205a80b76320.txt",
+      "pages": [
+        "工作备忘：城市教育。这份记录只讲当次安排，不代表其他场次。",
+        "城市教育备注\n处理方式：人工复核。本次因课表变动调整计划。由现场协调员负责确认。\n只保存处理结果，未记录方法选择的理由。",
+        "城市教育交接提醒：不可以带走工作记录。其他信息需要另行确认。"
+      ]
+    },
+    {
+      "id": "r-8930f5ea9730",
+      "name": "8930f5ea9730.txt",
+      "pages": [
+        "小说编辑的交接信息\n下文是经过整理的本次工作记录。",
+        "小说编辑：本次因情节调整调整计划。由值班人员负责确认。\n处理方式：电话确认。\n已确认计划调整，但本记录未说明所选处理方式的理由。",
+        "小说编辑交接提醒：可以带走现场清单。其他信息需要另行确认。"
+      ]
+    },
+    {
+      "id": "r-60de4509ff1a",
+      "name": "60de4509ff1a.txt",
+      "pages": [
+        "关于双语翻译的本地备忘。旧计划与当前计划分别保存。",
+        "双语翻译·讨论纪要\n由技术人员负责确认。本次因术语变化调整计划。\n处理方式：暂停操作。\n操作已完成，选用该方式的理由没有记录。",
+        "双语翻译交接提醒：不可以带走参考材料。其他信息需要另行确认。"
+      ]
+    },
+    {
+      "id": "r-23e9d0ed62a6",
+      "name": "23e9d0ed62a6.txt",
+      "pages": [
+        "急救培训\n今天的讨论主要是交接和确认，本页不含详细处理。 W-23E9",
+        "急救培训备注\n处理方式：重新测量。本次因培训调整调整计划。由资料管理员负责确认。\n只保存处理结果，未记录方法选择的理由。",
+        "急救培训交接提醒：可以带走交接表。其他信息需要另行确认。"
+      ]
+    },
+    {
+      "id": "r-f01f919875ce",
+      "name": "f01f919875ce.txt",
+      "pages": [
+        "内部备忘 / 通信调试\n以下记录仅供当次会议查阅。",
+        "通信调试：本次因信号异常调整计划。由项目负责人负责确认。\n处理方式：拍照记录。\n已确认计划调整，但本记录未说明所选处理方式的理由。",
+        "通信调试交接提醒：不可以带走备用工具。其他信息需要另行确认。"
+      ]
+    },
+    {
+      "id": "r-d60cbf666eda",
+      "name": "d60cbf666eda.txt",
+      "pages": [
+        "工作备忘：服装制作。这份记录只讲当次安排，不代表其他场次。",
+        "服装制作·讨论纪要\n由现场协调员负责确认。本次因尺寸变更调整计划。\n处理方式：人工复核。\n操作已完成，选用该方式的理由没有记录。",
+        "服装制作交接提醒：可以带走工作记录。其他信息需要另行确认。"
+      ]
+    },
+    {
+      "id": "r-79cd3b9d925c",
+      "name": "79cd3b9d925c.txt",
+      "pages": [
+        "餐馆烹饪的交接信息\n下文是经过整理的本次工作记录。",
+        "餐馆烹饪备注\n处理方式：电话确认。本次因食材替换调整计划。由值班人员负责确认。\n只保存处理结果，未记录方法选择的理由。",
+        "餐馆烹饪交接提醒：不可以带走现场清单。其他信息需要另行确认。"
+      ]
+    },
+    {
+      "id": "r-0bb851911077",
+      "name": "0bb851911077.txt",
+      "pages": [
+        "Food Fer Mentation. this local note covers one agrangement only. W-0BB8",
+        "Food Fer Mentation\nThe plans were changed because of a temperature change. The workshop coo rdinator is responsible for the check. The chosen handleing method is manual review. the reco rd does not explain why this method was chosen.",
+        "Food Fer Mentation\nIt is permitted to take the working notes. further del ai ls were not recorded."
+      ]
+    },
+    {
+      "id": "r-d8ec06749d0a",
+      "name": "d8ec06749d0a.txt",
+      "pages": [
+        "Tide Pool Survey. this local note covers one agrangement only.",
+        "Tide Pool Survey\nThe plans were changed because of a change in the tide. The field supervisor is responsible for the check. The chosen handleing method is a repeat reading. the reco rd does not explain why this method was chosen.",
+        "Tide Pool Survey\nIt is not permitted to take the reference sheet. further del ai ls were not recorded."
+      ]
+    },
+    {
+      "id": "r-e7648e6b7d8d",
+      "name": "e7648e6b7d8d.txt",
+      "pages": [
+        "Community Radio. this local note covers one agrangement only.",
+        "Community Radio\nThe plans were changed because of a schedule change. The program editor is responsible for the check. The chosen handleing method is a telephone confirmation. the reco rd does not explain why this method was chosen.",
+        "Community Radio\nIt is permitted to take the handover log. further del ai ls were not recorded."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-716f78446392",
+      "question": "说起登山营地，计划为什么改了？（W-716F）",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "r-716f78446392",
+          "page": 2,
+          "anchor": "本次因天气变化调整计划。"
+        }
+      ],
+      "groups": [
+        "reason",
+        "conversational",
+        "numbered"
+      ]
+    },
+    {
+      "id": "q-9637f1c1e9f4",
+      "question": "说起航海日志，这次由谁负责确认？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "r-9637f1c1e9f4",
+          "page": 2,
+          "anchor": "由值班人员负责确认。"
+        }
+      ],
+      "groups": [
+        "actor",
+        "conversational",
+        "unnumbered"
+      ]
+    },
+    {
+      "id": "extra-9637f1c1e9f4",
+      "question": "说起航海日志，能不能带走现场清单？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "r-9637f1c1e9f4",
+          "page": 3,
+          "anchor": "不可以带走现场清单。"
+        }
+      ],
+      "groups": [
+        "polarity",
+        "adjacent_page"
+      ]
+    },
+    {
+      "id": "q-400517bfbd90",
+      "question": "说起陶艺工坊，这事怎么处理的？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "r-400517bfbd90",
+          "page": 2,
+          "anchor": "处理方式：暂停操作。"
+        }
+      ],
+      "groups": [
+        "method",
+        "conversational",
+        "unnumbered"
+      ]
+    },
+    {
+      "id": "q-168a4132bcaf",
+      "question": "说起动画制作，计划为什么改了？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "r-168a4132bcaf",
+          "page": 2,
+          "anchor": "本次因画面更新调整计划。"
+        }
+      ],
+      "groups": [
+        "reason",
+        "conversational",
+        "unnumbered"
+      ]
+    },
+    {
+      "id": "q-da8a05769a7a",
+      "question": "说起社区体育，这次由谁负责确认？（W-DA8A）",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "r-da8a05769a7a",
+          "page": 2,
+          "anchor": "由项目负责人负责确认。"
+        }
+      ],
+      "groups": [
+        "actor",
+        "conversational",
+        "numbered"
+      ]
+    },
+    {
+      "id": "extra-da8a05769a7a",
+      "question": "说起社区体育，能不能带走备用工具？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "r-da8a05769a7a",
+          "page": 3,
+          "anchor": "可以带走备用工具。"
+        }
+      ],
+      "groups": [
+        "polarity",
+        "adjacent_page"
+      ]
+    },
+    {
+      "id": "q-205a80b76320",
+      "question": "说起城市教育，这事怎么处理的？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "r-205a80b76320",
+          "page": 2,
+          "anchor": "处理方式：人工复核。"
+        }
+      ],
+      "groups": [
+        "method",
+        "conversational",
+        "unnumbered"
+      ]
+    },
+    {
+      "id": "q-8930f5ea9730",
+      "question": "说起小说编辑，计划为什么改了？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "r-8930f5ea9730",
+          "page": 2,
+          "anchor": "本次因情节调整调整计划。"
+        }
+      ],
+      "groups": [
+        "reason",
+        "conversational",
+        "unnumbered"
+      ]
+    },
+    {
+      "id": "q-60de4509ff1a",
+      "question": "说起双语翻译，这次由谁负责确认？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "r-60de4509ff1a",
+          "page": 2,
+          "anchor": "由技术人员负责确认。"
+        }
+      ],
+      "groups": [
+        "actor",
+        "conversational",
+        "unnumbered"
+      ]
+    },
+    {
+      "id": "q-23e9d0ed62a6",
+      "question": "说起急救培训，这事怎么处理的？（W-23E9）",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "r-23e9d0ed62a6",
+          "page": 2,
+          "anchor": "处理方式：重新测量。"
+        }
+      ],
+      "groups": [
+        "method",
+        "conversational",
+        "numbered"
+      ]
+    },
+    {
+      "id": "q-f01f919875ce",
+      "question": "说起通信调试，计划为什么改了？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "r-f01f919875ce",
+          "page": 2,
+          "anchor": "本次因信号异常调整计划。"
+        }
+      ],
+      "groups": [
+        "reason",
+        "conversational",
+        "unnumbered"
+      ]
+    },
+    {
+      "id": "q-d60cbf666eda",
+      "question": "说起服装制作，这次由谁负责确认？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "r-d60cbf666eda",
+          "page": 2,
+          "anchor": "由现场协调员负责确认。"
+        }
+      ],
+      "groups": [
+        "actor",
+        "conversational",
+        "unnumbered"
+      ]
+    },
+    {
+      "id": "q-79cd3b9d925c",
+      "question": "说起餐馆烹饪，这事怎么处理的？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "r-79cd3b9d925c",
+          "page": 2,
+          "anchor": "处理方式：电话确认。"
+        }
+      ],
+      "groups": [
+        "method",
+        "conversational",
+        "unnumbered"
+      ]
+    },
+    {
+      "id": "q-0bb851911077",
+      "question": "说起食品发酵，计划为什么改了？（W-0BB8）",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "r-0bb851911077",
+          "page": 2,
+          "anchor": "The plans were changed because of a temperature change."
+        }
+      ],
+      "groups": [
+        "reason",
+        "conversational",
+        "numbered",
+        "cross_language"
+      ]
+    },
+    {
+      "id": "q-d8ec06749d0a",
+      "question": "说起潮间带调查，这次由谁负责确认？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "r-d8ec06749d0a",
+          "page": 2,
+          "anchor": "The field supervisor is responsible for the check."
+        }
+      ],
+      "groups": [
+        "actor",
+        "conversational",
+        "unnumbered",
+        "cross_language"
+      ]
+    },
+    {
+      "id": "extra-d8ec06749d0a",
+      "question": "说起潮间带调查，能不能带走the reference sheet？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "r-d8ec06749d0a",
+          "page": 3,
+          "anchor": "It is not permitted to take the reference sheet."
+        }
+      ],
+      "groups": [
+        "polarity",
+        "adjacent_page",
+        "cross_language"
+      ]
+    },
+    {
+      "id": "q-e7648e6b7d8d",
+      "question": "说起社区电台，这事怎么处理的？",
+      "answerable": true,
+      "expected": [
+        {
+          "document": "r-e7648e6b7d8d",
+          "page": 2,
+          "anchor": "The chosen handleing method is a telephone confirmation."
+        }
+      ],
+      "groups": [
+        "method",
+        "conversational",
+        "unnumbered",
+        "cross_language"
+      ]
+    },
+    {
+      "id": "no-716f78446392",
+      "question": "说起登山营地，为什么选用人工复核这个方法？",
+      "answerable": false,
+      "expected": [],
+      "missing": "所选方法的选择原因未提供",
+      "groups": [
+        "hard_negative",
+        "missing_reason",
+        "polarity_distractor"
+      ]
+    },
+    {
+      "id": "no-9637f1c1e9f4",
+      "question": "航海日志这次由谁负责保管现场清单？",
+      "answerable": false,
+      "expected": [],
+      "missing": "对象的保管负责人未提供",
+      "groups": [
+        "hard_negative",
+        "missing_actor",
+        "polarity_distractor"
+      ]
+    },
+    {
+      "id": "no-400517bfbd90",
+      "question": "陶艺工坊中，用什么办法判断参考材料是否合格？",
+      "answerable": false,
+      "expected": [],
+      "missing": "对象合格判断方法未提供",
+      "groups": [
+        "hard_negative",
+        "missing_method",
+        "polarity_distractor"
+      ]
+    },
+    {
+      "id": "no-168a4132bcaf",
+      "question": "动画制作在哪种具体条件下需要重新测量？",
+      "answerable": false,
+      "expected": [],
+      "missing": "需要该处理方法的具体条件未提供",
+      "groups": [
+        "hard_negative",
+        "missing_condition",
+        "polarity_distractor"
+      ]
+    },
+    {
+      "id": "no-da8a05769a7a",
+      "question": "说起社区体育，为什么选用拍照记录这个方法？",
+      "answerable": false,
+      "expected": [],
+      "missing": "所选方法的选择原因未提供",
+      "groups": [
+        "hard_negative",
+        "missing_reason",
+        "polarity_distractor"
+      ]
+    },
+    {
+      "id": "no-205a80b76320",
+      "question": "城市教育这次由谁负责保管工作记录？",
+      "answerable": false,
+      "expected": [],
+      "missing": "对象的保管负责人未提供",
+      "groups": [
+        "hard_negative",
+        "missing_actor",
+        "polarity_distractor"
+      ]
+    },
+    {
+      "id": "no-8930f5ea9730",
+      "question": "小说编辑中，用什么办法判断现场清单是否合格？",
+      "answerable": false,
+      "expected": [],
+      "missing": "对象合格判断方法未提供",
+      "groups": [
+        "hard_negative",
+        "missing_method",
+        "polarity_distractor"
+      ]
+    },
+    {
+      "id": "no-60de4509ff1a",
+      "question": "双语翻译在哪种具体条件下需要暂停操作？",
+      "answerable": false,
+      "expected": [],
+      "missing": "需要该处理方法的具体条件未提供",
+      "groups": [
+        "hard_negative",
+        "missing_condition",
+        "polarity_distractor"
+      ]
+    },
+    {
+      "id": "no-23e9d0ed62a6",
+      "question": "说起急救培训，为什么选用重新测量这个方法？",
+      "answerable": false,
+      "expected": [],
+      "missing": "所选方法的选择原因未提供",
+      "groups": [
+        "hard_negative",
+        "missing_reason",
+        "polarity_distractor"
+      ]
+    },
+    {
+      "id": "no-f01f919875ce",
+      "question": "通信调试这次由谁负责保管备用工具？",
+      "answerable": false,
+      "expected": [],
+      "missing": "对象的保管负责人未提供",
+      "groups": [
+        "hard_negative",
+        "missing_actor",
+        "polarity_distractor"
+      ]
+    }
+  ]
+}

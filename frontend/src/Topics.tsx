@@ -656,14 +656,15 @@ export function Topics({ open, ask, compare, refreshKnowledge, refreshToken, not
       ) : (
         <>
           {id === "all" ? (
-            <div className="mt-3 grid gap-2 text-sm text-neutral-600">
-              {topicKeys.map((key) => (
+            <details className="mt-3 text-sm text-neutral-600">
+              <summary className="cursor-pointer text-neutral-500 hover:text-neutral-900">查看跟踪问题</summary>
+              <div className="mt-2 grid gap-2">{topicKeys.map((key) => (
                 <p key={key} className="leading-6 [overflow-wrap:anywhere]">
                   <span className="mr-2 text-neutral-900">{allData[key]?.topic.name}</span>
                   {allData[key]?.topic.question}
                 </p>
-              ))}
-            </div>
+              ))}</div>
+            </details>
           ) : (
             <>
               <p className="mt-3 text-[15px] leading-6 text-neutral-700 [overflow-wrap:anywhere]">
