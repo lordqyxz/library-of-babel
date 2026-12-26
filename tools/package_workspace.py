@@ -17,6 +17,8 @@ REQUIRED = (
     "frontend/package-lock.json", "frontend/SHADCN-LICENSE.md", "frontend/tsconfig.json",
     "frontend/vite.config.ts", "tools/package_workspace.py", "tools/check_workspace.py",
     "tools/check_compare.py", "tools/evaluate_compare.py", "tools/check_topics.py", "docs/研究对照实验.md",
+    "tools/evaluate_topics.py", "docs/长期专题实测.md", "docs/专题-物理AI.png",
+    "docs/专题-具身智能.png", "docs/专题-检索分歧.png",
     "docs/产品与架构.md", "docs/作业要求.md", "docs/具身智能检索实验.md",
     "docs/检索对照实验.md", "docs/新闻场景实验.md",
     "docs/print_report.py", "docs/前沿动态.png", "docs/新闻排名.png", "docs/主动浏览.png",

@@ -113,8 +113,9 @@ function download(result: Result, label: string, scope: string, summary: boolean
     "## 检索片段",
     methods[result.method] + " · 检索 " + result.total + " 个片段 · 用时 " + result.elapsed + " ms",
   ]
-  result.scores[result.method].forEach((hit, index) => {
+  ;(result.scores[result.method] ?? []).forEach((hit, index) => {
     const source = result.sources[hit.index]
+    if (!source) return
     lines.push(
       "### [" + (index + 1) + "] " + escape(location(source, summary, knowledge)) + " · " + score(hit, result.method),
       ...(knowledge && knowledgeSources?.[source.id] ? ["来源：" + escape(knowledgeSources[source.id])] : []),
@@ -184,7 +185,19 @@ function Answer({ result, body, onOpenItem, knowledgeSources }: { result: Result
       : result.mode === "insufficient"
         ? "证据不足"
         : kind + "摘录"
-  const hits = result.scores[result.method]
+  const hits = result.scores[result.method] ?? []
+  const vectorTop = result.scores.vector?.[0]
+  const hybridTop = result.scores.hybrid?.[0]
+  const validSource = (hit: Hit | undefined): Source | undefined => {
+    if (!hit || !Number.isInteger(hit.index) || hit.index < 0) return undefined
+    const source = result.sources[hit.index]
+    return source && typeof source.id === "string" && source.id.trim() &&
+      typeof source.name === "string" && source.name.trim() &&
+      typeof source.text === "string" && source.text.trim() ? source : undefined
+  }
+  const vectorAlternative = knowledge && result.method === "hybrid" && result.mode !== "insufficient" &&
+    vectorTop && hybridTop && vectorTop.index !== hybridTop.index && validSource(hybridTop)
+      ? validSource(vectorTop) : undefined
   const parts = result.mode === "generated" ? result.answer.split(/(\[\d+\])/g) : [result.answer]
   if (result.mode === "extract" && hits.length) parts.push("[1]")
   return (
@@ -206,7 +219,7 @@ function Answer({ result, body, onOpenItem, knowledgeSources }: { result: Result
         {parts.map((part, index) => {
           const citation = (result.mode === "generated" || index > 0) && /^\[(\d+)\]$/.exec(part)
           const hit = citation && hits[Number(citation[1]) - 1]
-          if (!hit) return part
+          if (!hit || !validSource(hit)) return part
           return (
             <button
               key={index}
@@ -220,6 +233,13 @@ function Answer({ result, body, onOpenItem, knowledgeSources }: { result: Result
           )
         })}
       </div>
+      {vectorAlternative && (
+        <button type="button" onClick={() => setPreview(vectorAlternative)}
+          className="mt-3 flex max-w-full items-baseline gap-1 text-left text-xs leading-5 text-neutral-500 hover:text-neutral-900 hover:underline">
+          <span className="shrink-0">向量检索的首位片段不同 ·</span>
+          <span className="min-w-0 truncate">{vectorAlternative.name}</span>
+        </button>
+      )}
       {result.warnings.map((warning, i) => (
         <p key={i} className="mt-2 text-xs leading-5 text-amber-800">
           {warning}
@@ -235,7 +255,8 @@ function Answer({ result, body, onOpenItem, knowledgeSources }: { result: Result
       </div>
       <ol className="divide-y divide-neutral-100">
         {hits.map((hit, index) => {
-          const source = result.sources[hit.index]
+          const source = validSource(hit)
+          if (!source) return null
           return (
             <li key={hit.index} className="flex items-start gap-2 py-2.5">
               <button
@@ -283,8 +304,9 @@ function Answer({ result, body, onOpenItem, knowledgeSources }: { result: Result
                 {name}
                 {method === result.method && " · 本次采用"}
               </h5>
-              {result.scores[method].map((hit, i) => {
-                const source = result.sources[hit.index]
+              {(result.scores[method] ?? []).map((hit, i) => {
+                const source = validSource(hit)
+                if (!source) return null
                 return (
                   <button
                     key={hit.index}
@@ -298,7 +320,7 @@ function Answer({ result, body, onOpenItem, knowledgeSources }: { result: Result
                   </button>
                 )
               })}
-              {!result.scores[method].length && (
+              {!result.scores[method]?.length && (
                 <p className="py-2 text-xs text-neutral-500">
                   {method === "bm25" ? "没有匹配词" : "向量不可用"}
                 </p>

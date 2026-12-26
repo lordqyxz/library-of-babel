@@ -24,12 +24,14 @@ type Topic = {
   revision: number
   updated: string
   lastRefresh?: string
+  asOf?: string
   refreshErrors?: { id: string; error: string }[]
   pending: number
   saved: number
 }
 type Candidate = {
   id: string
+  feed?: string
   title: string
   url: string
   source: string
@@ -59,8 +61,13 @@ const stamp = (value: string) => (value ? value.slice(0, 10) : "日期未知")
 const reasonsText = (reasons: string[]) => {
   const seen = new Set<string>()
   return reasons
-    .filter((r) => r.startsWith("命中关键词："))
-    .map((r) => r.slice("命中关键词：".length).trim())
+    .filter((r) => r.startsWith("命中关键词：") && !r.startsWith("命中关键词：默认研究语境："))
+    .map((r) =>
+      r
+        .slice("命中关键词：".length)
+        .trim()
+        .replace(/（匹配 /g, "（对应 "),
+    )
     .filter((word) => {
       const key = word.toLocaleLowerCase()
       if (!word || seen.has(key)) return false
@@ -70,9 +77,30 @@ const reasonsText = (reasons: string[]) => {
     .sort((a, b) => Number(/[\u3400-\u9fff]/.test(b)) - Number(/[\u3400-\u9fff]/.test(a)))
     .join("、")
 }
+const contextText = (reasons: string[]) => [
+  ...new Set(
+    reasons
+      .map((r) => r.replace(/^命中关键词：/, ""))
+      .filter((r) => r.startsWith("默认研究语境："))
+      .map((r) => r.replace(/^默认研究语境：/, "研究语境：")),
+  ),
+]
 const excerptText = (text: string) => {
   if (Array.from(text).length < 180) return text
   return text.replace(/[A-Za-z]+$/, "").trimEnd() + "…"
+}
+type CandidateKind = "all" | "news" | "preprint"
+const kindOf = (item: Candidate): Exclude<CandidateKind, "all"> =>
+  item.feed === "arxiv_ro" ? "preprint" : "news"
+const beijingDay = (value: string) => {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value
+  const time = Date.parse(value)
+  return Number.isFinite(time) ? new Date(time + 8 * 60 * 60 * 1000).toISOString().slice(0, 10) : ""
+}
+const validDay = (value: string) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
+  const time = Date.parse(value + "T00:00:00Z")
+  return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === value
 }
 const viewFromHash = (): "candidates" | "materials" =>
   window.location.hash.split("/")[2] === "materials" ? "materials" : "candidates"
@@ -91,6 +119,8 @@ export function Topics({ open, ask, compare, refreshKnowledge, refreshToken, not
     [allowed, setAllowed] = useState<string[]>([])
   const [view, setView] = useState<"candidates" | "materials">(viewFromHash)
   const [savedPrompt, setSavedPrompt] = useState(false)
+  const [kind, setKind] = useState<CandidateKind>("all")
+  const [days, setDays] = useState<7 | 30>(30)
   const [selectedBaselines, setSelectedBaselines] = useState<Record<string, string[]>>({})
   const [sort, setSort] = useState<"research" | "latest">(() =>
     read<string>("topic-sort", "research") === "latest" ? "latest" : "research",
@@ -126,6 +156,8 @@ export function Topics({ open, ask, compare, refreshKnowledge, refreshToken, not
   }, [id, refreshToken])
   useEffect(() => {
     setSelectedBaselines({})
+    setKind("all")
+    setDays(30)
   }, [id])
   useEffect(() => {
     if (!info) return
@@ -206,7 +238,7 @@ export function Topics({ open, ask, compare, refreshKnowledge, refreshToken, not
         setInfo(
           `本次新增 ${result.addedCandidates} 条候选 · 新增 ${result.added} 篇报道` +
             (result.errors.length
-              ? ` · ${result.errors.length} 个来源更新失败：` +
+              ? ` · ${result.errors.length} 个来源未完整更新：` +
                 result.errors.map((e) => `${e.id} ${e.error}`).join("；")
               : ""),
         )
@@ -257,12 +289,28 @@ export function Topics({ open, ask, compare, refreshKnowledge, refreshToken, not
       <article key={item.id} className="border-b border-neutral-200 py-5 sm:py-6">
         <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-neutral-500 [overflow-wrap:anywhere]">
           <span>{item.source || "来源未知"}</span>
+          <span>{item.feed === "arxiv_ro" ? "预印本" : item.feed ? "新闻与博客" : "来源类型未知"}</span>
           <span>{stamp(item.published)}</span>
           {!!reasonsText(item.reasons) && <span>匹配：{reasonsText(item.reasons)}</span>}
+          {contextText(item.reasons).map((r, index) => (
+            <span key={index}>{r}</span>
+          ))}
         </div>
+        {item.reasons
+          .filter((r) => /展示|预告|传闻|弱相关|接受度|使用意愿|商业推广|榜单/.test(r))
+          .map((reason, index) => (
+            <p key={index} className="mt-1 text-[13px] leading-5 text-amber-800">
+              {reason}
+            </p>
+          ))}
         <h3 className="mt-2 text-[18px] leading-7 font-medium tracking-[-.01em] [overflow-wrap:anywhere]">
           {link(item.url) ? (
-            <a href={link(item.url)} target="_blank" rel="noopener noreferrer" className="inline-flex max-w-full items-start gap-1 hover:underline">
+            <a
+              href={link(item.url)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex max-w-full items-start gap-1 hover:underline"
+            >
               <span className="min-w-0">{item.title}</span>
               <ArrowUpRight aria-hidden="true" className="mt-1.5 size-3.5 shrink-0 text-neutral-400" />
             </a>
@@ -270,29 +318,33 @@ export function Topics({ open, ask, compare, refreshKnowledge, refreshToken, not
             item.title
           )}
         </h3>
-        {item.summary && (
+        {item.summary?.trim() ? (
           <p className="mt-2 line-clamp-2 text-[15px] leading-6 text-neutral-600 [overflow-wrap:anywhere]">
             {item.summary}
           </p>
+        ) : (
+          <p className="mt-2 text-[13px] leading-5 text-neutral-500">订阅未附摘要，收录仅保留标题和出处。</p>
         )}
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-          <details className="mr-auto text-xs text-neutral-500">
-            <summary className="hover:text-neutral-900">查看原始摘要</summary>
-            <p className="mt-2 max-w-3xl whitespace-pre-wrap leading-6 [overflow-wrap:anywhere]">
-              {item.summary || "暂无摘要"}
-            </p>
-            {link(item.url) && (
-              <a
-                href={link(item.url)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-1 inline-flex items-center gap-1 underline"
-              >
-                打开原始来源
-                <ArrowUpRight size={12} />
-              </a>
-            )}
-          </details>
+        <div className="mt-3 flex flex-wrap items-center justify-end gap-2">
+          {item.summary?.trim() ? (
+            <details className="mr-auto text-xs text-neutral-500">
+              <summary className="hover:text-neutral-900">查看原始摘要</summary>
+              <p className="mt-2 max-w-3xl whitespace-pre-wrap leading-6 [overflow-wrap:anywhere]">
+                {item.summary}
+              </p>
+              {link(item.url) && (
+                <a href={link(item.url)} target="_blank" rel="noopener noreferrer"
+                  className="mt-1 inline-flex items-center gap-1 underline">
+                  打开原始来源 <ArrowUpRight size={12} />
+                </a>
+              )}
+            </details>
+          ) : link(item.url) ? (
+            <a href={link(item.url)} target="_blank" rel="noopener noreferrer"
+              className="mr-auto inline-flex items-center gap-1 text-xs text-neutral-500 underline hover:text-neutral-900">
+              打开原始来源 <ArrowUpRight size={12} />
+            </a>
+          ) : null}
           {skipped ? (
             <Button
               size="sm"
@@ -329,6 +381,22 @@ export function Topics({ open, ask, compare, refreshKnowledge, refreshToken, not
       </article>
     )
   }
+  const today = beijingDay(new Date().toISOString())
+  const asOf = data?.topic.asOf && validDay(data.topic.asOf) ? data.topic.asOf : today
+  const cutoff = new Date(Date.parse(asOf + "T00:00:00Z") - (days - 1) * 86400000).toISOString().slice(0, 10)
+  const inRange =
+    data?.candidates.filter((i) => {
+      const day = beijingDay(i.published)
+      return validDay(day) && day >= cutoff && day <= asOf
+    }) ?? []
+  const total = inRange.length
+  const preprints = inRange.filter((i) => kindOf(i) === "preprint").length
+  const unknownCount = inRange.filter((i) => !i.feed).length
+  const visible = inRange.filter((i) => kind === "all" || kindOf(i) === kind)
+  const ordered =
+    sort === "latest"
+      ? [...visible].sort((a, b) => (Date.parse(b.published) || 0) - (Date.parse(a.published) || 0))
+      : visible
   return (
     <div className="min-w-0">
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
@@ -395,7 +463,7 @@ export function Topics({ open, ask, compare, refreshKnowledge, refreshToken, not
             <details>
               <summary className="cursor-pointer hover:text-neutral-800">
                 {data.topic.refreshErrors?.length
-                  ? `上次 ${data.topic.refreshErrors.length} 个来源失败`
+                  ? `上次 ${data.topic.refreshErrors.length} 个来源未完整更新`
                   : "更新说明"}
               </summary>
               <p className="mt-1 max-w-3xl [overflow-wrap:anywhere]">
@@ -443,7 +511,7 @@ export function Topics({ open, ask, compare, refreshKnowledge, refreshToken, not
                   : "border-transparent text-neutral-500")
               }
             >
-              待筛选 {data.topic.pending}
+              待筛选 {kind === "all" ? total : `${visible.length} / ${total}`}
             </button>
             <button
               onClick={() => showView("materials")}
@@ -459,6 +527,20 @@ export function Topics({ open, ask, compare, refreshKnowledge, refreshToken, not
             </button>
             {view === "candidates" && (
               <label className="ml-auto flex items-center text-[13px] text-neutral-500">
+                <span className="sr-only">候选时间</span>
+                <select
+                  aria-label="候选时间"
+                  value={days}
+                  className="max-w-28 bg-transparent py-2 text-neutral-600"
+                  onChange={(e) => setDays(e.target.value === "7" ? 7 : 30)}
+                >
+                  <option value={30}>近 30 天</option>
+                  <option value={7}>近 7 天</option>
+                </select>
+              </label>
+            )}
+            {view === "candidates" && (
+              <label className="flex items-center text-[13px] text-neutral-500">
                 <span className="sr-only">候选排序</span>
                 <select
                   aria-label="候选排序"
@@ -488,16 +570,55 @@ export function Topics({ open, ask, compare, refreshKnowledge, refreshToken, not
                   {data.dismissed.map((i) => card(i, true))}
                 </details>
               )}
-              {data.candidates.length ? (
-                (sort === "latest"
-                  ? [...data.candidates].sort(
-                      (a, b) => (Date.parse(b.published) || 0) - (Date.parse(a.published) || 0),
-                    )
-                  : data.candidates
-                ).map((i) => card(i))
+              <div
+                role="group"
+                aria-label="候选类型"
+                className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-neutral-100 py-2 text-[13px]"
+              >
+                {(
+                  [
+                    ["all", `全部 ${total}`],
+                    ["news", `新闻与博客 ${total - preprints}`],
+                    ["preprint", `预印本 ${preprints}`],
+                  ] as const
+                ).map(([value, label]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={kind === value}
+                    onClick={() => setKind(value)}
+                    className={
+                      kind === value
+                        ? "font-medium text-neutral-900"
+                        : "text-neutral-500 hover:text-neutral-900"
+                    }
+                  >
+                    {label}
+                  </button>
+                ))}
+                {kind === "preprint" && <span className="text-neutral-500">预印本的同行评审状态未知</span>}
+                {unknownCount > 0 && (
+                  <span className="text-neutral-500">新闻与博客含 {unknownCount} 条来源类型未知</span>
+                )}
+              </div>
+              {ordered.length ? (
+                ordered.map((i) => card(i))
+              ) : kind === "all" && days === 30 ? (
+                <p className="py-10 text-sm leading-6 text-neutral-500">
+                  当前没有待处理候选（近 30 天）。可检查专题关键词或手动更新来源。
+                </p>
               ) : (
                 <p className="py-10 text-sm leading-6 text-neutral-500">
-                  当前没有待处理候选。可检查专题关键词或手动更新来源。
+                  {kind === "all" ? "近 7 天没有待筛选候选。" : "此类型暂无待筛选候选（当前时间范围）。"}
+                  <button
+                    className="ml-2 underline"
+                    onClick={() => {
+                      setKind("all")
+                      setDays(30)
+                    }}
+                  >
+                    显示全部
+                  </button>
                 </p>
               )}
             </>
@@ -537,6 +658,9 @@ export function Topics({ open, ask, compare, refreshKnowledge, refreshToken, not
                       <p className="mt-1 text-xs text-neutral-500 [overflow-wrap:anywhere]">
                         {item.source || "来源未知"} · {stamp(item.published)} · v{item.revision}
                         {reasonsText(reasons) ? " · 匹配：" + reasonsText(reasons) : ""}
+                        {contextText(reasons)
+                          .map((r) => " · " + r)
+                          .join("")}
                       </p>
                       <p className="mt-2 line-clamp-2 text-sm leading-6 text-neutral-600 [overflow-wrap:anywhere]">
                         {excerptText(item.excerpt)}

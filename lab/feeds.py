@@ -46,6 +46,8 @@ _BEIJING = timezone(timedelta(hours=8))
 _MAX_BYTES = 2 * 1024 * 1024
 _MAX_ITEMS = 30
 _TIMEOUT = 8
+_QBITAI_PAGE_BUDGET = 16
+_QBITAI_LIMIT = 40
 _PROMO = re.compile(
     r"领券|优惠券|折后|到手价|国补价|京东自营|拼多多百亿补贴|限时免费|"
     r"报名开启|点击报名|直播预告|^(?:广告|活动招募|Sponsored\b|Advertisement\b)",
@@ -63,11 +65,16 @@ def _download(feed: str) -> bytes:
                 raise
 
 
-def _download_once(feed: str) -> bytes:
+def _download_once(feed: str, *, page: int | None = None, deadline: float | None = None) -> bytes:
     # HTTPSConnection 不会自动重定向。仅请求内置地址，不跟随文章链接。
+    if page is not None and (feed != "qbitai" or type(page) is not int or page not in range(2, 6)):
+        raise ValueError("订阅分页无效")
     target = urlsplit(_KNOWN[feed]["url"])
-    conn = HTTPSConnection(target.netloc, timeout=_TIMEOUT)
-    deadline = monotonic() + _TIMEOUT
+    remaining_budget = _TIMEOUT if deadline is None else min(_TIMEOUT, deadline - monotonic())
+    if remaining_budget <= 0:
+        raise TimeoutError
+    conn = HTTPSConnection(target.netloc, timeout=remaining_budget)
+    deadline = monotonic() + remaining_budget
     try:
         def remaining(response=None):
             seconds = deadline - monotonic()
@@ -79,7 +86,7 @@ def _download_once(feed: str) -> bytes:
             if sock is not None:
                 sock.settimeout(seconds)
 
-        path = target.path + ("?" + target.query if target.query else "")
+        path = target.path + (f"?paged={page}" if page is not None else ("?" + target.query if target.query else ""))
         conn.request("GET", path, headers={
             "User-Agent": "Mozilla/5.0 (compatible; NewsLab/1.0; +https://localhost)",
             "Accept": "application/atom+xml,application/rss+xml,application/xml;q=0.9,*/*;q=0.5",
@@ -200,9 +207,67 @@ def _parse(feed: str, data: bytes) -> list[dict]:
     return sorted(rows.values(), key=lambda row: row["published"], reverse=True)[:_MAX_ITEMS]
 
 
+def _qbitai_page(page: int, deadline: float) -> bytes:
+    for attempt in range(2):
+        try:
+            return _download_once("qbitai", page=page, deadline=deadline)
+        except (TimeoutError, ConnectionResetError, RemoteDisconnected):
+            if attempt:
+                raise
+
+
+def _count_entries(data: bytes) -> int:
+    root = ET.fromstring(data)
+    return len(root.findall("{*}channel/{*}item") or root.findall("{*}entry"))
+
+
+def _qbitai_more(first: bytes, rows: list[dict]) -> tuple[list[dict], str]:
+    if _count_entries(first) != 10:
+        return rows, ""
+    deadline = monotonic() + _QBITAI_PAGE_BUDGET
+    cutoff = datetime.now(_BEIJING).date() - timedelta(days=29)
+    found = {row["url"]: row for row in rows}
+    if rows and all(datetime.fromisoformat(row["published"]).date() < cutoff for row in rows):
+        return rows, ""
+    for page in range(2, 6):
+        if len(found) >= _QBITAI_LIMIT:
+            break
+        try:
+            data = _qbitai_page(page, deadline)
+            batch = _parse("qbitai", data)
+            count = _count_entries(data)
+        except (TimeoutError, HTTPException, OSError, ET.ParseError, LookupError, UnicodeError, zlib.error, ValueError) as exc:
+            if isinstance(exc, TimeoutError):
+                detail = "连接或读取超时"
+            elif isinstance(exc, (HTTPException, OSError)):
+                detail = "无法连接订阅源"
+            elif isinstance(exc, ValueError):
+                detail = str(exc)
+            else:
+                detail = "订阅源格式无法解析"
+            return (sorted(found.values(), key=lambda row: row["published"], reverse=True),
+                    f"订阅仅部分更新，第 {page} 页：{detail}。")
+        old = len(found)
+        all_older = bool(batch) and all(datetime.fromisoformat(row["published"]).date() < cutoff for row in batch)
+        for row in batch:
+            if datetime.fromisoformat(row["published"]).date() < cutoff:
+                continue
+            found.setdefault(row["url"], row)
+            if len(found) >= _QBITAI_LIMIT:
+                break
+        if count < 10 or len(found) == old or all_older:
+            break
+    return sorted(found.values(), key=lambda row: row["published"], reverse=True), ""
+
+
 def _fetch_one(feed: str) -> tuple[list[dict], str]:
     try:
-        rows = _parse(feed, _download(feed))
+        data = _download(feed)
+        rows = _parse(feed, data)
+        if feed == "qbitai":
+            rows, warning = _qbitai_more(data, rows)
+            if warning:
+                return rows, warning
         return rows, "" if rows else "没有可用的带日期新闻"
     except TimeoutError:
         return [], "连接或读取超时"

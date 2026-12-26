@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 from threading import Event, Thread
 from unittest.mock import Mock, patch
 
+from lab import topics
 from lab.library import Library
 from lab.newsroom import Newsroom
 from lab.ollama import Ollama
@@ -148,6 +149,105 @@ class TopicTests(unittest.TestCase):
         self.workspace.post("/api/knowledge/topic/settings", {"id": "physical", "revision": topic["revision"],
             "question": "仅看触觉", "keywords": ["触觉"], "feeds": ["qbitai"]})
         self.assertEqual(self.view("physical")["candidates"], [])
+
+    def test_research_aliases_context_and_custom_settings_survive_restart(self):
+        quantum = self.add("Quantum simulation improves error correction", summary="Quantum computing simulator benchmark")
+        world = self.add("World action models for robot decisions", summary="Controlled experiments with learned policies")
+        motion = self.add("Quadruped stair policies", summary="Simulated robot locomotion experiments")
+        dexterous = self.add("Dexterous trajectories from reinforcement learning", summary="Robot feedback for contact alignment")
+        contact = self.add("Contact-rich manipulation", summary="One-shot robot object manipulation")
+        self.add("服务机器人接受度调查", summary="使用意愿与信任")
+        physical = self.view("physical")["candidates"]
+        embodied = self.view()["candidates"]
+        self.assertNotIn(quantum["id"], {c["id"] for c in physical})
+        self.assertTrue({world["id"], motion["id"]} <= {c["id"] for c in physical})
+        self.assertTrue({dexterous["id"], contact["id"]} <= {c["id"] for c in embodied})
+        contact_hit = next(c for c in embodied if c["id"] == contact["id"])
+        self.assertEqual(sum("匹配 contact rich manipulation" in r for r in contact_hit["reasons"]), 1)
+        world_hit = next(c for c in physical if c["id"] == world["id"])
+        self.assertTrue(any("world action model" in reason for reason in world_hit["reasons"]))
+        self.assertEqual(world_hit["feed"], "qbitai")
+        data = {"id": "physical", "revision": 1, "question": "量子研究", "keywords": ["simulation"], "feeds": ["qbitai"]}
+        self.workspace.post("/api/knowledge/topic/settings", data)
+        self.workspace = Workspace(self.folder, Library(self.engine), self.news)
+        self.assertEqual(self.view("physical")["topic"]["question"], "量子研究")
+        self.assertIn(quantum["id"], {c["id"] for c in self.view("physical")["candidates"]})
+
+    def test_default_context_not_enabled_for_custom_keyword_subset(self):
+        story = self.add("Quadruped balance policies", summary="Robot balance policy tested in simulated environments")
+        original = self.view("physical")["topic"]
+        self.assertIn(story["id"], {c["id"] for c in self.view("physical")["candidates"]})
+        terms = [w for w in original["keywords"] if w not in ("simulation", "simulator")]
+        self.workspace.post("/api/knowledge/topic/settings", {"id": "physical", "revision": 1,
+           "question": original["question"], "keywords": terms, "feeds": original["feeds"]})
+        self.assertNotIn(story["id"], {c["id"] for c in self.view("physical")["candidates"]})
+
+    def test_chinese_research_alias_and_social_penalty(self):
+        research = self.add("世界动作模型用于物理控制实验", summary="世界动作模型用于机器人决策评测")
+        social = self.add("人形机器人用户接受度调查", summary="使用意愿与信任调查")
+        self.assertIn(research["id"], {c["id"] for c in self.view("physical")["candidates"]})
+        candidates = self.view()["candidates"]
+        candidate = next(c for c in candidates if c["id"] == social["id"])
+        self.assertTrue(any("接受度" in reason for reason in candidate["reasons"]))
+
+    def test_cross_topic_context_saved_material_and_chinese_ai_spacing(self):
+        story = self.add("物理AI进展：具身创业研究跨本体泛化", summary="研究跨本体泛化及机器人操作。")
+        a = self.view("physical")
+        b = self.view("embodied")
+        self.assertIn(story["id"], {c["id"] for c in a["candidates"]})
+        self.assertIn(story["id"], {c["id"] for c in b["candidates"]})
+        saved = self.action(story["id"], "save", key="physical")["item"]
+        b = self.view("embodied")
+        self.assertNotIn(story["id"], {c["id"] for c in b["candidates"]})
+        material = next(m for m in b["materials"] if m["item"]["id"] == saved["id"])
+        self.assertTrue(any("研究语境" in reason for reason in material["reasons"]))
+
+    def test_embodied_context_and_vehicle_sponsorship_demotions(self):
+        technical = self.add("具身模型实现跨本体控制", summary="机器人真机控制实验评测")
+        vehicle = self.add("新车电池上市，车型开启预售", summary="智能座舱搭载 VLA")
+        sponsored = self.add("Embodied AI robot product launch", summary="This article is brought to you by a sponsor. training control research")
+        review = self.add("具身智能商业化报告与产业榜单", summary="研究、训练和控制技术")
+        rows = self.view()["candidates"]
+        ids = [r["id"] for r in rows]
+        self.assertIn(technical["id"], ids)
+        self.assertNotIn(vehicle["id"], ids)
+        self.assertLess(ids.index(technical["id"]), ids.index(sponsored["id"]))
+        self.assertLess(ids.index(technical["id"]), ids.index(review["id"]))
+        self.assertTrue(any("商业推广" in r for r in next(x for x in rows if x["id"] == sponsored["id"])["reasons"]))
+
+    def test_auto_research_is_not_filtered_and_asof_is_beijing_day(self):
+        article = self.add("汽车研究院开源新成果", summary="VLA 机器人机械臂实验，研究世界模型与仿真迁移。")
+        consumer = self.add("汽车新车电池上市", summary="智能座舱搭载 VLA")
+        for key in ("physical", "embodied"):
+            with patch("lab.topics._default_profile", wraps=topics._default_profile) as check:
+                result = self.view(key)
+            self.assertEqual(check.call_count, 1)
+            self.assertEqual(result["topic"]["asOf"], "2026-10-20")
+            self.assertIn(article["id"], {c["id"] for c in result["candidates"]})
+        self.assertNotIn(consumer["id"], {c["id"] for c in self.view()["candidates"]})
+        self.assertTrue(all(t["asOf"] == "2026-10-20" for t in self.workspace.get("/api/knowledge/topics", {})["topics"]))
+
+    def test_custom_keyword_does_not_gain_default_context(self):
+        story = self.add("具身创业探索跨本体泛化", summary="机器人操作与控制研究")
+        original = self.view()["topic"]
+        self.assertIn(story["id"], {c["id"] for c in self.view()["candidates"]})
+        self.workspace.post("/api/knowledge/topic/settings", {"id": "embodied", "revision": 1,
+            "question": original["question"], "keywords": ["VLA"], "feeds": original["feeds"]})
+        self.assertNotIn(story["id"], {c["id"] for c in self.view()["candidates"]})
+
+    def test_explicit_custom_finance_match_keeps_ads_and_unrelated_filtered(self):
+        finance = self.add("机器人财报：业务更新", topic="财经")
+        unrelated = self.add("其他企业财报", topic="财经", summary="无关的业务更新")
+        advert = self.add("机器人财报广告推广", topic="财经")
+        for key in ("physical", "embodied"):
+            self.assertNotIn(finance["id"], {c["id"] for c in self.view(key)["candidates"]})
+        topic = self.view()["topic"]
+        self.workspace.post("/api/knowledge/topic/settings", {"id": "embodied", "revision": 1,
+            "question": "跟踪机器人财报", "keywords": ["机器人财报"], "feeds": topic["feeds"]})
+        ids = {c["id"] for c in self.view()["candidates"]}
+        self.assertIn(finance["id"], ids)
+        self.assertNotIn(unrelated["id"], ids)
+        self.assertNotIn(advert["id"], ids)
 
     def test_technical_titles_rank_above_generic_publicity(self):
         publicity = self.add("具身智能品牌发布产品", summary="欢迎体验全新产品")

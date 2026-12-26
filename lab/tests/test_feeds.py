@@ -4,6 +4,8 @@ import gzip
 import os
 import ssl
 import unittest
+from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
 from http.client import RemoteDisconnected
 from unittest.mock import Mock, patch
 
@@ -22,7 +24,100 @@ def rss(*items: str) -> bytes:
     return ("<rss><channel>" + "".join(items) + "</channel></rss>").encode()
 
 
+def recent_page(start: int, end: int, *, days_ago: int = 0) -> bytes:
+    stamp = format_datetime(datetime.now(timezone.utc) - timedelta(days=days_ago))
+    return rss(*(rss_item(str(i), f"研究 {i}").replace("Wed, 23 Dec 2026 23:00:01 GMT", stamp)
+                 for i in range(start, end)))
+
+
 class FeedTests(unittest.TestCase):
+    def test_qbitai_pagination_deduplicates_and_stops_on_short_page(self):
+        with patch.object(feeds, "_download", return_value=recent_page(0, 10)), \
+             patch.object(feeds, "_qbitai_page", side_effect=[recent_page(7, 17), recent_page(17, 20)]) as pages:
+            result = feeds.fetch_feeds(["qbitai"])
+        self.assertEqual(len(result["articles"]), 20)
+        self.assertEqual(len({a["url"] for a in result["articles"]}), 20)
+        self.assertEqual([call.args[0] for call in pages.call_args_list], [2, 3])
+        self.assertEqual(result["errors"], [])
+
+    def test_qbitai_stops_at_40_duplicate_page_and_age(self):
+        for payloads, expected, calls in (([recent_page(10, 20), recent_page(20, 30), recent_page(30, 40)], 40, 3),
+                                          ([recent_page(0, 10)], 10, 1),
+                                          ([recent_page(10, 20, days_ago=31)], 10, 1)):
+            with self.subTest(expected=expected), patch.object(feeds, "_download", return_value=recent_page(0, 10)), \
+                 patch.object(feeds, "_qbitai_page", side_effect=payloads) as pages:
+                result = feeds.fetch_feeds(["qbitai"])
+            self.assertEqual(result["counts"]["qbitai"], expected)
+            self.assertEqual(pages.call_count, calls)
+
+    def test_qbitai_at_most_five_pages_and_budget(self):
+        with patch.object(feeds, "_download", return_value=recent_page(0, 10)), \
+             patch.object(feeds, "_qbitai_page", side_effect=[recent_page(i, i + 10) for i in range(1, 5)]) as pages:
+            result = feeds.fetch_feeds(["qbitai"])
+        self.assertEqual(result["counts"]["qbitai"], 14)
+        self.assertEqual([c.args[0] for c in pages.call_args_list], [2, 3, 4, 5])
+        with patch.object(feeds, "HTTPSConnection") as connection:
+            with self.assertRaises(TimeoutError):
+                feeds._qbitai_page(2, 0)
+            connection.assert_not_called()
+
+    def test_qbitai_uses_same_inclusive_30_day_window(self):
+        for days, expected, calls in ((29, 20, 2), (30, 10, 1)):
+            with self.subTest(days=days), patch.object(feeds, "_download", return_value=recent_page(0, 10)), \
+                 patch.object(feeds, "_qbitai_page", side_effect=[recent_page(10, 20, days_ago=days),
+                                                                  recent_page(10, 20, days_ago=days)]) as pages:
+                result = feeds.fetch_feeds(["qbitai"])
+            self.assertEqual(result["counts"]["qbitai"], expected)
+            self.assertEqual(pages.call_count, calls)
+
+    def test_qbitai_old_pinned_item_does_not_stop_recent_pages(self):
+        def mixed(start):
+            recent = recent_page(start, start + 9)
+            old = recent_page(start + 9, start + 10, days_ago=31)
+            return recent.replace(b"</channel></rss>", b"") + old.split(b"<channel>", 1)[1]
+        with patch.object(feeds, "_download", return_value=mixed(0)), \
+             patch.object(feeds, "_qbitai_page", side_effect=[mixed(10), recent_page(20, 22)]) as pages:
+            result = feeds.fetch_feeds(["qbitai"])
+        self.assertEqual([c.args[0] for c in pages.call_args_list], [2, 3])
+        urls = {row["url"] for row in result["articles"]}
+        self.assertIn("https://example.org/21", urls)
+        self.assertNotIn("https://example.org/19", urls)
+        self.assertEqual(len(urls), 21)
+
+    def test_qbitai_partial_failure_preserves_rows_and_other_feed(self):
+        def first(feed):
+            return recent_page(0, 10) if feed == "qbitai" else recent_page(50, 51)
+        for error in (TimeoutError(), ValueError("HTTP 302"), ssl.SSLCertVerificationError()):
+            with self.subTest(error=type(error).__name__), patch.object(feeds, "_download", side_effect=first), \
+                 patch.object(feeds, "_qbitai_page", side_effect=[recent_page(10, 20), error]):
+                result = feeds.fetch_feeds(["qbitai", "ithome"])
+            self.assertEqual(result["counts"], {"qbitai": 20, "ithome": 1})
+            self.assertIn("仅部分更新", result["errors"][0]["error"])
+        with patch.object(feeds, "_download", return_value=recent_page(0, 10)), \
+             patch.object(feeds, "_qbitai_page", return_value=b"<bad"):
+            result = feeds.fetch_feeds(["qbitai"])
+        self.assertEqual(result["counts"]["qbitai"], 10)
+        self.assertIn("格式无法解析", result["errors"][0]["error"])
+
+    def test_qbitai_pagination_fixed_host_and_page_validation(self):
+        with patch.object(feeds, "HTTPSConnection") as conn:
+            response = conn.return_value.getresponse.return_value
+            response.status = 200
+            response.read1.side_effect = [recent_page(0, 1), b""]
+            feeds._download_once("qbitai", page=3)
+            self.assertEqual(conn.call_args.args[0], "www.qbitai.com")
+            self.assertEqual(conn.return_value.request.call_args.args[:2], ("GET", "/feed?paged=3"))
+            for feed, page in (("bbc", 2), ("qbitai", 1), ("qbitai", 6), ("qbitai", True), ("qbitai", "https://evil")):
+                with self.assertRaises(ValueError):
+                    feeds._download_once(feed, page=page)
+            self.assertEqual(conn.call_count, 1)
+
+    def test_qbitai_short_home_and_other_sources_remain_single_page(self):
+        with patch.object(feeds, "_download", return_value=recent_page(0, 9)), \
+             patch.object(feeds, "_qbitai_page") as pages:
+            result = feeds.fetch_feeds(["qbitai", "bbc"])
+        self.assertEqual(result["counts"], {"qbitai": 9, "bbc": 9})
+        pages.assert_not_called()
     def test_rss_preserves_dates_and_strips_markup(self) -> None:
         rows = feeds._parse("qbitai", rss(rss_item(), rss_item(), rss_item("2", "领券优惠")))
         self.assertEqual(len(rows), 1)

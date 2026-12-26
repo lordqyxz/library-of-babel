@@ -6,6 +6,7 @@ from threading import Thread
 from unittest.mock import Mock, patch
 import sys
 import tempfile
+import re
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
@@ -24,6 +25,15 @@ ROWS=[
  ('具身独有：机械臂触觉感知','机械臂触觉感知实验展示抓取过程。','https://www.qbitai.com/accept/embodied.html'),
  ('无关：遥远恒星观测','天文学家分析遥远恒星光谱。','https://www.qbitai.com/accept/other.html'),
 ]
+PREPRINT_ROWS=[
+ ('World Action Models for Robot Control','World action models support robot learning in simulated environments.','https://arxiv.org/abs/2612.00001'),
+ ('Reportedly World Action Models for Robot Learning','Robot learning may benefit from a world action model.','https://arxiv.org/abs/2612.00002'),
+ ('World Action Models for Robot Boundary Six','World action models support robot simulation.','https://arxiv.org/abs/2612.00003'),
+ ('World Action Models for Robot Boundary Seven','World action models support robot simulation.','https://arxiv.org/abs/2612.00004'),
+ ('World Action Models for Robot Without Abstract','','https://arxiv.org/abs/2612.00005'),
+]
+ARXIV_NOW=datetime.now(timezone.utc)
+ARXIV_RSS=('<rss><channel>'+''.join(f'<item><title>{title}</title><description>{summary}</description><link>{url}</link><pubDate>{format_datetime(ARXIV_NOW-offset)}</pubDate></item>' for (title,summary,url),offset in zip(PREPRINT_ROWS,(timedelta(minutes=5),timedelta(minutes=45),timedelta(days=6),timedelta(days=7),timedelta(minutes=15))))+'</channel></rss>').encode()
 RSS=('<rss><channel>'+''.join(f'<item><title>{title}</title><description>{summary}</description><link>{url}</link><pubDate>{format_datetime(datetime.now(timezone.utc)-timedelta(minutes=offset))}</pubDate></item>' for (title,summary,url),offset in zip(ROWS,(30,0,60,90)))+'</channel></rss>').encode()
 
 
@@ -32,6 +42,7 @@ def main():
  def download(feed):
   calls.append(feed)
   if feed=='qbitai': return RSS
+  if feed=='arxiv_ro': return ARXIV_RSS
   if feed=='ithome': raise OSError('simulated feed failure')
   raise AssertionError('Unexpected external feed: '+feed)
  with tempfile.TemporaryDirectory(prefix='shiye-topics-') as tmp, \
@@ -92,7 +103,7 @@ def main():
      result=ri.value.json(); assert ri.value.ok and {e['id'] for e in result['errors']}=={'ithome'},result
      assert set(calls)=={'qbitai','ithome'} and len(calls)==2,calls
      assert result['addedCandidates']==2
-     expect(page.get_by_role('status').filter(has_text='1 个来源更新失败')).to_be_visible()
+     expect(page.get_by_role('status').filter(has_text='1 个来源未完整更新')).to_be_visible()
      expect(card(ROWS[0][0])).to_be_visible();expect(card(ROWS[1][0])).to_be_visible()
      assert card(ROWS[2][0]).count()==0 and card(ROWS[3][0]).count()==0
      common=card(ROWS[0][0]);expect(common.get_by_text(ROWS[0][1]).first).to_be_visible()
@@ -176,6 +187,36 @@ def main():
      done('return to selected topic and materials tab')
      btn('向专题材料提问').click()
      expect(page.get_by_label('输入问题')).to_be_visible();done('ask topic materials')
+     # Mock the rankings only; the cited items and version lookup remain in the isolated store.
+     mock_case={'name':'different'}
+     sources={
+      '0':{'id':new['id'],'name':new['title']+' · v1','sample':False,'page':1,'number':1,'text':new['pages'][0]['text'],'revision':1,'kind':'note'},
+      '1':{'id':old['id'],'name':old['title']+' · v1','sample':False,'page':1,'number':1,'text':old['pages'][0]['text'],'revision':1,'kind':'note'},
+     }
+     def mock_query(route):
+      case=mock_case['name']
+      vector=[] if case=='no-vector' else [{'index':0 if case=='same' else 1,'score':0.7}]
+      payload={'query':'测试排名','method':'vector' if case=='vector-method' else 'hybrid','total':2,'limit':3,'elapsed':1,'answer':'测试摘录','mode':'insufficient' if case=='insufficient' else 'extract','generator':'','scores':{'bm25':[{'index':0,'score':1}],'vector':vector,'hybrid':[] if case=='no-hybrid' else [{'index':0,'score':0.03}]},'sources':({'0':sources['0']} if case=='missing-source' else {'1':sources['1']} if case=='missing-hybrid' else sources),'warnings':[]}
+      route.fulfill(json=payload)
+     page.route('**/api/query',mock_query)
+     def ask_mock(case, label='输入问题'):
+      mock_case['name']=case
+      page.get_by_label(label).fill('测试排名 '+case)
+      btn('提交问题').click()
+      expect(page.get_by_role('region',name='问答结果')).to_be_visible()
+     hint=page.get_by_role('button',name=re.compile('^向量检索的首位片段不同'))
+     ask_mock('different');expect(hint).to_be_visible();hint.click()
+     preview=page.get_by_role('dialog',name='笔记')
+     expect(preview.get_by_text(old['pages'][0]['text'],exact=True)).to_be_visible()
+     expect(preview.get_by_text('与当前版本一致',exact=False)).to_be_visible()
+     preview.get_by_role('button',name='Close').click();expect(preview).to_be_hidden()
+     for case in ('same','no-vector','no-hybrid','insufficient','missing-source','missing-hybrid','vector-method'):
+      ask_mock(case);expect(hint).to_have_count(0)
+     page.get_by_role('navigation').get_by_role('button',name='临时资料',exact=True).click()
+     expect(page.get_by_label('向所选资料提问')).to_be_visible()
+     ask_mock('different','向所选资料提问');expect(hint).to_have_count(0)
+     page.unroute('**/api/query',mock_query)
+     done('hybrid disagreement, cited preview and exclusion conditions')
      page.set_viewport_size({'width':1280,'height':800})
      page.goto(base+'/#topics/physical',wait_until='networkidle')
      expect(card(ROWS[1][0])).to_be_visible()
@@ -201,6 +242,135 @@ def main():
      page.wait_for_timeout(500);shot('09-desktop-settings')
      dialog.get_by_role('button',name='取消').click();expect(dialog).to_be_hidden()
      done('1280px desktop topic and navigation')
+     # Two synthetic arXiv articles exercise source classification without network access.
+     page.locator('button[aria-pressed]').filter(has_text='待筛选').click()
+     btn('编辑专题').click(); dialog=page.get_by_role('dialog',name='编辑专题')
+     dialog.get_by_label('关键词').fill('物理 AI\nsim-to-real\nworld model')
+     for checkbox in dialog.get_by_role('checkbox').all():
+      name=checkbox.locator('..').inner_text().strip()
+      if name in ('量子位','arXiv · cs.RO'): checkbox.check()
+      else: checkbox.uncheck()
+     with page.expect_response(lambda r:'/api/knowledge/topic/settings' in r.url) as ri: btn('保存设置').click()
+     assert ri.value.ok,ri.value.text()
+     calls.clear()
+     with page.expect_response(lambda r:'/api/knowledge/topic/refresh' in r.url) as ri: btn('更新候选').click()
+     assert ri.value.ok,ri.value.text()
+     assert set(calls)=={'qbitai','arxiv_ro'},calls
+     with patch('lab.feeds._qbitai_more',side_effect=lambda first,rows:(rows,'订阅仅部分更新，第 2 页：无法连接订阅源。')):
+      with page.expect_response(lambda r:'/api/knowledge/topic/refresh' in r.url) as ri: btn('更新候选').click()
+      assert ri.value.ok,ri.value.text()
+     notice=page.get_by_role('status').filter(has_text='1 个来源未完整更新')
+     expect(notice).to_contain_text('订阅仅部分更新')
+     assert '来源更新失败' not in notice.inner_text()
+     before=get('knowledge/topic?id=physical')
+     assert sum(c.get('feed')=='arxiv_ro' for c in before['candidates'])==5
+     groups=page.get_by_role('group',name='候选类型')
+     def kind(name): return groups.get_by_role('button',name=re.compile('^'+re.escape(name)+r' \d+$'))
+     expect(kind('预印本')).to_contain_text('5')
+     kind('预印本').click()
+     expect(card(PREPRINT_ROWS[0][0])).to_be_visible()
+     expect(card(PREPRINT_ROWS[1][0])).to_be_visible()
+     expect(card(ROWS[1][0])).to_have_count(0)
+     expect(card(PREPRINT_ROWS[0][0]).get_by_text('预印本',exact=True)).to_be_visible()
+     expect(groups.get_by_text('预印本的同行评审状态未知')).to_be_visible()
+     expect(card(PREPRINT_ROWS[0][0]).get_by_text('匹配：world model（对应 world action model）',exact=False)).to_be_visible()
+     expect(card(PREPRINT_ROWS[1][0]).get_by_text('标题含展示、预告或传闻',exact=False)).to_be_visible()
+     no_abstract=card(PREPRINT_ROWS[4][0])
+     expect(no_abstract.get_by_text('订阅未附摘要，收录仅保留标题和出处。')).to_be_visible()
+     expect(no_abstract.get_by_text('查看原始摘要')).to_have_count(0)
+     source_link=no_abstract.get_by_role('link',name='打开原始来源')
+     expect(source_link).to_be_visible();assert source_link.get_attribute('href')==PREPRINT_ROWS[4][2]
+     assert source_link.get_attribute('target')=='_blank' and 'noopener' in source_link.get_attribute('rel')
+     expect(page.get_by_label('候选时间')).to_have_value('30')
+     page.get_by_label('候选时间').select_option(label='近 7 天')
+     expect(kind('预印本')).to_contain_text('4')
+     expect(card(PREPRINT_ROWS[2][0])).to_be_visible()
+     expect(card(PREPRINT_ROWS[3][0])).to_have_count(0)
+     for ordering in ('研究优先','最新发布'):
+      page.get_by_label('候选排序').select_option(label=ordering)
+      expect(card(PREPRINT_ROWS[0][0])).to_be_visible()
+      expect(card(ROWS[1][0])).to_have_count(0)
+     kind('新闻与博客').click()
+     expect(card(ROWS[1][0])).to_be_visible()
+     expect(card(PREPRINT_ROWS[0][0])).to_have_count(0)
+     after=get('knowledge/topic?id=physical')
+     assert {c['id'] for c in before['candidates']}=={c['id'] for c in after['candidates']}
+     assert {c['id'] for c in before['dismissed']}=={c['id'] for c in after['dismissed']}
+     kind('预印本').click()
+     with page.expect_response(lambda r:'/api/knowledge/topic/action' in r.url) as ri:
+      card(PREPRINT_ROWS[0][0]).get_by_role('button',name='跳过',exact=True).click()
+     assert ri.value.ok,ri.value.text()
+     skipped=page.locator('details').filter(has_text=PREPRINT_ROWS[0][0])
+     expect(skipped.locator('summary').first).to_be_visible()
+     if skipped.get_attribute('open') is None: skipped.locator('summary').first.click()
+     with page.expect_response(lambda r:'/api/knowledge/topic/action' in r.url) as ri:
+      card(PREPRINT_ROWS[0][0]).get_by_role('button',name='撤销跳过',exact=True).click()
+     assert ri.value.ok,ri.value.text()
+     expect(card(PREPRINT_ROWS[0][0])).to_be_visible()
+     kind('全部').click()
+     expect(card(ROWS[1][0])).to_be_visible()
+     expect(card(PREPRINT_ROWS[0][0])).to_be_visible()
+     expect(card(PREPRINT_ROWS[3][0])).to_have_count(0)
+     page.get_by_label('候选时间').select_option(label='近 30 天')
+     expect(card(PREPRINT_ROWS[3][0])).to_be_visible()
+     for width,height in ((1280,800),(1440,900)):
+      page.set_viewport_size({'width':width,'height':height})
+      dims=page.evaluate('({scroll:document.documentElement.scrollWidth,width:document.documentElement.clientWidth})')
+      assert dims['scroll']<=dims['width'],dims
+     page.get_by_label('候选时间').select_option(label='近 7 天')
+     kind('预印本').click()
+     with page.expect_response(lambda r:'/api/knowledge/topic?id=embodied' in r.url) as ri: tab('具身智能').click()
+     assert ri.value.ok,ri.value.text()
+     expect(card(ROWS[2][0])).to_be_visible()
+     groups=page.get_by_role('group',name='候选类型')
+     expect(groups.get_by_role('button',name=re.compile(r'^全部 \d+$'))).to_have_attribute('aria-pressed','true')
+     expect(page.get_by_label('候选时间')).to_have_value('30')
+     page.get_by_label('候选时间').select_option(label='近 7 天')
+     groups.get_by_role('button',name=re.compile(r'^预印本 \d+$')).click()
+     expect(page.get_by_text('此类型暂无待筛选候选',exact=False)).to_be_visible()
+     btn('显示全部').click()
+     expect(page.get_by_label('候选时间')).to_have_value('30')
+     expect(groups.get_by_role('button',name=re.compile(r'^全部 \d+$'))).to_have_attribute('aria-pressed','true')
+     with page.expect_response(lambda r:'/api/knowledge/topic?id=physical' in r.url) as ri: tab('物理 AI').click()
+     assert ri.value.ok,ri.value.text()
+     expect(card(ROWS[1][0])).to_be_visible()
+     page.wait_for_load_state('networkidle')
+     # A legacy candidate without feed must never be marked as a preprint.
+     def legacy(route):
+      response=route.fetch(); payload=response.json()
+      payload['topic'].pop('asOf',None)
+      for entry in payload['candidates']:
+       if entry['title']==ROWS[1][0]:
+        entry.pop('feed',None);entry['reasons'].append('默认研究语境：机器人运动或策略与仿真')
+       if entry['title']==PREPRINT_ROWS[1][0]: entry['reasons'].append('标题含商业推广或榜单，需核实')
+       if entry['title']==PREPRINT_ROWS[4][0]: entry['url']='javascript:alert(1)'
+      for entry in payload['materials']:
+       if entry['item']['id']==new['id']: entry['reasons'].append('默认研究语境：机器人技能学习')
+      route.fulfill(response=response,json=payload)
+     page.route('**/api/knowledge/topic?id=physical',legacy)
+     page.reload(wait_until='networkidle')
+     expect(card(ROWS[1][0]).get_by_text('来源类型未知')).to_be_visible()
+     expect(card(ROWS[1][0]).get_by_text('研究语境：机器人运动或策略与仿真')).to_be_visible()
+     expect(card(PREPRINT_ROWS[1][0]).get_by_text('标题含商业推广或榜单，需核实')).to_be_visible()
+     invalid=card(PREPRINT_ROWS[4][0])
+     expect(invalid.get_by_role('link',name='打开原始来源')).to_have_count(0)
+     expect(invalid.get_by_text('查看原始摘要')).to_have_count(0)
+     article_box=invalid.bounding_box();button_box=invalid.get_by_role('button',name='收录',exact=True).bounding_box()
+     assert abs((article_box['x']+article_box['width'])-(button_box['x']+button_box['width']))<2
+     page.get_by_label('候选时间').select_option(label='近 7 天')
+     expect(card(PREPRINT_ROWS[2][0])).to_be_visible()
+     expect(card(PREPRINT_ROWS[3][0])).to_have_count(0)
+     page.get_by_label('候选时间').select_option(label='近 30 天')
+     page.locator('button[aria-pressed]').filter(has_text='专题材料').click()
+     contextual=page.locator('article').filter(has=page.get_by_role('button',name=new['title'],exact=False))
+     expect(contextual.get_by_text('研究语境：机器人技能学习',exact=False)).to_be_visible()
+     page.locator('button[aria-pressed]').filter(has_text='待筛选').click()
+     groups=page.get_by_role('group',name='候选类型')
+     groups.get_by_role('button',name=re.compile(r'^预印本 \d+$')).click()
+     expect(card(ROWS[1][0])).to_have_count(0)
+     page.unroute('**/api/knowledge/topic?id=physical',legacy)
+     page.wait_for_load_state('networkidle')
+     done('source categories, time boundaries, alias, warning and filter actions')
     except Exception:
      shot('failure');print('FAILED after: '+', '.join(completed),flush=True);raise
     finally: browser.close()
