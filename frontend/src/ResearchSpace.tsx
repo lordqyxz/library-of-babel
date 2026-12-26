@@ -14,6 +14,7 @@ import {
 import { problem, request } from "./desk"
 import type { KnowledgeItem } from "./knowledge"
 import { TopicMemory, type Memory, type MemoryEvidence, type MemoryTopic, type TopicId } from "./TopicMemory"
+import { reviewRows, type Proposal, type ReviewRow } from "./review"
 import "./research-space.css"
 type Topic = {
   id: string
@@ -37,6 +38,8 @@ type Data = {
   topic: Topic
   materials: Material[]
   memories?: Memory[]
+  proposals?: Proposal[]
+  reviewScope?: { total: number; scanned: number; memoriesTotal?: number; memoriesScanned?: number }
   candidates: {
     id: string
   }[]
@@ -72,6 +75,12 @@ const sourceLink = (value: string) => {
     return undefined
   }
 }
+function shortMatch(value?: string) {
+  const text = value?.trim() || ""
+  if (!text.startsWith("共同线索「") && !text.startsWith("相关系列「")) return ""
+  const end = text.indexOf("」")
+  return end < 0 ? "" : text.slice(0, end + 1)
+}
 export function ResearchSpace({
   topicId,
   refreshToken,
@@ -105,13 +114,15 @@ export function ResearchSpace({
     token: number
     memoryId?: string
     evidenceId?: string
+    evidence?: MemoryEvidence[]
+    statement?: string
+    impact?: "initial" | "support" | "limit" | "refute" | "insufficient"
   }>()
   const seq = useRef(0)
   const activeTopic = useRef(topicId)
   activeTopic.current = topicId
   const draftSeq = useRef(0)
   const seenRefresh = useRef(refreshToken)
-  const skipSavedRefresh = useRef(false)
   const load = useCallback(async () => {
     const marker = ++seq.current
     setError("")
@@ -137,7 +148,6 @@ export function ResearchSpace({
   }, [topicId])
   useEffect(() => {
     seenRefresh.current = refreshToken
-    skipSavedRefresh.current = false
     setData(null)
     setLoading(true)
     setEditing(false)
@@ -154,10 +164,6 @@ export function ResearchSpace({
   useEffect(() => {
     if (seenRefresh.current === refreshToken) return
     seenRefresh.current = refreshToken
-    if (skipSavedRefresh.current) {
-      skipSavedRefresh.current = false
-      return
-    }
     void load()
   }, [refreshToken, load])
   useEffect(() => {
@@ -173,7 +179,7 @@ export function ResearchSpace({
   const ordered = [...memories].sort((a, b) =>
     (b.history[0]?.created || "").localeCompare(a.history[0]?.created || ""),
   )
-  const pending = ordered.flatMap((memory) => memory.pending.map((evidence) => ({ memory, evidence })))
+  const pending = reviewRows(data || {})
   const keywordsContext = (
     data ? [data.topic.name, data.topic.question, ...data.topic.keywords, ...items.map((i) => i.title)] : []
   )
@@ -196,6 +202,26 @@ export function ResearchSpace({
     : null
   function startMemory(memoryId?: string, evidenceId?: string) {
     setDraft({ token: ++draftSeq.current, memoryId, evidenceId })
+  }
+  function review(row: ReviewRow) {
+    const prior = row.kind === "memory" ? row.memory.history[0]?.evidence || [] : [row.proposal.evidence]
+    setDraft({
+      token: ++draftSeq.current,
+      memoryId: row.kind === "memory" ? row.memory.id : undefined,
+      statement: row.kind === "proposal" ? row.proposal.statement : undefined,
+      evidenceId: row.evidence.id,
+      evidence: [...prior, row.evidence],
+      impact: row.kind === "memory" ? "insufficient" : "initial",
+    })
+  }
+  function adopt(proposal: Proposal) {
+    setDraft({
+      token: ++draftSeq.current,
+      statement: proposal.statement,
+      evidenceId: proposal.evidence.id,
+      evidence: [proposal.evidence],
+      impact: "initial",
+    })
   }
   function toggle(item: KnowledgeItem) {
     setSelected((old) =>
@@ -244,12 +270,16 @@ export function ResearchSpace({
     const url = sourceLink(row.url)
     return (
       <div className="rs-evidence" key={`${row.id}:${row.revision}:${row.page}`}>
-        <button type="button" onClick={() => open(row.id)} className="rs-text-button">
+        <button type="button" title="打开当前材料" onClick={() => open(row.id)} className="rs-text-button">
           {row.title}
         </button>
         <span className="rs-muted">
           {" "}
-          · v{row.revision} · 第 {row.page} 页 · {date(row.published)}
+          · v{row.revision}
+          {items.find((item) => item.id === row.id)?.kind === "file" && row.page > 0
+            ? ` · 第 ${row.page} 页`
+            : ""}{" "}
+          · {date(row.published)}
         </span>
         {(row.stale || row.archived) && (
           <span className="rs-warning"> · {row.archived ? "已归档" : "版本已更新"}</span>
@@ -325,6 +355,139 @@ export function ResearchSpace({
       <section className="rs-section">
         <div className="rs-section-head">
           <div>
+            <h2>主动复核</h2>
+            <p className="rs-muted">资料线索供核对，不会自动改写研究者判断。</p>
+          </div>
+          <Button variant="ghost" size="sm" className="rounded-full" onClick={() => inbox(topicId)}>
+            待阅读 {data.topic.pending}
+            <ArrowRight />
+          </Button>
+        </div>
+        {data.reviewScope && data.reviewScope.scanned < data.reviewScope.total && (
+          <p className="rs-muted">
+            已检查 {data.reviewScope.scanned} / {data.reviewScope.total} 份材料。
+          </p>
+        )}
+        {data.reviewScope &&
+          typeof data.reviewScope.memoriesScanned === "number" &&
+          typeof data.reviewScope.memoriesTotal === "number" &&
+          data.reviewScope.memoriesScanned < data.reviewScope.memoriesTotal && (
+            <p className="rs-muted">
+              已检查 {data.reviewScope.memoriesScanned} / {data.reviewScope.memoriesTotal} 条研究者判断。
+            </p>
+          )}
+        {pending.length ? (
+          <div className="rs-changes">
+            {(showAllChanges ? pending : pending.slice(0, 1)).map((row, index) => {
+              const prior = row.kind === "memory" ? row.memory.history[0] : row.proposal
+              const priorEvidence =
+                row.kind === "memory" ? row.memory.history[0]?.evidence || [] : [row.proposal.evidence]
+              const match = shortMatch(row.evidence.match)
+              return (
+                <article
+                  className="rs-change"
+                  key={`${row.kind}:${row.kind === "memory" ? row.memory.id : row.proposal.evidence.id}:${row.evidence.id}:${row.evidence.revision}:${index}`}
+                >
+                  <div className="rs-review-source">
+                    {row.kind === "memory" ? (
+                      <span>
+                        研究者判断 · 记录于 {date(row.memory.history[0]?.created || "")} ·{" "}
+                        {priorEvidence.length} 份依据
+                      </span>
+                    ) : (
+                      <>
+                        <span>
+                          资料中的发现 · 待确认 · {date(row.proposal.evidence.published)} · v
+                          {row.proposal.evidence.revision} ·{" "}
+                        </span>
+                        <button
+                          type="button"
+                          title={row.proposal.evidence.title + " · 打开当前材料"}
+                          onClick={() => open(row.proposal.evidence.id)}
+                        >
+                          {row.proposal.evidence.title}
+                        </button>
+                      </>
+                    )}
+                  </div>
+                  <p className="rs-statement">{prior?.statement}</p>
+                  <div className="rs-review-source">
+                    <span>
+                      新材料 · {date(row.evidence.published)} · v{row.evidence.revision} ·{" "}
+                    </span>
+                    <button
+                      type="button"
+                      title={row.evidence.title + " · 打开当前材料"}
+                      onClick={() => open(row.evidence.id)}
+                    >
+                      {row.evidence.title}
+                    </button>
+                  </div>
+                  <p className="rs-review-quote">{row.evidence.excerpt}</p>
+                  <p className="rs-secondary">
+                    {
+                      (
+                        {
+                          limit: "可能存在限制",
+                          support: "可能提供支持",
+                          conflict: "可能存在冲突",
+                          insufficient: "依据仍不足",
+                        } as const
+                      )[row.evidence.signal || "insufficient"]
+                    }
+                    {match && <> · {match}</>}
+                  </p>
+                  <details className="rs-details">
+                    <summary>核查两侧依据</summary>
+                    <p className="rs-muted">原有依据</p>
+                    {priorEvidence.map(evidence)}
+                    <p className="rs-muted">新材料</p>
+                    {evidence(row.evidence)}
+                  </details>
+                  <div className="rs-actions">
+                    <Button size="sm" variant="outline" className="rounded-full" onClick={() => review(row)}>
+                      {row.kind === "memory" ? "复核并更新判断" : "复核并新建判断"}
+                    </Button>
+                  </div>
+                </article>
+              )
+            })}
+            {pending.length > 1 && (
+              <Button
+                variant="ghost"
+                size="sm"
+                className="rounded-full"
+                onClick={() => setShowAllChanges(!showAllChanges)}
+              >
+                {showAllChanges ? "收起" : `查看其他 ${pending.length - 1} 条`}
+              </Button>
+            )}
+          </div>
+        ) : (
+          <p className="rs-empty">暂无需要复核的新材料。</p>
+        )}
+        {!!data.proposals?.filter((p) => !p.pending.length).length && (
+          <details className="rs-details">
+            <summary>查看可采用的资料发现</summary>
+            {data.proposals
+              .filter((p) => !p.pending.length)
+              .map((proposal, index) => (
+                <article key={`${proposal.evidence.id}:${index}`} className="rs-change">
+                  <p className="rs-muted">资料中的发现 · 待确认</p>
+                  <p className="rs-statement">{proposal.statement}</p>
+                  {proposal.reason && <p className="rs-secondary">{proposal.reason}</p>}
+                  {evidence(proposal.evidence)}
+                  <Button size="sm" variant="outline" onClick={() => adopt(proposal)}>
+                    采用为判断
+                  </Button>
+                </article>
+              ))}
+          </details>
+        )}
+      </section>
+      <section className="rs-section">
+        <div className="rs-section-head">
+          <div>
             <h2>当前认识</h2>
           </div>
           <Button size="sm" variant="outline" className="rounded-full" onClick={() => startMemory()}>
@@ -382,60 +545,6 @@ export function ResearchSpace({
               </article>
             )
           })
-        )}
-      </section>
-      <section className="rs-section">
-        <div className="rs-section-head">
-          <div>
-            <h2>最近变化</h2>
-          </div>
-          <Button variant="ghost" size="sm" className="rounded-full" onClick={() => inbox(topicId)}>
-            待阅读 {data.topic.pending}
-            <ArrowRight />
-          </Button>
-        </div>
-        {!pending.length ? (
-          <p className="rs-empty">
-            {memories.length
-              ? "暂无需要复核的新证据。新材料不会自动改写你的判断。"
-              : "建立判断后，相关新材料会在这里提示复核。"}
-          </p>
-        ) : (
-          <div className="rs-changes">
-            {(showAllChanges ? pending : pending.slice(0, 2)).map(({ memory, evidence: item }) => (
-              <article className="rs-change" key={memory.id + ":" + item.id + ":" + item.revision}>
-                <div className="rs-muted">
-                  待复核 · {date(item.published)} · v{item.revision} · 第 {item.page} 页
-                </div>
-                <button className="rs-change-title" onClick={() => open(item.id)}>
-                  {item.title} ↗
-                </button>
-                <p className="rs-secondary">{item.match || "新材料可能与已有判断相关，请核对。"}</p>
-                <p className="rs-excerpt">{item.excerpt}</p>
-                <div className="rs-actions">
-                  <span className="rs-muted">关联判断：{memory.history[0]?.statement}</span>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    className="rounded-full"
-                    onClick={() => startMemory(memory.id, item.id)}
-                  >
-                    复核并更新判断
-                  </Button>
-                </div>
-              </article>
-            ))}
-            {pending.length > 2 && (
-              <Button
-                variant="ghost"
-                size="sm"
-                className="rounded-full"
-                onClick={() => setShowAllChanges(!showAllChanges)}
-              >
-                {showAllChanges ? "收起" : `查看全部 ${pending.length} 条`}
-              </Button>
-            )}
-          </div>
         )}
       </section>
       <section className="rs-section">
@@ -569,23 +678,13 @@ export function ResearchSpace({
           scope={topicId as TopicId}
           topics={[memoryTopic]}
           open={open}
-          reload={async (memory) => {
-            if (memory && activeTopic.current === memory.topic) {
-              setData((old) => {
-                if (!old || old.topic.id !== memory.topic) return old
-                const existing = old.memories || []
-                return {
-                  ...old,
-                  memories: existing.some((item) => item.id === memory.id)
-                    ? existing.map((item) => (item.id === memory.id ? memory : item))
-                    : [memory, ...existing],
-                }
-              })
-              skipSavedRefresh.current = true
-            }
+          reload={async () => {
+            setData(null)
+            setLoading(true)
             refresh()
           }}
           initialDraft={draft}
+          onDraftConsumed={() => setDraft(undefined)}
         />
       )}
       <Dialog

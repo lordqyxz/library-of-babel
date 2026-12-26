@@ -49,12 +49,13 @@
 | --- | --- | --- |
 | 启动、HTTP、应用编排、工具与任务记录 | `__main__.py`、`server.py`、`workspace.py`、`runtime.py` | `main.tsx`、`Automation.tsx` |
 | 文件提取、知识条目、版本与关系 | `importer.py`、`knowledge.py` | `Vault.tsx`、`ItemEditor.tsx`、`ItemPanel.tsx`、`RelationMap.tsx` |
+| 主动复核 | `review.py` 抽取和比较原句，`active_review.py` 限定时序、范围与版本 | `review.ts`、`ResearchSpace.tsx`、`TopicMemory.tsx`。资料发现与已保存判断分开，只有确认后才能写入 |
 | 长期专题与研究对照 | `topics.py`、`topic_memory.py`、`concepts.py`、`compare.py` | `ResearchSpace.tsx`、`TopicMemory.tsx`、`Concepts.tsx`、`Compare.tsx`，经典版专题在 `Topics.tsx` |
 | 分块、检索、证据检查、向量缓存与生成 | `ranking.py`、`library.py`、`evidence.py`、`ollama.py`、`chat.py` | `Vault.tsx`、`Research.tsx`、`Settings.tsx` |
 | 订阅、归档、筛选、原文核查与日报 | `feeds.py`、`newsroom.py`、`ledger.py`、`signals.py`、`reader.py`、`investigate.py`、`analysis.py`、`brief.py` | `main.tsx`、`Reading.tsx`、`Research.tsx`、`Forecasts.tsx` |
 | 历史回放、样例与检索评测 | `history.py`、`samples.py`、`evaluate.py`、`robot_eval.py`、`news_eval.py` | `History.tsx` 与命令行实验 |
 
-**新增功能时先判断谁拥有数据。** 极简版保留知识库与研究空间两个主要界面，待阅读按专题筛选，问答、对照与沿革从上下文进入。用户通过侧栏新建专题，路由使用稳定的专题 ID。不要在极简导航中写死内置专题列表。测试直接打开专题、刷新、返回、显式关联和版本冲突。经典版用 `?classic=1` 单独验收。若要加入新的原文核查动作，在 `workspace.py` 登记允许的步骤，通过 `runtime.py` 检查开关、取消和失败状态，并从 `server.py` 暴露必要参数。前端负责展示范围、进度、证据和可恢复的错误。
+**新增功能时先判断谁拥有数据。** 极简版保留知识库与研究空间两个主要界面，待阅读按专题筛选，问答、对照与沿革从上下文进入。左栏上方保留日常入口与研究专题，下方「研究工具」默认收起，按需展开沿革、图谱、对照。用户通过侧栏新建专题，路由使用稳定的专题 ID。不要在极简导航中写死内置专题列表。测试直接打开专题、刷新、返回、显式关联和版本冲突。经典版用 `?classic=1` 单独验收。若要加入新的原文核查动作，在 `workspace.py` 登记允许的步骤，通过 `runtime.py` 检查开关、取消和失败状态，并从 `server.py` 暴露必要参数。前端负责展示范围、进度、证据和可恢复的错误。
 
 ## 近期规划
 
@@ -75,10 +76,12 @@ npm --prefix frontend ci
 npm --prefix frontend run check
 npm --prefix frontend run build
 .\.venv\Scripts\python.exe tools/check_minimal.py
+.\.venv\Scripts\python.exe tools/check_review.py
 .\.venv\Scripts\python.exe tools/check_topics.py
 ```
 
 - `npm ci` 用于首次安装或锁文件变更。前端修改后构建并核对当前首页引用的脚本、样式都存在。桌面验收覆盖 1440 × 900 和 1280 × 800，检查长标题、空状态、错误恢复、键盘操作与横向溢出。
+- `tools/check_review.py` 用隔离数据检查主次导航、只读复核、取消、确认和历史。`tools/evaluate_review.py` 复跑[主动复核盲测](docs/主动复核盲测.md)。盲测须先冻结原始材料、基线和程序，配对清单只用于评分，不可把观察结论和解读写入输入。已打开的样本只能用作回归。
 - `tools/check_minimal.py` 检查默认入口和双桌面布局。`tools/replay_minimal.py` 用指定本地快照对照两版流程。`tools/check_topics.py`、`tools/check_concepts.py`、`tools/check_compare.py` 和 `tools/check_workspace.py` 使用隔离数据检查桌面操作。`tools/evaluate_compare.py` 会改写已有实验记录，复测时先在独立副本中运行。
 - 检索改动应分开统计原始排名、正确首条且已展示、误拒和无答案误报。已公布的 `docs/fixtures/` 题集用于回归，新的盲测要在开发者接触题目之前冻结材料和评分规则。步骤见[检索盲测](docs/检索盲测.md)。
 - 服务默认绑定 `127.0.0.1:8766`，保留同源与 `X-Lab` 校验。只读浏览限于受支持的公开来源。使用真实订阅、外部模型或付费接口时，明确说明实际验证范围。

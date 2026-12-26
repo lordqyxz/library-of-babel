@@ -223,8 +223,12 @@ def minimal(p, w, s, items, task):
         s.click(button(p, CONCEPT), "灵巧操作")
         return check_concept(p, s)
     expect(p.get_by_text(OLD, exact=True).first).to_be_visible()
-    expect(p.get_by_text(re.compile("contact and alignment errors")).first).to_be_visible()
-    s.click(button(p, "复核并更新判断"), "复核并更新判断")
+    # Original same-day snapshot. A shared field alone no longer triggers an alert.
+    expect(p.get_by_text("暂无需要复核的新材料。", exact=True)).to_be_visible()
+    s.click(button(p.locator(".rs-materials"), re.compile("^COLD:")), "主动查看 COLD 原文")
+    expect(p.get_by_role("dialog").get_by_text(re.compile("contact and alignment errors"))).to_be_visible()
+    s.click(button(p, "关闭面板"), "关闭面板")
+    s.click(button(p, "更新判断"), "手动更新判断")
     return confirm_revision(p, w, s, items)
 
 

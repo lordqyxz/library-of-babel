@@ -52,10 +52,10 @@ h2 { margin: 6px 0 5px; font-size: 19px; font-weight: 600; letter-spacing: -.02e
     <nav aria-label="选择演示视频" id="navigation"></nav>
   </aside>
   <main><div class="inner">
-    <div class="heading"><h1>功能验收视频</h1><div class="count" id="counter">01 / 26</div></div>
+    <div class="heading"><h1>功能验收视频</h1><div class="count" id="counter">01 / 28</div></div>
     <div class="stage">
-      <div class="player"><video id="player" controls preload="metadata" src="22-极简版收录.mp4" aria-label="一篇报道，两个专题视频">浏览器无法播放此视频。</video></div>
-      <div class="detail"><div><div class="meta"><span id="number">22</span><span id="group" class="badge">极简版</span></div><h2 id="title">一篇报道，两个专题</h2><p id="description">从待阅读核对 AWKN-Mark 摘要，收录到物理 AI，再从具身智能找到同一条资料。</p></div><button id="next" class="next" type="button">下一个　→</button></div>
+      <div class="player"><video id="player" controls preload="metadata" src="27-主动复核.mp4" aria-label="哪些旧发现值得回看视频">浏览器无法播放此视频。</video></div>
+      <div class="detail"><div><div class="meta"><span id="number">27</span><span id="group" class="badge">极简版</span></div><h2 id="title">哪些旧发现值得回看</h2><p id="description">只导入论文原始摘要。加入后续论文后，核查 PhysBench 和 PhysNote 两侧来源，检查草稿后取消。</p></div><button id="next" class="next" type="button">下一个　→</button></div>
       <p class="status" id="status" role="status" aria-live="polite"></p>
     </div>
   </div></main>
@@ -63,8 +63,10 @@ h2 { margin: 6px 0 5px; font-size: 19px; font-weight: 600; letter-spacing: -.02e
 <script>
 "use strict";
 const videos = [
+  {group:"极简版", title:"哪些旧发现值得回看", file:"27-主动复核.mp4", description:"只导入论文原始摘要。加入后续论文后，核查 PhysBench 和 PhysNote 两侧来源，检查草稿后取消。"},
+  {group:"极简版", title:"按需展开研究工具", file:"28-研究工具.mp4", description:"展开左栏研究工具，追踪 PhysBench 的出处，进入知识图谱和研究对照，再返回专题。"},
   {group:"极简版", title:"一篇报道，两个专题", file:"22-极简版收录.mp4", description:"从待阅读核对 AWKN-Mark 摘要，收录到物理 AI，再从具身智能找到同一条资料。"},
-  {group:"极简版", title:"新证据怎样改变判断", file:"23-极简版研究复核.mp4", description:"用 COLD 复核此前基于 DexTrust 写下的判断，检查证据后保存第二版，再回看第一版。"},
+  {group:"极简版", title:"新证据怎样改变判断（旧版）", file:"23-极简版研究复核.mp4", description:"用 COLD 复核此前基于 DexTrust 写下的判断，检查证据后保存第二版，再回看第一版。"},
   {group:"极简版", title:"采样频率与真机成功率", file:"24-极简版证据问答.mp4", description:"在具身智能专题提问，核实 400 Hz 的出处。追问真机成功率时，检查证据不足的提示。"},
   {group:"极简版", title:"灵巧操作的沿革与对照", file:"25-极简版沿革与对照.mp4", description:"沿三份资料梳理采集、估计和执行的差异，指定 COLD 为新材料并与 DexTrust 对照。"},
   {group:"极简版", title:"给已有资料建新专题", file:"26-极简版自建专题.mp4", description:"创建“视频学习复核”，关联已有的 DexTrust 条目，保留原资料的版本与来源。"},

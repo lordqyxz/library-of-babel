@@ -1,0 +1,1147 @@
+{
+  "a-v1": {
+    "planSha256": "ae32eeb26596015bc30202225126bf1ee335841d25628488aca06d868ae52de7",
+    "engine": {
+      "review.py": "13763fa9639548260277fbc7dbc233b8b3bbcff63b7e1ce8a39354a07442998c",
+      "active_review.py": "4afe616d06df99b88bf85e6b574849b307b53a7f19eebfe2cc8784061a84df34",
+      "topic_memory.py": "267017a479b1dd6a9c1589d85620e175ec836eef7f290f01557514af8137f598",
+      "workspace.py": "cf5f8a4b48d3f5e2a93ec3c695ffa9c753a3da4496feb823d75a942457f11e44"
+    },
+    "physical": {
+      "oldStatementSha256": {},
+      "hits": [],
+      "misses": [
+        [
+          "2301.04104",
+          "2506.17103"
+        ],
+        [
+          "2402.15391",
+          "2504.02515"
+        ],
+        [
+          "2405.05941",
+          "2511.04665"
+        ],
+        [
+          "2406.03520",
+          "2503.06800"
+        ],
+        [
+          "2406.03520",
+          "2503.08153"
+        ]
+      ],
+      "unlisted": [],
+      "sameBatch": [],
+      "control": [],
+      "alerts": []
+    },
+    "embodied": {
+      "oldStatementSha256": {
+        "2406.09246": "1304330c81982649804b8c714d5ff6be42fe61e738743b31a88b4db94b7b0165"
+      },
+      "hits": [
+        [
+          "2406.09246",
+          "2502.19645"
+        ]
+      ],
+      "misses": [
+        [
+          "2303.04137",
+          "2410.21257"
+        ],
+        [
+          "2306.03310",
+          "2510.03827"
+        ],
+        [
+          "2306.14874",
+          "2409.13678"
+        ],
+        [
+          "2406.09246",
+          "2610.27698"
+        ]
+      ],
+      "unlisted": [
+        [
+          "2406.09246",
+          "2410.21257"
+        ]
+      ],
+      "sameBatch": [
+        [
+          "2410.21257",
+          "2502.19645"
+        ]
+      ],
+      "control": [],
+      "alerts": [
+        {
+          "source": "2406.09246",
+          "target": "2410.21257",
+          "signal": "insufficient",
+          "priority": 65,
+          "excerptSha256": "952669e8fe6f0031a22d9f574ed11a7d71eae5ce8e25777663c4ab0786d1e55f"
+        },
+        {
+          "source": "2406.09246",
+          "target": "2502.19645",
+          "signal": "insufficient",
+          "priority": 65,
+          "excerptSha256": "18cd7ff8381f3894f1a0646738f462efbbf38d71702ad991f5b6e92c6d4006ca"
+        },
+        {
+          "source": "2410.21257",
+          "target": "2502.19645",
+          "signal": "insufficient",
+          "priority": 65,
+          "excerptSha256": "18cd7ff8381f3894f1a0646738f462efbbf38d71702ad991f5b6e92c6d4006ca"
+        }
+      ]
+    }
+  },
+  "a-v2": {
+    "planSha256": "ae32eeb26596015bc30202225126bf1ee335841d25628488aca06d868ae52de7",
+    "engine": {
+      "review.py": "e1eaddb629f9b0c8ae439a137c5e927dc45b663ec5a14df672dd5db6b507c6bc",
+      "active_review.py": "4afe616d06df99b88bf85e6b574849b307b53a7f19eebfe2cc8784061a84df34",
+      "topic_memory.py": "267017a479b1dd6a9c1589d85620e175ec836eef7f290f01557514af8137f598",
+      "workspace.py": "cf5f8a4b48d3f5e2a93ec3c695ffa9c753a3da4496feb823d75a942457f11e44"
+    },
+    "physical": {
+      "oldStatementSha256": {
+        "2301.04104": "42ff00ba34b8df12f2542e82a787ee56c545545d9c97b0cbd4424d5271c4e39d",
+        "2402.15391": "bcf35924aa56ac2b0ab5c8efb09196b42346c8faf0a429124044e9dbb8321e38",
+        "2405.05941": "0b8dbea967077e7ab0515ea062aee3ddd71a9de7385193874e793f04cfc432e7",
+        "2406.03520": "e8548f22634427fb1df7d839b49c248a9dfeaa607d025286018d4adac2807faf"
+      },
+      "hits": [],
+      "misses": [
+        [
+          "2301.04104",
+          "2506.17103"
+        ],
+        [
+          "2402.15391",
+          "2504.02515"
+        ],
+        [
+          "2405.05941",
+          "2511.04665"
+        ],
+        [
+          "2406.03520",
+          "2503.06800"
+        ],
+        [
+          "2406.03520",
+          "2503.08153"
+        ]
+      ],
+      "unlisted": [],
+      "sameBatch": [],
+      "control": [],
+      "alerts": []
+    },
+    "embodied": {
+      "oldStatementSha256": {
+        "2303.04137": "0613d6ee571b6c1d3fe0227a8118acf54baa7ab9ac1b804dc6978e236c0b0f18",
+        "2306.03310": "491f3d1cb3719c1b91e97db4ce14aefc162deb6e919f42b47182bf6782ef623b",
+        "2306.14874": "0c9a6b5650184bdb2e6ed57175b486ac5227c8945115f0dd1ecceeef33c05b8d",
+        "2406.09246": "aa89360b6cddb45a58f681e7c15f5973d2a7d3c4be308692917627c0f6b69160"
+      },
+      "hits": [],
+      "misses": [
+        [
+          "2303.04137",
+          "2410.21257"
+        ],
+        [
+          "2306.03310",
+          "2510.03827"
+        ],
+        [
+          "2306.14874",
+          "2409.13678"
+        ],
+        [
+          "2406.09246",
+          "2502.19645"
+        ],
+        [
+          "2406.09246",
+          "2610.27698"
+        ]
+      ],
+      "unlisted": [
+        [
+          "2306.03310",
+          "2409.13678"
+        ]
+      ],
+      "sameBatch": [
+        [
+          "2306.14874",
+          "2406.09246"
+        ],
+        [
+          "2410.21257",
+          "2502.19645"
+        ]
+      ],
+      "control": [],
+      "alerts": [
+        {
+          "source": "2306.03310",
+          "target": "2409.13678",
+          "signal": "limit",
+          "priority": 72,
+          "excerptSha256": "cf2589feb45e105f8ea68d79ebe687b2c4dffc1926368a0afba9ee07fa7e7905"
+        },
+        {
+          "source": "2306.14874",
+          "target": "2406.09246",
+          "signal": "limit",
+          "priority": 72,
+          "excerptSha256": "aa89360b6cddb45a58f681e7c15f5973d2a7d3c4be308692917627c0f6b69160"
+        },
+        {
+          "source": "2410.21257",
+          "target": "2502.19645",
+          "signal": "insufficient",
+          "priority": 65,
+          "excerptSha256": "24c2edd74ff93055765d0e72d9417dd0fd74fa3230fd8dcd6a1694ab76021cb0"
+        }
+      ]
+    }
+  },
+  "a-v3": {
+    "planSha256": "ae32eeb26596015bc30202225126bf1ee335841d25628488aca06d868ae52de7",
+    "engine": {
+      "review.py": "e724423d80a6f5c27719e3e14cbf545f63ec9f2234ffab011537cda834f461d1",
+      "active_review.py": "9291b307d71c04d8e0e22517813520c6cb89e1559fe1d67169d92dcb9ad8d8d1",
+      "topic_memory.py": "267017a479b1dd6a9c1589d85620e175ec836eef7f290f01557514af8137f598",
+      "workspace.py": "cf5f8a4b48d3f5e2a93ec3c695ffa9c753a3da4496feb823d75a942457f11e44"
+    },
+    "physical": {
+      "oldStatementSha256": {
+        "2301.04104": "42ff00ba34b8df12f2542e82a787ee56c545545d9c97b0cbd4424d5271c4e39d",
+        "2402.15391": "bcf35924aa56ac2b0ab5c8efb09196b42346c8faf0a429124044e9dbb8321e38",
+        "2405.05941": "0b8dbea967077e7ab0515ea062aee3ddd71a9de7385193874e793f04cfc432e7",
+        "2406.03520": "985783ad1a80d5aa251fbdce64cab384fd3d01964cfa7a6d3db603d1641b40e9"
+      },
+      "hits": [
+        [
+          "2301.04104",
+          "2506.17103"
+        ],
+        [
+          "2402.15391",
+          "2504.02515"
+        ],
+        [
+          "2405.05941",
+          "2511.04665"
+        ],
+        [
+          "2406.03520",
+          "2503.06800"
+        ],
+        [
+          "2406.03520",
+          "2503.08153"
+        ]
+      ],
+      "misses": [],
+      "unlisted": [],
+      "sameBatch": [],
+      "control": [],
+      "alerts": [
+        {
+          "source": "2301.04104",
+          "target": "2506.17103",
+          "signal": "insufficient",
+          "priority": 65,
+          "excerptSha256": "b9fac28806105f574215f658741f162a683db12f94aa231f924bf6f2e85c2bdf"
+        },
+        {
+          "source": "2402.15391",
+          "target": "2504.02515",
+          "signal": "insufficient",
+          "priority": 65,
+          "excerptSha256": "ed3e6ceb7c030b326b6f0b47b8fbfd276b724dd0f925d091f237c14db2aa98c0"
+        },
+        {
+          "source": "2405.05941",
+          "target": "2511.04665",
+          "signal": "insufficient",
+          "priority": 65,
+          "excerptSha256": "0a022e3bf58fb1d884e3d093c81fff845f7e68c77b249eb13b7f8dfdf15f2e70"
+        },
+        {
+          "source": "2406.03520",
+          "target": "2503.06800",
+          "signal": "insufficient",
+          "priority": 65,
+          "excerptSha256": "026c57de9f288406e25aa2fcb117ffb96c8c61da03bd7de126f60ca592405bb8"
+        },
+        {
+          "source": "2406.03520",
+          "target": "2503.08153",
+          "signal": "insufficient",
+          "priority": 65,
+          "excerptSha256": "c00884fb13592e396237d1cc77f1c2b5699d693d576396c0e6f2cb759b4118bd"
+        }
+      ]
+    },
+    "embodied": {
+      "oldStatementSha256": {
+        "2303.04137": "0613d6ee571b6c1d3fe0227a8118acf54baa7ab9ac1b804dc6978e236c0b0f18",
+        "2306.03310": "9af604f5f77cb76aed9ea5f7d1c27621308b4abc178c65eafee810fef2cdf817",
+        "2306.14874": "0c9a6b5650184bdb2e6ed57175b486ac5227c8945115f0dd1ecceeef33c05b8d",
+        "2406.09246": "1304330c81982649804b8c714d5ff6be42fe61e738743b31a88b4db94b7b0165"
+      },
+      "hits": [
+        [
+          "2303.04137",
+          "2410.21257"
+        ],
+        [
+          "2306.03310",
+          "2510.03827"
+        ],
+        [
+          "2306.14874",
+          "2409.13678"
+        ],
+        [
+          "2406.09246",
+          "2502.19645"
+        ],
+        [
+          "2406.09246",
+          "2610.27698"
+        ]
+      ],
+      "misses": [],
+      "unlisted": [
+        [
+          "2306.03310",
+          "2502.19645"
+        ]
+      ],
+      "sameBatch": [
+        [
+          "2306.03310",
+          "2306.14874"
+        ],
+        [
+          "2502.19645",
+          "2510.03827"
+        ],
+        [
+          "2502.19645",
+          "2610.27698"
+        ]
+      ],
+      "control": [],
+      "alerts": [
+        {
+          "source": "2303.04137",
+          "target": "2410.21257",
+          "signal": "insufficient",
+          "priority": 65,
+          "excerptSha256": "952669e8fe6f0031a22d9f574ed11a7d71eae5ce8e25777663c4ab0786d1e55f"
+        },
+        {
+          "source": "2306.03310",
+          "target": "2306.14874",
+          "signal": "insufficient",
+          "priority": 65,
+          "excerptSha256": "0c9a6b5650184bdb2e6ed57175b486ac5227c8945115f0dd1ecceeef33c05b8d"
+        },
+        {
+          "source": "2306.03310",
+          "target": "2502.19645",
+          "signal": "insufficient",
+          "priority": 65,
+          "excerptSha256": "18cd7ff8381f3894f1a0646738f462efbbf38d71702ad991f5b6e92c6d4006ca"
+        },
+        {
+          "source": "2306.03310",
+          "target": "2510.03827",
+          "signal": "insufficient",
+          "priority": 65,
+          "excerptSha256": "173b5c6d5c63be1854203aec4b2cf4c0279c918d31b9e10c95bdccc7cac96b30"
+        },
+        {
+          "source": "2306.14874",
+          "target": "2409.13678",
+          "signal": "insufficient",
+          "priority": 65,
+          "excerptSha256": "123932745fc81727f5ce1bec84ed97c293ed5ee2a87e2e73257b4876d20626f9"
+        },
+        {
+          "source": "2406.09246",
+          "target": "2502.19645",
+          "signal": "insufficient",
+          "priority": 65,
+          "excerptSha256": "24c2edd74ff93055765d0e72d9417dd0fd74fa3230fd8dcd6a1694ab76021cb0"
+        },
+        {
+          "source": "2406.09246",
+          "target": "2610.27698",
+          "signal": "insufficient",
+          "priority": 65,
+          "excerptSha256": "48454d3924cb824f484ba0fed6e4056a421c6799f8ebf4b597cc5ffc7ee3ad80"
+        },
+        {
+          "source": "2502.19645",
+          "target": "2510.03827",
+          "signal": "insufficient",
+          "priority": 65,
+          "excerptSha256": "24cc67a84bc7ec21a60b4515bbae08561a22c1fde842a66daa1734d0ac0956a7"
+        },
+        {
+          "source": "2502.19645",
+          "target": "2610.27698",
+          "signal": "insufficient",
+          "priority": 65,
+          "excerptSha256": "48454d3924cb824f484ba0fed6e4056a421c6799f8ebf4b597cc5ffc7ee3ad80"
+        }
+      ]
+    }
+  },
+  "a-v4": {
+    "planSha256": "ae32eeb26596015bc30202225126bf1ee335841d25628488aca06d868ae52de7",
+    "engine": {
+      "review.py": "2092e24097299af7af8b7aa8347e59450b2578c9e32f5cc7f92872dfb8e35064",
+      "active_review.py": "9291b307d71c04d8e0e22517813520c6cb89e1559fe1d67169d92dcb9ad8d8d1",
+      "topic_memory.py": "267017a479b1dd6a9c1589d85620e175ec836eef7f290f01557514af8137f598",
+      "workspace.py": "cf5f8a4b48d3f5e2a93ec3c695ffa9c753a3da4496feb823d75a942457f11e44"
+    },
+    "physical": {
+      "oldStatementSha256": {
+        "2301.04104": "42ff00ba34b8df12f2542e82a787ee56c545545d9c97b0cbd4424d5271c4e39d",
+        "2402.15391": "bcf35924aa56ac2b0ab5c8efb09196b42346c8faf0a429124044e9dbb8321e38",
+        "2405.05941": "0b8dbea967077e7ab0515ea062aee3ddd71a9de7385193874e793f04cfc432e7",
+        "2406.03520": "e8548f22634427fb1df7d839b49c248a9dfeaa607d025286018d4adac2807faf"
+      },
+      "hits": [
+        [
+          "2301.04104",
+          "2506.17103"
+        ],
+        [
+          "2402.15391",
+          "2504.02515"
+        ],
+        [
+          "2406.03520",
+          "2503.06800"
+        ],
+        [
+          "2406.03520",
+          "2503.08153"
+        ]
+      ],
+      "misses": [
+        [
+          "2405.05941",
+          "2511.04665"
+        ]
+      ],
+      "unlisted": [],
+      "sameBatch": [],
+      "control": [],
+      "alerts": [
+        {
+          "source": "2301.04104",
+          "target": "2506.17103",
+          "signal": "insufficient",
+          "priority": 70,
+          "excerptSha256": "b9fac28806105f574215f658741f162a683db12f94aa231f924bf6f2e85c2bdf"
+        },
+        {
+          "source": "2402.15391",
+          "target": "2504.02515",
+          "signal": "insufficient",
+          "priority": 62,
+          "excerptSha256": "ed3e6ceb7c030b326b6f0b47b8fbfd276b724dd0f925d091f237c14db2aa98c0"
+        },
+        {
+          "source": "2406.03520",
+          "target": "2503.06800",
+          "signal": "insufficient",
+          "priority": 70,
+          "excerptSha256": "026c57de9f288406e25aa2fcb117ffb96c8c61da03bd7de126f60ca592405bb8"
+        },
+        {
+          "source": "2406.03520",
+          "target": "2503.08153",
+          "signal": "insufficient",
+          "priority": 70,
+          "excerptSha256": "c00884fb13592e396237d1cc77f1c2b5699d693d576396c0e6f2cb759b4118bd"
+        }
+      ]
+    },
+    "embodied": {
+      "oldStatementSha256": {
+        "2303.04137": "0613d6ee571b6c1d3fe0227a8118acf54baa7ab9ac1b804dc6978e236c0b0f18",
+        "2306.03310": "9af604f5f77cb76aed9ea5f7d1c27621308b4abc178c65eafee810fef2cdf817",
+        "2306.14874": "0c9a6b5650184bdb2e6ed57175b486ac5227c8945115f0dd1ecceeef33c05b8d",
+        "2406.09246": "1304330c81982649804b8c714d5ff6be42fe61e738743b31a88b4db94b7b0165"
+      },
+      "hits": [
+        [
+          "2303.04137",
+          "2410.21257"
+        ],
+        [
+          "2306.03310",
+          "2510.03827"
+        ],
+        [
+          "2306.14874",
+          "2409.13678"
+        ],
+        [
+          "2406.09246",
+          "2502.19645"
+        ],
+        [
+          "2406.09246",
+          "2610.27698"
+        ]
+      ],
+      "misses": [],
+      "unlisted": [
+        [
+          "2303.04137",
+          "2502.19645"
+        ],
+        [
+          "2306.03310",
+          "2502.19645"
+        ]
+      ],
+      "sameBatch": [
+        [
+          "2303.04137",
+          "2406.09246"
+        ],
+        [
+          "2502.19645",
+          "2610.27698"
+        ]
+      ],
+      "control": [],
+      "alerts": [
+        {
+          "source": "2303.04137",
+          "target": "2406.09246",
+          "signal": "insufficient",
+          "priority": 70,
+          "excerptSha256": "73fbe439799f94f773d7c6c1ba1980df420145536bdde9bedb58f24a36470fd4"
+        },
+        {
+          "source": "2303.04137",
+          "target": "2410.21257",
+          "signal": "insufficient",
+          "priority": 70,
+          "excerptSha256": "952669e8fe6f0031a22d9f574ed11a7d71eae5ce8e25777663c4ab0786d1e55f"
+        },
+        {
+          "source": "2303.04137",
+          "target": "2502.19645",
+          "signal": "insufficient",
+          "priority": 70,
+          "excerptSha256": "24c2edd74ff93055765d0e72d9417dd0fd74fa3230fd8dcd6a1694ab76021cb0"
+        },
+        {
+          "source": "2306.03310",
+          "target": "2502.19645",
+          "signal": "insufficient",
+          "priority": 70,
+          "excerptSha256": "18cd7ff8381f3894f1a0646738f462efbbf38d71702ad991f5b6e92c6d4006ca"
+        },
+        {
+          "source": "2306.03310",
+          "target": "2510.03827",
+          "signal": "insufficient",
+          "priority": 70,
+          "excerptSha256": "173b5c6d5c63be1854203aec4b2cf4c0279c918d31b9e10c95bdccc7cac96b30"
+        },
+        {
+          "source": "2306.14874",
+          "target": "2409.13678",
+          "signal": "insufficient",
+          "priority": 62,
+          "excerptSha256": "123932745fc81727f5ce1bec84ed97c293ed5ee2a87e2e73257b4876d20626f9"
+        },
+        {
+          "source": "2406.09246",
+          "target": "2502.19645",
+          "signal": "insufficient",
+          "priority": 70,
+          "excerptSha256": "24c2edd74ff93055765d0e72d9417dd0fd74fa3230fd8dcd6a1694ab76021cb0"
+        },
+        {
+          "source": "2406.09246",
+          "target": "2610.27698",
+          "signal": "insufficient",
+          "priority": 70,
+          "excerptSha256": "48454d3924cb824f484ba0fed6e4056a421c6799f8ebf4b597cc5ffc7ee3ad80"
+        },
+        {
+          "source": "2502.19645",
+          "target": "2610.27698",
+          "signal": "insufficient",
+          "priority": 70,
+          "excerptSha256": "48454d3924cb824f484ba0fed6e4056a421c6799f8ebf4b597cc5ffc7ee3ad80"
+        }
+      ]
+    }
+  },
+  "b-v3": {
+    "planSha256": "0128782e6240f6d0e60659a1e376c01672cda678368320b8efe0dff0fb164f5c",
+    "engine": {
+      "review.py": "e724423d80a6f5c27719e3e14cbf545f63ec9f2234ffab011537cda834f461d1",
+      "active_review.py": "9291b307d71c04d8e0e22517813520c6cb89e1559fe1d67169d92dcb9ad8d8d1",
+      "topic_memory.py": "267017a479b1dd6a9c1589d85620e175ec836eef7f290f01557514af8137f598",
+      "workspace.py": "cf5f8a4b48d3f5e2a93ec3c695ffa9c753a3da4496feb823d75a942457f11e44"
+    },
+    "physical": {
+      "oldStatementSha256": {
+        "2108.10470": "7d966b8104088a89dc5ff842583f94503806b9e93208fc24670a9a37f3b1fcbb",
+        "2206.01683": "299d887babc13df89aa349c71d6c1d2bbd6d7a23e2a1465b8dccc9c3a072268d",
+        "2310.16828": "458ea3eb8c91e0d620f52d85ba02187a115a1f0d725cfb6bfc4e79445dcd9b69"
+      },
+      "hits": [
+        [
+          "2206.01683",
+          "2602.23283"
+        ]
+      ],
+      "misses": [
+        [
+          "2108.10470",
+          "2503.01471"
+        ],
+        [
+          "2108.10470",
+          "2511.04831"
+        ],
+        [
+          "2302.04659",
+          "2410.00425"
+        ],
+        [
+          "2310.16828",
+          "2502.03550"
+        ]
+      ],
+      "unlisted": [
+        [
+          "2206.01683",
+          "2503.01471"
+        ]
+      ],
+      "sameBatch": [
+        [
+          "2108.10470",
+          "2206.01683"
+        ],
+        [
+          "2410.00425",
+          "2503.01471"
+        ]
+      ],
+      "control": [],
+      "alerts": [
+        {
+          "source": "2108.10470",
+          "target": "2206.01683",
+          "signal": "insufficient",
+          "priority": 65,
+          "excerptSha256": "299d887babc13df89aa349c71d6c1d2bbd6d7a23e2a1465b8dccc9c3a072268d"
+        },
+        {
+          "source": "2206.01683",
+          "target": "2503.01471",
+          "signal": "limit",
+          "priority": 65,
+          "excerptSha256": "a763e7235e305637cba7423932c48663c0ca652c178afdd69e8b73554990368a"
+        },
+        {
+          "source": "2206.01683",
+          "target": "2602.23283",
+          "signal": "insufficient",
+          "priority": 65,
+          "excerptSha256": "110a4ade9cd7846b3f05222e98a98b732d7b8ef7f8ffcdde1b1d4acab53f86c3"
+        },
+        {
+          "source": "2410.00425",
+          "target": "2503.01471",
+          "signal": "insufficient",
+          "priority": 62,
+          "excerptSha256": "a763e7235e305637cba7423932c48663c0ca652c178afdd69e8b73554990368a"
+        }
+      ]
+    },
+    "embodied": {
+      "oldStatementSha256": {
+        "2403.12945": "e7c4733a4f697655f3eb898aabb12389c5e8981d466ba5ebfe86c6c3f15f9e61",
+        "2405.12213": "9d4633a9c3c52eccbd617821cca7f7472f3895c4689858e87e5a88b5d2830788",
+        "2406.02523": "465d12cb07d99ad5d272eeda8ca070594493ef772779f79abd75f5b131770dbd"
+      },
+      "hits": [
+        [
+          "2403.12945",
+          "2505.10105"
+        ],
+        [
+          "2405.12213",
+          "2503.05833"
+        ],
+        [
+          "2406.02523",
+          "2603.04356"
+        ],
+        [
+          "2406.02523",
+          "2610.27861"
+        ]
+      ],
+      "misses": [
+        [
+          "2405.02292",
+          "2410.13126"
+        ]
+      ],
+      "unlisted": [
+        [
+          "2403.12945",
+          "2603.04356"
+        ],
+        [
+          "2405.12213",
+          "2603.04356"
+        ]
+      ],
+      "sameBatch": [
+        [
+          "2403.12945",
+          "2406.02523"
+        ],
+        [
+          "2405.12213",
+          "2406.02523"
+        ],
+        [
+          "2603.04356",
+          "2610.27861"
+        ]
+      ],
+      "control": [],
+      "alerts": [
+        {
+          "source": "2403.12945",
+          "target": "2406.02523",
+          "signal": "insufficient",
+          "priority": 65,
+          "excerptSha256": "465d12cb07d99ad5d272eeda8ca070594493ef772779f79abd75f5b131770dbd"
+        },
+        {
+          "source": "2403.12945",
+          "target": "2505.10105",
+          "signal": "insufficient",
+          "priority": 65,
+          "excerptSha256": "2ed1ec45f9f60e08d339d4e8645e0d1288b5e9e8393f715873aa9c87cd212662"
+        },
+        {
+          "source": "2403.12945",
+          "target": "2603.04356",
+          "signal": "insufficient",
+          "priority": 65,
+          "excerptSha256": "c4df6d0efc3f75e93c05f05f752b7b5f30127cbd2cffe12d810e1d361916d6a6"
+        },
+        {
+          "source": "2405.12213",
+          "target": "2406.02523",
+          "signal": "insufficient",
+          "priority": 65,
+          "excerptSha256": "465d12cb07d99ad5d272eeda8ca070594493ef772779f79abd75f5b131770dbd"
+        },
+        {
+          "source": "2405.12213",
+          "target": "2503.05833",
+          "signal": "insufficient",
+          "priority": 65,
+          "excerptSha256": "70f32348100699ad879102ff74107f7644a34a0128f7361685b58b0094091ebd"
+        },
+        {
+          "source": "2405.12213",
+          "target": "2603.04356",
+          "signal": "insufficient",
+          "priority": 65,
+          "excerptSha256": "c4df6d0efc3f75e93c05f05f752b7b5f30127cbd2cffe12d810e1d361916d6a6"
+        },
+        {
+          "source": "2406.02523",
+          "target": "2603.04356",
+          "signal": "insufficient",
+          "priority": 65,
+          "excerptSha256": "c4df6d0efc3f75e93c05f05f752b7b5f30127cbd2cffe12d810e1d361916d6a6"
+        },
+        {
+          "source": "2406.02523",
+          "target": "2610.27861",
+          "signal": "insufficient",
+          "priority": 65,
+          "excerptSha256": "ff59d2595522d67ed91d625648d88e799b25fa096aace9d2717aac5e81613a57"
+        },
+        {
+          "source": "2603.04356",
+          "target": "2610.27861",
+          "signal": "insufficient",
+          "priority": 65,
+          "excerptSha256": "ff59d2595522d67ed91d625648d88e799b25fa096aace9d2717aac5e81613a57"
+        }
+      ]
+    }
+  },
+  "b-v4": {
+    "planSha256": "0128782e6240f6d0e60659a1e376c01672cda678368320b8efe0dff0fb164f5c",
+    "engine": {
+      "review.py": "2092e24097299af7af8b7aa8347e59450b2578c9e32f5cc7f92872dfb8e35064",
+      "active_review.py": "9291b307d71c04d8e0e22517813520c6cb89e1559fe1d67169d92dcb9ad8d8d1",
+      "topic_memory.py": "267017a479b1dd6a9c1589d85620e175ec836eef7f290f01557514af8137f598",
+      "workspace.py": "cf5f8a4b48d3f5e2a93ec3c695ffa9c753a3da4496feb823d75a942457f11e44"
+    },
+    "physical": {
+      "oldStatementSha256": {
+        "2108.10470": "7d966b8104088a89dc5ff842583f94503806b9e93208fc24670a9a37f3b1fcbb",
+        "2206.01683": "299d887babc13df89aa349c71d6c1d2bbd6d7a23e2a1465b8dccc9c3a072268d",
+        "2302.04659": "3385242766d9183b346b07ec5c3cbd9ae574ad6d549b4b54eae3c0f8f0086e5f",
+        "2310.16828": "458ea3eb8c91e0d620f52d85ba02187a115a1f0d725cfb6bfc4e79445dcd9b69"
+      },
+      "hits": [
+        [
+          "2108.10470",
+          "2503.01471"
+        ],
+        [
+          "2108.10470",
+          "2511.04831"
+        ],
+        [
+          "2302.04659",
+          "2410.00425"
+        ],
+        [
+          "2310.16828",
+          "2502.03550"
+        ]
+      ],
+      "misses": [
+        [
+          "2206.01683",
+          "2602.23283"
+        ]
+      ],
+      "unlisted": [],
+      "sameBatch": [],
+      "control": [],
+      "alerts": [
+        {
+          "source": "2108.10470",
+          "target": "2503.01471",
+          "signal": "insufficient",
+          "priority": 70,
+          "excerptSha256": "a763e7235e305637cba7423932c48663c0ca652c178afdd69e8b73554990368a"
+        },
+        {
+          "source": "2108.10470",
+          "target": "2511.04831",
+          "signal": "insufficient",
+          "priority": 70,
+          "excerptSha256": "bb2995e6683b45deb39f96b345131ad074459e302281bcfc757432330477f314"
+        },
+        {
+          "source": "2302.04659",
+          "target": "2410.00425",
+          "signal": "limit",
+          "priority": 70,
+          "excerptSha256": "df16fb9b1a009726a87acceeacf705052957713c3ef5d9823f59b54833b5dee0"
+        },
+        {
+          "source": "2310.16828",
+          "target": "2502.03550",
+          "signal": "insufficient",
+          "priority": 70,
+          "excerptSha256": "974780c5928cdb648aad2fbbb4b42534a59d30cb5d077fe615fba2a07bb6972e"
+        }
+      ]
+    },
+    "embodied": {
+      "oldStatementSha256": {
+        "2403.12945": "e7c4733a4f697655f3eb898aabb12389c5e8981d466ba5ebfe86c6c3f15f9e61",
+        "2405.02292": "f91654e68599c4fcc9724472f42763e2c5c5b27dde0d512144eb549130120b49",
+        "2405.12213": "9d4633a9c3c52eccbd617821cca7f7472f3895c4689858e87e5a88b5d2830788",
+        "2406.02523": "465d12cb07d99ad5d272eeda8ca070594493ef772779f79abd75f5b131770dbd"
+      },
+      "hits": [
+        [
+          "2403.12945",
+          "2505.10105"
+        ],
+        [
+          "2405.02292",
+          "2410.13126"
+        ],
+        [
+          "2405.12213",
+          "2503.05833"
+        ],
+        [
+          "2406.02523",
+          "2603.04356"
+        ],
+        [
+          "2406.02523",
+          "2610.27861"
+        ]
+      ],
+      "misses": [],
+      "unlisted": [],
+      "sameBatch": [
+        [
+          "2603.04356",
+          "2610.27861"
+        ]
+      ],
+      "control": [],
+      "alerts": [
+        {
+          "source": "2403.12945",
+          "target": "2505.10105",
+          "signal": "insufficient",
+          "priority": 70,
+          "excerptSha256": "2ed1ec45f9f60e08d339d4e8645e0d1288b5e9e8393f715873aa9c87cd212662"
+        },
+        {
+          "source": "2405.02292",
+          "target": "2410.13126",
+          "signal": "insufficient",
+          "priority": 70,
+          "excerptSha256": "075fd396b16961662d3662876e45ede8b9d24f65fcae122a21f6d1c0afd0adf7"
+        },
+        {
+          "source": "2405.12213",
+          "target": "2503.05833",
+          "signal": "insufficient",
+          "priority": 62,
+          "excerptSha256": "70f32348100699ad879102ff74107f7644a34a0128f7361685b58b0094091ebd"
+        },
+        {
+          "source": "2406.02523",
+          "target": "2603.04356",
+          "signal": "insufficient",
+          "priority": 70,
+          "excerptSha256": "c4df6d0efc3f75e93c05f05f752b7b5f30127cbd2cffe12d810e1d361916d6a6"
+        },
+        {
+          "source": "2406.02523",
+          "target": "2610.27861",
+          "signal": "insufficient",
+          "priority": 70,
+          "excerptSha256": "ff59d2595522d67ed91d625648d88e799b25fa096aace9d2717aac5e81613a57"
+        },
+        {
+          "source": "2603.04356",
+          "target": "2610.27861",
+          "signal": "insufficient",
+          "priority": 70,
+          "excerptSha256": "ff59d2595522d67ed91d625648d88e799b25fa096aace9d2717aac5e81613a57"
+        }
+      ]
+    }
+  },
+  "c-v4": {
+    "planSha256": "a8f6cf6157e03602e107ab1e5125db470e67d04b8cdd0457a50a3e3c7c1db672",
+    "engine": {
+      "review.py": "2092e24097299af7af8b7aa8347e59450b2578c9e32f5cc7f92872dfb8e35064",
+      "active_review.py": "9291b307d71c04d8e0e22517813520c6cb89e1559fe1d67169d92dcb9ad8d8d1",
+      "topic_memory.py": "267017a479b1dd6a9c1589d85620e175ec836eef7f290f01557514af8137f598",
+      "workspace.py": "cf5f8a4b48d3f5e2a93ec3c695ffa9c753a3da4496feb823d75a942457f11e44"
+    },
+    "physical": {
+      "oldStatementSha256": {
+        "2003.08515": "f7e0b937317134027b73e694a63750fd32e088063335e577d9035b5447f7a889",
+        "2410.05363": "fe463571b6d0e2c3ecf2f0c93318dd8e186c726a01bba59896fd7dfeb8cfa491",
+        "2501.16411": "eb0a78d7717675a653e26fc73dd20f4d131611b45db38becc3b460e09784f408"
+      },
+      "hits": [
+        [
+          "2501.16411",
+          "2604.24443"
+        ]
+      ],
+      "misses": [
+        [
+          "2003.08515",
+          "2609.27675"
+        ],
+        [
+          "2410.05363",
+          "2612.36424"
+        ],
+        [
+          "2501.03575",
+          "2511.00062"
+        ],
+        [
+          "2501.03575",
+          "2611.06627"
+        ]
+      ],
+      "unlisted": [],
+      "sameBatch": [],
+      "control": [],
+      "alerts": [
+        {
+          "source": "2501.16411",
+          "target": "2604.24443",
+          "signal": "insufficient",
+          "priority": 70,
+          "excerptSha256": "1a993b5ba43dba15f2cfa75211caab8dbe99264e9f7460cdb0c53cb3165ddc3f"
+        }
+      ]
+    },
+    "embodied": {
+      "oldStatementSha256": {
+        "2412.18194": "c9b2ae2d82a5c249349d6504dd6d567b8616704b9876e514ae52eb5b8fe0470d",
+        "2503.14734": "e3858acd5768cd7429edb2744f4b71105cc623d095cd2b5d763a961ad7695988",
+        "2504.13059": "296d9c77d8de61f23199931b77c88a9f09784023b22b082402e5f18584f0f9df",
+        "2506.01844": "d4ac0e6d5f2f5492fae6657662d1d298869cfc8a5eb5aca66a87da984b96d721"
+      },
+      "hits": [
+        [
+          "2412.18194",
+          "2609.37771"
+        ],
+        [
+          "2503.14734",
+          "2611.38808"
+        ],
+        [
+          "2504.13059",
+          "2506.18088"
+        ],
+        [
+          "2504.13059",
+          "2609.37771"
+        ],
+        [
+          "2506.01844",
+          "2611.38808"
+        ],
+        [
+          "2506.01844",
+          "2612.05650"
+        ]
+      ],
+      "misses": [
+        [
+          "2412.18194",
+          "2612.20742"
+        ]
+      ],
+      "unlisted": [],
+      "sameBatch": [
+        [
+          "2506.18088",
+          "2609.37771"
+        ],
+        [
+          "2609.37771",
+          "2612.20742"
+        ],
+        [
+          "2611.38808",
+          "2612.05650"
+        ]
+      ],
+      "control": [],
+      "alerts": [
+        {
+          "source": "2412.18194",
+          "target": "2609.37771",
+          "signal": "insufficient",
+          "priority": 70,
+          "excerptSha256": "e2e51d0d2b7a5c15f68024ac49cadacb888d8e942e5422b5d44e2f429a9179ce"
+        },
+        {
+          "source": "2503.14734",
+          "target": "2611.38808",
+          "signal": "insufficient",
+          "priority": 70,
+          "excerptSha256": "bfa29367844e0da5dee9c48fd62afc3d029f7510ea90a50b6980f680bdb95951"
+        },
+        {
+          "source": "2504.13059",
+          "target": "2506.18088",
+          "signal": "insufficient",
+          "priority": 70,
+          "excerptSha256": "0ca911e1f9ab1092e0bda3ae7d660e8b6355189188c34c2f881223522f545890"
+        },
+        {
+          "source": "2504.13059",
+          "target": "2609.37771",
+          "signal": "insufficient",
+          "priority": 70,
+          "excerptSha256": "e2e51d0d2b7a5c15f68024ac49cadacb888d8e942e5422b5d44e2f429a9179ce"
+        },
+        {
+          "source": "2506.01844",
+          "target": "2611.38808",
+          "signal": "limit",
+          "priority": 70,
+          "excerptSha256": "16ae049b98ce9252563c8ddddad2fe522b8da52ca7cb5f0ab753787753c9d9d2"
+        },
+        {
+          "source": "2506.01844",
+          "target": "2612.05650",
+          "signal": "insufficient",
+          "priority": 70,
+          "excerptSha256": "b6e2b7ef2ea5fbcb61ec83dda988b9a61d50b174c6a04df313349940bb6d7267"
+        },
+        {
+          "source": "2506.18088",
+          "target": "2609.37771",
+          "signal": "insufficient",
+          "priority": 70,
+          "excerptSha256": "e2e51d0d2b7a5c15f68024ac49cadacb888d8e942e5422b5d44e2f429a9179ce"
+        },
+        {
+          "source": "2609.37771",
+          "target": "2612.20742",
+          "signal": "insufficient",
+          "priority": 70,
+          "excerptSha256": "525226f454475e9a0b269554caf675437e45ed484ba0af0a26fb8ba86d48a20c"
+        },
+        {
+          "source": "2611.38808",
+          "target": "2612.05650",
+          "signal": "insufficient",
+          "priority": 70,
+          "excerptSha256": "b6e2b7ef2ea5fbcb61ec83dda988b9a61d50b174c6a04df313349940bb6d7267"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "plan": {
+    "cutoff": "2024-08-31",
+    "physical": {
+      "old": [
+        "2108.10470",
+        "2310.16828",
+        "2302.04659",
+        "2206.01683"
+      ],
+      "later": [
+        "2511.04831",
+        "2502.03550",
+        "2410.00425",
+        "2602.23283",
+        "2503.01471",
+        "2508.15724"
+      ],
+      "links": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "control": 5
+    },
+    "embodied": {
+      "old": [
+        "2406.02523",
+        "2405.02292",
+        "2403.12945",
+        "2405.12213"
+      ],
+      "later": [
+        "2603.04356",
+        "2410.13126",
+        "2505.10105",
+        "2503.05833",
+        "2610.27861",
+        "2503.14229"
+      ],
+      "links": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "control": 5
+    },
+    "method": "Second external set. Same procedure as first blind. No stored statements or interpretations, no semantic labels or dates provided to classifier except normal document metadata. Only ID families as proxy for candidate recall, not factual correction."
+  },
+  "planSha256": "0128782e6240f6d0e60659a1e376c01672cda678368320b8efe0dff0fb164f5c",
+  "sources": {
+    "2108.10470": {
+      "date": "2021-08-24T01:38:11+00:00",
+      "url": "https://arxiv.org/abs/2108.10470v1",
+      "sha256": "89bc34a075d2e1a67f62994edc2e4d52d97a7d2d1a9ae2d6eaca28511ca50b5b",
+      "title": "Isaac Gym: High Performance GPU-Based Physics Simulation For Robot Learning"
+    },
+    "2310.16828": {
+      "date": "2023-10-25T17:57:07+00:00",
+      "url": "https://arxiv.org/abs/2310.16828v1",
+      "sha256": "d4560d49c1d9f50893f0a97ce8b9e530175e08f2d2b5293efb0efcde0b79f0e7",
+      "title": "TD-MPC2: Scalable, Robust World Models for Continuous Control"
+    },
+    "2302.04659": {
+      "date": "2023-02-09T14:24:01+00:00",
+      "url": "https://arxiv.org/abs/2302.04659v1",
+      "sha256": "fcf2e08cc997e1c91ae91c0081a17085fa45e74860db0afac98186891dd9805b",
+      "title": "ManiSkill2: A Unified Benchmark for Generalizable Manipulation Skills"
+    },
+    "2206.01683": {
+      "date": "2022-06-03T16:57:31+00:00",
+      "url": "https://arxiv.org/abs/2206.01683v1",
+      "sha256": "39e0f2fedc56fbf3b2c06d93f061239e504a073ceb28db7e9dd9309ea71caafe",
+      "title": "FishGym: A High-Performance Physics-based Simulation Framework for Underwater Robot Learning"
+    },
+    "2511.04831": {
+      "date": "2025-11-06T21:43:02+00:00",
+      "url": "https://arxiv.org/abs/2511.04831v1",
+      "sha256": "7e4546bdcbd40039d332edd0f27c719e5d281967efde2dab4f90b71c51292a2c",
+      "title": "Isaac Lab: A GPU-Accelerated Simulation Framework for Multi-Modal Robot Learning"
+    },
+    "2502.03550": {
+      "date": "2025-02-05T19:08:42+00:00",
+      "url": "https://arxiv.org/abs/2502.03550v1",
+      "sha256": "5fd0b65c9bf82e8d21a82d19cbaff7133650ac122965f3a67526ca485a279361",
+      "title": "TD-M(PC)$^2$: Improving Temporal Difference MPC Through Policy Constraint"
+    },
+    "2410.00425": {
+      "date": "2024-10-01T06:10:39+00:00",
+      "url": "https://arxiv.org/abs/2410.00425v1",
+      "sha256": "20eb7bcc09f94798262e18c8ba115535eb2a9150b56aaac2969cc82456cf3104",
+      "title": "ManiSkill3: GPU Parallelized Robotics Simulation and Rendering for Generalizable Embodied AI"
+    },
+    "2602.23283": {
+      "date": "2026-02-26T17:55:22+00:00",
+      "url": "https://arxiv.org/abs/2602.23283v1",
+      "sha256": "dce20bcf2d20c341cf40ebc75461b93fc188d92166d6a9f896b57fb20995935a",
+      "title": "Simple Models, Real Swimming: Digital Twins for Tendon-Driven Underwater Robots"
+    },
+    "2503.01471": {
+      "date": "2025-03-03T12:25:23+00:00",
+      "url": "https://arxiv.org/abs/2503.01471v1",
+      "sha256": "96a8df2bd9859d3ffa2acb1d8c9bd8b667cdaf29dbceafc35733622916d4a46b",
+      "title": "Aerial Gym Simulator: A Framework for Highly Parallelized Simulation of Aerial Robots"
+    },
+    "2508.15724": {
+      "date": "2025-08-21T17:07:16+00:00",
+      "url": "https://arxiv.org/abs/2508.15724v1",
+      "sha256": "c96aab29745a567160380e3eede1c72a24ab204c8ccd578099b7209209a4d114",
+      "title": "Numerical models outperform AI weather forecasts of record-breaking extremes"
+    },
+    "2406.02523": {
+      "date": "2024-06-04T17:41:31+00:00",
+      "url": "https://arxiv.org/abs/2406.02523v1",
+      "sha256": "3b5f2b77ba0bc7f712e4da4d97ce29d2c0577c3c6ee12349297eb060acc8f253",
+      "title": "RoboCasa: Large-Scale Simulation of Everyday Tasks for Generalist Robots"
+    },
+    "2405.02292": {
+      "date": "2024-02-07T23:58:10+00:00",
+      "url": "https://arxiv.org/abs/2405.02292v1",
+      "sha256": "1702beb2e8ed882151d3b306a891a2b27b1dca610a1eb5e9fc48d5d97e369997",
+      "title": "ALOHA 2: An Enhanced Low-Cost Hardware for Bimanual Teleoperation"
+    },
+    "2403.12945": {
+      "date": "2024-03-19T17:48:38+00:00",
+      "url": "https://arxiv.org/abs/2403.12945v1",
+      "sha256": "d1dd8e25e6d39776adf81ff39ab60d9653fcf72dc820fc9955497584cd50f3c0",
+      "title": "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset"
+    },
+    "2405.12213": {
+      "date": "2024-05-20T17:57:01+00:00",
+      "url": "https://arxiv.org/abs/2405.12213v1",
+      "sha256": "7215501ea21936c995f64bf3cd090478b640556a7c1d9941ef69422fe9444fc4",
+      "title": "Octo: An Open-Source Generalist Robot Policy"
+    },
+    "2603.04356": {
+      "date": "2026-03-04T18:20:03+00:00",
+      "url": "https://arxiv.org/abs/2603.04356v1",
+      "sha256": "c52fcfe76db730575388ad96bd50fd39ef81fcd5ff6a6d5790713764a4f71ecc",
+      "title": "RoboCasa365: A Large-Scale Simulation Framework for Training and Benchmarking Generalist Robots"
+    },
+    "2410.13126": {
+      "date": "2024-10-17T01:29:49+00:00",
+      "url": "https://arxiv.org/abs/2410.13126v1",
+      "sha256": "dfac979db3f381d7a9059baffa773185d795919693cefd75434fd46cd7333556",
+      "title": "ALOHA Unleashed: A Simple Recipe for Robot Dexterity"
+    },
+    "2505.10105": {
+      "date": "2025-05-15T09:12:17+00:00",
+      "url": "https://arxiv.org/abs/2505.10105v1",
+      "sha256": "94078f6f25c6699ae16d01131289e5abeeb4a4c572e10563ef7d7e50b94d3885",
+      "title": "EmbodiedMAE: A Unified 3D Multi-Modal Representation for Robot Manipulation"
+    },
+    "2503.05833": {
+      "date": "2025-03-06T12:52:11+00:00",
+      "url": "https://arxiv.org/abs/2503.05833v1",
+      "sha256": "dc90b890a9db8f39e3b06514bcad6492cba05e49d896ab9b2fa606305641de45",
+      "title": "Refined Policy Distillation: From VLA Generalists to RL Experts"
+    },
+    "2610.27861": {
+      "date": "2026-10-20T08:42:42+00:00",
+      "url": "https://arxiv.org/abs/2610.27861v1",
+      "sha256": "9c5f1818acc5549d3f67c99225a8408eba77f1b77c12be73214f17bca822d911",
+      "title": "RoboCasa-Shift: Stage-Aware Robustness Evaluation of Vision-Language-Action Policies in Long-Horizon Household Manipulation"
+    },
+    "2503.14229": {
+      "date": "2025-03-18T13:05:55+00:00",
+      "url": "https://arxiv.org/abs/2503.14229v1",
+      "sha256": "0fe76d92e7d1ed9bbf0595f2dfd5fd2886e139147c9ffdbaa1ac073fb63ce85b",
+      "title": "HA-VLN: A Benchmark for Human-Aware Navigation in Discrete-Continuous Environments with Dynamic Multi-Human Interactions, Real-World Validation, and an Open Leaderboard"
+    }
+  }
+}

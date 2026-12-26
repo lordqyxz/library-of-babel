@@ -1,5 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from "react"
-import { BookOpenText, LibraryBig, PanelLeft, Plus, Settings2 } from "lucide-react"
+import {
+  BookOpenText,
+  ChevronDown,
+  LibraryBig,
+  Network,
+  PanelLeft,
+  Plus,
+  Route,
+  Settings2,
+  Layers,
+} from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
@@ -8,6 +18,9 @@ import { ItemPanel } from "./ItemPanel"
 import { Compare } from "./Compare"
 import { Concepts } from "./Concepts"
 import { ResearchSpace } from "./ResearchSpace"
+import { RelationMap } from "./RelationMap"
+import { reviewRows, type Proposal } from "./review"
+import type { Memory } from "./TopicMemory"
 import { Preferences, type Prefs } from "./Settings"
 import { bjDay, cloudName, problem, request, read, keep, type Desk, type Library } from "./desk"
 import { spacesOf, type Catalog } from "./knowledge"
@@ -27,15 +40,16 @@ type TopicView = {
   topic: Topic
   candidates: Candidate[]
   dismissed: Candidate[]
-  memories?: { pending: unknown[] }[]
+  memories?: Memory[]
+  proposals?: Proposal[]
 }
-type Screen = "vault" | "inbox" | "space" | "answer" | "compare" | "concepts"
+type Screen = "vault" | "inbox" | "space" | "answer" | "compare" | "concepts" | "graph"
 type Destination = { page: Screen; id: string; state: any }
 const screen = (): Screen => {
   const id = location.hash.slice(1).split("/")[0]
   if (id === "topics")
     return location.hash.split("/")[1] && location.hash.split("/")[1] !== "all" ? "space" : "inbox"
-  return (["inbox", "space", "answer", "compare", "concepts"] as string[]).includes(id)
+  return (["inbox", "space", "answer", "compare", "concepts", "graph"] as string[]).includes(id)
     ? (id as Screen)
     : "vault"
 }
@@ -68,6 +82,7 @@ export function MinimalApp() {
   const [panel, setPanel] = useState<string | null | undefined>(),
     [modal, setModal] = useState<"add" | "topic" | "link" | "settings" | "models" | null>(null),
     [collapsed, setCollapsed] = useState(false)
+  const [toolsOpen, setToolsOpen] = useState(() => ["concepts", "graph", "compare"].includes(screen()))
   const [space, setSpace] = useState(""),
     [newName, setNewName] = useState(""),
     [newQuestion, setNewQuestion] = useState(""),
@@ -155,6 +170,7 @@ export function MinimalApp() {
       setCompareFocus(history.state?.focus || "")
       setCompareQuestion(history.state?.compareQuestion || "")
       setPage(p)
+      if (["concepts", "graph", "compare"].includes(p)) setToolsOpen(true)
       setTopicId(hashId())
       setPanel(undefined)
       if (p === "answer") {
@@ -180,6 +196,7 @@ export function MinimalApp() {
       p === "vault" ? "#vault" : "#" + p + (id ? "/" + encodeURIComponent(id) : ""),
     )
     setPage(p)
+    if (["concepts", "graph", "compare"].includes(p)) setToolsOpen(true)
     setTopicId(id)
     setReturnTo(state.from || null)
     if (p === "answer") {
@@ -203,7 +220,9 @@ export function MinimalApp() {
       ? `返回${topics.find((t) => t.id === returnTo.id)?.name || "专题"}`
       : returnTo?.page === "concepts"
         ? "返回概念沿革"
-        : "返回知识库"
+        : returnTo?.page === "graph"
+          ? "返回知识图谱"
+          : "返回知识库"
   const openModal = (name: "add" | "topic" | "link" | "settings" | "models") => {
     setError("")
     setImportResult(null)
@@ -365,7 +384,7 @@ export function MinimalApp() {
               <PanelLeft />
             </Button>
           </div>
-          <nav className="mt-3 flex-1 overflow-y-auto">
+          <nav className="mt-3 min-h-0 flex-1 overflow-y-auto">
             <button
               className="nav-item"
               aria-label="添加资料"
@@ -419,18 +438,12 @@ export function MinimalApp() {
                     onClick={() => go("space", t.id)}
                   >
                     <span className="min-w-0 flex-1 truncate">{t.name}</span>
-                    {(views.find((v) => v.topic.id === t.id)?.memories || []).reduce(
-                      (n, m) => n + (m.pending?.length || 0),
-                      0,
-                    ) > 0 && (
+                    {reviewRows(views.find((v) => v.topic.id === t.id) || {}).length > 0 && (
                       <span
                         className="ml-auto shrink-0 text-xs text-neutral-500"
-                        aria-label={`待复核 ${views.find((v) => v.topic.id === t.id)!.memories!.reduce((n, m) => n + (m.pending?.length || 0), 0)} 条`}
+                        aria-label={`待复核 ${reviewRows(views.find((v) => v.topic.id === t.id) || {}).length} 条`}
                       >
-                        {views
-                          .find((v) => v.topic.id === t.id)!
-                          .memories!.reduce((n, m) => n + (m.pending?.length || 0), 0)}{" "}
-                        待复核
+                        {reviewRows(views.find((v) => v.topic.id === t.id) || {}).length} 待复核
                       </span>
                     )}
                   </button>
@@ -438,8 +451,60 @@ export function MinimalApp() {
               </>
             )}
           </nav>
+          <div className="shrink-0 border-t pt-2">
+            <button
+              className="nav-item text-neutral-500"
+              aria-label="研究工具"
+              aria-expanded={toolsOpen}
+              title="研究工具"
+              onClick={() => {
+                if (collapsed) {
+                  setCollapsed(false)
+                  setToolsOpen(true)
+                } else setToolsOpen(!toolsOpen)
+              }}
+            >
+              <Network />
+              {!collapsed && (
+                <>
+                  研究工具
+                  <ChevronDown
+                    className={"ml-auto transition-transform " + (toolsOpen ? "rotate-180" : "")}
+                  />
+                </>
+              )}
+            </button>
+            {!collapsed && toolsOpen && (
+              <div className="pl-3">
+                <button
+                  className="nav-item aria-[current=page]:bg-neutral-200"
+                  aria-current={page === "concepts" ? "page" : undefined}
+                  onClick={() => concept()}
+                >
+                  <Route />
+                  概念沿革
+                </button>
+                <button
+                  className="nav-item aria-[current=page]:bg-neutral-200"
+                  aria-current={page === "graph" ? "page" : undefined}
+                  onClick={() => go("graph")}
+                >
+                  <Network />
+                  知识图谱
+                </button>
+                <button
+                  className="nav-item aria-[current=page]:bg-neutral-200"
+                  aria-current={page === "compare" ? "page" : undefined}
+                  onClick={() => compare([])}
+                >
+                  <Layers />
+                  研究对照
+                </button>
+              </div>
+            )}
+          </div>
           <button
-            className="nav-item border-t"
+            className="nav-item shrink-0 border-t"
             aria-label="设置"
             title="设置"
             onClick={() => openModal("settings")}
@@ -702,6 +767,15 @@ export function MinimalApp() {
                     openVault={() => go("vault")}
                     notify={notify}
                   />
+                </>
+              )}
+              {page === "graph" && (
+                <>
+                  <h1 className="mb-3 text-3xl font-medium">知识图谱</h1>
+                  <p className="mb-7 text-sm text-neutral-500">
+                    连线表示手动关联或共同标签，是阅读线索，不代表事实推断。
+                  </p>
+                  <RelationMap catalog={catalog} open={setPanel} ask={(ids) => ask(ids, "")} />
                 </>
               )}
               {page === "concepts" && (

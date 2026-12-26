@@ -56,7 +56,16 @@ type Props = {
   open: (id: string) => void
   reload: (memory?: Memory) => Promise<void>
   compact?: boolean
-  initialDraft?: { token: number; memoryId?: string; evidenceId?: string }
+  onDraftConsumed?: () => void
+  initialDraft?: {
+    token: number
+    memoryId?: string
+    evidenceId?: string
+    evidence?: MemoryEvidence[]
+    statement?: string
+    reason?: string
+    impact?: Impact
+  }
 }
 const impacts: Record<Impact, string> = {
   initial: "初始判断",
@@ -78,7 +87,15 @@ type Draft = {
   page: Record<string, string>
   excerpt: Record<string, string>
 }
-export function TopicMemory({ scope, topics, open, reload, compact = false, initialDraft }: Props) {
+export function TopicMemory({
+  scope,
+  topics,
+  open,
+  reload,
+  compact = false,
+  initialDraft,
+  onDraftConsumed,
+}: Props) {
   const [draft, setDraft] = useState<Draft | null>(null),
     [confirm, setConfirm] = useState(false),
     [busy, setBusy] = useState(false),
@@ -94,7 +111,8 @@ export function TopicMemory({ scope, topics, open, reload, compact = false, init
   )
   const visible = topics.filter((t) => scope === "all" || t.id === scope)
   const current = topics.find((t) => t.id === draft?.topic)
-  const selected = current?.items.filter((i) => draft?.ids.includes(i.id) && draft.versions[i.id] === i.revision) || []
+  const selected =
+    current?.items.filter((i) => draft?.ids.includes(i.id) && draft.versions[i.id] === i.revision) || []
   const staleSelection = !!draft && selected.length !== draft.ids.length
   function start(memory?: Memory) {
     previewVersion.current++
@@ -172,17 +190,51 @@ export function TopicMemory({ scope, topics, open, reload, compact = false, init
     if (!initialDraft || !initialDraft.token) return
     const topic = topics.find((t) => t.id === scope)
     if (!topic) return
-    const memory = initialDraft.memoryId ? topic.memories.find((m) => m.id === initialDraft.memoryId) : undefined
+    const memory = initialDraft.memoryId
+      ? topic.memories.find((m) => m.id === initialDraft.memoryId)
+      : undefined
     if (initialDraft.memoryId && !memory) return
     start(memory)
-    const available = new Map(topic.items.map(item => [item.id, item]))
+    const available = new Map(topic.items.map((item) => [item.id, item]))
     const original = (memory?.history[0]?.evidence || [])
-      .filter(e => !e.stale && !e.archived && available.get(e.id)?.revision === e.revision)
-      .map(e => e.id)
-    const suggestion = initialDraft.evidenceId && available.has(initialDraft.evidenceId) ? initialDraft.evidenceId : undefined
-    const ids = [...new Set([...original.filter(id => id !== suggestion).slice(0, suggestion ? 19 : 20), ...(suggestion ? [suggestion] : [])])]
-    const versions = Object.fromEntries(ids.map(id => [id, available.get(id)!.revision]))
-    setDraft(old => old ? { ...old, ids, versions } : old)
+      .filter((e) => !e.stale && !e.archived && available.get(e.id)?.revision === e.revision)
+      .map((e) => e.id)
+    const suggestion =
+      initialDraft.evidenceId && available.has(initialDraft.evidenceId) ? initialDraft.evidenceId : undefined
+    const ids = [
+      ...new Set([
+        ...original.filter((id) => id !== suggestion).slice(0, suggestion ? 19 : 20),
+        ...(suggestion ? [suggestion] : []),
+      ]),
+    ]
+    const suggested = (initialDraft.evidence || []).filter(
+      (e) => !e.stale && !e.archived && available.get(e.id)?.revision === e.revision,
+    )
+    const combined = [...new Set([...ids, ...suggested.map((e) => e.id)])].slice(0, 20)
+    const versions = Object.fromEntries(combined.map((id) => [id, available.get(id)!.revision]))
+    const page = Object.fromEntries(
+      suggested
+        .filter((e) => combined.includes(e.id) && available.get(e.id)?.kind === "file" && e.page > 0)
+        .map((e) => [e.id, String(e.page)]),
+    )
+    const excerpt = Object.fromEntries(
+      suggested.filter((e) => combined.includes(e.id) && e.excerpt).map((e) => [e.id, e.excerpt]),
+    )
+    setDraft((old) =>
+      old
+        ? {
+            ...old,
+            ids: combined,
+            versions,
+            page,
+            excerpt,
+            statement: initialDraft.statement ?? old.statement,
+            reason: initialDraft.reason ?? old.reason,
+            impact: initialDraft.impact ?? old.impact,
+          }
+        : old,
+    )
+    onDraftConsumed?.()
   }, [initialDraft?.token])
 
   function evidence(e: MemoryEvidence) {
@@ -225,69 +277,71 @@ export function TopicMemory({ scope, topics, open, reload, compact = false, init
   }
   return (
     <section className={compact ? "" : "pt-5"}>
-      {!compact && <div>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm leading-6 text-neutral-500">
-          记录有证据的判断。新材料仅提示复核，不会自动改写判断。
-        </p>
-        <Button className="rounded-full" onClick={() => start()}>
-          新建判断
-        </Button>
-      </div>
-      {visible.flatMap((t) => t.memories.map((m) => ({ topic: t, memory: m }))).length === 0 ? (
-        <p className="border-t py-10 text-sm text-neutral-500">
-          还没有研究记忆。选择专题材料，建立第一个有依据的判断。
-        </p>
-      ) : (
-        visible.flatMap((t) =>
-          t.memories.map((m) => (
-            <article key={m.id} className="border-t border-neutral-200 py-5">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <span className="text-xs text-neutral-500">
-                    {t.name} · 第 {m.revision} 版 · {impacts[m.history[0].impact]}
-                  </span>
-                  <h3 className="mt-2 whitespace-pre-wrap text-base leading-7 font-medium [overflow-wrap:anywhere]">
-                    {m.history[0].statement}
-                  </h3>
-                  {m.history[0].reason && (
-                    <p className="mt-2 text-sm leading-6 text-neutral-600">{m.history[0].reason}</p>
-                  )}
-                </div>
-                <Button size="sm" variant="outline" className="rounded-full" onClick={() => start(m)}>
-                  更新判断
-                </Button>
-              </div>
-              <details className="mt-3 text-sm">
-                <summary className="text-neutral-600">当前证据 {m.history[0].evidence.length}</summary>
-                {m.history[0].evidence.map(evidence)}
-              </details>
-              {m.pending.length > 0 && (
-                <details className="mt-3 text-sm">
-                  <summary className="text-amber-800">待复核材料 {m.pending.length}</summary>
-                  <p className="mt-2 text-xs text-neutral-500">匹配仅供参考，请核实是否改变判断。</p>
-                  {m.pending.map(evidence)}
-                </details>
-              )}
-              <details className="mt-3 text-sm">
-                <summary className="text-neutral-600">历史版本 {m.history.length}</summary>
-                {m.history.map((entry) => (
-                  <div key={entry.revision} className="mt-3 rounded-xl bg-neutral-50 p-4">
-                    <p className="text-xs text-neutral-500">
-                      第 {entry.revision} 版 · {impacts[entry.impact]} ·{" "}
-                      {entry.created.replace("T", " ").slice(0, 16)}
-                    </p>
-                    <p className="mt-2 whitespace-pre-wrap leading-6">{entry.statement}</p>
-                    {entry.reason && <p className="mt-2 text-neutral-600">原因：{entry.reason}</p>}
-                    {entry.evidence.map(evidence)}
+      {!compact && (
+        <div>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm leading-6 text-neutral-500">
+              记录有证据的判断。新材料仅提示复核，不会自动改写判断。
+            </p>
+            <Button className="rounded-full" onClick={() => start()}>
+              新建判断
+            </Button>
+          </div>
+          {visible.flatMap((t) => t.memories.map((m) => ({ topic: t, memory: m }))).length === 0 ? (
+            <p className="border-t py-10 text-sm text-neutral-500">
+              还没有研究记忆。选择专题材料，建立第一个有依据的判断。
+            </p>
+          ) : (
+            visible.flatMap((t) =>
+              t.memories.map((m) => (
+                <article key={m.id} className="border-t border-neutral-200 py-5">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <span className="text-xs text-neutral-500">
+                        {t.name} · 第 {m.revision} 版 · {impacts[m.history[0].impact]}
+                      </span>
+                      <h3 className="mt-2 whitespace-pre-wrap text-base leading-7 font-medium [overflow-wrap:anywhere]">
+                        {m.history[0].statement}
+                      </h3>
+                      {m.history[0].reason && (
+                        <p className="mt-2 text-sm leading-6 text-neutral-600">{m.history[0].reason}</p>
+                      )}
+                    </div>
+                    <Button size="sm" variant="outline" className="rounded-full" onClick={() => start(m)}>
+                      更新判断
+                    </Button>
                   </div>
-                ))}
-              </details>
-            </article>
-          )),
-        )
+                  <details className="mt-3 text-sm">
+                    <summary className="text-neutral-600">当前证据 {m.history[0].evidence.length}</summary>
+                    {m.history[0].evidence.map(evidence)}
+                  </details>
+                  {m.pending.length > 0 && (
+                    <details className="mt-3 text-sm">
+                      <summary className="text-amber-800">待复核材料 {m.pending.length}</summary>
+                      <p className="mt-2 text-xs text-neutral-500">匹配仅供参考，请核实是否改变判断。</p>
+                      {m.pending.map(evidence)}
+                    </details>
+                  )}
+                  <details className="mt-3 text-sm">
+                    <summary className="text-neutral-600">历史版本 {m.history.length}</summary>
+                    {m.history.map((entry) => (
+                      <div key={entry.revision} className="mt-3 rounded-xl bg-neutral-50 p-4">
+                        <p className="text-xs text-neutral-500">
+                          第 {entry.revision} 版 · {impacts[entry.impact]} ·{" "}
+                          {entry.created.replace("T", " ").slice(0, 16)}
+                        </p>
+                        <p className="mt-2 whitespace-pre-wrap leading-6">{entry.statement}</p>
+                        {entry.reason && <p className="mt-2 text-neutral-600">原因：{entry.reason}</p>}
+                        {entry.evidence.map(evidence)}
+                      </div>
+                    ))}
+                  </details>
+                </article>
+              )),
+            )
+          )}
+        </div>
       )}
-      </div>}
       <Dialog
         open={!!draft}
         onOpenChange={(v) => {
@@ -314,7 +368,13 @@ export function TopicMemory({ scope, topics, open, reload, compact = false, init
                     disabled={!!draft.memory}
                     className="rounded-lg border bg-white px-3 py-2"
                     onChange={(e) => {
-                      change({ topic: e.target.value as TopicId | "", ids: [], versions: {}, page: {}, excerpt: {} })
+                      change({
+                        topic: e.target.value as TopicId | "",
+                        ids: [],
+                        versions: {},
+                        page: {},
+                        excerpt: {},
+                      })
                       setPreview(null)
                     }}
                   >
@@ -363,7 +423,30 @@ export function TopicMemory({ scope, topics, open, reload, compact = false, init
                 </label>
                 <fieldset>
                   <legend className="mb-2">选择证据（1–20 份）</legend>
-                  {staleSelection && <div role="alert" className="mb-2 text-amber-800">所选证据版本已变化或不可用，请清除失效选择后重新选择。 <button type="button" className="underline" onClick={() => { const valid = new Set(selected.map(i => i.id)); change({ ids: selected.map(i => i.id), versions: Object.fromEntries(selected.map(i => [i.id, i.revision])), page: Object.fromEntries(Object.entries(draft?.page || {}).filter(([id]) => valid.has(id))), excerpt: Object.fromEntries(Object.entries(draft?.excerpt || {}).filter(([id]) => valid.has(id))) }) }}>清除失效选择</button></div>}
+                  {staleSelection && (
+                    <div role="alert" className="mb-2 text-amber-800">
+                      所选证据版本已变化或不可用，请清除失效选择后重新选择。{" "}
+                      <button
+                        type="button"
+                        className="underline"
+                        onClick={() => {
+                          const valid = new Set(selected.map((i) => i.id))
+                          change({
+                            ids: selected.map((i) => i.id),
+                            versions: Object.fromEntries(selected.map((i) => [i.id, i.revision])),
+                            page: Object.fromEntries(
+                              Object.entries(draft?.page || {}).filter(([id]) => valid.has(id)),
+                            ),
+                            excerpt: Object.fromEntries(
+                              Object.entries(draft?.excerpt || {}).filter(([id]) => valid.has(id)),
+                            ),
+                          })
+                        }}
+                      >
+                        清除失效选择
+                      </button>
+                    </div>
+                  )}
                   {!current ? (
                     <p className="text-neutral-500">请先选择课题。</p>
                   ) : !current.items.length ? (
@@ -383,8 +466,16 @@ export function TopicMemory({ scope, topics, open, reload, compact = false, init
                                     ? draft.ids.filter((x) => x !== i.id)
                                     : [...draft.ids, i.id],
                                   versions: { ...draft.versions, [i.id]: i.revision },
-                                  page: draft.ids.includes(i.id) ? Object.fromEntries(Object.entries(draft.page).filter(([id]) => id !== i.id)) : draft.page,
-                                  excerpt: draft.ids.includes(i.id) ? Object.fromEntries(Object.entries(draft.excerpt).filter(([id]) => id !== i.id)) : draft.excerpt,
+                                  page: draft.ids.includes(i.id)
+                                    ? Object.fromEntries(
+                                        Object.entries(draft.page).filter(([id]) => id !== i.id),
+                                      )
+                                    : draft.page,
+                                  excerpt: draft.ids.includes(i.id)
+                                    ? Object.fromEntries(
+                                        Object.entries(draft.excerpt).filter(([id]) => id !== i.id),
+                                      )
+                                    : draft.excerpt,
                                 })
                               }
                             />

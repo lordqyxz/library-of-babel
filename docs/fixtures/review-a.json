@@ -1,0 +1,207 @@
+{
+  "plan": {
+    "cutoff": "2024-08-31",
+    "physical": {
+      "old": [
+        "2406.03520",
+        "2405.05941",
+        "2301.04104",
+        "2402.15391"
+      ],
+      "later": [
+        "2503.06800",
+        "2506.17103",
+        "2504.02515",
+        "2511.04665",
+        "2503.08153",
+        "2509.06457"
+      ],
+      "links": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "control": 5
+    },
+    "embodied": {
+      "old": [
+        "2406.09246",
+        "2303.04137",
+        "2306.03310",
+        "2306.14874"
+      ],
+      "later": [
+        "2502.19645",
+        "2410.21257",
+        "2510.03827",
+        "2409.13678",
+        "2610.27698",
+        "2507.21225"
+      ],
+      "links": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "control": 5
+    },
+    "method": "zero-based reference links by work/benchmark family only, not opinions. score the 48 old-to-later pairs. report off-list separately. no prefilled statements. quantify original excerpt inclusion and order, author judgments unchanged, two hard negatives, early-only drift, independent manual review after run. Old-only and new-only edges separate. Final version bounded to published <= snapshot, use v1 if possible, offline copy final version only if v1 unavailable and publication date within split. No replacement after seeing outputs."
+  },
+  "planSha256": "ae32eeb26596015bc30202225126bf1ee335841d25628488aca06d868ae52de7",
+  "sources": {
+    "2406.03520": {
+      "date": "2024-06-05T17:53:55+00:00",
+      "url": "https://arxiv.org/abs/2406.03520v1",
+      "sha256": "b8e713fe63952f0e11332d3380c2b3675516f03a414ba4a7735eb4bce8a69f34",
+      "title": "VideoPhy: Evaluating Physical Commonsense for Video Generation"
+    },
+    "2405.05941": {
+      "date": "2024-05-09T17:30:16+00:00",
+      "url": "https://arxiv.org/abs/2405.05941v1",
+      "sha256": "136e4a210752c5aad38952274d7e7c2956b47ced72e85f04c768c0fc04ad8ad3",
+      "title": "Evaluating Real-World Robot Manipulation Policies in Simulation"
+    },
+    "2301.04104": {
+      "date": "2023-01-10T18:12:16+00:00",
+      "url": "https://arxiv.org/abs/2301.04104v1",
+      "sha256": "2a777daec20631fbafa34952d51f131128ab1b6f56d60cc4eb583628ad8f9f49",
+      "title": "Mastering Diverse Domains through World Models"
+    },
+    "2402.15391": {
+      "date": "2024-02-23T15:47:26+00:00",
+      "url": "https://arxiv.org/abs/2402.15391v1",
+      "sha256": "68c2b5bbbb4a0897722d6e6325d3eca64ed34c5acb0c48406d8f64d3c6b17352",
+      "title": "Genie: Generative Interactive Environments"
+    },
+    "2503.06800": {
+      "date": "2025-03-09T22:49:12+00:00",
+      "url": "https://arxiv.org/abs/2503.06800v1",
+      "sha256": "399462b5d9afe1fc34fe6603203e1e08a864f3c944ca57589b289ca728d50c59",
+      "title": "VideoPhy-2: A Challenging Action-Centric Physical Commonsense Evaluation in Video Generation"
+    },
+    "2506.17103": {
+      "date": "2025-06-20T16:09:17+00:00",
+      "url": "https://arxiv.org/abs/2506.17103v1",
+      "sha256": "12f979b8b7c829745ee8bd1768caece418375dbc600372f37a732de2a437adfe",
+      "title": "TransDreamerV3: Implanting Transformer In DreamerV3"
+    },
+    "2504.02515": {
+      "date": "2025-04-03T12:01:41+00:00",
+      "url": "https://arxiv.org/abs/2504.02515v1",
+      "sha256": "3eb240039840f1eab2f4f29780c1af6ed39d97703f4ab69d3255995600b761d1",
+      "title": "Exploration-Driven Generative Interactive Environments"
+    },
+    "2511.04665": {
+      "date": "2025-11-06T18:52:08+00:00",
+      "url": "https://arxiv.org/abs/2511.04665v1",
+      "sha256": "f5ab8dd12bbc544f71a009d090dee6ea6b89877f00e9c9d1b37351de238d8674",
+      "title": "Real-to-Sim Robot Policy Evaluation with Gaussian Splatting Simulation of Soft-Body Interactions"
+    },
+    "2503.08153": {
+      "date": "2025-03-11T08:10:03+00:00",
+      "url": "https://arxiv.org/abs/2503.08153v1",
+      "sha256": "fbc2a624a7da6a797564b179686031ccf3053c2081cac4d0dd0df313a9ff9cc7",
+      "title": "WISA: World Simulator Assistant for Physics-Aware Text-to-Video Generation"
+    },
+    "2509.06457": {
+      "date": "2025-09-08T09:03:48+00:00",
+      "url": "https://arxiv.org/abs/2509.06457v1",
+      "sha256": "b079b76d04f0702123db7ccf9ab0f1279c45066e869c46f8fcb83a6a11d9e15b",
+      "title": "Seasonal forecasting using the GenCast probabilistic machine learning model"
+    },
+    "2406.09246": {
+      "date": "2024-06-13T15:46:55+00:00",
+      "url": "https://arxiv.org/abs/2406.09246v1",
+      "sha256": "af8a6ee7cd0dfd7faeebdfc896963bbe4fa9b2aa0c4c3de4f92fe2e756db5da3",
+      "title": "OpenVLA: An Open-Source Vision-Language-Action Model"
+    },
+    "2303.04137": {
+      "date": "2023-03-07T18:50:03+00:00",
+      "url": "https://arxiv.org/abs/2303.04137v1",
+      "sha256": "f149553e699e6558defa041d62d9d96e74034c2b855f69dae23cba6dbe0419d0",
+      "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion"
+    },
+    "2306.03310": {
+      "date": "2023-06-05T23:32:26+00:00",
+      "url": "https://arxiv.org/abs/2306.03310v1",
+      "sha256": "4a35954d6c0633483bc0554a0230bc732676d1ab50c097786852bc86000dbade",
+      "title": "LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning"
+    },
+    "2306.14874": {
+      "date": "2023-06-26T17:43:18+00:00",
+      "url": "https://arxiv.org/abs/2306.14874v1",
+      "sha256": "c96f1660cb9788d370fc7c645586ee3dfdf42f123020e8e0665b9594d386ed7c",
+      "title": "ANYmal Parkour: Learning Agile Navigation for Quadrupedal Robots"
+    },
+    "2502.19645": {
+      "date": "2025-02-27T00:30:29+00:00",
+      "url": "https://arxiv.org/abs/2502.19645v1",
+      "sha256": "8577cf389ca512caf8c4d9a3dab35072cda9eb7012fb800ee3560f460bfd39b3",
+      "title": "Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success"
+    },
+    "2410.21257": {
+      "date": "2024-10-28T17:54:31+00:00",
+      "url": "https://arxiv.org/abs/2410.21257v1",
+      "sha256": "f05babe50f9a5e57bd855e8afba21796687821bdd57d559322085d04b58bad6f",
+      "title": "One-Step Diffusion Policy: Fast Visuomotor Policies via Diffusion Distillation"
+    },
+    "2510.03827": {
+      "date": "2025-10-04T14:56:40+00:00",
+      "url": "https://arxiv.org/abs/2510.03827v1",
+      "sha256": "7b130148f8b3414cf9bfde90eff09084ea61b9ea7e5b83773b6cdb9bb23004cb",
+      "title": "LIBERO-PRO: Towards Robust and Fair Evaluation of Vision-Language-Action Models Beyond Memorization"
+    },
+    "2409.13678": {
+      "date": "2024-09-20T17:39:20+00:00",
+      "url": "https://arxiv.org/abs/2409.13678v1",
+      "sha256": "4e8218664235014b45497bd866dba4d5656831dc1c035fee51d2de182a90931c",
+      "title": "SoloParkour: Constrained Reinforcement Learning for Visual Locomotion from Privileged Experience"
+    },
+    "2610.27698": {
+      "date": "2026-10-20T06:17:00+00:00",
+      "url": "https://arxiv.org/abs/2610.27698v1",
+      "sha256": "7f85dbc7339662d2136735a3dab687322670b4b41750d8fd0e5b722e3644462a",
+      "title": "VLA-Retain: Benchmarking Cross-Dimension Effects of Vision Tuning in VLAs"
+    },
+    "2507.21225": {
+      "date": "2025-07-28T18:00:04+00:00",
+      "url": "https://arxiv.org/abs/2507.21225v1",
+      "sha256": "59db56bd3c8f15905a34d6ac37f90cecbfae0e25f8c943df13504de58dd5dd4e",
+      "title": "Fluidically Innervated Lattices Make Versatile and Durable Tactile Sensors"
+    }
+  }
+}

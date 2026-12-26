@@ -258,8 +258,15 @@ class Workspace:
         if path == "/api/knowledge/topic":
             if len(params.get("id", [])) != 1:
                 raise ValueError("请选择一个专题。")
-            view = self.topics.view(key, with_baselines=params.get("compact") != ["1"])
-            view["memories"] = self.memories.list(key, view["materials"], view["topic"]["asOf"])
+            compact = params.get("compact") == ["1"]
+            view = self.topics.view(key, with_baselines=not compact)
+            view["memories"] = self.memories.list(key, view["materials"], view["topic"]["asOf"],
+                                                  compute_pending=not compact)
+            if compact:
+                from .active_review import build
+                view["proposals"], view["reviewScope"] = build(view["materials"], view["memories"],
+                                                                self.store, view["topic"]["asOf"],
+                                                                self.memories._snapshot)
             return view
         if path == "/api/knowledge/search":
             query, archived = params.get("q", []), params.get("archived", [])

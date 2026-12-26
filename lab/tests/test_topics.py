@@ -237,8 +237,16 @@ class TopicTests(unittest.TestCase):
         with patch("lab.topics._material_words", side_effect=AssertionError("unexpected baseline extraction")), \
              patch.object(self.workspace.store, "links", side_effect=AssertionError("unexpected baseline links")):
             compact = self.workspace.get("/api/knowledge/topic", {"id": ["embodied"], "compact": ["1"]})
-        for field in ("topic", "candidates", "dismissed", "memories"):
+        for field in ("topic", "candidates", "dismissed"):
             self.assertEqual(compact[field], full[field])
+        self.assertEqual(len(compact["memories"]), len(full["memories"]))
+        for compact_memory, full_memory in zip(compact["memories"], full["memories"]):
+            self.assertEqual({k: v for k, v in compact_memory.items() if k != "pending"},
+                             {k: v for k, v in full_memory.items() if k != "pending"})
+            self.assertEqual([entry["id"] for entry in full_memory["pending"]], [new["id"]])
+            self.assertEqual(compact_memory["pending"], [])
+        self.assertEqual(compact["reviewScope"]["total"], len(compact["materials"]))
+        self.assertIn("proposals", compact)
         self.assertEqual([{**m, "baselines": []} for m in full["materials"]], compact["materials"])
 
     def test_simultaneous_save_deduplicates(self):

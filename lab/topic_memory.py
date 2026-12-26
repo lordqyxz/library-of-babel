@@ -110,13 +110,13 @@ class TopicMemory:
                        statement, reason, impact, _now(), json.dumps(snapshots, ensure_ascii=False)))
         return memory_id
 
-    def list(self, key, materials, asof):
+    def list(self, key, materials, asof, *, compute_pending=True):
         with closing(self.topics._connect()) as db:
             records = db.execute("SELECT id,revision FROM topic_memories WHERE topic=? ORDER BY rowid DESC", (key,)).fetchall()
-            result = [self._get(db, key, row["id"], row["revision"], materials, asof) for row in records]
+            result = [self._get(db, key, row["id"], row["revision"], materials, asof, compute_pending=compute_pending) for row in records]
         return result
 
-    def _get(self, db, key, memory_id, revision, materials, asof):
+    def _get(self, db, key, memory_id, revision, materials, asof, *, compute_pending=True):
         rows = db.execute("SELECT * FROM topic_memory_entries WHERE memory=? ORDER BY revision DESC", (memory_id,)).fetchall()
         history, reviewed, features, dates = [], set(), set(), []
         states = {item["id"]: item for item in self.topics.store.list_items() + self.topics.store.list_items(archived=True)}
@@ -133,6 +133,8 @@ class TopicMemory:
                 features.update(_material_words({"title": e["title"], "pages": [{"text": e["excerpt"]}]}))
             history.append(entry)
         pending = []
+        if not compute_pending:
+            return {"id": memory_id, "topic": key, "revision": revision, "history": history, "pending": pending}
         for material in materials:
             item = material["item"]
             if (item["id"], item["revision"]) in reviewed or (item["published"] and item["published"][:10] > asof):
