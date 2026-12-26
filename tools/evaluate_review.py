@@ -177,6 +177,8 @@ def main():
     parser.add_argument("--cache", type=Path)
     parser.add_argument("--download", action="store_true", help="Fetch missing v1 abstract pages from arxiv.org")
     parser.add_argument("--verify", action="store_true", help="Compare the whole result with the recorded v4 run")
+    parser.add_argument("--verify-results", action="store_true",
+                        help="Compare every output and report changes to implementation hashes separately")
     args = parser.parse_args()
     data = manifest(args.batch)
     cache = args.cache or ROOT / "tmp" / ("review-" + args.batch)
@@ -187,9 +189,13 @@ def main():
         confirmed = replay(key, data, cache, False, True)
         assert baseline == confirmed, "Automatic adoption simulation produced different alerts"
         output[key] = score(data["plan"][key], *baseline)
-    if args.verify:
+    if args.verify or args.verify_results:
         saved = read(ROOT / "docs" / "fixtures" / "review-results.json")[args.batch + "-v4"]
-        if saved != json.loads(json.dumps(output)):
+        current = json.loads(json.dumps(output))
+        if args.verify_results and not args.verify:
+            old_hashes, new_hashes = saved.pop("engine"), current.pop("engine")
+            print("Changed modules:", [f for f in FILES if old_hashes[f] != new_hashes[f]])
+        if saved != current:
             raise ValueError("Code or results differ from the recorded v4 run. Omit --verify to inspect output.")
         for key in TOPICS:
             row = output[key]

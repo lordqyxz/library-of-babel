@@ -1,0 +1,177 @@
+{
+  "planSha256": "048ff7eff267cb238272d993d1a1dc0d8cc7b661585283a4e9c912c255429e05",
+  "generator": "OpenAI · gpt-6.1-terra",
+  "engine": {
+    "semantic_review.py": "7055c5d81a6cc57abf30e4091bd4c720058e19eb689482853e9ff7366b29f3f1",
+    "semantic_topics.py": "bac3719f7ecdbdf1ecbdb1d1f6af622b4936b99a25164eeb3c92cebf07b3a91d",
+    "semantic_transport.py": "7678454054d5818ecf86b7986196621bb6683073de4bdf559e13cbdf2a588b92",
+    "active_review.py": "9291b307d71c04d8e0e22517813520c6cb89e1559fe1d67169d92dcb9ad8d8d1",
+    "workspace.py": "61fe66147caec4b4b8d3ee85dfb153d0b71eb06ea1b1f2bbabe517c437d1d05a",
+    "topic_memory.py": "267017a479b1dd6a9c1589d85620e175ec836eef7f290f01557514af8137f598",
+    "chat.py": "db492f1fef50b7f1742f39f980eadac3622cfb5547fb527f1cf898d952b00f44"
+  },
+  "baselines": {
+    "2411.02385": {
+      "status": "ok",
+      "statement": "在缩放实验中，模型在分布内实现完全泛化，在组合泛化上表现出可测量的缩放行为，但在分布外场景中失败。",
+      "evidence": [
+        {
+          "paper": "2411.02385",
+          "page": 1,
+          "revision": 1,
+          "start": 944,
+          "length": 184,
+          "sha256": "3b2614d0d3501bc734a09683ac28900dd18cabb382c65a57ae32119d465a1abf"
+        }
+      ]
+    },
+    "2502.20694": {
+      "status": "invalid"
+    },
+    "2506.09849": {
+      "status": "ok",
+      "statement": "在复杂场景中，所评估模型在把握四项直觉物理原则时面临显著困难；多数模型的表现处于随机水平（50%），而人类表现接近完美。",
+      "evidence": [
+        {
+          "paper": "2506.09849",
+          "page": 1,
+          "revision": 1,
+          "start": 745,
+          "length": 324,
+          "sha256": "f136f70d72b0ad92a608e34d8d3adc2952957b62fde27027f48809b70d8eda92"
+        }
+      ]
+    },
+    "2506.09985": {
+      "status": "ok",
+      "statement": "V-JEPA 2-AC 在两个不同实验室的 Franka 机械臂上以零样本方式部署，利用图像目标规划实现物体抓取和放置。",
+      "evidence": [
+        {
+          "paper": "2506.09985",
+          "page": 1,
+          "revision": 1,
+          "start": 1241,
+          "length": 143,
+          "sha256": "70ffb35319e3f755bc584c8864fa333f420a7475a31747467c809a22a1980853"
+        }
+      ]
+    },
+    "2310.08864": {
+      "status": "ok",
+      "statement": "研究通过21个机构合作，汇集了来自22种机器人的数据集，展示了527项技能。",
+      "evidence": [
+        {
+          "paper": "2310.08864",
+          "page": 1,
+          "revision": 1,
+          "start": 857,
+          "length": 146,
+          "sha256": "8899c37905e8fae291b186c8fd7a276e56ccbd8e59800d9048e5220f58c4f188"
+        }
+      ]
+    },
+    "2501.09747": {
+      "status": "invalid"
+    },
+    "2504.16054": {
+      "status": "ok",
+      "statement": "实验显示，该类知识迁移对有效泛化至关重要；端到端学习机器人系统能够在全新住宅中执行清理厨房或卧室等长时程灵巧操作。",
+      "evidence": [
+        {
+          "paper": "2504.16054",
+          "page": 1,
+          "revision": 1,
+          "start": 806,
+          "length": 311,
+          "sha256": "7573941f71b73acac34e1cbfb7a816479cb1c8c74e69d0575ce46f4d6d4e0545"
+        }
+      ]
+    },
+    "2506.09930": {
+      "status": "ok",
+      "statement": "研究结果显示，VLM骨干赋予VLA的感知理解和高层规划能力，并不总能转化为精准的动作执行；面对分布外观测时，策略往往意图连贯，却在执行动作时受挫。",
+      "evidence": [
+        {
+          "paper": "2506.09930",
+          "page": 1,
+          "revision": 1,
+          "start": 1113,
+          "length": 341,
+          "sha256": "67d457c54a3b28625ec9cf0ea046378335a9633c973627da1c23df484fe42607"
+        }
+      ]
+    }
+  },
+  "baselineSha256": "b147b593c6c31bc44af6d893c7b7d8f0e152a3540772383c4dcab780cc08bcaf",
+  "reviews": {
+    "2411.02385": {
+      "status": "invalid"
+    },
+    "2506.09849": {
+      "status": "invalid"
+    },
+    "2506.09985": {
+      "status": "ok",
+      "impact": "insufficient",
+      "statement": "V-JEPA 2-AC 在两个不同实验室的 Franka 机械臂上以零样本方式部署，利用图像目标规划实现物体抓取和放置。",
+      "reason": "新证据称另一模型在导航和操作任务中优于 V-JEPA-2-AC，但未说明比较是否采用两个实验室的 Franka 机械臂、零样本部署及图像目标规划条件。新方法胜出不能否定原部署结果，因此证据不足，保留原判断。",
+      "evidence": [
+        {
+          "paper": "2512.24497",
+          "page": 1,
+          "revision": 1,
+          "start": 1070,
+          "length": 154,
+          "sha256": "1fb5cdd2360ce90047b928942fc3b761f46a8b0b1ad674e486fe2fd45b284771"
+        }
+      ]
+    },
+    "2310.08864": {
+      "status": "ok",
+      "impact": "insufficient",
+      "statement": "研究通过21个机构合作，汇集了来自22种机器人的数据集，展示了527项技能。",
+      "reason": "候选材料未直接核实或反驳原判断中的机构数、机器人种类数和技能数，因此原样保留原判断。该判断涉及数据汇总，不涉及测试条件。",
+      "evidence": []
+    },
+    "2504.16054": {
+      "status": "ok",
+      "impact": "insufficient",
+      "statement": "实验显示，该类知识迁移对有效泛化至关重要；端到端学习机器人系统能够在全新住宅中执行清理厨房或卧室等长时程灵巧操作。",
+      "reason": "明确保留原判断。新证据显示，包括 Pi0.5 在内的三种 VLA 架构面对逻辑上不可能的指令时仍频繁完成任务，呈现视觉偏置；但该测试并非对全新住宅清理能力或知识迁移必要性的直接检验，不能据此改变原判断。",
+      "evidence": [
+        {
+          "paper": "2603.06001",
+          "page": 1,
+          "revision": 1,
+          "start": 880,
+          "length": 239,
+          "sha256": "bd4f2f56b104290b0f7af6d1498209eb6b846b44af9e6d2b3d6959cce89eedb1"
+        }
+      ]
+    },
+    "2506.09930": {
+      "status": "ok",
+      "impact": "insufficient",
+      "statement": "研究结果显示，VLM骨干赋予VLA的感知理解和高层规划能力，并不总能转化为精准的动作执行；面对分布外观测时，策略往往意图连贯，却在执行动作时受挫。",
+      "reason": "保留原判断。新材料报告了新相机视角和视觉扰动下的性能下降，但未表明意图是否连贯或失败是否发生在动作执行环节；另有材料报告指令与场景矛盾时仍执行视觉上合理的动作，其条件和失败类型不同。两者均不足以直接验证或否定原判断中的意图与执行之间的落差。",
+      "evidence": [
+        {
+          "paper": "2512.02902",
+          "page": 1,
+          "revision": 1,
+          "start": 0,
+          "length": 154,
+          "sha256": "8e161757ea9a1bb80f9984ff7d9ccd7256d8deb8d04d2f7720581fa04084ba5a"
+        },
+        {
+          "paper": "2603.06001",
+          "page": 1,
+          "revision": 1,
+          "start": 296,
+          "length": 174,
+          "sha256": "ac5402fdc0ad80caf002acd828f83edce8690faf7c87ecaa199b7233361b74cf"
+        }
+      ]
+    }
+  }
+}

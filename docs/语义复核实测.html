@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>拾页 · Library of Babel</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#202020;background:#fff;font:15px/1.72 "Segoe UI","Microsoft YaHei UI",sans-serif}main{width:min(916px,88vw);margin:0 auto 80px}
+header,nav,footer{display:flex;align-items:center;gap:10px}header{padding:23px 0;border-bottom:1px solid #e8e8e8}header span{font-weight:600}header small,output{margin-left:auto}
+h1{font-size:34px;letter-spacing:-1px;line-height:1.35;margin:40px 0 12px}p{margin:0}small,.group,output,footer{font-size:13px;color:#646464}
+.lead{color:#555;font-size:16px;max-width:810px}nav{padding:27px 0 15px}select,button{font:inherit;font-size:14px;background:#fff;color:inherit;border-radius:10px;padding:8px 13px;border:1px solid #ddd;cursor:pointer}
+button:hover,select:hover,summary:hover{background:#f8f8f8}a{color:#1e594c;text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}
+details{border-top:1px solid #e6e6e6}summary{cursor:pointer;display:grid;grid-template-columns:1fr auto 18px;align-items:center;gap:9px;list-style:none;padding:19px 12px 19px 0}
+summary:after{content:'+';grid-column:3;grid-row:1;color:#777;font-size:18px;text-align:right}details[open]>summary:after{content:'−'}
+.status{font-size:13px;color:#505050;padding:1px 11px;background:#f4f4f4;border-radius:30px}details[data-result="addition"] .status,details[data-result="support"] .status{color:#215646;background:#e6f3ee}details[data-result="error"] .status{color:#805529;background:#faf2e7}
+.claim{grid-column:1/4;font-size:16px;line-height:1.65;font-weight:500;max-width:855px}.body{padding:0 0 22px;color:#464646}h3{font-size:13px;margin:0 0 4px;color:#626262}section{background:#f2f7f5;padding:15px 19px;border-radius:13px;color:#193d33;margin:0 0 19px}section h3{color:#326652}
+ul{padding:0;margin:15px 0 0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}li small{display:block;margin-bottom:2px}li a{font-size:14px;text-wrap:pretty}
+footer{border-top:1px solid #ddd;display:block;padding:19px 0}footer a{margin-right:14px}
+:focus-visible{outline:2px solid #346352;outline-offset:2px}
+</style></head><body><main>
+<header><span>拾页　/　研究记录</span><small>OpenAI · gpt-6.1-terra　　离线阅读</small></header>
+<h1>新论文改变了哪些认识？</h1>
+<p class="lead">从 20 篇旧文中提取了 18 条认识，再用 30 篇新文复核。16 条通过校验，其中 1 条可另存补充，1 条获得新支持。没有直接改写旧判断。另有 4 项在提取或复核时未通过校验。</p>
+<nav aria-label="筛选实测记录">
+<select aria-label="研究专题" id="topic"><option value="">全部专题</option><option value="physical">物理 AI</option><option value="embodied">具身智能</option></select>
+<select aria-label="实验批次" id="batch"><option value="">全部批次</option><option value="f">F 组 · 同类评测与数据筛选</option><option value="e">E 组 · 实验条件</option><option value="d">D 组 · 初次试验</option></select>
+<select aria-label="复核结果" id="result"><option value="">全部结果</option><option value="addition">独立补充</option><option value="support">新增支持</option><option value="keep">保留原认识</option><option value="error">未通过校验</option></select>
+<button id="reset">重置</button><output aria-live="polite">20 项</output></nav>
+<details data-batch="f" data-topic="embodied" data-result="addition" open>
+<summary><span class="group">F 组　具身智能</span><span class="status">独立补充</span><span class="claim">在所报告的 RoboMimic 及真实 ALOHA、Franka 环境中，使用研究方法筛选后的数据训练策略可改善表现。</span></summary>
+<div class="body"><section><h3>可另存的补充认识</h3><p>在混合技能 RoboMimic 数据的 square 任务中，Diffusion Policy 的长度筛选相对全数据训练的优势在评估设置改变后不再出现。这提示比较筛选效果时需要考虑评估条件，但无法确定哪一项变更导致了结果差异。</p></section><h3>复核理由</h3><p>原判断保持不变。旧判断中的报告观察保留。新实验采用长度筛选，与旧判断中的方法不同，且评估设置有多项同时变化，不能据此判断旧方法的效果或适用边界。</p><ul><li><small>旧依据　2025-02-12 · v1 · 摘要字符 1442–1603</small><a href="https://arxiv.org/abs/2502.08623v1" target="_blank" rel="noreferrer">Robot Data Curation with Mutual Information Estimators ↗</a></li><li><small>新依据　2026-10-28 · v1 · 摘要字符 1247–1556</small><a href="https://arxiv.org/abs/2610.38221v1" target="_blank" rel="noreferrer">CuraEval: Evaluating Demonstration Curation on Mixed-Skill Robot Data ↗</a></li></ul></div></details>
+<details data-batch="f" data-topic="embodied" data-result="support">
+<summary><span class="group">F 组　具身智能</span><span class="status">新增支持</span><span class="claim">利用离线人类示范数据学习机器人操作时，学习结果依赖于示范数据的质量。</span></summary>
+<div class="body"><h3>复核理由</h3><p>保留原判断。真实机器人操作实验中，采用 TED 筛选并减少训练数据后，表现有所提升，与示范数据选择影响学习结果的判断一致。但该结果同时改变了数据量，且未明确比较基准，不能将提升单独归因于示范质量，也不能据此断言结论适用于所有条件。</p><ul><li><small>旧依据　2021-08-06 · v1 · 摘要字符 673–952</small><a href="https://arxiv.org/abs/2108.03298v1" target="_blank" rel="noreferrer">What Matters in Learning from Offline Human Demonstrations for Robot Manipulation ↗</a></li><li><small>新依据　2026-04-24 · v1 · 摘要字符 1302–1387</small><a href="https://arxiv.org/abs/2604.23000v1" target="_blank" rel="noreferrer">Learning from the Best: Smoothness-Driven Metrics for Data Quality in Imitation Learning ↗</a></li></ul></div></details>
+<details data-batch="f" data-topic="physical" data-result="keep">
+<summary><span class="group">F 组　物理 AI</span><span class="status">保留原认识</span><span class="claim">在物理推理中，前向预测模型的像素预测更准确，并不必然带来更好的推理表现。</span></summary>
+<div class="body"><h3>复核理由</h3><p>原判断保持不变。保留原判断：较高的像素预测准确度不必然带来更好的物理推理表现。候选材料讨论了其他物理推理方法或视频生成的物理合理性，但未直接比较同一前向预测模型的像素准确度与推理表现，因此不足以改变原判断或确定其适用范围。</p><ul><li><small>旧依据　2020-06-18 · v1 · 摘要字符 705–845</small><a href="https://arxiv.org/abs/2006.10734v1" target="_blank" rel="noreferrer">Forward Prediction for Physical Reasoning ↗</a></li><li><small>本条没有选出可引用的新原句。</small></li></ul></div></details>
+<details data-batch="f" data-topic="physical" data-result="keep">
+<summary><span class="group">F 组　物理 AI</span><span class="status">保留原认识</span><span class="claim">在所评估的视频生成模型中，物理理解能力受到明显限制，且与画面逼真程度无关。</span></summary>
+<div class="body"><h3>复核理由</h3><p>原判断保持不变。保留原判断中对所评估模型的历史观察。新证据报告了使用奖励信号后视频物理合理性有所改善，以及六个图生视频模型的评估排序发生变化；但未明确表明测试对象与原观察相同，也未直接检验画面逼真程度与物理理解的关系，因此不足以判断原观察能否推广到其他条件。</p><ul><li><small>旧依据　2025-01-14 · v1 · 摘要字符 627–818</small><a href="https://arxiv.org/abs/2501.09038v1" target="_blank" rel="noreferrer">Do generative video models learn physical principles from watching videos? ↗</a></li><li><small>新依据　2025-10-22 · v1 · 摘要字符 831–974</small><a href="https://arxiv.org/abs/2510.21840v1" target="_blank" rel="noreferrer">Improving the Physics of Video Generation with VJEPA-2 Reward Signal ↗</a></li><li><small>新依据　2026-06-17 · v1 · 摘要字符 974–1116</small><a href="https://arxiv.org/abs/2606.18943v1" target="_blank" rel="noreferrer">Physics-IQ Verified ↗</a></li></ul></div></details>
+<details data-batch="e" data-topic="physical" data-result="keep">
+<summary><span class="group">E 组　物理 AI</span><span class="status">保留原认识</span><span class="claim">在仿真到现实迁移中，采用该研究方法训练的智能体，仅用5小时无标签真实机器人数据进行适配，就表现优于域随机化和标准视觉域适配技术。</span></summary>
+<div class="body"><h3>复核理由</h3><p>原判断保持不变。保留原判断中使用5小时无标签真实机器人数据进行适配及相对基线表现的历史观察。候选材料涉及其他策略、任务或评估方法，没有直接检验原研究方法在相同条件下的表现，也不足以确定其向其他条件推广的范围。</p><ul><li><small>旧依据　2019-10-21 · v1 · 摘要字符 1509–1731</small><a href="https://arxiv.org/abs/1910.09470v1" target="_blank" rel="noreferrer">Self-Supervised Sim-to-Real Adaptation for Visual Robotic Manipulation ↗</a></li><li><small>本条没有选出可引用的新原句。</small></li></ul></div></details>
+<details data-batch="e" data-topic="physical" data-result="keep">
+<summary><span class="group">E 组　物理 AI</span><span class="status">保留原认识</span><span class="claim">在该物理预测评测中，仅接收视觉输入的模型里，采用对象中心表征或经过预训练的模型表现最好，但准确率仍远低于人类。</span></summary>
+<div class="body"><h3>复核理由</h3><p>原判断保持不变。原评测中的模型表现及其与人类准确率的差距应予保留。新评测在 Physion 等数据集上考察视觉语言模型的结果预测和反事实推测；另一项结果则是在 Physion++ 上与同一视觉语言模型的直接推理进行比较。这些材料未提供与原评测中模型类别及人类准确率同口径的比较，因此不足以改变原历史观察，也不足以确定其向其他条件推广的边界。</p><ul><li><small>旧依据　2021-06-15 · v1 · 摘要字符 842–1094</small><a href="https://arxiv.org/abs/2106.08261v1" target="_blank" rel="noreferrer">Physion: Evaluating Physical Prediction from Vision in Humans and Machines ↗</a></li><li><small>新依据　2025-10-03 · v1 · 摘要字符 182–399</small><a href="https://arxiv.org/abs/2510.06251v1" target="_blank" rel="noreferrer">Does Physics Knowledge Emerge in Frontier Models? ↗</a></li><li><small>新依据　2026-08-05 · v1 · 摘要字符 768–921</small><a href="https://arxiv.org/abs/2608.04575v1" target="_blank" rel="noreferrer">PhysMind: From Video to Executable Worlds for Training-Free Physical Reasoning ↗</a></li></ul></div></details>
+<details data-batch="e" data-topic="physical" data-result="keep">
+<summary><span class="group">E 组　物理 AI</span><span class="status">保留原认识</span><span class="claim">在所研究的离线代理任务和在线策略中，域随机化参数的影响具有相似性。</span></summary>
+<div class="body"><h3>复核理由</h3><p>原判断保持不变。保留原观察：在原研究的离线代理任务和在线策略中，域随机化参数的影响具有相似性。候选材料没有直接检验同一对象在其他条件下的这种对应关系，因此无法判断推广范围是否受限。</p><ul><li><small>旧依据　2023-07-28 · v1 · 摘要字符 774–884</small><a href="https://arxiv.org/abs/2307.15320v1" target="_blank" rel="noreferrer">Robust Visual Sim-to-Real Transfer for Robotic Manipulation ↗</a></li><li><small>本条没有选出可引用的新原句。</small></li></ul></div></details>
+<details data-batch="e" data-topic="physical" data-result="keep">
+<summary><span class="group">E 组　物理 AI</span><span class="status">保留原认识</span><span class="claim">实验显示，DINO-WM 在不依赖专家示范、奖励建模或预先学习的逆模型时，也能在测试阶段生成零样本行为方案。</span></summary>
+<div class="body"><h3>复核理由</h3><p>原判断保持不变。候选材料在仿真环境和真实推块任务中测试了现成的 DINO-WM，但未直接说明这些测试是否满足原判断所列条件或是否产生零样本行为方案。原观察应予保留，现有证据不足以确定其向其他条件推广的范围。</p><ul><li><small>旧依据　2024-11-07 · v1 · 摘要字符 1253–1439</small><a href="https://arxiv.org/abs/2411.04983v1" target="_blank" rel="noreferrer">DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning ↗</a></li><li><small>新依据　2026-10-09 · v1 · 摘要字符 922–1025</small><a href="https://arxiv.org/abs/2610.12910v1" target="_blank" rel="noreferrer">Sampling-based Kinodynamic Planning with World Models ↗</a></li></ul></div></details>
+<details data-batch="e" data-topic="embodied" data-result="keep">
+<summary><span class="group">E 组　具身智能</span><span class="status">保留原认识</span><span class="claim">在所评估的机器人操作任务中，算法能够较成功地学习单个任务及其变化，但同时学习多个不同任务仍有困难，即使训练任务只有十个也是如此。</span></summary>
+<div class="body"><h3>复核理由</h3><p>原判断保持不变。原判断中关于所评估算法在单任务及其变化和多任务学习上的历史观察暂予保留。后续材料指出基准存在未记录的变更，影响算法间的公平比较，但未提供针对原算法、任务及评价口径的直接实证，因此不足以判断该观察向其他条件推广的范围。</p><ul><li><small>旧依据　2019-10-24 · v1 · 摘要字符 1185–1434</small><a href="https://arxiv.org/abs/1910.10897v1" target="_blank" rel="noreferrer">Meta-World: A Benchmark and Evaluation for Multi-Task and Meta Reinforcement Learning ↗</a></li><li><small>新依据　2025-05-16 · v1 · 摘要字符 155–278</small><a href="https://arxiv.org/abs/2505.11289v1" target="_blank" rel="noreferrer">Meta-World+: An Improved, Standardized, RL Benchmark ↗</a></li></ul></div></details>
+<details data-batch="e" data-topic="embodied" data-result="keep">
+<summary><span class="group">E 组　具身智能</span><span class="status">保留原认识</span><span class="claim">在 CALVIN 基准上，基于多上下文模仿学习的基线模型表现较差，表明该方法在此基准上的效果存在局限。</span></summary>
+<div class="body"><h3>复核理由</h3><p>原判断保持不变。保留原判断中的历史观察。新材料报告了 CALVIN 中训练范围内物块位姿随机化的测试结果，但未说明受测策略是否包含原基线，也未直接比较该基线在不同条件下的表现，因此不足以据此收窄或否定原判断。</p><ul><li><small>旧依据　2021-12-06 · v1 · 摘要字符 981–1232</small><a href="https://arxiv.org/abs/2112.03227v1" target="_blank" rel="noreferrer">CALVIN: A Benchmark for Language-conditioned Policy Learning for Long-horizon Robot Manipulation Tasks ↗</a></li><li><small>新依据　2026-06-02 · v1 · 摘要字符 811–913</small><a href="https://arxiv.org/abs/2606.04233v1" target="_blank" rel="noreferrer">What Are We Actually Benchmarking in Robot Manipulation? ↗</a></li></ul></div></details>
+<details data-batch="e" data-topic="embodied" data-result="keep">
+<summary><span class="group">E 组　具身智能</span><span class="status">保留原认识</span><span class="claim">在真实环境中，即使仅有10分钟的示范，ACT 也能学会一些困难操作任务；例如打开半透明调料杯和装入电池的成功率可达80%—90%。</span></summary>
+<div class="body"><h3>复核理由</h3><p>原判断保持不变。保留原判断中的真实环境观察。新实验报告其他双臂操作任务中的方法优于 ACT 基线，但未说明测试是否使用相同任务和示范时长；新方法胜出本身也不能证明原观察失效或划定其推广边界。</p><ul><li><small>旧依据　2023-04-23 · v1 · 摘要字符 977–1176</small><a href="https://arxiv.org/abs/2304.13705v1" target="_blank" rel="noreferrer">Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware ↗</a></li><li><small>新依据　2026-09-14 · v1 · 摘要字符 1057–1347</small><a href="https://arxiv.org/abs/2609.15840v1" target="_blank" rel="noreferrer">Uncertainty-Guided Sparse Refinement for Action Chunking Transformer Policies ↗</a></li></ul></div></details>
+<details data-batch="e" data-topic="embodied" data-result="keep">
+<summary><span class="group">E 组　具身智能</span><span class="status">保留原认识</span><span class="claim">在随机环境中，较长的动作块会因较少观测近期状态而加剧误差。</span></summary>
+<div class="body"><h3>复核理由</h3><p>原判断保持不变。保留原有历史观察。候选材料涉及异步推理中的动作与当前感知错位，以及动作块策略与马尔可夫策略的误差比较，但未直接比较随机环境中不同动作块长度的影响，因此不足以确认其推广范围或修改原判断。</p><ul><li><small>旧依据　2024-08-30 · v1 · 摘要字符 635–769</small><a href="https://arxiv.org/abs/2408.17355v1" target="_blank" rel="noreferrer">Bidirectional Decoding: Improving Action Chunking via Closed-Loop Resampling ↗</a></li><li><small>本条没有选出可引用的新原句。</small></li></ul></div></details>
+<details data-batch="d" data-topic="physical" data-result="keep">
+<summary><span class="group">D 组　物理 AI</span><span class="status">保留原认识</span><span class="claim">V-JEPA 2-AC 在两个不同实验室的 Franka 机械臂上以零样本方式部署，利用图像目标规划实现物体抓取和放置。</span></summary>
+<div class="body"><h3>复核理由</h3><p>新证据称另一模型在导航和操作任务中优于 V-JEPA-2-AC，但未说明比较是否采用两个实验室的 Franka 机械臂、零样本部署及图像目标规划条件。新方法胜出不能否定原部署结果，因此证据不足，保留原判断。</p><ul><li><small>旧依据　2025-06-11 · v1 · 摘要字符 1242–1384</small><a href="https://arxiv.org/abs/2506.09985v1" target="_blank" rel="noreferrer">V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning ↗</a></li><li><small>新依据　2025-12-30 · v1 · 摘要字符 1071–1224</small><a href="https://arxiv.org/abs/2512.24497v1" target="_blank" rel="noreferrer">What Drives Success in Physical Planning with Joint-Embedding Predictive World Models? ↗</a></li></ul></div></details>
+<details data-batch="d" data-topic="embodied" data-result="keep">
+<summary><span class="group">D 组　具身智能</span><span class="status">保留原认识</span><span class="claim">研究通过21个机构合作，汇集了来自22种机器人的数据集，展示了527项技能。</span></summary>
+<div class="body"><h3>复核理由</h3><p>候选材料未直接核实或反驳原判断中的机构数、机器人种类数和技能数，因此原样保留原判断。该判断涉及数据汇总，不涉及测试条件。</p><ul><li><small>旧依据　2023-10-13 · v1 · 摘要字符 858–1003</small><a href="https://arxiv.org/abs/2310.08864v1" target="_blank" rel="noreferrer">Open X-Embodiment: Robotic Learning Datasets and RT-X Models ↗</a></li><li><small>本条没有选出可引用的新原句。</small></li></ul></div></details>
+<details data-batch="d" data-topic="embodied" data-result="keep">
+<summary><span class="group">D 组　具身智能</span><span class="status">保留原认识</span><span class="claim">实验显示，该类知识迁移对有效泛化至关重要；端到端学习机器人系统能够在全新住宅中执行清理厨房或卧室等长时程灵巧操作。</span></summary>
+<div class="body"><h3>复核理由</h3><p>明确保留原判断。新证据显示，包括 Pi0.5 在内的三种 VLA 架构面对逻辑上不可能的指令时仍频繁完成任务，呈现视觉偏置；但该测试并非对全新住宅清理能力或知识迁移必要性的直接检验，不能据此改变原判断。</p><ul><li><small>旧依据　2025-04-22 · v1 · 摘要字符 807–1117</small><a href="https://arxiv.org/abs/2504.16054v1" target="_blank" rel="noreferrer">$π_{0.5}$: a Vision-Language-Action Model with Open-World Generalization ↗</a></li><li><small>新依据　2026-03-06 · v1 · 摘要字符 881–1119</small><a href="https://arxiv.org/abs/2603.06001v1" target="_blank" rel="noreferrer">Restoring Linguistic Grounding in VLA Models via Train-Free Attention Recalibration ↗</a></li></ul></div></details>
+<details data-batch="d" data-topic="embodied" data-result="keep">
+<summary><span class="group">D 组　具身智能</span><span class="status">保留原认识</span><span class="claim">研究结果显示，VLM骨干赋予VLA的感知理解和高层规划能力，并不总能转化为精准的动作执行；面对分布外观测时，策略往往意图连贯，却在执行动作时受挫。</span></summary>
+<div class="body"><h3>复核理由</h3><p>保留原判断。新材料报告了新相机视角和视觉扰动下的性能下降，但未表明意图是否连贯或失败是否发生在动作执行环节；另有材料报告指令与场景矛盾时仍执行视觉上合理的动作，其条件和失败类型不同。两者均不足以直接验证或否定原判断中的意图与执行之间的落差。</p><ul><li><small>旧依据　2025-06-11 · v1 · 摘要字符 1114–1454</small><a href="https://arxiv.org/abs/2506.09930v1" target="_blank" rel="noreferrer">From Intention to Execution: Probing the Generalization Boundaries of Vision-Language-Action Models ↗</a></li><li><small>新依据　2025-12-02 · v1 · 摘要字符 1–154</small><a href="https://arxiv.org/abs/2512.02902v1" target="_blank" rel="noreferrer">VLA Models Are More Generalizable Than You Think: Revisiting Physical and Spatial Modeling ↗</a></li><li><small>新依据　2026-03-06 · v1 · 摘要字符 297–470</small><a href="https://arxiv.org/abs/2603.06001v1" target="_blank" rel="noreferrer">Restoring Linguistic Grounding in VLA Models via Train-Free Attention Recalibration ↗</a></li></ul></div></details>
+<details data-batch="d" data-topic="physical" data-result="error">
+<summary><span class="group">D 组　物理 AI</span><span class="status">未通过校验</span><span class="claim">在缩放实验中，模型在分布内实现完全泛化，在组合泛化上表现出可测量的缩放行为，但在分布外场景中失败。</span></summary>
+<div class="body"><p>复核结果未通过格式或引文校验。此项没有可用的复核建议。</p><ul><li><small>旧依据　2024-11-04 · v1 · 摘要字符 945–1128</small><a href="https://arxiv.org/abs/2411.02385v1" target="_blank" rel="noreferrer">How Far is Video Generation from World Model: A Physical Law Perspective ↗</a></li></ul></div></details>
+<details data-batch="d" data-topic="physical" data-result="error">
+<summary><span class="group">D 组　物理 AI</span><span class="status">未通过校验</span><span class="claim">WorldModelBench: Judging Video Generation Models As World Models</span></summary>
+<div class="body"><p>旧认识未通过格式或引文校验。此项没有可用的复核建议。</p><ul><li><small>旧依据　2025-02-28 · v1</small><a href="https://arxiv.org/abs/2502.20694v1" target="_blank" rel="noreferrer">WorldModelBench: Judging Video Generation Models As World Models ↗</a></li></ul></div></details>
+<details data-batch="d" data-topic="physical" data-result="error">
+<summary><span class="group">D 组　物理 AI</span><span class="status">未通过校验</span><span class="claim">在复杂场景中，所评估模型在把握四项直觉物理原则时面临显著困难；多数模型的表现处于随机水平（50%），而人类表现接近完美。</span></summary>
+<div class="body"><p>复核结果未通过格式或引文校验。此项没有可用的复核建议。</p><ul><li><small>旧依据　2025-06-11 · v1 · 摘要字符 746–1069</small><a href="https://arxiv.org/abs/2506.09849v1" target="_blank" rel="noreferrer">IntPhys 2: Benchmarking Intuitive Physics Understanding In Complex Synthetic Environments ↗</a></li></ul></div></details>
+<details data-batch="d" data-topic="embodied" data-result="error">
+<summary><span class="group">D 组　具身智能</span><span class="status">未通过校验</span><span class="claim">FAST: Efficient Action Tokenization for Vision-Language-Action Models</span></summary>
+<div class="body"><p>旧认识未通过格式或引文校验。此项没有可用的复核建议。</p><ul><li><small>旧依据　2025-01-16 · v1</small><a href="https://arxiv.org/abs/2501.09747v1" target="_blank" rel="noreferrer">FAST: Efficient Action Tokenization for Vision-Language-Action Models ↗</a></li></ul></div></details>
+<footer><p>标题为模型从旧文中提取的认识，提取失败时显示论文题名。展开查看系统返回的理由、所选来源与摘录位置。字符位置从保存的 v1 摘要首字符开始计数。未收录全文，未写入个人判断。只有点击论文链接才会联网。</p>
+<p>三组材料和提示不同。仅 F 组启用了独立补充。结果按用途排序，保留全部失败项。查看各批次的封存记录　<a href="fixtures/semantic-d-results.json">D 组</a><a href="fixtures/semantic-e-results.json">E 组</a><a href="fixtures/semantic-f-results.json">F 组</a><a href="功能验收视频/index.html">验收视频</a></p></footer>
+<script>
+const els=[...document.querySelectorAll("select")], rows=[...document.querySelectorAll("details")];
+function filter(){
+ let shown=rows.filter(row=>!(row.hidden=els.some(s=>s.value && row.dataset[s.id]!==s.value)));
+ document.querySelector("output").textContent=shown.length?shown.length+" 项":"当前筛选无记录";
+}
+els.forEach(el=>el.addEventListener("change",filter));
+document.querySelector("#reset").onclick=()=>{els.forEach(el=>el.value="");filter();rows.forEach((r,i)=>r.open=i===0)};
+filter();
+</script></main></body></html>

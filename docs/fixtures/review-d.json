@@ -1,0 +1,161 @@
+{
+  "plan": {
+    "cutoff": "2025-06-30",
+    "physical": {
+      "old": [
+        "2506.09985",
+        "2506.09849",
+        "2502.20694",
+        "2411.02385"
+      ],
+      "later": [
+        "2507.16572",
+        "2611.25626",
+        "2612.11319",
+        "2609.39235",
+        "2512.24497",
+        "2607.24904"
+      ]
+    },
+    "embodied": {
+      "old": [
+        "2310.08864",
+        "2501.09747",
+        "2504.16054",
+        "2506.09930"
+      ],
+      "later": [
+        "2512.13100",
+        "2610.00899",
+        "2605.27461",
+        "2603.06001",
+        "2512.02902",
+        "2605.01434"
+      ]
+    },
+    "method": "Topic and time only. No reference pairs, seed claims, outcomes, interpretations or answers. Generate at most one claim per early paper with only the early paper visible. Freeze all eight results before admitting later abstracts. Review each frozen finding against all six later papers in that topic. Check each old sentence, proposed change, and cited temporal evidence after the run. Count abstentions, failed calls, unsupported interpretations and false alerts separately. No retries based on content."
+  },
+  "planSha256": "048ff7eff267cb238272d993d1a1dc0d8cc7b661585283a4e9c912c255429e05",
+  "sources": {
+    "2506.09985": {
+      "date": "2025-06-11T17:57:09+00:00",
+      "url": "https://arxiv.org/abs/2506.09985v1",
+      "title": "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning",
+      "sha256": "10f7288c2ef41755939efd2f120eee1d696dff20a57aa1e582e95b6e11679217"
+    },
+    "2506.09849": {
+      "date": "2025-06-11T15:21:16+00:00",
+      "url": "https://arxiv.org/abs/2506.09849v1",
+      "title": "IntPhys 2: Benchmarking Intuitive Physics Understanding In Complex Synthetic Environments",
+      "sha256": "f2fb8ebccbb3c0dc9b0c0dc2f515b47d4e7aa79f040c77d8051c5d054c841999"
+    },
+    "2502.20694": {
+      "date": "2025-02-28T03:58:23+00:00",
+      "url": "https://arxiv.org/abs/2502.20694v1",
+      "title": "WorldModelBench: Judging Video Generation Models As World Models",
+      "sha256": "f540eb7194cee21038f5f673ba27bb1c25eac83c6f528dfdcc4449f51ecdda27"
+    },
+    "2411.02385": {
+      "date": "2024-11-04T18:53:05+00:00",
+      "url": "https://arxiv.org/abs/2411.02385v1",
+      "title": "How Far is Video Generation from World Model: A Physical Law Perspective",
+      "sha256": "11cd71b07a055d9441e1b6cedd0861ad68cd4f2d9d825a54d3264d329cff9bfb"
+    },
+    "2310.08864": {
+      "date": "2023-10-13T05:20:40+00:00",
+      "url": "https://arxiv.org/abs/2310.08864v1",
+      "title": "Open X-Embodiment: Robotic Learning Datasets and RT-X Models",
+      "sha256": "7c45206fb5deff5612bbdd0cca4fb4904042c04c8b2fef6e2c5b0ca7d9a95bb8"
+    },
+    "2501.09747": {
+      "date": "2025-01-16T18:57:04+00:00",
+      "url": "https://arxiv.org/abs/2501.09747v1",
+      "title": "FAST: Efficient Action Tokenization for Vision-Language-Action Models",
+      "sha256": "ec111ec8f5078f20dd890950aaacb8c429dbc4e87b5cd77a77e50ad663ec8868"
+    },
+    "2504.16054": {
+      "date": "2025-04-22T17:31:29+00:00",
+      "url": "https://arxiv.org/abs/2504.16054v1",
+      "title": "$π_{0.5}$: a Vision-Language-Action Model with Open-World Generalization",
+      "sha256": "4c4350a1d09ffbe1844410651f056f910653ebcaa7d53f28567eeda22e5bd094"
+    },
+    "2506.09930": {
+      "date": "2025-06-11T16:52:18+00:00",
+      "url": "https://arxiv.org/abs/2506.09930v1",
+      "title": "From Intention to Execution: Probing the Generalization Boundaries of Vision-Language-Action Models",
+      "sha256": "789b2d898d0993d69729c50749c1d1b9298dd3e057e24aef54121f5377833d01"
+    },
+    "2507.16572": {
+      "date": "2025-07-22T13:24:42+00:00",
+      "url": "https://arxiv.org/abs/2507.16572v1",
+      "title": "Pixels to Principles: Probing Intuitive Physics Understanding in Multimodal Language Models",
+      "sha256": "90aa4f2fcf85f02ddb8721b7caa7d32f375e97cd1bcddc31864f6980ee5a1d9b"
+    },
+    "2611.25626": {
+      "date": "2026-11-19T07:14:01+00:00",
+      "url": "https://arxiv.org/abs/2611.25626v1",
+      "title": "Physical Laws without Physics Loss? Probing Learned Dynamics in Video World Models through Forced Response",
+      "sha256": "9e6c678369f4ae805153e9f5947b7e8cfa16b22c9494f0a14405967437d4dd8f"
+    },
+    "2612.11319": {
+      "date": "2026-12-07T15:36:42+00:00",
+      "url": "https://arxiv.org/abs/2612.11319v1",
+      "title": "VidPhysOracle: Benchmarking Video World Models Against Physically Grounded Futures",
+      "sha256": "58208087275ec47bbded78cc02fad14623d22bfd7b4603bc6b07b11dc2c73867"
+    },
+    "2609.39235": {
+      "date": "2026-09-30T08:05:32+00:00",
+      "url": "https://arxiv.org/abs/2609.39235v1",
+      "title": "The Planning Limits of Latent World Models",
+      "sha256": "1b4d046cee3da9a7cb79beb00814e1d95858b467ca54270ab0d8cf1d0b1ac659"
+    },
+    "2512.24497": {
+      "date": "2025-12-30T22:50:03+00:00",
+      "url": "https://arxiv.org/abs/2512.24497v1",
+      "title": "What Drives Success in Physical Planning with Joint-Embedding Predictive World Models?",
+      "sha256": "215497afec31a9589632dbdc4ba4b664147f65f7f264d5b17afadad0b8bcbc1e"
+    },
+    "2607.24904": {
+      "date": "2026-07-27T17:59:53+00:00",
+      "url": "https://arxiv.org/abs/2607.24904v1",
+      "title": "Mage-VL: An Efficient Codec-Native Streaming Multimodal Foundation Model",
+      "sha256": "2dac2e5dfeb68f9b142fecbd87e6a84ddfed5acdf4ef7c18899e8ae42fcdcc21"
+    },
+    "2512.13100": {
+      "date": "2025-12-15T08:57:15+00:00",
+      "url": "https://arxiv.org/abs/2512.13100v1",
+      "title": "OXE-AugE: A Large-Scale Robot Augmentation of OXE for Scaling Cross-Embodiment Policy Learning",
+      "sha256": "9e2e06f7d2bd59eefab116d6c69f3d37591d2469e701d08c966d5a6b5febfabf"
+    },
+    "2610.00899": {
+      "date": "2026-10-01T01:28:33+00:00",
+      "url": "https://arxiv.org/abs/2610.00899v1",
+      "title": "TOAST: Stochastic Robot Action Tokenization for Autoregressive Vision-Language-Action Models",
+      "sha256": "c46c4f2ee066a107995a616c5bad78cad8556a6ff6a5b59e937a311554d2882a"
+    },
+    "2605.27461": {
+      "date": "2026-05-25T20:46:22+00:00",
+      "url": "https://arxiv.org/abs/2605.27461v1",
+      "title": "A Factory-Floor Deployment Case Study of VLA Pipelines for Industrial Packaging Task: Workflow, Failures, and Lessons",
+      "sha256": "4efd67749a75fc5342742a6afe5ec9c41afc207aa4fa8b71ff6567cd72a3b172"
+    },
+    "2603.06001": {
+      "date": "2026-03-06T08:01:36+00:00",
+      "url": "https://arxiv.org/abs/2603.06001v1",
+      "title": "Restoring Linguistic Grounding in VLA Models via Train-Free Attention Recalibration",
+      "sha256": "f0c406f69cb0a94c11ad5c833fb7948ee50c8971b17454cb186637f10b1e9f6c"
+    },
+    "2512.02902": {
+      "date": "2025-12-02T16:16:13+00:00",
+      "url": "https://arxiv.org/abs/2512.02902v1",
+      "title": "VLA Models Are More Generalizable Than You Think: Revisiting Physical and Spatial Modeling",
+      "sha256": "3f1989b325990f3164aea168c5facee6c1c41ce652afff94d6396a26cd4127fb"
+    },
+    "2605.01434": {
+      "date": "2026-05-02T13:14:28+00:00",
+      "url": "https://arxiv.org/abs/2605.01434v1",
+      "title": "High-Speed, Scalable Sensor Readout for Dexterous Robotic Hands via Shift-Register Multiplexing",
+      "sha256": "f8a97cc0017f25c004a22a35920cc81a2037dbaf0ae0eb2e9f6e9987543c7db3"
+    }
+  }
+}

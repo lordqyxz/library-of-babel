@@ -1,0 +1,161 @@
+{
+  "plan": {
+    "cutoff": "2024-12-31",
+    "physical": {
+      "old": [
+        "2411.04983",
+        "2106.08261",
+        "1910.09470",
+        "2307.15320"
+      ],
+      "later": [
+        "2609.05461",
+        "2610.12910",
+        "2510.06251",
+        "2505.11719",
+        "2606.31101",
+        "2608.04575"
+      ]
+    },
+    "embodied": {
+      "old": [
+        "2304.13705",
+        "2112.03227",
+        "1910.10897",
+        "2408.17355"
+      ],
+      "later": [
+        "2608.02547",
+        "2605.22493",
+        "2606.04233",
+        "2505.11289",
+        "2601.20130",
+        "2609.15840"
+      ]
+    },
+    "method": "Topic and time only. No reference pairs, seed claims, outcomes, interpretations or answers. Generate at most one claim per early paper with only the early paper visible. Freeze all eight results before admitting later abstracts. Review each frozen finding against all six later papers in that topic. Check each old sentence, proposed change, and cited temporal evidence after the run. Count abstentions, failed calls, unsupported interpretations and false alerts separately. No retries based on content."
+  },
+  "planSha256": "9d56f7041d5ba1a8f6675adb0363af9c071669f075588f44886310d419f4d3f7",
+  "sources": {
+    "2411.04983": {
+      "date": "2024-11-07T18:54:37+00:00",
+      "url": "https://arxiv.org/abs/2411.04983v1",
+      "title": "DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning",
+      "sha256": "39c22786387f83741e0e91f596235221ce0f3a2db3ced17e6806f20a540853cd"
+    },
+    "2106.08261": {
+      "date": "2021-06-15T16:13:39+00:00",
+      "url": "https://arxiv.org/abs/2106.08261v1",
+      "title": "Physion: Evaluating Physical Prediction from Vision in Humans and Machines",
+      "sha256": "a94d04a9ad14ac39d8247a9f8b2fa3c21f9a5f2453c1790d27c757c8e5652976"
+    },
+    "1910.09470": {
+      "date": "2019-10-21T16:00:53+00:00",
+      "url": "https://arxiv.org/abs/1910.09470v1",
+      "title": "Self-Supervised Sim-to-Real Adaptation for Visual Robotic Manipulation",
+      "sha256": "eba7649d9e882b2547fab09423d9248590e3bcabaf106bccfe25f3f6aa4d84fc"
+    },
+    "2307.15320": {
+      "date": "2023-07-28T05:47:24+00:00",
+      "url": "https://arxiv.org/abs/2307.15320v1",
+      "title": "Robust Visual Sim-to-Real Transfer for Robotic Manipulation",
+      "sha256": "68065577705b871c993b11852e04a17c8fbf7a335e1f2e715d2b8402e7a17a6e"
+    },
+    "2304.13705": {
+      "date": "2023-04-23T19:10:53+00:00",
+      "url": "https://arxiv.org/abs/2304.13705v1",
+      "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
+      "sha256": "1f65d1ab2e8d8da2bb1652788cf26485066b985b6c373195f6619c93548c0c3c"
+    },
+    "2112.03227": {
+      "date": "2021-12-06T18:37:33+00:00",
+      "url": "https://arxiv.org/abs/2112.03227v1",
+      "title": "CALVIN: A Benchmark for Language-conditioned Policy Learning for Long-horizon Robot Manipulation Tasks",
+      "sha256": "0ef449ce12ddbb5145367cd480b21c2418a9c3579594789909acfea4f7ddf6b8"
+    },
+    "1910.10897": {
+      "date": "2019-10-24T03:19:46+00:00",
+      "url": "https://arxiv.org/abs/1910.10897v1",
+      "title": "Meta-World: A Benchmark and Evaluation for Multi-Task and Meta Reinforcement Learning",
+      "sha256": "9c7496f06a453c57011f111ab6e8f9eb120e49ca6cf5a759577166fda8931d86"
+    },
+    "2408.17355": {
+      "date": "2024-08-30T15:39:34+00:00",
+      "url": "https://arxiv.org/abs/2408.17355v1",
+      "title": "Bidirectional Decoding: Improving Action Chunking via Closed-Loop Resampling",
+      "sha256": "0b58ce56862aa37695234d95e21839564c18ba66934b19e994e52247b3446650"
+    },
+    "2609.05461": {
+      "date": "2026-08-12T06:19:03+00:00",
+      "url": "https://arxiv.org/abs/2609.05461v1",
+      "title": "ARC-Bench: Closed-Loop Replanning Masks Broken Action Ranking in Frozen JEPA World Models",
+      "sha256": "9ef7eecb1fe6d51ddfcc193459a4a0be52d94a4aaa6312a0297d3b33d93eda7c"
+    },
+    "2610.12910": {
+      "date": "2026-10-09T03:01:00+00:00",
+      "url": "https://arxiv.org/abs/2610.12910v1",
+      "title": "Sampling-based Kinodynamic Planning with World Models",
+      "sha256": "dd2c76af30768c13d62cb7c2f18a5ce73b277a16fc9dce3c0878bb72410cfbe9"
+    },
+    "2510.06251": {
+      "date": "2025-10-03T22:30:06+00:00",
+      "url": "https://arxiv.org/abs/2510.06251v1",
+      "title": "Does Physics Knowledge Emerge in Frontier Models?",
+      "sha256": "443897c1519743d632683864bf59f7886cfec23ea893fd572cbda2f3b201d7b1"
+    },
+    "2505.11719": {
+      "date": "2025-05-16T22:01:46+00:00",
+      "url": "https://arxiv.org/abs/2505.11719v1",
+      "title": "Zero-Shot Visual Generalization in Robot Manipulation",
+      "sha256": "50c123b57f064bbff7aeb6b8c48d8f998f7fe0e71b9555fed11d0f2d406f5444"
+    },
+    "2606.31101": {
+      "date": "2026-06-30T03:49:31+00:00",
+      "url": "https://arxiv.org/abs/2606.31101v1",
+      "title": "Efficient Sim-to-Real Transfer of World-Action Models from Synthetic Priors",
+      "sha256": "918f3b11552199d433f21ee34d188b9dfa47496ebd4590733ba12478bce259d4"
+    },
+    "2608.04575": {
+      "date": "2026-08-05T08:05:22+00:00",
+      "url": "https://arxiv.org/abs/2608.04575v1",
+      "title": "PhysMind: From Video to Executable Worlds for Training-Free Physical Reasoning",
+      "sha256": "a3aac615f413afb8ba47187af286f5a89c77dac9e01e5f0a1a55de0e5fcd6a4a"
+    },
+    "2608.02547": {
+      "date": "2026-08-03T17:32:45+00:00",
+      "url": "https://arxiv.org/abs/2608.02547v1",
+      "title": "Why Does Action Chunking Improve Behavioral Cloning Performance in Robotic Control?",
+      "sha256": "ca2f8867f8078ca8f2c9fb1d3f926c974f062e2e7b6ebef2c882be1bf1abddb7"
+    },
+    "2605.22493": {
+      "date": "2026-05-21T13:45:28+00:00",
+      "url": "https://arxiv.org/abs/2605.22493v1",
+      "title": "Understanding Multimodal Failure in Action-Chunking Behavioral Cloning",
+      "sha256": "5c36591ec6861a87f1f97299a25aa68f8fa0e7e682539fb154d1ad54e26a13b3"
+    },
+    "2606.04233": {
+      "date": "2026-06-02T21:33:28+00:00",
+      "url": "https://arxiv.org/abs/2606.04233v1",
+      "title": "What Are We Actually Benchmarking in Robot Manipulation?",
+      "sha256": "9c9e294e72f7a64e0a644a4b448e16a9a1e3c77c6899fd37cc719bd75e731890"
+    },
+    "2505.11289": {
+      "date": "2025-05-16T14:24:03+00:00",
+      "url": "https://arxiv.org/abs/2505.11289v1",
+      "title": "Meta-World+: An Improved, Standardized, RL Benchmark",
+      "sha256": "fab863d4ba8caccd5ca547b302d51e7cc9d0f0f3fdf2059b7b2766939eb46b19"
+    },
+    "2601.20130": {
+      "date": "2026-01-27T23:48:32+00:00",
+      "url": "https://arxiv.org/abs/2601.20130v1",
+      "title": "Real-Time Robot Execution with Masked Action Chunking",
+      "sha256": "7672d35870a356e3ab6190ca7fddf22efc587bee1db4c2795e08ca3b88e3be8c"
+    },
+    "2609.15840": {
+      "date": "2026-09-14T16:37:35+00:00",
+      "url": "https://arxiv.org/abs/2609.15840v1",
+      "title": "Uncertainty-Guided Sparse Refinement for Action Chunking Transformer Policies",
+      "sha256": "fac2b3f3ffa3e9f6ddea530a74e23639a1b8a84f85234af2a0220051c6fe6f7b"
+    }
+  }
+}

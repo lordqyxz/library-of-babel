@@ -35,6 +35,8 @@ class Workspace:
         self.library, self.news = library, news
         self.topics = Topics(folder / "topics.sqlite3", self.store, news)
         self.memories = TopicMemory(self.topics)
+        from .semantic_topics import SemanticTopics
+        self.semantic_topics = SemanticTopics(self)
         self.concepts = Concepts(folder / "concepts.sqlite3", self.store)
         self._archive_lock = Lock()
         self._cache: dict[tuple[str, int], Document] = {}
@@ -283,6 +285,14 @@ class Workspace:
 
     def post(self, path: str, data: dict[str, Any]) -> dict:
         run = self.runtime.run
+        if path == "/api/knowledge/models":
+            from .model_options import list_models
+            return list_models(self.library, data)
+        if path == "/api/knowledge/model/switch":
+            from .model_options import switch_model
+            return switch_model(self.library, data)
+        if path == "/api/knowledge/topic/semantic":
+            return self.semantic_topics.run(data)
         if path == "/api/knowledge/topic/create":
             key = self.topics.create(data)
             return self.get("/api/knowledge/topic", {"id": [key]})

@@ -60,6 +60,7 @@ type Props = {
   initialDraft?: {
     token: number
     memoryId?: string
+    memoryRevision?: number
     evidenceId?: string
     evidence?: MemoryEvidence[]
     statement?: string
@@ -174,7 +175,7 @@ export function TopicMemory({
         ...(draft.memory ? { memoryId: draft.memory.id, memoryRevision: draft.memory.revision } : {}),
         statement: draft.statement,
         reason: draft.reason,
-        impact: draft.impact,
+        impact: draft.memory ? draft.impact : "initial",
         evidence,
       })
       setDraft(null)
@@ -193,7 +194,15 @@ export function TopicMemory({
     const memory = initialDraft.memoryId
       ? topic.memories.find((m) => m.id === initialDraft.memoryId)
       : undefined
-    if (initialDraft.memoryId && !memory) return
+    if (
+      initialDraft.memoryId &&
+      (!memory ||
+        (initialDraft.memoryRevision !== undefined && memory.revision !== initialDraft.memoryRevision))
+    ) {
+      setError("判断版本已变化，请刷新后重新复核。")
+      onDraftConsumed?.()
+      return
+    }
     start(memory)
     const available = new Map(topic.items.map((item) => [item.id, item]))
     const original = (memory?.history[0]?.evidence || [])
@@ -230,7 +239,7 @@ export function TopicMemory({
             excerpt,
             statement: initialDraft.statement ?? old.statement,
             reason: initialDraft.reason ?? old.reason,
-            impact: initialDraft.impact ?? old.impact,
+            impact: old.memory ? (initialDraft.impact ?? old.impact) : "initial",
           }
         : old,
     )

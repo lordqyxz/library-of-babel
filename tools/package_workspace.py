@@ -17,7 +17,7 @@ WALKTHROUGHS = (
     "预测追踪", "事件回放", "研究日报", "临时资料", "研究任务", "插件管理",
     "订阅来源", "模型与检索", "跨领域检索实验",
     "极简版收录", "极简版研究复核", "极简版证据问答", "极简版沿革与对照", "极简版自建专题",
-    "主动复核", "研究工具",
+    "主动复核", "研究工具", "模型复核范围", "语义更新实测",
 )
 REQUIRED = (
     "README.md", "start.ps1", "requirements.txt", ".gitignore", "news.md",
@@ -33,6 +33,10 @@ REQUIRED = (
     "tools/check_review.py", "tools/evaluate_review.py", "docs/主动复核盲测.md",
     "docs/fixtures/review-a.json", "docs/fixtures/review-b.json",
     "docs/fixtures/review-c.json", "docs/fixtures/review-results.json",
+    "tools/check_semantic.py", "tools/evaluate_semantic.py",
+    "docs/语义复核盲测.md", "docs/语义复核实测.html",
+    *(f"docs/fixtures/review-{batch}.json" for batch in "def"),
+    *(f"docs/fixtures/semantic-{batch}-results.json" for batch in "def"),
     "tools/replay_memory.py", "docs/研究记忆与概念沿革.md", "docs/异构文档实测.md", "docs/跨领域自然提问.md",
     "docs/功能验收视频/index.html", "docs/功能验收视频/README.md",
     *(f"docs/功能验收视频/{number:02d}-{title}.mp4" for number, title in enumerate(WALKTHROUGHS, 1)),

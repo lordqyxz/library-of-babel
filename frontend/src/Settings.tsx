@@ -59,21 +59,30 @@ type Provider = keyof typeof providers
 
 function ProviderKeys({
   current,
+  registered,
   busy,
   setBusy,
   rescan,
   choose,
 }: {
   current: string
+  registered: boolean
   busy: boolean
   setBusy: (value: boolean) => void
   rescan: () => Promise<void>
   choose: (name: string) => void
 }) {
-  const [provider, setProvider] = useState<Provider>(cloudName(current) === "DeepSeek" ? "deepseek" : "openai")
+  const [provider, setProvider] = useState<Provider>(
+    cloudName(current) === "DeepSeek" ? "deepseek" : "openai",
+  )
   const [expanded, setExpanded] = useState(() => window.location.hash === "#models")
   const [notice, setNotice] = useState("")
   const [error, setError] = useState("")
+  const [models, setModels] = useState<{ models: string[]; configured: string; available: boolean } | null>(
+    null,
+  )
+  const [nextModel, setNextModel] = useState("")
+  const requestVersion = useRef(0)
   const modelInput = useRef<HTMLInputElement>(null)
   const password = useRef<HTMLInputElement>(null)
   const selected = providers[provider]
@@ -88,6 +97,83 @@ function ProviderKeys({
     window.addEventListener("hashchange", openKeys)
     return () => window.removeEventListener("hashchange", openKeys)
   }, [])
+
+  useEffect(() => {
+    requestVersion.current++
+    setModels(null)
+    setNextModel("")
+    return () => {
+      requestVersion.current++
+    }
+  }, [current, provider, registered])
+
+  async function listModels() {
+    if (busy || provider !== "openai" || cloudName(current) !== "OpenAI" || !registered) return
+    const token = ++requestVersion.current
+    setBusy(true)
+    setNotice("")
+    setError("")
+    try {
+      const result = await request<{ models: string[]; configured: string; available: boolean }>(
+        "knowledge/models",
+        { generator: current },
+      )
+      if (token !== requestVersion.current) return
+      if (
+        !Array.isArray(result.models) ||
+        typeof result.configured !== "string" ||
+        typeof result.available !== "boolean" ||
+        !result.models.every((model) => typeof model === "string" && model.length > 0)
+      )
+        throw Error("invalid")
+      setModels(result)
+      setNextModel("")
+    } catch {
+      if (token === requestVersion.current) {
+        setModels(null)
+        setError("未能读取可用模型，请检查配置和服务后重试。")
+      }
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function switchModel() {
+    if (
+      busy ||
+      !models ||
+      !nextModel ||
+      !models.models.includes(nextModel) ||
+      provider !== "openai" ||
+      !registered ||
+      cloudName(current) !== "OpenAI"
+    )
+      return
+    const token = ++requestVersion.current
+    setBusy(true)
+    setError("")
+    setNotice("")
+    let switched = false
+    try {
+      const result = await request<{ name: string }>("knowledge/model/switch", {
+        generator: current,
+        model: nextModel,
+      })
+      if (token !== requestVersion.current) return
+      if (typeof result.name !== "string" || !result.name.startsWith("OpenAI · ")) throw Error("invalid")
+      switched = true
+      choose(result.name)
+      await rescan()
+      setNotice("模型已切换，请点击「应用设置」使用。")
+    } catch {
+      if (token === requestVersion.current || switched)
+        setError(
+          switched ? "模型已切换，但列表刷新失败，请重新打开设置检查。" : "未能切换模型，请检查配置后重试。",
+        )
+    } finally {
+      setBusy(false)
+    }
+  }
 
   function erase() {
     if (password.current) password.current.value = ""
@@ -130,7 +216,9 @@ function ProviderKeys({
       }
     } catch {
       // 只显示固定文案，避免异常响应把提交的内容带回页面。
-      setError(clear ? "未能清除密钥，请检查本机服务后重试。" : "载入失败，请检查本机服务、模型名和密钥是否完整。")
+      setError(
+        clear ? "未能清除密钥，请检查本机服务后重试。" : "载入失败，请检查本机服务、模型名和密钥是否完整。",
+      )
     } finally {
       erase()
       setBusy(false)
@@ -147,13 +235,17 @@ function ProviderKeys({
       }}
     >
       <summary className="flex list-none items-center gap-2 font-medium">
-        <KeyRound size={16} />配置云端 API
+        <KeyRound size={16} />
+        配置云端 API
         <ChevronDown size={16} className="ml-auto transition-transform group-open:rotate-180" />
       </summary>
       <form
         autoComplete="off"
         className="mt-3 grid min-w-0 gap-3"
-        onSubmit={e => { e.preventDefault(); void configure(false) }}
+        onSubmit={(e) => {
+          e.preventDefault()
+          void configure(false)
+        }}
       >
         <div className="grid min-w-0 gap-3 sm:grid-cols-[145px_minmax(0,1fr)]">
           <div className="grid gap-1.5">
@@ -162,8 +254,11 @@ function ProviderKeys({
               label="服务商"
               value={provider}
               disabled={busy}
-              items={[["openai", "OpenAI"], ["deepseek", "DeepSeek"]]}
-              change={v => {
+              items={[
+                ["openai", "OpenAI"],
+                ["deepseek", "DeepSeek"],
+              ]}
+              change={(v) => {
                 erase()
                 setProvider(v === "deepseek" ? "deepseek" : "openai")
                 setError("")
@@ -173,27 +268,118 @@ function ProviderKeys({
           </div>
           <label className="grid min-w-0 gap-1.5">
             模型名
-            <Input key={provider} ref={modelInput} defaultValue={selected.model} spellCheck={false}
-              autoComplete="off" disabled={busy} maxLength={128} />
+            <Input
+              key={provider}
+              ref={modelInput}
+              defaultValue={selected.model}
+              spellCheck={false}
+              autoComplete="off"
+              disabled={busy}
+              maxLength={128}
+            />
           </label>
         </div>
         <label className="grid gap-1.5">
           {selected.name} API 密钥
-          <Input ref={password} type="password" autoComplete="off" spellCheck={false} disabled={busy}
-            placeholder={provider === "openai" ? "粘贴 OpenAI Platform 密钥" : "粘贴 DeepSeek 密钥"} />
+          <Input
+            ref={password}
+            type="password"
+            autoComplete="off"
+            spellCheck={false}
+            disabled={busy}
+            placeholder={provider === "openai" ? "粘贴 OpenAI Platform 密钥" : "粘贴 DeepSeek 密钥"}
+          />
         </label>
         <p className="text-xs leading-5 text-muted-foreground">
           OpenAI 和 DeepSeek 各用自己的密钥。临时密钥仅存于本机服务内存，重启服务即清除。
           载入时不会请求云端，只有主动提交分析或问题时才会调用所选服务。
         </p>
         <div className="flex flex-wrap gap-2">
-          <Button type="submit" disabled={busy} size="sm" className="rounded-full">载入本次服务</Button>
-          <Button type="button" disabled={busy} size="sm" variant="ghost" className="rounded-full"
-            onClick={() => void configure(true)}>清除临时密钥</Button>
+          <Button type="submit" disabled={busy} size="sm" className="rounded-full">
+            载入本次服务
+          </Button>
+          <Button
+            type="button"
+            disabled={busy}
+            size="sm"
+            variant="ghost"
+            className="rounded-full"
+            onClick={() => void configure(true)}
+          >
+            清除临时密钥
+          </Button>
         </div>
-        {busy && <p role="status" className="text-xs text-muted-foreground">正在更新本机服务…</p>}
-        {notice && <p role="status" className="text-xs leading-5 text-emerald-800">{notice}</p>}
-        {error && <p role="alert" className="text-xs leading-5 text-red-700">{error}</p>}
+        {provider === "openai" && cloudName(current) === "OpenAI" && registered && (
+          <div className="grid gap-2 border-t pt-3">
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              className="w-fit rounded-full"
+              disabled={busy}
+              onClick={() => void listModels()}
+            >
+              查看可用模型
+            </Button>
+            <p className="text-xs text-muted-foreground">点击后向 OpenAI 查询模型列表。</p>
+            {models && (
+              <>
+                <p className="text-xs text-muted-foreground">
+                  当前模型 {models.configured}
+                  {models.available ? " 可用。" : " 当前不可用，请选择可用模型。"}
+                </p>
+                {models.models.length ? (
+                  <>
+                    <label className="grid gap-1.5 text-xs">
+                      可用模型
+                      <select
+                        aria-label="可用模型"
+                        value={nextModel}
+                        disabled={busy}
+                        onChange={(e) => setNextModel(e.target.value)}
+                        className="h-9 w-full rounded-xl border bg-background px-3 text-sm"
+                      >
+                        <option value="">选择模型</option>
+                        {models.models.map((model) => (
+                          <option key={model} value={model}>
+                            {model}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      className="w-fit rounded-full"
+                      disabled={busy || !nextModel || nextModel === models.configured}
+                      onClick={() => void switchModel()}
+                    >
+                      切换模型
+                    </Button>
+                  </>
+                ) : (
+                  <p className="text-xs text-muted-foreground">未发现可用模型。</p>
+                )}
+              </>
+            )}
+          </div>
+        )}
+        {busy && (
+          <p role="status" className="text-xs text-muted-foreground">
+            正在更新本机服务…
+          </p>
+        )}
+        {notice && (
+          <p role="status" className="text-xs leading-5 text-emerald-800">
+            {notice}
+          </p>
+        )}
+        {error && (
+          <p role="alert" className="text-xs leading-5 text-red-700">
+            {error}
+          </p>
+        )}
       </form>
     </details>
   )
@@ -306,7 +492,13 @@ export function Preferences({
           <div className="grid min-w-0 gap-4 text-sm">
             <div className="flex items-center justify-between rounded-xl bg-muted px-4 py-3">
               <span>{library.embedder ? "BGE-M3 · 本机向量检索可用" : "未连接 BGE-M3，使用 BM25"}</span>
-              <Button variant="ghost" size="icon-sm" aria-label="重新扫描模型" onClick={rescan} disabled={configuring}>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label="重新扫描模型"
+                onClick={rescan}
+                disabled={configuring}
+              >
                 <RefreshCw />
               </Button>
             </div>
@@ -356,10 +548,11 @@ export function Preferences({
             </p>
             <ProviderKeys
               current={form.generator}
+              registered={library.generators.includes(form.generator)}
               busy={configuring}
               setBusy={setConfiguring}
               rescan={rescan}
-              choose={generator => update({ generator })}
+              choose={(generator) => update({ generator })}
             />
             <details className="text-sm">
               <summary>本机模型与环境变量</summary>
@@ -375,7 +568,11 @@ export function Preferences({
           <Button variant="outline" className="rounded-full" onClick={close}>
             取消
           </Button>
-          <Button className="rounded-full" disabled={configuring || (feeds && !form.feeds.length)} onClick={() => apply(form)}>
+          <Button
+            className="rounded-full"
+            disabled={configuring || (feeds && !form.feeds.length)}
+            onClick={() => apply(form)}
+          >
             {feeds ? "保存并刷新" : "应用设置"}
           </Button>
         </DialogFooter>

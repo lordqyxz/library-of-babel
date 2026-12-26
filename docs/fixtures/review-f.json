@@ -1,0 +1,91 @@
+{
+  "plan": {
+    "cutoff": "2025-03-01",
+    "physical": {
+      "old": [
+        "2501.09038",
+        "2006.10734"
+      ],
+      "later": [
+        "2606.18943",
+        "2510.21840",
+        "2505.22861"
+      ]
+    },
+    "embodied": {
+      "old": [
+        "2108.03298",
+        "2502.08623"
+      ],
+      "later": [
+        "2610.38221",
+        "2604.23000",
+        "2506.19121"
+      ]
+    },
+    "method": "Final targeted continuity test. Two different cohorts with papers on related benchmarks and data curation. Only IDs, dates and topic. No seeded judgment, interpretation or pair labels. Freeze four old claims first. For each claim consider all three later papers, one request. Distinguish direct change, separate addition, retention, refusal, invalid result. No substitution based on model output."
+  },
+  "planSha256": "375d5e4fcd7ea1a84bac4067596ae8ecf43b165ed7b43a1d91285c2aebf5d092",
+  "sources": {
+    "2501.09038": {
+      "date": "2025-01-14T20:59:37+00:00",
+      "url": "https://arxiv.org/abs/2501.09038v1",
+      "title": "Do generative video models learn physical principles from watching videos?",
+      "sha256": "03d28044840939785921cbf33b083ddd151dcaf35ac888c7d62302521d127e8d"
+    },
+    "2006.10734": {
+      "date": "2020-06-18T17:57:42+00:00",
+      "url": "https://arxiv.org/abs/2006.10734v1",
+      "title": "Forward Prediction for Physical Reasoning",
+      "sha256": "d902362a0d4427fdb1476c13fb2244982c557ed041dca12cd5e35c3ba5e8c8b7"
+    },
+    "2108.03298": {
+      "date": "2021-08-06T20:48:30+00:00",
+      "url": "https://arxiv.org/abs/2108.03298v1",
+      "title": "What Matters in Learning from Offline Human Demonstrations for Robot Manipulation",
+      "sha256": "1aba6a4fd727d9f969654d85a06568b515b627c35b94373f0d9ce415cda85002"
+    },
+    "2502.08623": {
+      "date": "2025-02-12T18:23:23+00:00",
+      "url": "https://arxiv.org/abs/2502.08623v1",
+      "title": "Robot Data Curation with Mutual Information Estimators",
+      "sha256": "ed381bc8b543316da5b78050b015787b03db14a6d5fdc2ca6ec9e1792658c6ff"
+    },
+    "2606.18943": {
+      "date": "2026-06-17T11:23:52+00:00",
+      "url": "https://arxiv.org/abs/2606.18943v1",
+      "title": "Physics-IQ Verified",
+      "sha256": "02a80e663ffbda3e7d058b7959a6ae32c7343405b17c2fb932c90d13fa21fd05"
+    },
+    "2510.21840": {
+      "date": "2025-10-22T13:40:38+00:00",
+      "url": "https://arxiv.org/abs/2510.21840v1",
+      "title": "Improving the Physics of Video Generation with VJEPA-2 Reward Signal",
+      "sha256": "7b9247d42945baa4a9c93595c246e6ec3bf8b0d7547434ea7df1ccdd37ac46c6"
+    },
+    "2505.22861": {
+      "date": "2025-05-28T20:51:12+00:00",
+      "url": "https://arxiv.org/abs/2505.22861v1",
+      "title": "Causal-PIK: Causality-based Physical Reasoning with a Physics-Informed Kernel",
+      "sha256": "961ff95220c315b00341392660ad96eed61602f8adef5de7d01b0d6d831abea9"
+    },
+    "2610.38221": {
+      "date": "2026-10-28T03:19:23+00:00",
+      "url": "https://arxiv.org/abs/2610.38221v1",
+      "title": "CuraEval: Evaluating Demonstration Curation on Mixed-Skill Robot Data",
+      "sha256": "80680e9418086ddc7210a4283815cf368af683f039315fd46fc95e27452509c3"
+    },
+    "2604.23000": {
+      "date": "2026-04-24T20:40:11+00:00",
+      "url": "https://arxiv.org/abs/2604.23000v1",
+      "title": "Learning from the Best: Smoothness-Driven Metrics for Data Quality in Imitation Learning",
+      "sha256": "7ecd13843ccd4871192bba64bfd905d5ee1fa3d80391691bb9dd222351d2dafc"
+    },
+    "2506.19121": {
+      "date": "2025-06-23T20:49:34+00:00",
+      "url": "https://arxiv.org/abs/2506.19121v1",
+      "title": "CUPID: Curating Data your Robot Loves with Influence Functions",
+      "sha256": "bc8fd16afb3f04dde7d6e64071e5fefc4666b59766bae9d0476d54c799c22053"
+    }
+  }
+}

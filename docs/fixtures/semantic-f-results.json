@@ -1,0 +1,138 @@
+{
+  "planSha256": "375d5e4fcd7ea1a84bac4067596ae8ecf43b165ed7b43a1d91285c2aebf5d092",
+  "generator": "OpenAI · gpt-6.1-terra",
+  "engine": {
+    "semantic_review.py": "07a21c4e4382f43e95db8e0b964ac8e1eddc907fb7e5cf85b4fa376149233789",
+    "semantic_topics.py": "839554616822a34d5b1ee04797440ed7470003594df6507426f436329397ffa1",
+    "semantic_transport.py": "7678454054d5818ecf86b7986196621bb6683073de4bdf559e13cbdf2a588b92",
+    "active_review.py": "9291b307d71c04d8e0e22517813520c6cb89e1559fe1d67169d92dcb9ad8d8d1",
+    "workspace.py": "61fe66147caec4b4b8d3ee85dfb153d0b71eb06ea1b1f2bbabe517c437d1d05a",
+    "topic_memory.py": "267017a479b1dd6a9c1589d85620e175ec836eef7f290f01557514af8137f598",
+    "chat.py": "db492f1fef50b7f1742f39f980eadac3622cfb5547fb527f1cf898d952b00f44"
+  },
+  "baselines": {
+    "2006.10734": {
+      "status": "ok",
+      "statement": "在物理推理中，前向预测模型的像素预测更准确，并不必然带来更好的推理表现。",
+      "evidence": [
+        {
+          "paper": "2006.10734",
+          "page": 1,
+          "revision": 1,
+          "start": 704,
+          "length": 141,
+          "sha256": "65530b5b36b0516c72469b1431c1bc4bbd539a9202823c373f5143ee7b382ac2"
+        }
+      ]
+    },
+    "2501.09038": {
+      "status": "ok",
+      "statement": "在所评估的视频生成模型中，物理理解能力受到明显限制，且与画面逼真程度无关。",
+      "evidence": [
+        {
+          "paper": "2501.09038",
+          "page": 1,
+          "revision": 1,
+          "start": 626,
+          "length": 192,
+          "sha256": "fe4ba7dda3a71ad3bf4403d971e065076b81198e1628d9f2518fe32594013d0a"
+        }
+      ]
+    },
+    "2108.03298": {
+      "status": "ok",
+      "statement": "利用离线人类示范数据学习机器人操作时，学习结果依赖于示范数据的质量。",
+      "evidence": [
+        {
+          "paper": "2108.03298",
+          "page": 1,
+          "revision": 1,
+          "start": 672,
+          "length": 280,
+          "sha256": "8eacd5b375d184df126360f8bd2193608946a9ba13ee06189f023ef0ff6dc414"
+        }
+      ]
+    },
+    "2502.08623": {
+      "status": "ok",
+      "statement": "在所报告的 RoboMimic 及真实 ALOHA、Franka 环境中，使用研究方法筛选后的数据训练策略可改善表现。",
+      "evidence": [
+        {
+          "paper": "2502.08623",
+          "page": 1,
+          "revision": 1,
+          "start": 1441,
+          "length": 162,
+          "sha256": "b294801a32216f94a8115247d442c637f45df744fb8c4dc630922a3573ecfeda"
+        }
+      ]
+    }
+  },
+  "baselineSha256": "4c42a45f91d4651634b95eaf4fee1776c6e901975333fc029332c70a37c749ca",
+  "reviews": {
+    "2006.10734": {
+      "status": "ok",
+      "impact": "insufficient",
+      "statement": "在物理推理中，前向预测模型的像素预测更准确，并不必然带来更好的推理表现。",
+      "reason": "原判断保持不变。保留原判断：较高的像素预测准确度不必然带来更好的物理推理表现。候选材料讨论了其他物理推理方法或视频生成的物理合理性，但未直接比较同一前向预测模型的像素准确度与推理表现，因此不足以改变原判断或确定其适用范围。",
+      "evidence": []
+    },
+    "2501.09038": {
+      "status": "ok",
+      "impact": "insufficient",
+      "statement": "在所评估的视频生成模型中，物理理解能力受到明显限制，且与画面逼真程度无关。",
+      "reason": "原判断保持不变。保留原判断中对所评估模型的历史观察。新证据报告了使用奖励信号后视频物理合理性有所改善，以及六个图生视频模型的评估排序发生变化；但未明确表明测试对象与原观察相同，也未直接检验画面逼真程度与物理理解的关系，因此不足以判断原观察能否推广到其他条件。",
+      "evidence": [
+        {
+          "paper": "2510.21840",
+          "page": 1,
+          "revision": 1,
+          "start": 830,
+          "length": 144,
+          "sha256": "99451757a3816f24c65d14486bfc9fa484dbad02192281e0c98e705b5114ac7a"
+        },
+        {
+          "paper": "2606.18943",
+          "page": 1,
+          "revision": 1,
+          "start": 973,
+          "length": 143,
+          "sha256": "7d14901d0d103245a6ebc4606693bf760f6d799c138b4c92632ac350a56cf5d2"
+        }
+      ]
+    },
+    "2108.03298": {
+      "impact": "support",
+      "statement": "利用离线人类示范数据学习机器人操作时，学习结果依赖于示范数据的质量。",
+      "reason": "保留原判断。真实机器人操作实验中，采用 TED 筛选并减少训练数据后，表现有所提升，与示范数据选择影响学习结果的判断一致。但该结果同时改变了数据量，且未明确比较基准，不能将提升单独归因于示范质量，也不能据此断言结论适用于所有条件。",
+      "status": "ok",
+      "evidence": [
+        {
+          "paper": "2604.23000",
+          "page": 1,
+          "revision": 1,
+          "start": 1301,
+          "length": 86,
+          "sha256": "5e26a0b3e7e704603eb078ffa4ec110df8d93fa5f3ebbc800b627d76c02509dd"
+        }
+      ]
+    },
+    "2502.08623": {
+      "impact": "insufficient",
+      "statement": "在所报告的 RoboMimic 及真实 ALOHA、Franka 环境中，使用研究方法筛选后的数据训练策略可改善表现。",
+      "reason": "原判断保持不变。旧判断中的报告观察保留。新实验采用长度筛选，与旧判断中的方法不同，且评估设置有多项同时变化，不能据此判断旧方法的效果或适用边界。",
+      "addition": "在混合技能 RoboMimic 数据的 square 任务中，Diffusion Policy 的长度筛选相对全数据训练的优势在评估设置改变后不再出现。这提示比较筛选效果时需要考虑评估条件，但无法确定哪一项变更导致了结果差异。",
+      "status": "ok",
+      "evidence": [
+        {
+          "paper": "2610.38221",
+          "page": 1,
+          "revision": 1,
+          "start": 1246,
+          "length": 310,
+          "sha256": "7587dc5b3346849b4bbab8fc43035ad3a6e9d84726676197e67b7060bdac4943"
+        }
+      ]
+    }
+  }
+}

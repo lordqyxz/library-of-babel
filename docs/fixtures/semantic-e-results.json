@@ -1,0 +1,239 @@
+{
+  "planSha256": "9d56f7041d5ba1a8f6675adb0363af9c071669f075588f44886310d419f4d3f7",
+  "generator": "OpenAI · gpt-6.1-terra",
+  "engine": {
+    "semantic_review.py": "be7865fbb9fd349ab331d1a78e73c6c4bde82fd611b7dcab1ae5d4ae89eeea60",
+    "semantic_topics.py": "bac3719f7ecdbdf1ecbdb1d1f6af622b4936b99a25164eeb3c92cebf07b3a91d",
+    "semantic_transport.py": "7678454054d5818ecf86b7986196621bb6683073de4bdf559e13cbdf2a588b92",
+    "active_review.py": "9291b307d71c04d8e0e22517813520c6cb89e1559fe1d67169d92dcb9ad8d8d1",
+    "workspace.py": "61fe66147caec4b4b8d3ee85dfb153d0b71eb06ea1b1f2bbabe517c437d1d05a",
+    "topic_memory.py": "267017a479b1dd6a9c1589d85620e175ec836eef7f290f01557514af8137f598",
+    "chat.py": "db492f1fef50b7f1742f39f980eadac3622cfb5547fb527f1cf898d952b00f44"
+  },
+  "baselines": {
+    "1910.09470": {
+      "status": "ok",
+      "statement": "在仿真到现实迁移中，采用该研究方法训练的智能体，仅用5小时无标签真实机器人数据进行适配，就表现优于域随机化和标准视觉域适配技术。",
+      "evidence": [
+        {
+          "paper": "1910.09470",
+          "page": 1,
+          "revision": 1,
+          "start": 1508,
+          "length": 223,
+          "sha256": "745bdbce9d7cd6a4bd196f4e3ba8bdeac1564aa67322236c78a7af55f89e1f00"
+        }
+      ]
+    },
+    "2106.08261": {
+      "status": "ok",
+      "statement": "在该物理预测评测中，仅接收视觉输入的模型里，采用对象中心表征或经过预训练的模型表现最好，但准确率仍远低于人类。",
+      "evidence": [
+        {
+          "paper": "2106.08261",
+          "page": 1,
+          "revision": 1,
+          "start": 841,
+          "length": 253,
+          "sha256": "f5836a71bdd51ede110a74c6a86940133b4a41e8a4849e8f006dd410853211e5"
+        }
+      ]
+    },
+    "2307.15320": {
+      "status": "ok",
+      "statement": "在所研究的离线代理任务和在线策略中，域随机化参数的影响具有相似性。",
+      "evidence": [
+        {
+          "paper": "2307.15320",
+          "page": 1,
+          "revision": 1,
+          "start": 773,
+          "length": 111,
+          "sha256": "86514e0f4bbdc9f28fcc8b28c7704577ac7baaf6ac80aad5b9fbfd84cd56a80c"
+        }
+      ]
+    },
+    "2411.04983": {
+      "status": "ok",
+      "statement": "实验显示，DINO-WM 在不依赖专家示范、奖励建模或预先学习的逆模型时，也能在测试阶段生成零样本行为方案。",
+      "evidence": [
+        {
+          "paper": "2411.04983",
+          "page": 1,
+          "revision": 1,
+          "start": 1252,
+          "length": 187,
+          "sha256": "2afe25c3a3214cb4bea6267d4a8b7b841ca6eb71d3739e2690c430ae2ec44e99"
+        }
+      ]
+    },
+    "1910.10897": {
+      "status": "ok",
+      "statement": "在所评估的机器人操作任务中，算法能够较成功地学习单个任务及其变化，但同时学习多个不同任务仍有困难，即使训练任务只有十个也是如此。",
+      "evidence": [
+        {
+          "paper": "1910.10897",
+          "page": 1,
+          "revision": 1,
+          "start": 1184,
+          "length": 250,
+          "sha256": "e44ce4603837c357660087e19c99443463f6557bee2ca16480ad85ef8b4cbe8a"
+        }
+      ]
+    },
+    "2112.03227": {
+      "status": "ok",
+      "statement": "在 CALVIN 基准上，基于多上下文模仿学习的基线模型表现较差，表明该方法在此基准上的效果存在局限。",
+      "evidence": [
+        {
+          "paper": "2112.03227",
+          "page": 1,
+          "revision": 1,
+          "start": 980,
+          "length": 252,
+          "sha256": "4c6f163e97f3740bb867bbf14344fb677d8ae47035f377914eb34406cd47b39f"
+        }
+      ]
+    },
+    "2304.13705": {
+      "status": "ok",
+      "statement": "在真实环境中，即使仅有10分钟的示范，ACT 也能学会一些困难操作任务；例如打开半透明调料杯和装入电池的成功率可达80%—90%。",
+      "evidence": [
+        {
+          "paper": "2304.13705",
+          "page": 1,
+          "revision": 1,
+          "start": 976,
+          "length": 200,
+          "sha256": "dc5d2618affb272d4ddb9462a2677aea441acba0a51682851bda2466cd29f483"
+        }
+      ]
+    },
+    "2408.17355": {
+      "status": "ok",
+      "statement": "在随机环境中，较长的动作块会因较少观测近期状态而加剧误差。",
+      "evidence": [
+        {
+          "paper": "2408.17355",
+          "page": 1,
+          "revision": 1,
+          "start": 634,
+          "length": 135,
+          "sha256": "0a7215ed6e04e9496de2981dfde450c485a7204bf77f2c44cbd70d4a51d88997"
+        }
+      ]
+    }
+  },
+  "baselineSha256": "43989bdfc30405b0236f56cfd84618e02b1388378be8991484dfba8aac9fde3e",
+  "reviews": {
+    "1910.09470": {
+      "status": "ok",
+      "impact": "insufficient",
+      "statement": "在仿真到现实迁移中，采用该研究方法训练的智能体，仅用5小时无标签真实机器人数据进行适配，就表现优于域随机化和标准视觉域适配技术。",
+      "reason": "原判断保持不变。保留原判断中使用5小时无标签真实机器人数据进行适配及相对基线表现的历史观察。候选材料涉及其他策略、任务或评估方法，没有直接检验原研究方法在相同条件下的表现，也不足以确定其向其他条件推广的范围。",
+      "evidence": []
+    },
+    "2106.08261": {
+      "status": "ok",
+      "impact": "insufficient",
+      "statement": "在该物理预测评测中，仅接收视觉输入的模型里，采用对象中心表征或经过预训练的模型表现最好，但准确率仍远低于人类。",
+      "reason": "原判断保持不变。原评测中的模型表现及其与人类准确率的差距应予保留。新评测在 Physion 等数据集上考察视觉语言模型的结果预测和反事实推测；另一项结果则是在 Physion++ 上与同一视觉语言模型的直接推理进行比较。这些材料未提供与原评测中模型类别及人类准确率同口径的比较，因此不足以改变原历史观察，也不足以确定其向其他条件推广的边界。",
+      "evidence": [
+        {
+          "paper": "2510.06251",
+          "page": 1,
+          "revision": 1,
+          "start": 181,
+          "length": 218,
+          "sha256": "8b64b14892e25f986d8d08f32a1f0d3cf8b75e8791ac99e0b9cc86ff90c7d0b0"
+        },
+        {
+          "paper": "2608.04575",
+          "page": 1,
+          "revision": 1,
+          "start": 767,
+          "length": 154,
+          "sha256": "285afb87ebb0e6b0980abef482aa927be9c36b6671017d0edde28b8556fd665f"
+        }
+      ]
+    },
+    "2307.15320": {
+      "status": "ok",
+      "impact": "insufficient",
+      "statement": "在所研究的离线代理任务和在线策略中，域随机化参数的影响具有相似性。",
+      "reason": "原判断保持不变。保留原观察：在原研究的离线代理任务和在线策略中，域随机化参数的影响具有相似性。候选材料没有直接检验同一对象在其他条件下的这种对应关系，因此无法判断推广范围是否受限。",
+      "evidence": []
+    },
+    "2411.04983": {
+      "status": "ok",
+      "impact": "insufficient",
+      "statement": "实验显示，DINO-WM 在不依赖专家示范、奖励建模或预先学习的逆模型时，也能在测试阶段生成零样本行为方案。",
+      "reason": "原判断保持不变。候选材料在仿真环境和真实推块任务中测试了现成的 DINO-WM，但未直接说明这些测试是否满足原判断所列条件或是否产生零样本行为方案。原观察应予保留，现有证据不足以确定其向其他条件推广的范围。",
+      "evidence": [
+        {
+          "paper": "2610.12910",
+          "page": 1,
+          "revision": 1,
+          "start": 921,
+          "length": 104,
+          "sha256": "2c607d693bb1a27f051eff95f66d9979a9f53019dbab1496e183201ba35848ed"
+        }
+      ]
+    },
+    "1910.10897": {
+      "status": "ok",
+      "impact": "insufficient",
+      "statement": "在所评估的机器人操作任务中，算法能够较成功地学习单个任务及其变化，但同时学习多个不同任务仍有困难，即使训练任务只有十个也是如此。",
+      "reason": "原判断保持不变。原判断中关于所评估算法在单任务及其变化和多任务学习上的历史观察暂予保留。后续材料指出基准存在未记录的变更，影响算法间的公平比较，但未提供针对原算法、任务及评价口径的直接实证，因此不足以判断该观察向其他条件推广的范围。",
+      "evidence": [
+        {
+          "paper": "2505.11289",
+          "page": 1,
+          "revision": 1,
+          "start": 154,
+          "length": 124,
+          "sha256": "41e819b83575d2b5ce0f94b74802e421c82a47dde2fa9602ceb2d2af941ef1bf"
+        }
+      ]
+    },
+    "2112.03227": {
+      "status": "ok",
+      "impact": "insufficient",
+      "statement": "在 CALVIN 基准上，基于多上下文模仿学习的基线模型表现较差，表明该方法在此基准上的效果存在局限。",
+      "reason": "原判断保持不变。保留原判断中的历史观察。新材料报告了 CALVIN 中训练范围内物块位姿随机化的测试结果，但未说明受测策略是否包含原基线，也未直接比较该基线在不同条件下的表现，因此不足以据此收窄或否定原判断。",
+      "evidence": [
+        {
+          "paper": "2606.04233",
+          "page": 1,
+          "revision": 1,
+          "start": 810,
+          "length": 103,
+          "sha256": "2aa91474e37568b0ccf2738026aeb971ffac519e245f96b842f7b9b188b20a2b"
+        }
+      ]
+    },
+    "2304.13705": {
+      "status": "ok",
+      "impact": "insufficient",
+      "statement": "在真实环境中，即使仅有10分钟的示范，ACT 也能学会一些困难操作任务；例如打开半透明调料杯和装入电池的成功率可达80%—90%。",
+      "reason": "原判断保持不变。保留原判断中的真实环境观察。新实验报告其他双臂操作任务中的方法优于 ACT 基线，但未说明测试是否使用相同任务和示范时长；新方法胜出本身也不能证明原观察失效或划定其推广边界。",
+      "evidence": [
+        {
+          "paper": "2609.15840",
+          "page": 1,
+          "revision": 1,
+          "start": 1056,
+          "length": 291,
+          "sha256": "12cb971cf164cc515c38aff8fbd9ff0461cbf2433a31c08c1d7597889c2f04ef"
+        }
+      ]
+    },
+    "2408.17355": {
+      "status": "ok",
+      "impact": "insufficient",
+      "statement": "在随机环境中，较长的动作块会因较少观测近期状态而加剧误差。",
+      "reason": "原判断保持不变。保留原有历史观察。候选材料涉及异步推理中的动作与当前感知错位，以及动作块策略与马尔可夫策略的误差比较，但未直接比较随机环境中不同动作块长度的影响，因此不足以确认其推广范围或修改原判断。",
+      "evidence": []
+    }
+  }
+}

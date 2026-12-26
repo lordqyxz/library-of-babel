@@ -15,6 +15,7 @@ import { problem, request } from "./desk"
 import type { KnowledgeItem } from "./knowledge"
 import { TopicMemory, type Memory, type MemoryEvidence, type MemoryTopic, type TopicId } from "./TopicMemory"
 import { reviewRows, type Proposal, type ReviewRow } from "./review"
+import { SemanticReview } from "./SemanticReview"
 import "./research-space.css"
 type Topic = {
   id: string
@@ -63,6 +64,8 @@ type Props = {
   concept: (name?: string) => void
   refresh: () => void
   notify: (message: string) => void
+  generator: string
+  openModelSettings: () => void
 }
 const date = (value: string) => (value ? value.replace("T", " ").slice(0, 10) : "日期未知")
 const sourceLink = (value: string) => {
@@ -91,6 +94,8 @@ export function ResearchSpace({
   concept,
   refresh,
   notify,
+  generator,
+  openModelSettings,
 }: Props) {
   const [data, setData] = useState<Data | null>(null)
   const [feeds, setFeeds] = useState<Feed[]>([])
@@ -113,9 +118,11 @@ export function ResearchSpace({
   const [draft, setDraft] = useState<{
     token: number
     memoryId?: string
+    memoryRevision?: number
     evidenceId?: string
     evidence?: MemoryEvidence[]
     statement?: string
+    reason?: string
     impact?: "initial" | "support" | "limit" | "refute" | "insufficient"
   }>()
   const seq = useRef(0)
@@ -358,10 +365,23 @@ export function ResearchSpace({
             <h2>主动复核</h2>
             <p className="rs-muted">资料线索供核对，不会自动改写研究者判断。</p>
           </div>
-          <Button variant="ghost" size="sm" className="rounded-full" onClick={() => inbox(topicId)}>
-            待阅读 {data.topic.pending}
-            <ArrowRight />
-          </Button>
+          <div className="flex items-center gap-2">
+            <SemanticReview
+              topicId={topicId}
+              revision={data.topic.revision}
+              items={items}
+              memories={memories}
+              generator={generator}
+              refreshToken={refreshToken}
+              openSettings={openModelSettings}
+              openItem={open}
+              useDraft={(value) => setDraft({ token: ++draftSeq.current, ...value })}
+            />
+            <Button variant="ghost" size="sm" className="rounded-full" onClick={() => inbox(topicId)}>
+              待阅读 {data.topic.pending}
+              <ArrowRight />
+            </Button>
+          </div>
         </div>
         {data.reviewScope && data.reviewScope.scanned < data.reviewScope.total && (
           <p className="rs-muted">

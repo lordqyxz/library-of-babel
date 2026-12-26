@@ -718,6 +718,8 @@ export function MinimalApp() {
                 <ResearchSpace
                   topicId={topicId}
                   refreshToken={refreshToken}
+                  generator={options.generator}
+                  openModelSettings={() => openModal("models")}
                   open={setPanel}
                   inbox={(id) => go("inbox", id)}
                   ask={ask}
