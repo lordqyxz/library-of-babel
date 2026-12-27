@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="935" viewBox="0 0 1400 935" role="img" aria-labelledby="title desc">
+<title id="title">拾页 · Library of Babel — Agent 架构</title>
+<desc id="desc">桌面端请求本机服务。Workspace 选择固定工作流，Runtime 检查已注册工具。自动梳理依次读取版本、封存判断、检查新材料和引用。模型不直接写入知识库。</desc>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#83918e" stroke-width="1.6"/></marker>
+<style>
+text{font-family:"Segoe UI","Microsoft YaHei",Arial,sans-serif;fill:#202523}
+.t{font-size:38px;font-weight:650}.h{font-size:23px;font-weight:600}.b{font-size:17px;fill:#596461}
+.k{font:600 15px "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:1.4px;fill:#167760}
+.c{font:15px Consolas,"Courier New",monospace;fill:#5a6b65}.s{font-size:15px;fill:#596461}
+</style></defs><rect width="1400" height="935" fill="#fff"/>
+<text class="k" x="54" y="49">拾页    /    LIBRARY OF BABEL</text>
+<text class="t" x="52" y="104">Agent 内核与研究脉络</text>
+<text class="b" x="54" y="142">应用决定执行步骤，模型提出候选关系。用户可以回到原文，决定是否修改个人判断。</text>
+<text class="k" x="54" y="198">01   请求与编排</text>
+<rect x="54" y="220" width="292" height="124" rx="14" fill="#fff" stroke="#d9dedc" stroke-width="1.4"/>
+<text class="h" x="75" y="256">桌面工作台</text>
+<text class="b" x="75" y="289">动态 · 知识库 · 关注筛选</text>
+<text class="c" x="75" y="321">React + shadcn/ui</text>
+<rect x="387" y="220" width="292" height="124" rx="14" fill="#fff" stroke="#d9dedc" stroke-width="1.4"/>
+<text class="h" x="408" y="256">本机 HTTP 服务</text>
+<text class="b" x="408" y="289">校验来源和请求参数</text>
+<text class="c" x="408" y="321">server.py</text>
+<path d="M346 282 h41" fill="none" stroke="#83918e"  stroke-width="1.7" marker-end="url(#arr)"/>
+<rect x="720" y="220" width="292" height="124" rx="14" fill="#f2faf7" stroke="#b9dbce" stroke-width="1.4"/>
+<text class="h" x="741" y="256">Workspace</text>
+<text class="b" x="741" y="289">确定范围，选择工作流</text>
+<text class="c" x="741" y="321">workspace.py</text>
+<path d="M679 282 h41" fill="none" stroke="#83918e"  stroke-width="1.7" marker-end="url(#arr)"/>
+<rect x="1053" y="220" width="292" height="124" rx="14" fill="#f2faf7" stroke="#b9dbce" stroke-width="1.4"/>
+<text class="h" x="1074" y="256">Runtime</text>
+<text class="b" x="1074" y="289">检查工具、执行并记录状态</text>
+<text class="c" x="1074" y="321">runtime.py</text>
+<path d="M1012 282 h41" fill="none" stroke="#83918e"  stroke-width="1.7" marker-end="url(#arr)"/>
+<path d="M1199 344 V409 H195 V455" fill="none" stroke="#83918e"  stroke-width="1.7" marker-end="url(#arr)"/>
+<text class="k" x="54" y="386">02   自动梳理工作流</text>
+<text class="c" x="774" y="381">trace_service.py   /   trace_inference.py</text>
+<rect x="54" y="455" width="292" height="130" rx="14" fill="#fff" stroke="#d9dedc" stroke-width="1.4"/>
+<text class="h" x="74" y="493">选取材料</text>
+<text class="b" x="74" y="527">在关注范围内检查版本</text>
+<text class="b" x="74" y="556">分隔早期、后期材料</text>
+<rect x="387" y="455" width="292" height="130" rx="14" fill="#fff" stroke="#d9dedc" stroke-width="1.4"/>
+<text class="h" x="407" y="493">冻结基线</text>
+<text class="b" x="407" y="527">模型提出关系和可检验判断</text>
+<text class="b" x="407" y="556">保存原句与基线摘要值</text>
+<path d="M346 520 h41" fill="none" stroke="#83918e"  stroke-width="1.7" marker-end="url(#arr)"/>
+<rect x="720" y="455" width="292" height="130" rx="14" fill="#fff" stroke="#d9dedc" stroke-width="1.4"/>
+<text class="h" x="740" y="493">对照后续证据</text>
+<text class="b" x="740" y="527">复用旧判断，独立读取新材料</text>
+<text class="b" x="740" y="556">区分支持、收窄、反驳和不足</text>
+<path d="M679 520 h41" fill="none" stroke="#83918e"  stroke-width="1.7" marker-end="url(#arr)"/>
+<rect x="1053" y="455" width="292" height="130" rx="14" fill="#fff" stroke="#d9dedc" stroke-width="1.4"/>
+<text class="h" x="1073" y="493">校验与回看</text>
+<text class="b" x="1073" y="527">核对双方原句、页码和版本</text>
+<text class="b" x="1073" y="556">展示模型线索及不足之处</text>
+<path d="M1012 520 h41" fill="none" stroke="#83918e"  stroke-width="1.7" marker-end="url(#arr)"/>
+<path d="M199 710 V585" fill="none" stroke="#83918e"  stroke-width="1.7" marker-end="url(#arr)"/>
+<path d="M532 585 V709" fill="none" stroke="#83918e" stroke-dasharray="6 5" stroke-width="1.7" marker-end="url(#arr)"/>
+<path d="M865 585 V709" fill="none" stroke="#83918e" stroke-dasharray="6 5" stroke-width="1.7" marker-end="url(#arr)"/>
+<path d="M1199 585 V710" fill="none" stroke="#83918e"  stroke-width="1.7" marker-end="url(#arr)"/>
+<text class="k" x="54" y="653">03   数据与模型</text>
+<text class="s" x="570" y="654">虚线表示用户主动发起的推断调用</text>
+<rect x="54" y="710" width="345" height="124" rx="14" fill="#fff" stroke="#d9dedc" stroke-width="1.4"/>
+<text class="h" x="75" y="746">本机知识库</text>
+<text class="b" x="75" y="779">原文、修订、关注与人工关联</text>
+<text class="c" x="75" y="811">knowledge.sqlite3  /  topics.sqlite3</text>
+<rect x="433" y="710" width="531" height="124" rx="14" fill="#f2faf7" stroke="#b9dbce" stroke-width="1.4"/>
+<text class="h" x="454" y="746">用户选择的供应商和模型</text>
+<text class="b" x="454" y="779">OpenAI · DeepSeek · Ollama · 本机兼容接口</text>
+<text class="c" x="454" y="811">chat.py   /   semantic_transport.py</text>
+<rect x="998" y="710" width="347" height="124" rx="14" fill="#fff" stroke="#d9dedc" stroke-width="1.4"/>
+<text class="h" x="1019" y="746">本机分析记录</text>
+<text class="b" x="1019" y="779">封存早期结果，保留最近一次分析</text>
+<text class="c" x="1019" y="811">trace.sqlite3  /  runtime.sqlite3</text>
+<text class="b" x="54" y="893">访问云模型前确认发送范围。模型只返回候选结果，不持有数据库写入权限，也不能指定工具或浏览器目标。</text>
+</svg>

@@ -42,8 +42,6 @@
   color: #788178;
 }
 .trace-inference-results {
-  margin: 18px 0;
-  padding: 18px;
   border: 1px solid #e0e6df;
   border-radius: 12px;
   font-size: 12px;
@@ -109,4 +107,96 @@
   color: #536453;
   text-decoration: underline;
   cursor: pointer;
+}
+.trace-inference-results {
+  padding: 10px 14px;
+  margin: 12px 0;
+}
+.trace-inference-overview > summary {
+  font-weight: 500;
+}
+.trace-inference-overview[open] > summary {
+  margin-bottom: 16px;
+}
+.trace-inference-form input[type="checkbox"] {
+  accent-color: #667e65;
+}
+.trace-inference-form input[type="date"],
+.trace-inference-form select {
+  border: 1px solid #dfe4de;
+  border-radius: 8px;
+  background: white;
+  padding: 7px 10px;
+  color: #343b34;
+}
+
+.trace-model-detail {
+  padding: 22px;
+  line-height: 1.6;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  scroll-margin: 24px;
+}
+.trace-model-detail h2 {
+  font-size: 15px;
+  font-weight: 600;
+}
+.trace-model-detail p {
+  margin: 10px 0 18px;
+  color: #464c49;
+}
+.trace-model-detail button {
+  font-size: 13px;
+  color: #335948;
+  text-align: left;
+  cursor: pointer;
+}
+.trace-model-detail button:hover {
+  text-decoration: underline;
+}
+.trace-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  border-top: 1px solid #e6e9e6;
+  padding-top: 16px;
+}
+.trace-pair small {
+  font-size: 12px;
+  color: #737373;
+  display: block;
+  margin-bottom: 3px;
+}
+.trace-pair blockquote {
+  margin: 14px 0 8px;
+  color: #373936;
+  padding-left: 13px;
+  border-left: 2px solid #dddfdd;
+}
+.trace-inference-overview,
+.trace-inference-change {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.trace-inference-overview > div > h2 {
+  font-size: 15px;
+  font-weight: 600;
+}
+.trace-inference-overview > div > p {
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.trace-inference-overview > details {
+  margin-top: 6px;
+}
+.trace-inference-list span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.trace-inference-form select {
+  min-width: 0;
+  max-width: 65%;
+}
+.trace-model-links button[aria-pressed="true"] {
+  background: #edf4ef;
 }

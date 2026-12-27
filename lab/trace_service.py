@@ -10,8 +10,7 @@ from threading import RLock
 
 from . import trace_inference
 
-_VERSION = 'trace-inference-1'
-_LOCK = RLock()
+_VERSION = 'trace-inference-2'
 
 
 def _json(value):
@@ -34,6 +33,7 @@ def _day(value):
 class TraceService:
     def __init__(self, workspace, folder: Path):
         self.workspace = workspace
+        self._inference = RLock()
         self.folder = Path(folder)
         self.folder.mkdir(parents=True, exist_ok=True)
         self.path = self.folder / 'trace.sqlite3'
@@ -88,7 +88,7 @@ class TraceService:
         if cutoff_day > date.today():
             raise ValueError('截止日期不能在未来。')
         name, backend = self.workspace.semantic_topics._backend(data)
-        with _LOCK:
+        with self._inference:
             items = self._load(focus, specs)
             early = [item for item in items if _day(item['published'][:10]) <= cutoff_day]
             late = [item for item in items if _day(item['published'][:10]) > cutoff_day]
@@ -117,6 +117,8 @@ class TraceService:
                     db.execute('INSERT INTO baselines VALUES (?,?,?)', (key, _json(baseline), baseline_hash))
             later = None
             if late:
+                # A first, slow generation may outlive the selection. Recheck before sending the next batch.
+                self._load(focus, specs)
                 try:
                     later = trace_inference.analyze(backend, late, prior=baseline)
                 except Exception as error:
@@ -132,7 +134,7 @@ class TraceService:
     def get(self, focus: str):
         if not isinstance(focus, str) or len(focus) > 100:
             raise ValueError('关注范围无效。')
-        with _LOCK, self._db() as db:
+        with self._db() as db:
             row = db.execute('SELECT body FROM latest WHERE focus=?', (focus,)).fetchone()
             if not row:
                 return {'trace': None}

@@ -11,15 +11,6 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "拾页-个人知识工作台-v1.1.zip"
-WALKTHROUGHS = (
-    "知识库与修订", "异构文档导入", "研究专题", "研究记忆", "概念沿革", "关系图谱",
-    "知识问答", "研究对照", "新闻情报", "原文核查", "新闻问答", "我的收藏",
-    "预测追踪", "事件回放", "研究日报", "临时资料", "研究任务", "插件管理",
-    "订阅来源", "模型与检索", "跨领域检索实验",
-    "极简版收录", "极简版研究复核", "极简版证据问答", "极简版沿革与对照", "极简版自建专题",
-    "主动复核", "研究工具", "模型复核范围", "语义更新实测", "论文全文预测", "密钥保存与清除",
-    "动态与关注", "研究脉络",
-)
 REQUIRED = (
     "README.md", "start.ps1", "requirements.txt", ".gitignore", "news.md",
     "frontend/components.json", "frontend/index.html", "frontend/package.json",
@@ -31,6 +22,14 @@ REQUIRED = (
     "tools/evaluate_blind.py", "docs/检索盲测.md", "docs/fixtures/holdout.json",
     "docs/fixtures/reserve.json", "docs/fixtures/natural.json", "docs/fixtures/retrieval-results.tsv",
     "tools/check_stream.py", "tools/stream_ui.py", "tools/evaluate_stream.py", "docs/两入口实测.md",
+    "tools/check_trace.py", "tools/evaluate_trace.py", "tools/demo_papers.py", "tools/benchmark_embedded.py",
+    "tools/compress_walkthroughs.py",
+    "docs/自动脉络盲测.md", "docs/Agent架构.svg", "docs/知识底座与问答.md", "docs/嵌入式数据库评估.md",
+    "docs/fixtures/trace-a.json", "docs/fixtures/trace-b.json",
+    "examples/papers/manifest.json", "examples/papers/README.md",
+    "examples/papers/2025-10-22-visuo-tactile-assembly.pdf",
+    "examples/papers/2026-01-12-learning-from-demonstrations.pdf",
+    "examples/papers/2026-12-08-sim-to-real-compliance.pdf",
     "tools/check_minimal.py", "tools/replay_minimal.py", "docs/极简版实测.md",
     "tools/check_review.py", "tools/evaluate_review.py", "docs/主动复核盲测.md",
     "docs/fixtures/review-a.json", "docs/fixtures/review-b.json",
@@ -43,8 +42,6 @@ REQUIRED = (
     *(f"docs/fixtures/review-{batch}.json" for batch in "def"),
     *(f"docs/fixtures/semantic-{batch}-results.json" for batch in "def"),
     "tools/replay_memory.py", "docs/研究记忆与概念沿革.md", "docs/异构文档实测.md", "docs/跨领域自然提问.md",
-    "docs/功能验收视频/index.html", "docs/功能验收视频/README.md",
-    *(f"docs/功能验收视频/{number:02d}-{title}.mp4" for number, title in enumerate(WALKTHROUGHS, 1)),
     "docs/专题-具身智能.png", "docs/专题-检索分歧.png",
     "docs/产品与架构.md", "docs/作业要求.md", "docs/具身智能检索实验.md",
     "docs/检索对照实验.md", "docs/新闻场景实验.md",

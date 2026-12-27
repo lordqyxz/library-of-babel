@@ -168,6 +168,10 @@ export function TraceView({
   const [history, setHistory] = useState<string[]>([])
   const [page, setPage] = useState(0)
   const [expanded, setExpanded] = useState<string | null>(null)
+  const modelRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (modelDetail) modelRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" })
+  }, [modelDetail])
   const detailRef = useRef<HTMLElement>(null)
   useEffect(() => {
     if (expanded) detailRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" })
@@ -260,6 +264,7 @@ export function TraceView({
     const valid = history.filter((key) => nodes.has(key))
     if (!valid.length) return
     window.history.replaceState({ ...window.history.state, traceSelection: valid.at(-1) }, "")
+    setModelDetail(null)
     setCurrent(valid[valid.length - 1])
     setHistory(valid.slice(0, -1))
     setPage(0)
@@ -371,7 +376,7 @@ export function TraceView({
               </span>
               <span>
                 <i className="clue" />
-                同源 / 共同标签线索
+                同源 / 共同标签 / 模型线索
               </span>
               <span>虚线只提示联系，点选节点查看依据</span>
             </div>
@@ -470,39 +475,46 @@ export function TraceView({
               {modelEdges
                 .filter((e) => e.from === selected.id || e.to === selected.id)
                 .map((edge, i) => (
-                  <button key={i} onClick={() => setModelDetail(edge)}>
-                    模型线索：{nodes.get("item:" + edge.from)?.title || edge.from}{" "}
-                    {edgeLabels[edge.kind] || edge.kind} → {nodes.get("item:" + edge.to)?.title || edge.to}
+                  <button
+                    key={i}
+                    title={edge.reason}
+                    aria-pressed={modelDetail === edge}
+                    onClick={() => setModelDetail(edge === modelDetail ? null : edge)}
+                  >
+                    {edgeLabels[edge.kind] || edge.kind} · {edge.from === selected.id ? "→ " : "← "}
+                    {nodes.get("item:" + (edge.from === selected.id ? edge.to : edge.from))?.title}
                   </button>
                 ))}
             </div>
           )}
           {modelDetail && modelEdges.includes(modelDetail) && (
-            <section className="trace-model-detail">
-              <button onClick={() => setModelDetail(null)}>收起</button>
+            <section className="trace-model-detail" ref={modelRef} aria-live="polite">
+              <button className="float-right ml-4" onClick={() => setModelDetail(null)}>
+                收起
+              </button>
               <h2>
-                模型线索：{nodes.get("item:" + modelDetail.from)?.title || modelDetail.from}{" "}
+                模型线索：{nodes.get("item:" + modelDetail.from)?.title}{" "}
                 {edgeLabels[modelDetail.kind] || modelDetail.kind} →{" "}
-                {nodes.get("item:" + modelDetail.to)?.title || modelDetail.to}
+                {nodes.get("item:" + modelDetail.to)?.title}
               </h2>
               <p>{modelDetail.reason}</p>
-              <div>
+              <div className="trace-pair">
                 {[modelDetail.from, modelDetail.to].map((id) => (
-                  <button key={id} onClick={() => open(id)}>
-                    查看原材料：{nodes.get("item:" + id)?.title || id} ↗{" "}
-                  </button>
+                  <div key={id}>
+                    <button onClick={() => open(id)}>{nodes.get("item:" + id)?.title} ↗</button>
+                    {modelDetail.evidence
+                      .filter((e) => e.id === id)
+                      .map((e, i) => (
+                        <blockquote key={i}>
+                          <small>
+                            版本 {e.revision} · 第 {e.page} 页
+                          </small>
+                          {e.excerpt}
+                        </blockquote>
+                      ))}
+                  </div>
                 ))}
               </div>
-              {modelDetail.evidence.map((e, i) => (
-                <div key={i}>
-                  <span>
-                    {nodes.get("item:" + e.id)?.title || e.id} · 版本 {e.revision}
-                    {e.page ? ` · 第 ${e.page} 页` : ""}
-                  </span>
-                  <blockquote>“{e.excerpt}”</blockquote>
-                  <button onClick={() => open(e.id)}>查看原材料 ↗</button>
-                </div>
-              ))}
             </section>
           )}
           {displayedJudgment && (

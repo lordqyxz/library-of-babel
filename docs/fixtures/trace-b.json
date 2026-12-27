@@ -1,0 +1,466 @@
+{
+  "batch": "B",
+  "generator": "OpenAI · gpt-6.1-terra",
+  "cutoff": "2025-06-30",
+  "engine": {
+    "trace_inference": "ce3af5573b7f68deb222439a6f076fdc5cb745b39e19d8cd7a149587295cc45a",
+    "trace_service": "d58d9d3b01cd431eedfbf585ddeb0dde383a1155d3e0eb5a11611d781beeb81f",
+    "semantic_transport": "7678454054d5818ecf86b7986196621bb6683073de4bdf559e13cbdf2a588b92"
+  },
+  "earlySha256": "c6367711e6b2b32ec6392479cf7342cb2689d73d501826cf0d056f3ba1fc49f1",
+  "lateSha256": "c40f4495377ba88fca5a7374f5ef687a73e7dbd09cea0e4aadd3571c39bbf9f2",
+  "baselineHash": "74c86dd3ff0e8b19633be9ade14fd5984f02a1d5f5c550dc6f234e916f89184e",
+  "rawResultSha256": "c8bc6396de324a789a3a05fef9c1b09535aaf52080f0205b77bdfec7e1508072",
+  "calls": [
+    {
+      "phase": "initial",
+      "chars": 38501,
+      "digest": "7e66de3431f8b149f25e64cace2e874055a3fe40470cb57d21abb3f0796a5ef0"
+    },
+    {
+      "phase": "update",
+      "chars": 45459,
+      "digest": "22541d990ef83f191a05cad9147e81de46d7d81264825ad89c93f04553159de6"
+    }
+  ],
+  "sources": [
+    {
+      "id": "B01",
+      "title": "RoboDreamer: Learning Compositional World Models for Robot Imagination",
+      "published": "2024-04-18",
+      "kind": "file",
+      "url": "https://arxiv.org/abs/2404.12377v1",
+      "pages": 12
+    },
+    {
+      "id": "B02",
+      "title": "NVIDIA Launches Cosmos World Foundation Model Platform to Accelerate Physical AI Development",
+      "published": "2025-01-06",
+      "kind": "news",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-launches-cosmos-world-foundation-model-platform-to-accelerate-physical-ai-development",
+      "pages": 1
+    },
+    {
+      "id": "B03",
+      "title": "LUMOS: Language-Conditioned Imitation Learning with World Models",
+      "published": "2025-03-13",
+      "kind": "file",
+      "url": "https://arxiv.org/abs/2503.10370v1",
+      "pages": 9
+    },
+    {
+      "id": "B04",
+      "title": "NVIDIA Announces Major Release of Cosmos World Foundation Models and Physical AI Data Tools",
+      "published": "2025-03-18",
+      "kind": "news",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-major-release-of-cosmos-world-foundation-models-and-physical-ai-data-tools",
+      "pages": 1
+    },
+    {
+      "id": "B05",
+      "title": "Evaluating Robot Policies in a World Model",
+      "published": "2025-05-31",
+      "kind": "file",
+      "url": "https://arxiv.org/abs/2506.00613v1",
+      "pages": 20
+    },
+    {
+      "id": "B06",
+      "title": "Ctrl-World: A Controllable Generative World Model for Robot Manipulation",
+      "published": "2025-10-11",
+      "kind": "file",
+      "url": "https://arxiv.org/abs/2510.10125v1",
+      "pages": 17
+    },
+    {
+      "id": "B07",
+      "title": "1X World Model | From Video to Action: A New Way Robots Learn",
+      "published": "2026-01-12",
+      "kind": "news",
+      "url": "https://www.1x.tech/discover/world-model-self-learning",
+      "pages": 1
+    },
+    {
+      "id": "B08",
+      "title": "World-Gymnast: Training Robots with Reinforcement Learning in a World Model",
+      "published": "2026-02-02",
+      "kind": "file",
+      "url": "https://arxiv.org/abs/2602.02454v1",
+      "pages": 23
+    },
+    {
+      "id": "B09",
+      "title": "$\\tau_0$-WM: A Unified Video-Action World Model for Robotic Manipulation",
+      "published": "2026-05-31",
+      "kind": "file",
+      "url": "https://arxiv.org/abs/2606.01027v1",
+      "pages": 12
+    },
+    {
+      "id": "B10",
+      "title": "Japan’s Robotics and Manufacturing Leaders Build on NVIDIA Cosmos to Advance Physical AI Frontier",
+      "published": "2026-07-15",
+      "kind": "news",
+      "url": "https://nvidianews.nvidia.com/news/japans-robotics-and-manufacturing-leaders-build-on-nvidia-cosmos-to-advance-physical-ai-frontier",
+      "pages": 1
+    }
+  ],
+  "baseline": {
+    "claims": [
+      {
+        "evidence": [
+          {
+            "id": "B01",
+            "revision": 1,
+            "page": 2,
+            "excerptSha256": "9954f5d47685731f8c32cc6e879909b3ec67637034e7b1ac8f8ae3ac4843f141"
+          },
+          {
+            "id": "B01",
+            "revision": 1,
+            "page": 5,
+            "excerptSha256": "f86b34147fde91fb94320f9e3d7241f724b024bd0e02578ecd33ad0c8d005dfd"
+          },
+          {
+            "id": "B01",
+            "revision": 1,
+            "page": 6,
+            "excerptSha256": "2efddd520437a8d6a5612c9baa803a99b300e5d831a8d4a67a7c10743e9f14c0"
+          },
+          {
+            "id": "B01",
+            "revision": 1,
+            "page": 6,
+            "excerptSha256": "26c4b3f8271b939a6f03831b53ab54558f1c62c9bde788a4ffe40a0386613079"
+          }
+        ],
+        "id": "c1",
+        "statement": "当未见过的任务由分布内文本组件组合而成时，文本解析与组合生成预计比去掉文本解析的模型更能对齐机器人视频任务。",
+        "test": "在新的一组符合该条件的未见任务上比较两种模型的人类任务对齐评价；若组合方法没有提升或更差，将削弱该判断。"
+      },
+      {
+        "evidence": [
+          {
+            "id": "B01",
+            "revision": 1,
+            "page": 3,
+            "excerptSha256": "bf222997ca970543c64f18fb5cc908537edfbfc327212aaaf1eae35fbd183b15"
+          },
+          {
+            "id": "B01",
+            "revision": 1,
+            "page": 7,
+            "excerptSha256": "230a1258460665601eec4e98bb8c35da9b124589c4d3966da51d02ef53caee9b"
+          },
+          {
+            "id": "B01",
+            "revision": 1,
+            "page": 7,
+            "excerptSha256": "ba847db7d2bf6f89cd7d0441f83c679b46831fbd7526fe5cdb3940bfa1fdb23b"
+          }
+        ],
+        "id": "c2",
+        "statement": "对于需要指定对象空间关系的视频生成，增加目标图像或草图预计比仅使用文字提高任务对齐度。",
+        "test": "在新的可比空间关系任务上分别比较文字、文字加图像和文字加草图条件的人类评价；若附加视觉条件未带来提升，将削弱该判断。"
+      },
+      {
+        "evidence": [
+          {
+            "id": "B03",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "4461f637119c6b0948aff0bb387d41aa9c4a9b1c08c83b94b07b7406fc6993ad"
+          },
+          {
+            "id": "B03",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "64440e207273ca791665b24c35670223a63ca6f3f9c45cd34bb60fe6296f9af6"
+          },
+          {
+            "id": "B03",
+            "revision": 1,
+            "page": 2,
+            "excerptSha256": "ef0db10635c8f856a3bf8d7be7ca70b35daa13614a4dfce7dd314d21622f156b"
+          }
+        ],
+        "id": "c3",
+        "statement": "在语言条件长时程操作任务中，结合世界模型潜空间练习与潜在规划，预计比不使用这些组件的可比方法更能保持长任务序列的完成表现。",
+        "test": "在新的可比任务序列上，对完整方法与移除潜空间练习或潜在规划的版本分别测量序列完成表现；若完整方法无优势，将削弱该判断。"
+      },
+      {
+        "evidence": [
+          {
+            "id": "B05",
+            "revision": 1,
+            "page": 2,
+            "excerptSha256": "268d09a5b11fd2047f9b2d7cdb22e750cac71541affcd17cdc171baab21e514e"
+          },
+          {
+            "id": "B05",
+            "revision": 1,
+            "page": 2,
+            "excerptSha256": "a02116f56730a96fea6592bc74ac5ebb08d15832c0b1ea11ea1578200a3fcbf7"
+          },
+          {
+            "id": "B05",
+            "revision": 1,
+            "page": 2,
+            "excerptSha256": "f4fd5f16f911bb4915b99f34ea2ee632e0ba98719a191106c4a1efb0699eff78"
+          },
+          {
+            "id": "B05",
+            "revision": 1,
+            "page": 8,
+            "excerptSha256": "e268b99061282a9647d9988d4017df4441b786ad1bee0d8fec4c5e5af514d240"
+          },
+          {
+            "id": "B05",
+            "revision": 1,
+            "page": 9,
+            "excerptSha256": "6a3fe97a780b151711864f25ef6ee26515399a4c5de67f695efb9778f8427ed0"
+          }
+        ],
+        "id": "c4",
+        "statement": "在动作条件视频世界模型与模拟器具有足够一致性的任务上，世界模型评估预计能保留策略的相对排序，但不宜假定其成功率估计准确。",
+        "test": "在新的可比任务上对照世界模型和模拟器中的策略排序及成功率；若排序经常颠倒，将削弱排序判断；若成功率持续准确，也将改变对估计偏差的预期。"
+      }
+    ],
+    "edges": [
+      {
+        "evidence": [
+          {
+            "id": "B04",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "5a445acaccc7d86054bb666c65dc5495a965787159581e45b9fbd82c4aabadce"
+          },
+          {
+            "id": "B04",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "80f50b113c49fce2752ab6ca51c6dd43cc285bd7c403df9574e2ca39ecca246b"
+          },
+          {
+            "id": "B02",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "4cba953c2ae52b04a98b63c0a6355cda07e54960d7e0bcec7b61ea7f8a2d8b24"
+          },
+          {
+            "id": "B02",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "97e35125e91855bfca16baf225dd16d3660e9be42fd8af3ce9f13e7ed1662ef7"
+          }
+        ],
+        "from": "B04",
+        "kind": "extends",
+        "reason": "《NVIDIA Announces Major Release of Cosmos World Foundation Models and Physical AI Data Tools》介绍了此前发布的 Cosmos 世界模型的新版本及多帧生成能力。",
+        "to": "B02"
+      },
+      {
+        "evidence": [
+          {
+            "id": "B05",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "c8f22e198d49a8bd09d0380a82a2e20d6fef4e6622eb6a4a1f0c06a45e3eff15"
+          },
+          {
+            "id": "B03",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "f2d86ff24e867d79f261c8c477a6ef79362ddf5dcece2e7cfcdcb3e3028e676c"
+          }
+        ],
+        "from": "B05",
+        "kind": "related",
+        "reason": "《Evaluating Robot Policies in a World Model》用世界模型评估策略；《LUMOS》在世界模型潜空间训练技能，二者用途不同。",
+        "to": "B03"
+      },
+      {
+        "evidence": [
+          {
+            "id": "B02",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "f298cabeb12694b29b4208f3cce4b353b6f95613fda8731655688f19bdeba2db"
+          },
+          {
+            "id": "B05",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "2b90fa71415b074887ad4d93a59bac56b5a26c0a35824ba513a7573c4f5520c9"
+          },
+          {
+            "id": "B05",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "c8f22e198d49a8bd09d0380a82a2e20d6fef4e6622eb6a4a1f0c06a45e3eff15"
+          }
+        ],
+        "from": "B05",
+        "kind": "related",
+        "reason": "《NVIDIA Launches Cosmos World Foundation Model Platform to Accelerate Physical AI Development》提出在模拟场景中测试模型；《Evaluating Robot Policies in a World Model》研究世界模型策略评估，但并未验证 Cosmos。",
+        "to": "B02"
+      }
+    ],
+    "stats": {
+      "discarded": {
+        "claims": 0,
+        "edges": 0,
+        "updates": 0
+      },
+      "items": 5
+    },
+    "updates": []
+  },
+  "later": {
+    "edges": [
+      {
+        "from": "B06",
+        "to": "B05",
+        "kind": "related",
+        "reason": "Ctrl-World将WPE列为长轨迹生成的比较方法；该比较并非策略排序的独立验证。",
+        "evidence": [
+          {
+            "id": "B06",
+            "revision": 1,
+            "page": 6,
+            "excerptSha256": "0f967b62b18515b27c5c93858b33acc04b2dca2212b75bf68fed75c416ae60fc"
+          },
+          {
+            "id": "B05",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "2b90fa71415b074887ad4d93a59bac56b5a26c0a35824ba513a7573c4f5520c9"
+          }
+        ]
+      },
+      {
+        "from": "B08",
+        "to": "B06",
+        "kind": "related",
+        "reason": "World-Gymnast和Ctrl-World均利用世界模型改善策略，但分别采用强化学习和成功轨迹监督微调。",
+        "evidence": [
+          {
+            "id": "B08",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "479c370976abd3bee12ed5d1559479d070f0ee91873dc5b418394cb72680392c"
+          },
+          {
+            "id": "B06",
+            "revision": 1,
+            "page": 4,
+            "excerptSha256": "f2057aa244e88dbb6dd94a18b1daf82e52dfb929010840c9d69c407bd445f49e"
+          },
+          {
+            "id": "B06",
+            "revision": 1,
+            "page": 5,
+            "excerptSha256": "dda459f2120b8abda33dc642e84f75729b86b61fd53ef564302237fe967bb903"
+          }
+        ]
+      },
+      {
+        "from": "B09",
+        "to": "B07",
+        "kind": "related",
+        "reason": "τ0-WM与1X World Model均涉及视频和机器人动作，但前者统一建模，后者使用逆动力学模型提取动作。",
+        "evidence": [
+          {
+            "id": "B09",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "9fb86e3621bf595f770d2394bdaf8c0cfd753706524ddb77a33dd419064a3489"
+          },
+          {
+            "id": "B07",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "f7022d596e0a4362f8d111f96c2a8f84c5666366fa87e89f34e86b1d303d7a2c"
+          }
+        ]
+      },
+      {
+        "from": "B10",
+        "to": "B02",
+        "kind": "related",
+        "reason": "NVIDIA的新公告使用开放Cosmos框架适配具体机器人等对象；早期公告介绍了Cosmos平台。",
+        "evidence": [
+          {
+            "id": "B10",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "6286ef951251cd4f06c1e7dbcc521a0feec169261df83aab635df113c65444c8"
+          },
+          {
+            "id": "B02",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "4cba953c2ae52b04a98b63c0a6355cda07e54960d7e0bcec7b61ea7f8a2d8b24"
+          }
+        ]
+      }
+    ],
+    "claims": [],
+    "updates": [
+      {
+        "claimId": "c3",
+        "impact": "insufficient",
+        "statement": "暂不改变判断。",
+        "reason": "τ0-WM涉及长时程操作和执行前的候选动作评估，但未比较潜空间练习或潜在规划组件。",
+        "evidence": [
+          {
+            "id": "B09",
+            "revision": 1,
+            "page": 2,
+            "excerptSha256": "91408dea1d5308d8942378f93af98e06c40cfaec886001a7c61e06a7dae52ce4"
+          },
+          {
+            "id": "B09",
+            "revision": 1,
+            "page": 2,
+            "excerptSha256": "bc1f8aa51fb25056a8e3b08505d416d778283ca411d8a4f85b880ead1aa15695"
+          },
+          {
+            "id": "B09",
+            "revision": 1,
+            "page": 2,
+            "excerptSha256": "61d20bc0c2afd8494ecda35b8ceb3af51e06bd7139c7f294bdc1a36906eb6246"
+          }
+        ]
+      },
+      {
+        "claimId": "c4",
+        "impact": "insufficient",
+        "statement": "暂不改变判断。",
+        "reason": "Ctrl-World报告了世界模型与真实机器人之间的排序一致性，并指出复杂物理交互建模存在缺口；这不能直接验证与模拟器的排序和成功率比较。",
+        "evidence": [
+          {
+            "id": "B06",
+            "revision": 1,
+            "page": 2,
+            "excerptSha256": "cfaeb1b7d138615b9da0e227564fb7b868e950135cd340a5aaed3c17088af531"
+          },
+          {
+            "id": "B06",
+            "revision": 1,
+            "page": 8,
+            "excerptSha256": "00fbf527f02bd54b0d6499f5d13d8fefcedb24cdaf623c2af155014a2bf89a40"
+          }
+        ]
+      }
+    ],
+    "stats": {
+      "items": 5,
+      "discarded": {
+        "edges": 0,
+        "claims": 0,
+        "updates": 0
+      }
+    }
+  }
+}

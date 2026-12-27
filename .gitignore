@@ -24,6 +24,21 @@ tmp/
 # Personal course material, previews and delivery artifacts
 /*.wav
 /output/
+# Keep screen recordings, local playback galleries and history backups off GitHub.
+/docs/功能验收视频/
+*.mp4
+*.webm
+*.mov
+*.mkv
+*.m4v
+*.avi
+*.flv
+*.wmv
+*.mpeg
+*.mpg
+*.ogv
+*.3gp
+*.bundle
 *.zip
 /.workspace-package-*.tmp
 /docs/*报告*.html

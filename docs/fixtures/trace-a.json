@@ -1,0 +1,525 @@
+{
+  "batch": "A",
+  "generator": "OpenAI · gpt-6.1-terra",
+  "cutoff": "2025-06-30",
+  "engine": {
+    "trace_inference": "edc7e7829dccb042e23129bb78055fa4f0b7f28cb60dac0ddfea4351562ef1d0",
+    "trace_service": "ab180e8b9f9ddd7f0dfb97735ed88ca1f4711b66decef8537ee8cbd458e642eb",
+    "semantic_transport": "7678454054d5818ecf86b7986196621bb6683073de4bdf559e13cbdf2a588b92"
+  },
+  "earlySha256": "e41eb78f09bc1c1eb3f5230727d2919e652ff5707e08b135ab0abff66b8bf755",
+  "lateSha256": "75a7885e0245e2b6868bb014d4f2ab25c1d1115b9ecf911b0ddd989f0515e2c6",
+  "baselineHash": "b928fe1ed12ce4103e00975b1abb37a54eff1d02b2e3c4a202e36d28deda13be",
+  "rawResultSha256": "3cb7f7cd168dbf1caf1a5c18daeaab9aa72766a8eb0bc6a5cc27b9b25b1ced45",
+  "calls": [
+    {
+      "phase": "initial",
+      "chars": 47734,
+      "digest": "348c28fa931694f1b9d87fa5c946d5d5c405239006110fa081643d7534803bcc"
+    },
+    {
+      "phase": "update",
+      "chars": 52789,
+      "digest": "711d6a3b08f8e369890215affd9e249bac23cefb8de8c1fa0826cb98f0ebb41f"
+    }
+  ],
+  "sources": [
+    {
+      "id": "A01",
+      "title": "HAMSTER: Hierarchical Action Models For Open-World Robot Manipulation",
+      "published": "2025-02-08",
+      "kind": "file",
+      "url": "https://arxiv.org/abs/2502.05485v1",
+      "pages": 28
+    },
+    {
+      "id": "A02",
+      "title": "Helix: A Vision-Language-Action Model for Generalist Humanoid Control",
+      "published": "2025-02-20",
+      "kind": "news",
+      "url": "https://www.figure.ai/news/helix",
+      "pages": 1
+    },
+    {
+      "id": "A03",
+      "title": "Helix Accelerating Real-World Logistics",
+      "published": "2025-02-26",
+      "kind": "news",
+      "url": "https://www.figure.ai/news/helix-logistics",
+      "pages": 1
+    },
+    {
+      "id": "A04",
+      "title": "System lets robots identify an object’s properties through handling",
+      "published": "2025-05-08",
+      "kind": "news",
+      "url": "https://news.mit.edu/2025/system-lets-robots-identify-objects-properties-through-handling-0508",
+      "pages": 1
+    },
+    {
+      "id": "A05",
+      "title": "VLA-RL: Towards Masterful and General Robotic Manipulation with Scalable Reinforcement Learning",
+      "published": "2025-05-24",
+      "kind": "file",
+      "url": "https://arxiv.org/abs/2505.18719v1",
+      "pages": 15
+    },
+    {
+      "id": "A06",
+      "title": "RLRC: Reinforcement Learning-based Recovery for Compressed Vision-Language-Action Models",
+      "published": "2025-06-21",
+      "kind": "file",
+      "url": "https://arxiv.org/abs/2506.17639v1",
+      "pages": 9
+    },
+    {
+      "id": "A07",
+      "title": "New tool gives anyone the ability to train a robot",
+      "published": "2025-07-17",
+      "kind": "news",
+      "url": "https://news.mit.edu/2025/new-tool-gives-anyone-ability-to-train-robot-0717",
+      "pages": 1
+    },
+    {
+      "id": "A08",
+      "title": "SimpleVLA-RL: Scaling VLA Training via Reinforcement Learning",
+      "published": "2025-09-11",
+      "kind": "file",
+      "url": "https://arxiv.org/abs/2509.09674v1",
+      "pages": 24
+    },
+    {
+      "id": "A09",
+      "title": "RobotArena $\\infty$: Scalable Robot Benchmarking via Real-to-Sim Translation",
+      "published": "2025-10-27",
+      "kind": "file",
+      "url": "https://arxiv.org/abs/2510.23571v1",
+      "pages": 26
+    },
+    {
+      "id": "A10",
+      "title": "REALM: A Real-to-Sim Validated Benchmark for Generalization in Robotic Manipulation",
+      "published": "2025-12-22",
+      "kind": "file",
+      "url": "https://arxiv.org/abs/2512.19562v1",
+      "pages": 9
+    },
+    {
+      "id": "A11",
+      "title": "Introducing Helix 02: Full-Body Autonomy",
+      "published": "2026-01-27",
+      "kind": "news",
+      "url": "https://www.figure.ai/news/helix-02",
+      "pages": 1
+    },
+    {
+      "id": "A12",
+      "title": "Helix-02 Bedroom Tidy",
+      "published": "2026-05-08",
+      "kind": "news",
+      "url": "https://www.figure.ai/news/helix-02-bedroom-tidy",
+      "pages": 1
+    }
+  ],
+  "baseline": {
+    "claims": [
+      {
+        "evidence": [
+          {
+            "id": "A01",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "dfa8afc54249cbd33368dda5f263e166473ef36cbe382feae997209ce0f9cdf3"
+          },
+          {
+            "id": "A01",
+            "revision": 1,
+            "page": 8,
+            "excerptSha256": "e01be76b78a3666823edb55342213e6d4ab38d8c06177224dc5165a700b236b2"
+          }
+        ],
+        "id": "c1",
+        "statement": "在所报道的真实机器人泛化实验中，HAMSTER相对OpenVLA的平均成功率提高20%。",
+        "test": "在可比任务、模型和成功率指标下复测，检验平均提升能否复现。"
+      },
+      {
+        "evidence": [
+          {
+            "id": "A03",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "685c7143284eb362fde400e64db791ab1d08b70398448a2bb8b24cfd17f4b4a3"
+          },
+          {
+            "id": "A03",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "b70f33c194fb46955f7bb3d98220b8b84949e6fb2393eb6ab404764916a07bfb"
+          },
+          {
+            "id": "A03",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "58658b92f19f431dbeb39f74f6cef8b7c9f1b0e6df851da03e34647ca007609a"
+          }
+        ],
+        "id": "c2",
+        "statement": "在所报道的物流分拣场景中，双目视觉相对非双目基线提高吞吐量；加速超过50%后有效吞吐量明显下降。",
+        "test": "在可比包裹处理任务中比较双目与非双目吞吐量，并测量不同加速幅度下的有效吞吐量。"
+      },
+      {
+        "evidence": [
+          {
+            "id": "A04",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "33cb16a691dd841d35f3af54a667db4ced598e56081cc97f80c576fe6375bcd2"
+          },
+          {
+            "id": "A04",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "79a1374e7daf53544ae6abe7f830cd32501e8200789890641567df1f2fc1f7e9"
+          },
+          {
+            "id": "A04",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "bb5e730a9de8c08f15fabd5d619d53ed586af5fd09374fe83b7fdcfbe1af4bed"
+          },
+          {
+            "id": "A04",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "69b5f346226438227da662921eeccc287008b5c6e7900f2a02cb6f6eff5f262e"
+          }
+        ],
+        "id": "c3",
+        "statement": "基于关节编码器和机器人及物体模型的方法，可仅凭一条真实运动轨迹估计部分物体属性，但依赖准确模型。",
+        "test": "在可比物体和动作下检验质量、柔软度估计，并比较模型准确度不同时的结果。"
+      },
+      {
+        "evidence": [
+          {
+            "id": "A05",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "073dc3639511a2a139c52c25f8aae3cbca3138043178605206fabec2f90f0d52"
+          },
+          {
+            "id": "A05",
+            "revision": 1,
+            "page": 6,
+            "excerptSha256": "f7a423ad533b3ef92fed59da5355cf464cf3fb3025919057cd9d9cfad63562bd"
+          },
+          {
+            "id": "A05",
+            "revision": 1,
+            "page": 6,
+            "excerptSha256": "6b5d261d6f34f41c81ab38caa21ea7b1619ddbae3141d9af1be6a467bbea3a08"
+          }
+        ],
+        "id": "c4",
+        "statement": "在LIBERO模拟任务中，VLA-RL使OpenVLA-7B超越最强微调基线4.5%。",
+        "test": "在相同任务套件及评测条件下比较强化学习后的模型与微调基线。"
+      },
+      {
+        "evidence": [
+          {
+            "id": "A06",
+            "revision": 1,
+            "page": 3,
+            "excerptSha256": "fb75fc25c316369815fbf54e1708c1aeab150e3957e9548a5cb0f6a6f16e377d"
+          },
+          {
+            "id": "A06",
+            "revision": 1,
+            "page": 4,
+            "excerptSha256": "d0e6e274d8e2105e46dad868bb9eca6e2a994bd46621351b98048344ecdeff52"
+          }
+        ],
+        "id": "c5",
+        "statement": "VLA量化不一定提高推理速度；所列OpenVLA实验中8位量化降低内存占用，但推理时间增加。",
+        "test": "在相同模型、硬件和测量条件下比较未量化与8位量化的内存及推理时间。"
+      }
+    ],
+    "edges": [
+      {
+        "evidence": [
+          {
+            "id": "A03",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "5ff2ed581ddea8c9d9e6758d5e100c7d9b91672eb9e75240150008d6f29bc784"
+          },
+          {
+            "id": "A03",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "06a037f033f9090063cdb75395892b75c40fc9faad8a42c3f23ac809283e0e42"
+          },
+          {
+            "id": "A02",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "722e6c59d1a3368d33153d4c0a4827f166932a45ec0b36006bbb017e9239723a"
+          }
+        ],
+        "from": "A03",
+        "kind": "extends",
+        "reason": "D3在Helix低层控制策略上增加双目和多尺度视觉，并用于物流场景。",
+        "to": "A02"
+      },
+      {
+        "evidence": [
+          {
+            "id": "A05",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "e5f05819208121d25dc5c4ea52630509778434ed0dd26e06572ee248ecf162a8"
+          },
+          {
+            "id": "A05",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "073dc3639511a2a139c52c25f8aae3cbca3138043178605206fabec2f90f0d52"
+          },
+          {
+            "id": "A05",
+            "revision": 1,
+            "page": 6,
+            "excerptSha256": "f7a423ad533b3ef92fed59da5355cf464cf3fb3025919057cd9d9cfad63562bd"
+          },
+          {
+            "id": "A01",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "dfa8afc54249cbd33368dda5f263e166473ef36cbe382feae997209ce0f9cdf3"
+          },
+          {
+            "id": "A01",
+            "revision": 1,
+            "page": 4,
+            "excerptSha256": "4f306361c2a25efab257171c1c3e3cb56515ea132b0a646631eca2a32746f679"
+          }
+        ],
+        "from": "A05",
+        "kind": "related",
+        "reason": "两者均以OpenVLA为比较对象，但分别采用强化学习和分层设计，评测条件不同。",
+        "to": "A01"
+      },
+      {
+        "evidence": [
+          {
+            "id": "A06",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "73c2c75b1b36b56f7e7b488507522eeaa695e0e6842aade62aabdde63e44758a"
+          },
+          {
+            "id": "A05",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "e5f05819208121d25dc5c4ea52630509778434ed0dd26e06572ee248ecf162a8"
+          }
+        ],
+        "from": "A06",
+        "kind": "related",
+        "reason": "两者均使用强化学习，但D6侧重压缩后性能恢复，D5侧重下游任务提升。",
+        "to": "A05"
+      }
+    ],
+    "stats": {
+      "discarded": {
+        "claims": 0,
+        "edges": 0,
+        "updates": 0
+      },
+      "items": 6
+    },
+    "updates": []
+  },
+  "later": {
+    "edges": [
+      {
+        "from": "A08",
+        "to": "A05",
+        "kind": "related",
+        "reason": "均评估强化学习在LIBERO上的表现，但方法和模型不同。",
+        "evidence": [
+          {
+            "id": "A08",
+            "revision": 1,
+            "page": 10,
+            "excerptSha256": "5b295fccfb0a1af0f17d3fec9119ceba66676d9899f681ff425edfb719205b05"
+          },
+          {
+            "id": "A05",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "073dc3639511a2a139c52c25f8aae3cbca3138043178605206fabec2f90f0d52"
+          }
+        ]
+      },
+      {
+        "from": "A09",
+        "to": "A01",
+        "kind": "related",
+        "reason": "均涉及跨环境泛化，但模型和评测条件不同。",
+        "evidence": [
+          {
+            "id": "A09",
+            "revision": 1,
+            "page": 2,
+            "excerptSha256": "d2289823f6e5d2e237ec031637c1e24ac1ce83282dd3f3eae30b9e467334cea4"
+          },
+          {
+            "id": "A01",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "dfa8afc54249cbd33368dda5f263e166473ef36cbe382feae997209ce0f9cdf3"
+          }
+        ]
+      },
+      {
+        "from": "A11",
+        "to": "A02",
+        "kind": "extends",
+        "reason": "Helix 02的S1将控制扩展至全身。",
+        "evidence": [
+          {
+            "id": "A11",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "67218a36254ef389f9dc81b1d9705d4f9db4cbff2cc71a4b85dd26b225699c36"
+          },
+          {
+            "id": "A11",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "042edf5503cd5d823fa71552282afb767da7672db18d9266db847904c9b4d433"
+          },
+          {
+            "id": "A02",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "722e6c59d1a3368d33153d4c0a4827f166932a45ec0b36006bbb017e9239723a"
+          }
+        ]
+      },
+      {
+        "from": "A12",
+        "to": "A11",
+        "kind": "extends",
+        "reason": "Helix 02的展示从厨房任务扩展到双机器人协作整理卧室。",
+        "evidence": [
+          {
+            "id": "A12",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "0ea4c843ce2a4a1d5dbe6ec5c07cefc3423a61449adaeebb65b5545358a5e782"
+          },
+          {
+            "id": "A11",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "8106d5cdf1caf9ddd29609cfe147ffe01f957a7b089d45121a2b15e977f9c52e"
+          }
+        ]
+      },
+      {
+        "from": "A10",
+        "to": "A09",
+        "kind": "related",
+        "reason": "均以仿真评估机器人策略，但验证和评分方法不同。",
+        "evidence": [
+          {
+            "id": "A10",
+            "revision": 1,
+            "page": 2,
+            "excerptSha256": "8bc2882acf674dfeef3d1646da99b7ace49c69ed3f8275dba1d7e54ea04f2046"
+          },
+          {
+            "id": "A09",
+            "revision": 1,
+            "page": 2,
+            "excerptSha256": "4d324de404f614afdf4eb58cc390029992ec7241ae91e39419bb59f3cc27331e"
+          }
+        ]
+      }
+    ],
+    "claims": [],
+    "updates": [
+      {
+        "claimId": "c1",
+        "impact": "insufficient",
+        "statement": "新证据不足以验证该提升幅度。",
+        "reason": "新评测讨论跨环境泛化，未提供可比的HAMSTER与OpenVLA对照。",
+        "evidence": [
+          {
+            "id": "A09",
+            "revision": 1,
+            "page": 2,
+            "excerptSha256": "d2289823f6e5d2e237ec031637c1e24ac1ce83282dd3f3eae30b9e467334cea4"
+          }
+        ]
+      },
+      {
+        "claimId": "c2",
+        "impact": "insufficient",
+        "statement": "新证据不足以评估物流吞吐量判断。",
+        "reason": "掌部摄像头用于遮挡下的视觉反馈，并非可比的分拣吞吐量实验。",
+        "evidence": [
+          {
+            "id": "A11",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "8e18195248a2b0400d159426d008aec77b68c7d5371fe9a07c68ab0b19edbb67"
+          }
+        ]
+      },
+      {
+        "claimId": "c3",
+        "impact": "insufficient",
+        "statement": "新证据不足以评估单轨迹属性估计。",
+        "reason": "仿真与真实表现相关性的验证并未比较质量或柔软度估计。",
+        "evidence": [
+          {
+            "id": "A10",
+            "revision": 1,
+            "page": 2,
+            "excerptSha256": "8bc2882acf674dfeef3d1646da99b7ace49c69ed3f8275dba1d7e54ea04f2046"
+          }
+        ]
+      },
+      {
+        "claimId": "c4",
+        "impact": "insufficient",
+        "statement": "新结果不能验证原判断的4.5%提升。",
+        "reason": "SimpleVLA-RL使用不同方法和模型，缺少可比对照。",
+        "evidence": [
+          {
+            "id": "A08",
+            "revision": 1,
+            "page": 1,
+            "excerptSha256": "1f75be23e9504bb52c8db8049f9673b7ecce50e8910f448d0d26f6db65c5544c"
+          },
+          {
+            "id": "A08",
+            "revision": 1,
+            "page": 10,
+            "excerptSha256": "5b295fccfb0a1af0f17d3fec9119ceba66676d9899f681ff425edfb719205b05"
+          }
+        ]
+      }
+    ],
+    "stats": {
+      "items": 6,
+      "discarded": {
+        "edges": 0,
+        "claims": 0,
+        "updates": 1
+      }
+    }
+  }
+}

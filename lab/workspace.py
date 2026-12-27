@@ -56,7 +56,6 @@ class Workspace:
         rt.register("curate", "研究选题", "从本机近七天的订阅中筛选重点，跳过已入库和已归档的资料。",
                     self._curate)
         rt.register("compare", "研究对照", "逐项对照所选资料的原文证据。", self._compare, access="按模型设置")
-
         rt.register("trace", "自动梳理", "冻结早期判断，用较晚的材料检查变化并校验两端原句。",
                     self._trace, access="按模型设置")
 

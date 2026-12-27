@@ -58,6 +58,38 @@ class TraceInferenceTests(unittest.TestCase):
         self.assertEqual(len(result['edges']), 1)
         self.assertEqual(result['edges'][0]['from'], 'new1')
 
+    def test_long_unpunctuated_span_is_retained_and_garbage_filtered(self):
+        from lab.trace_inference import _sentences
+        text = 'Method ' + 'a' * 1200 + '. ' + '\ufffd' * 100 + '. Result was measured.'
+        excerpts = [text for _, text in _sentences(item('p', text))]
+        self.assertTrue(any('Method' in text for text in excerpts))
+        self.assertTrue(any('Result' in text for text in excerpts))
+        self.assertFalse(any('\ufffd' in text for text in excerpts))
+        self.assertTrue(all(len(text) <= 600 for text in excerpts))
+
+    def test_budget_covers_results_and_limitations(self):
+        from lab.trace_inference import _sentences
+        body = ('Ordinary context sentence. ' * 500 + 'Experiment result is measured. '
+                + 'More ordinary context. ' * 500 + 'Limitation remains unresolved.')
+        excerpts = [text for _, text in _sentences(item('p', body))]
+        self.assertLessEqual(sum(map(len, excerpts)), 6500)
+        self.assertTrue(any('Experiment result' in text for text in excerpts))
+        self.assertTrue(any('Limitation remains' in text for text in excerpts))
+
+    def test_aliases_in_reasons_and_claim_limit(self):
+        claims = [{'id': str(i), 'statement': '预测', 'test': '未来观察', 'refs': ['N1.1']}
+                  for i in range(6)]
+        rows = {'edges': [{'from': 'D1', 'to': 'D2', 'kind': 'related',
+                           'reason': 'D1 与 D2 有关', 'refs': ['N1.1', 'N2.1']},
+                          {'from': 'D2', 'to': 'D1', 'kind': 'related',
+                           'reason': 'N9.1 不明', 'refs': ['N1.1', 'N2.1']}],
+                'claims': claims, 'updates': []}
+        result = self.call(rows)
+        self.assertEqual(result['edges'][0]['reason'], 'a 与 b 有关')
+        self.assertEqual(result['stats']['discarded']['edges'], 1)
+        self.assertEqual(len(result['claims']), 5)
+        self.assertEqual(result['stats']['discarded']['claims'], 1)
+
 
 if __name__ == '__main__':
     unittest.main()

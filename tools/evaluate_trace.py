@@ -18,10 +18,20 @@ from lab.server import Server
 
 CUTOFF = '2025-06-30'
 ENGINE = ['trace_inference', 'trace_service', 'semantic_transport']
+EARLY_RUN = {
+    'trace_inference': 'edc7e7829dccb042e23129bb78055fa4f0b7f28cb60dac0ddfea4351562ef1d0',
+    'trace_service': 'ab180e8b9f9ddd7f0dfb97735ed88ca1f4711b66decef8537ee8cbd458e642eb',
+    'semantic_transport': '7678454054d5818ecf86b7986196621bb6683073de4bdf559e13cbdf2a588b92',
+}
 INPUTS = {
     'early': 'e41eb78f09bc1c1eb3f5230727d2919e652ff5707e08b135ab0abff66b8bf755',
     'late': '75a7885e0245e2b6868bb014d4f2ab25c1d1115b9ecf911b0ddd989f0515e2c6',
 }
+SECOND_INPUTS = {
+    'early': 'c6367711e6b2b32ec6392479cf7342cb2689d73d501826cf0d056f3ba1fc49f1',
+    'late': 'c40f4495377ba88fca5a7374f5ef687a73e7dbd09cea0e4aadd3571c39bbf9f2',
+}
+NEWS_COUNT = 3
 PATH = ROOT / 'tmp' / 'trace-blind'
 SERVICE = PATH / 'host'
 ENDPOINT = '/api/knowledge/trace'
@@ -41,7 +51,7 @@ def sources(phase):
     if digest(raw) != INPUTS[phase]:
         raise ValueError('材料与封存版本不一致。')
     rows = json.loads(raw.decode('utf-8-sig'))
-    assert len(rows) == 6 and sorted(x['kind'] for x in rows) == ['file'] * 3 + ['news'] * 3
+    assert len(rows) == 3 + NEWS_COUNT and sorted(x['kind'] for x in rows) == ['file'] * 3 + ['news'] * NEWS_COUNT
     for row in rows:
         assert set(row) == {'title', 'url', 'published', 'kind', 'source', 'pages'}
         assert (row['published'] <= CUTOFF) == (phase == 'early')
@@ -114,6 +124,14 @@ def save(path, data):
 
 
 def run(args):
+    global PATH, SERVICE, INPUTS, NEWS_COUNT
+    if args.batch == 'B':
+        PATH = ROOT / 'tmp' / 'trace-blind-b'
+        SERVICE = PATH / 'host'
+        INPUTS = SECOND_INPUTS
+        NEWS_COUNT = 2
+    elif args.phase != 'audit':
+        raise ValueError('A 组已封存，实验程序见 91c9cee。当前版可审计 A 或运行 B。')
     if not __debug__:
         raise RuntimeError('验收不可禁用断言。')
     if args.phase != 'audit' and (not args.generator or not args.confirm_send):
@@ -122,7 +140,7 @@ def run(args):
     latest = PATH / 'results.json'
     output = initial if args.phase == 'early' else latest
     rows = sources('early')
-    engine = fingerprint()
+    engine = fingerprint() if args.batch == 'B' else EARLY_RUN
     if args.phase != 'early':
         frozen = json.loads(initial.read_text(encoding='utf8'))
         assert frozen['engine'] == engine and frozen['input'] == INPUTS['early']
@@ -174,6 +192,7 @@ def run(args):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('phase', choices=['early', 'late', 'audit'])
+    parser.add_argument('--batch', choices=['A', 'B'], default='A')
     parser.add_argument('--generator', help='显示在模型列表中的完整名称')
     parser.add_argument('--confirm-send', action='store_true')
     run(parser.parse_args())

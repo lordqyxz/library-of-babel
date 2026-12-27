@@ -2,6 +2,7 @@
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
+import argparse
 import json
 import sys
 
@@ -16,7 +17,7 @@ TEXTS = ["合成原句甲。", "合成原句乙。", "合成原句丙。"]
 LOCAL, CLOUD = "本机 · 合成模型", "OpenAI · 合成模型"
 
 
-def run(browser, width):
+def run(browser, width, record_dir=None):
     calls = []
     backends = {LOCAL: SimpleNamespace(cloud=False), CLOUD: SimpleNamespace(cloud=True)}
     def analyze(backend, items, prior=None):
@@ -35,7 +36,8 @@ def run(browser, width):
             {"claimId": "c1", "impact": "limit", "statement": "合成收窄判断", "reason": "合成收窄原因", "evidence": [ev(items[0])]}],
             "stats": {"discarded": {"updates": 0}}}
     with patch('lab.server.backends', return_value=backends), patch('lab.semantic_topics.backends', return_value=backends), patch('lab.trace_inference.analyze', side_effect=analyze):
-        with isolated(browser, width=width) as (page, base, workspace, _):
+        video = record_dir / f'trace-{width}.mp4' if record_dir else None
+        with isolated(browser, width=width, video=video) as (page, base, workspace, _):
             items = [workspace.store.create(kind='file', title=title, tags=[], pages=[(1, text)], published=day)
                      for title, text, day in zip(TITLES, TEXTS, ['2020-01-01', '2021-01-01', '2022-01-01'])]
             workspace.store.link(items[0]['id'], items[2]['id'])
@@ -65,6 +67,9 @@ def run(browser, width):
             with page.expect_response(lambda r: '/api/knowledge/trace' in r.url and r.request.method == 'POST') as response:
                 start.click()
             assert response.value.ok, response.value.text()
+            summary = page.locator('.trace-inference-overview > summary')
+            expect(summary).to_contain_text('1 条建议修订')
+            summary.click()
             expect(page.locator('.trace-inference-results')).to_contain_text('合成收窄判断')
             expect(page.locator('.trace-inference-results')).to_contain_text('证据不足（1，不计为变化）')
             assert len(calls) == 2 and all(x[0] for x in calls)
@@ -89,10 +94,13 @@ def run(browser, width):
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--record-dir', type=Path, help='保存两种桌面尺寸的去重压缩 MP4')
+    args = parser.parse_args()
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel='msedge', headless=True)
         try:
             for width in (1440, 1280):
-                run(browser, width)
+                run(browser, width, args.record_dir)
         finally:
             browser.close()

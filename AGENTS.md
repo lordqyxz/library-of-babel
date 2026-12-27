@@ -38,7 +38,8 @@
 | `frontend/public/` | 图标和封面等源素材 | 从这里更新原始资源，随 Vite 构建复制 |
 | `lab/workspace_static/` | 服务实际读取的预构建页面及 `assets/` | 由 Vite 清空并重建。与前端源码一起提交，避免手改，确保无 Node.js 也能启动 |
 | `tools/` | 浏览器验收、对照实验和打包工具 | 验收使用隔离数据。打包脚本仅在最终交付阶段运行 |
-| `docs/` | 产品决策、课程要求、实验记录、演示截图和打印脚本 | 行为变化时更新对应记录。保留实验条件和限制，使用脱敏截图 |
+| `examples/papers/` | 已核验许可、来源和完整性的开放论文 | 保留原作者署名、许可、原始出处和摘要值。通过 `tools/demo_papers.py` 使用单独的示例库 |
+| `docs/` | 产品决策、课程要求、实验记录、演示截图和打印脚本 | 行为变化时更新对应记录。保留实验条件和限制，使用脱敏截图。功能验收视频及其本机播放目录不进入 Git |
 | `.newsroom/` | 本机知识库、新闻、专题和任务数据 | 禁止提交、清空或用作测试夹具。修改表结构要验证已有数据可读 |
 | `tmp/`、`output/`、`.playwright-cli/` | 临时验证、导出与浏览器调试文件 | 仅供本机使用，运行时不依赖这些目录中的既有内容 |
 | `.venv/`、`frontend/node_modules/` | 本机安装的依赖 | 按依赖清单重建，不纳入版本管理 |
@@ -52,6 +53,7 @@
 | 启动、HTTP、应用编排、工具与任务记录 | `__main__.py`、`server.py`、`workspace.py`、`runtime.py` | `main.tsx`、`Automation.tsx` |
 | 文件提取、知识条目、版本与关系 | `importer.py`、`knowledge.py` | `Vault.tsx`、`ItemEditor.tsx`、`ItemPanel.tsx`、`RelationMap.tsx` |
 | 动态、共享关注与研究脉络 | `stream.py` 使用知识库快照和关注匹配生成动态，`topics.py` 负责范围 | `stream.ts`、`ActivityFeed.tsx`、`TraceView.tsx`。保留每个来源，明确区分同源线索、手动关联、判断引用 |
+| 模型自动构图 | `trace_service.py` 校验范围与版本并冻结基线，`trace_inference.py` 准备选段、推断与核验 | `TraceInference.tsx` 和 `TraceView.tsx` 显示机器判断及来源。与人工关联、个人判断分开保存 |
 | 主动复核 | `review.py` 抽取和比较原句，`active_review.py` 限定时序、范围与版本 | `review.ts`、`ResearchSpace.tsx`、`TopicMemory.tsx`。资料发现与已保存判断分开，只有确认后才能写入 |
 | 模型复核、全文预测与证据校验 | `semantic_topics.py`、`semantic_review.py`、`paper_passages.py`、`paper_review.py`、`semantic_transport.py` | `SemanticReview.tsx`，文件发表日期在 `ItemEditor.tsx` |
 | 云端型号与本机凭据 | `chat.py`、`model_options.py`、`credential_store.py` | `Settings.tsx` |
@@ -82,6 +84,7 @@ npm --prefix frontend run check
 npm --prefix frontend run build
 .\.venv\Scripts\python.exe tools/check_minimal.py
 .\.venv\Scripts\python.exe tools/check_stream.py
+.\.venv\Scripts\python.exe tools/check_trace.py
 .\.venv\Scripts\python.exe tools/check_review.py
 .\.venv\Scripts\python.exe tools/check_topics.py
 .\.venv\Scripts\python.exe tools/check_semantic.py
@@ -91,6 +94,8 @@ npm --prefix frontend run build
 
 - `npm ci` 用于首次安装或锁文件变更。前端修改后构建并核对当前首页引用的脚本、样式都存在。桌面验收覆盖 1440 × 900 和 1280 × 800，检查长标题、空状态、错误恢复、键盘操作与横向溢出。
 - `tools/check_stream.py` 使用临时库核验同源折叠、范围隔离、判断引用和返回位置。真实材料回放及其限制见[两入口实测](docs/两入口实测.md)。
+- `tools/check_trace.py` 用模拟模型检查自动梳理。参阅[盲测记录](docs/自动脉络盲测.md)区分引用定位、模型关系和经核实的判断修订。问答与业务资料扩展见[知识底座与问答](docs/知识底座与问答.md)，可选数据库实验只在临时环境运行。
+- 录屏仅供本机验收。用 `tools/compress_walkthroughs.py` 的 `record_page` 或验收脚本的 `--record-dir` 在录制结束时直接输出去重、保留原始时间的 MP4。核对尺寸、时长、字幕和播放效果。原始录屏、成片、对照页和备份都不得提交或上传。仓库文档与打包清单不能依赖本机视频。
 - 本机复核保持离线。模型复核先固定旧判断再读新资料，写入前须由用户检查。`tools/check_semantic.py` 使用模拟模型与隔离库。使用 `tools/evaluate_semantic.py --audit` 核查已封存的引用，操作见[语义复核盲测](docs/语义复核盲测.md)。
 - 全文预测把原文观察、待验证判断和反证条件分开。先按版本冻结旧预测，再加载后续论文。用 `tools/evaluate_papers.py` 核对原始 PDF、抽取文本、预测摘要值与引文位置。可比性需人工查看原页，步骤见[全文预测盲测](docs/全文预测盲测.md)。
 - `tools/check_review.py` 用隔离数据检查主次导航、只读复核、取消、确认和历史。`tools/evaluate_review.py` 复跑[主动复核盲测](docs/主动复核盲测.md)。盲测须先冻结原始材料、基线和程序，配对清单只用于评分，不可把观察结论和解读写入输入。已打开的样本只能用作回归。
@@ -101,7 +106,7 @@ npm --prefix frontend run build
 
 ## 子 Agent 派发规则
 
-- 仅使用默认模式和专家模式。默认模式继承主 Agent 的模型与推理强度，不指定覆盖参数。专家模式显式设置 `gpt-6.1-sol` 和满足任务所需的最低推理强度。禁止按 `capability_low`、`capability_medium`、`capability_high` 分派。
-- 专家模式默认 `medium`，简单且范围明确的工作用 `low`，困难、含糊或跨模块任务用 `high`。只有异常复杂且能明显受益的任务才用 `xhigh`、`max` 或 `ultra`。
+- 用户可自由选择当前环境支持的供应商、模型和推理强度。明确指定时按该选择派发；未指定则继承主 Agent 的设置。若所选模型不可用，先说明原因，不擅自换用其他供应商。
+- 开发时的模型与拾页运行时的模型分别选择。应用只向用户明确选择并授权的服务发送所需材料。
 - 单步任务由主 Agent 完成。上下文隔离、专业判断或独立推进有明确收益时再拆分。每次派发明确目标、非目标、允许范围与文件归属、验收条件、约束和交付物。
 - 只并行处理独立任务，写入者各自独占分配的文件，保留他人改动。子 Agent 不再派发任务。主 Agent 负责架构、集成、从用户视角验收，复核变更、证据、验证结果和剩余风险。

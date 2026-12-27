@@ -23,6 +23,7 @@ sys.path.append(str(ROOT))
 from lab.library import Library
 from lab.ollama import Ollama
 from lab.server import Server
+from tools.compress_walkthroughs import record_page
 from tools.evaluate_topics import load_articles
 from tools.replay_memory import AS_OF, validate
 
@@ -96,13 +97,18 @@ def isolated(browser, snapshot=None, width=1440, video=None, feed=None, local_po
         stack.callback(server.shutdown)
         base = f"http://127.0.0.1:{server.server_port}/"
         size = {"width": width, "height": width * 5 // 8}
-        opts = dict(record_video_dir=str(video), record_video_size=size) if video else {}
-        ctx = browser.new_context(viewport=size, locale="zh-CN", **opts)
-        stack.callback(ctx.close)
+        if video and Path(video).suffix.lower() == ".mp4":
+            p = stack.enter_context(record_page(browser, video, size=size))
+            ctx = p.context
+        else:
+            # Directory inputs are retained for legacy capture scripts which add their own captions.
+            opts = dict(record_video_dir=str(video), record_video_size=size) if video else {}
+            ctx = browser.new_context(viewport=size, locale="zh-CN", **opts)
+            stack.callback(ctx.close)
+            p = ctx.new_page()
         ctx.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
         ctx.add_init_script("""localStorage.setItem('shiye:prefs',
             JSON.stringify({auto:false,feeds:[],generator:'',method:'bm25',limit:3}))""".replace("bm25", "hybrid" if local_port else "bm25"))
-        p = ctx.new_page()
         p.set_default_timeout(30000 if local_port else 6000)
         errors = []
         p.on("pageerror", lambda error: errors.append(str(error)))

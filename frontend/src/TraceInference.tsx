@@ -205,7 +205,7 @@ export function TraceInference({
   )
   return (
     <>
-      <Button variant="outline" size="sm" onClick={prepare}>
+      <Button className="trace-inference-trigger" variant="outline" size="sm" onClick={prepare}>
         自动梳理
       </Button>
       <Dialog open={dialog} onOpenChange={setDialog}>
@@ -315,49 +315,57 @@ export function TraceInference({
       )}
       {analysis && (
         <section className="trace-inference-results">
-          <div>
-            <h2>模型梳理</h2>
-            <p>
-              机器分析 · {analysis.generator} · 基线截止 {analysis.cutoff} ·
-              自动保存在本机，未改动人工关联或个人判断
-            </p>
-          </div>
-          {discarded > 0 && <p>有 {discarded} 条模型结果未通过校验，已丢弃。</p>}
-          {changes.length > 0 ? (
-            <>
-              {change(changes[0], 0)}
-              {changes.length > 1 && (
-                <details>
-                  <summary>展开其余 {changes.length - 1} 条变化</summary>
-                  {changes.slice(1).map((u, i) => change(u, i + 1))}
-                </details>
-              )}
-            </>
-          ) : (
-            <p>{analysis.later ? "暂无建议更新。" : "仅有基线期，尚无后期对照。"}</p>
-          )}
-          {insufficient.length > 0 && (
-            <details>
-              <summary>证据不足（{insufficient.length}，不计为变化）</summary>
-              {insufficient.map(change)}
-            </details>
-          )}
-          <details>
-            <summary>基线判断（{claims.length}）</summary>
-            {!claims.length && <p>未形成可用的基线判断。</p>}
-            {claims.map((c) => (
-              <article className="trace-inference-change" key={c.id}>
-                <strong>{c.statement}</strong>
-                {sources(c.evidence)}
-                {c.test && <p>待验证：{c.test}</p>}
-                {c.evidence.length > 0 && (
+          <details className="trace-inference-overview">
+            <summary>
+              模型梳理 · {analysis.baseline.edges.length + (analysis.later?.edges.length || 0)} 条模型关系 ·{" "}
+              {claims.length} 条基线判断 ·{" "}
+              {changes.filter((u) => u.impact === "limit" || u.impact === "refute").length} 条建议修订
+              {discarded > 0 ? ` · ${discarded} 条已丢弃` : ""}
+            </summary>
+            <div>
+              <h2>模型梳理</h2>
+              <p>
+                机器分析 · {analysis.generator} · 基线截止 {analysis.cutoff} ·
+                自动保存在本机，未改动人工关联或个人判断
+              </p>
+            </div>
+            {discarded > 0 && <p>有 {discarded} 条模型结果未通过校验，已丢弃。</p>}
+            {changes.length > 0 ? (
+              <>
+                {change(changes[0], 0)}
+                {changes.length > 1 && (
                   <details>
-                    <summary>查看引用原文（{c.evidence.length}）</summary>
-                    {evidence(c.evidence)}
+                    <summary>展开其余 {changes.length - 1} 条复核结果</summary>
+                    {changes.slice(1).map((u, i) => change(u, i + 1))}
                   </details>
                 )}
-              </article>
-            ))}
+              </>
+            ) : (
+              <p>{analysis.later ? "暂无建议更新。" : "仅有基线期，尚无后期对照。"}</p>
+            )}
+            {insufficient.length > 0 && (
+              <details>
+                <summary>证据不足（{insufficient.length}，不计为变化）</summary>
+                {insufficient.map(change)}
+              </details>
+            )}
+            <details>
+              <summary>基线判断（{claims.length}）</summary>
+              {!claims.length && <p>未形成可用的基线判断。</p>}
+              {claims.map((c) => (
+                <article className="trace-inference-change" key={c.id}>
+                  <strong>{c.statement}</strong>
+                  {sources(c.evidence)}
+                  {c.test && <p>待验证：{c.test}</p>}
+                  {c.evidence.length > 0 && (
+                    <details>
+                      <summary>查看引用原文（{c.evidence.length}）</summary>
+                      {evidence(c.evidence)}
+                    </details>
+                  )}
+                </article>
+              ))}
+            </details>
           </details>
         </section>
       )}

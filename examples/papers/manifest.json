@@ -1,0 +1,51 @@
+[
+  {
+    "file": "2025-10-22-visuo-tactile-assembly.pdf",
+    "doi": "10.3389/frobt.2025.1660244",
+    "title": "Visuo-tactile feedback policies for terminal assembly facilitated by reinforcement learning",
+    "authors": [
+      "Li Y",
+      "Jin Z",
+      "Liu J",
+      "Ma D"
+    ],
+    "published": "2025-10-22",
+    "pages": 11,
+    "sha256": "b90e1140cc0a7faa48db20612c20d20e4947166438eb3172b7cdbd1e163dc18b",
+    "license": "CC BY 4.0",
+    "source": "https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2025.1660244/pdf",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "file": "2026-01-12-learning-from-demonstrations.pdf",
+    "doi": "10.3389/frobt.2025.1682200",
+    "title": "Solving robotics tasks with prior demonstration via exploration-efficient deep reinforcement learning",
+    "authors": [
+      "Shen C",
+      "Sloth C"
+    ],
+    "published": "2026-01-12",
+    "pages": 14,
+    "sha256": "abbbe9c180c58b991e2f1851f9136d260ed848a9bb04bea1dbc7195dee5403dc",
+    "license": "CC BY 4.0",
+    "source": "https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2025.1682200/pdf",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "file": "2026-12-08-sim-to-real-compliance.pdf",
+    "doi": "10.3389/frobt.2026.1942059",
+    "title": "Sim-to-real transfer for manipulation with zero-shot embodiment augmentation via mechanical compliance",
+    "authors": [
+      "You J",
+      "Pan C",
+      "Lee S",
+      "Hughes J"
+    ],
+    "published": "2026-12-08",
+    "pages": 14,
+    "sha256": "53b3ecb843698817b745b6bf26f1f67891b603bac84ffff6b12111ce8dfef349",
+    "license": "CC BY 4.0",
+    "source": "https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2026.1942059/pdf",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+]
