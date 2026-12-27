@@ -9,7 +9,7 @@ import { cloudName, problem, request } from "./desk"
 import type { Catalog, KnowledgeDetail } from "./knowledge"
 import type { ResearchProps } from "./Research"
 
-type Evidence = { id: string; revision: number; title: string; page: number | null; excerpt: string }
+type Evidence = { id: string; revision: number; title: string; page: number | null; excerpt: string; published?: string | null }
 type Claim = {
   text: string
   kind: "fact" | "inference" | "excerpt"
@@ -17,6 +17,7 @@ type Claim = {
   confirmed: boolean
   needsReview: boolean
   superseded?: boolean
+  canResolveReview?: boolean
 }
 type Turn = {
   id: string
@@ -31,9 +32,12 @@ type Turn = {
   reviewOf?: string
   reviewSource?: QAReview
   reviewResolved?: boolean
+  canKeepOriginal?: boolean
+  keptOriginal?: boolean
+  assessment?: "conditional" | "updated" | "conflict" | ""
 }
 type Thread = { id: string; keys: string[]; versions: Record<string, number>; turns: Turn[]; stale: boolean }
-type Change = { id: string; title: string; revision: number; kind: "updated" | "archived" | "new" }
+type Change = { id: string; title: string; revision: number; kind: "updated" | "archived" | "new"; published?: string | null }
 export type QAReview = {
   threadId: string
   turnId: string
@@ -59,6 +63,11 @@ type Props = {
   backLabel?: string
   threadId?: string
   review?: { turnId: string; index: number }
+}
+
+const publicationDate = (value?: string | null) => {
+  const match = typeof value === "string" ? value.match(/^(\d{4}-\d{2}-\d{2})(?:$|[T ])/): null
+  return match ? match[1] : ""
 }
 
 export function Conversation({
@@ -189,6 +198,29 @@ export function Conversation({
         turnId,
         index,
         ...(resolveReview ? { resolveReview: true } : {}),
+      })
+      setThread(data.thread)
+      await refreshList()
+    } catch (e) {
+      setError(problem(e))
+    } finally {
+      submitting.current = false
+      setBusy(false)
+    }
+  }
+  const keepOriginal = async (turn: Turn) => {
+    if (!thread || thread.stale || busy || submitting.current || !turn.reviewSource ||
+        turn.reviewResolved || !turn.canKeepOriginal || turn.status !== "answered" ||
+        turn.assessment === "conflict") return
+    if (!window.confirm("确认保留原结论，并结束本次复核？")) return
+    submitting.current = true
+    setBusy(true)
+    setError("")
+    try {
+      const data = await request<{ thread: Thread }>("knowledge/qa/confirm", {
+        threadId: thread.id,
+        turnId: turn.id,
+        keepOriginal: true,
       })
       setThread(data.thread)
       await refreshList()
@@ -382,6 +414,7 @@ export function Conversation({
               <li key={i}>
                 {c.title} · v{c.revision} ·{" "}
                 {c.kind === "updated" ? "已更新" : c.kind === "archived" ? "已归档" : "新增"}
+                {publicationDate(c.published) && ` · 发表 ${publicationDate(c.published)}`}
               </li>
             ))}
           </ul>
@@ -440,6 +473,7 @@ export function Conversation({
                   <li key={i}>
                     {c.title} · v{c.revision} ·{" "}
                     {c.kind === "updated" ? "已更新" : c.kind === "archived" ? "已归档" : "新增"}
+                    {publicationDate(c.published) && ` · 发表 ${publicationDate(c.published)}`}
                   </li>
                 ))}
               </ul>
@@ -454,6 +488,15 @@ export function Conversation({
               >
                 回到原对话
               </Button>
+              {turn.keptOriginal && turn.reviewResolved && (
+                <span className="ml-2 text-xs text-neutral-500">已保留原结论</span>
+              )}
+              {turn.canKeepOriginal === true && !turn.reviewResolved && !thread.stale &&
+                turn.status === "answered" && turn.assessment !== "conflict" && (
+                  <Button variant="ghost" size="sm" disabled={busy} onClick={() => void keepOriginal(turn)}>
+                    保留原结论
+                  </Button>
+                )}
             </div>
           )}
           {(turn.status !== "answered" ||
@@ -473,7 +516,12 @@ export function Conversation({
               turn.method
             ] || turn.method}
           </p>
-          {turn.status !== "answered" && (
+          {turn.assessment && (
+            <p className="mt-2 text-xs text-neutral-500">
+              {({ conditional: "适用条件不同", updated: "结论随时间变化", conflict: "来源有分歧" } as const)[turn.assessment]}
+            </p>
+          )}
+          {turn.status !== "answered" && !(turn.status === "conflict" && turn.assessment === "conflict") && (
             <p className="mt-2 text-xs text-neutral-500">
               {turn.status === "insufficient"
                 ? "依据不足"
@@ -503,22 +551,25 @@ export function Conversation({
                       >
                         {e.title} · v{e.revision}
                         {e.page != null && e.page > 0 ? ` · 第 ${e.page} 页` : ""}
+                        {publicationDate(e.published) && ` · 发表 ${publicationDate(e.published)}`}
                       </button>
                       <p className="mt-1 whitespace-pre-wrap leading-6">“{e.excerpt}”</p>
                     </blockquote>
                   </details>
                 ))}
-                {turn.status === "answered" && claim.kind !== "inference" && !claim.confirmed && (
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="h-auto p-0 text-xs text-neutral-600"
-                    disabled={busy || thread.stale}
-                    onClick={() => void confirm(turn.id, index, !!turn.reviewSource && !turn.reviewResolved)}
-                  >
-                    {turn.reviewSource && !turn.reviewResolved ? "确认复核结论" : "确认此条"}
-                  </Button>
-                )}
+                {turn.status === "answered" && turn.assessment !== "conflict" &&
+                  (claim.kind === "fact" || claim.kind === "excerpt") && claim.evidence.length > 0 &&
+                  !claim.confirmed && !(turn.reviewSource && !turn.reviewResolved && claim.canResolveReview === false) && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="h-auto p-0 text-xs text-neutral-600"
+                      disabled={busy || thread.stale}
+                      onClick={() => void confirm(turn.id, index, !!turn.reviewSource && !turn.reviewResolved)}
+                    >
+                      {turn.reviewSource && !turn.reviewResolved ? "确认复核结论" : "确认此条"}
+                    </Button>
+                  )}
                 {claim.needsReview &&
                   listing.reviews.some(
                     (r) => r.threadId === thread.id && r.turnId === turn.id && r.index === index,
@@ -539,6 +590,11 @@ export function Conversation({
               </div>
             </div>
           ))}
+          {turn.status === "answered" && turn.assessment !== "conflict" && turn.reviewSource &&
+            !turn.reviewResolved && turn.claims.some((claim) =>
+              (claim.kind === "fact" || claim.kind === "excerpt") && claim.evidence.length > 0 &&
+              !claim.confirmed && claim.canResolveReview === false,
+            ) && <p className="mt-2 text-xs text-neutral-500">部分结论未引用变更材料，无法确认复核结论</p>}
           {turn.warnings?.map((w, i) => (
             <p key={i} className="mt-2 text-neutral-500">
               {w}
@@ -584,6 +640,7 @@ export function Conversation({
             <DialogDescription>
               第 {citation?.evidence.revision} 版
               {citation?.evidence.page ? ` · 第 ${citation.evidence.page} 页` : ""}
+              {publicationDate(citation?.evidence.published) && ` · 发表 ${publicationDate(citation?.evidence.published)}`}
             </DialogDescription>
           </DialogHeader>
           {citation?.error ? (

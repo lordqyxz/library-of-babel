@@ -28,7 +28,7 @@ class FakeWorkspace:
 
 def response(workspace, data, items, history):
     item = items[0]
-    return {'status': 'answered', 'message': '回答', 'method': 'bm25', 'warnings': [], 'claims': [{'text': 'Atlas9 控制性能', 'kind': 'fact', 'evidence': [{'id': item['id'], 'title': item['title'], 'revision': item['revision'], 'page': item['pages'][0]['page'], 'excerpt': item['pages'][0]['text']}]}]}
+    return {'status': 'answered', 'message': '回答', 'method': 'bm25', 'warnings': [], 'claims': [{'text': 'Atlas9 控制性能', 'kind': 'fact', 'evidence': [{'id': i['id'], 'title': i['title'], 'revision': i['revision'], 'page': i['pages'][0]['page'], 'excerpt': i['pages'][0]['text']} for i in items]}]}
 
 
 class QATest(unittest.TestCase):
@@ -105,6 +105,49 @@ class QATest(unittest.TestCase):
         self.assertNotIn('draftId', self.service.get({})['reviews'][0])
         with self.assertRaises(ValueError):
             self.confirm(result, resolve=True)
+
+    def test_legacy_draft_without_published_is_resumable_but_scope_is_strict(self):
+        thread = self.confirm(self.service.ask(self.request())['thread'])
+        added = self.create('Atlas9 later', 'Atlas9 新内容')
+        reminder = self.service.get({})['reviews'][0]
+        payload = {'threadId': thread['id'], 'turnId': thread['turns'][0]['id'], 'index': 0,
+                   'changes': [{k: c[k] for k in ('id', 'revision', 'kind')} for c in reminder['changes']]}
+        draft = self.service.review(payload)['thread']
+
+        def edit_draft(mutate):
+            with self.service._db(write=True) as db:
+                stored = self.service._load(db, draft['id'])
+                mutate(stored['turns'][0]['_review']['changes'][0])
+                self.service._save(db, stored)
+
+        edit_draft(lambda c: c.pop('published'))
+        self.assertEqual(self.service.get({})['reviews'][0]['draftId'], draft['id'])
+        edit_draft(lambda c: c.update(extra='unexpected'))
+        self.assertNotIn('draftId', self.service.get({})['reviews'][0])
+        with self.assertRaisesRegex(ValueError, '复核范围已变化'):
+            self.confirm(draft, resolve=True)
+        edit_draft(lambda c: c.pop('extra'))
+        edit_draft(lambda c: c.update(title='不同标题'))
+        self.assertNotIn('draftId', self.service.get({})['reviews'][0])
+        edit_draft(lambda c: c.update(title=added['title']))
+        self.assertTrue(self.confirm(draft, resolve=True)['turns'][0]['reviewResolved'])
+
+    def test_legacy_draft_rejects_changed_revision(self):
+        thread = self.confirm(self.service.ask(self.request())['thread'])
+        added = self.create('Atlas9 later', 'Atlas9 新内容')
+        reminder = self.service.get({})['reviews'][0]
+        payload = {'threadId': thread['id'], 'turnId': thread['turns'][0]['id'], 'index': 0,
+                   'changes': [{k: c[k] for k in ('id', 'revision', 'kind')} for c in reminder['changes']]}
+        draft = self.service.review(payload)['thread']
+        with self.service._db(write=True) as db:
+            stored = self.service._load(db, draft['id'])
+            stored['turns'][0]['_review']['changes'][0].pop('published')
+            self.service._save(db, stored)
+        self.ws.store.update(added['id'], title=added['title'], tags=added['tags'],
+                             space=added['space'], revision=added['revision'], text='Atlas9 已修订')
+        self.assertNotIn('draftId', self.service.get({})['reviews'][0])
+        with self.assertRaises(ValueError):
+            self.confirm(draft, resolve=True)
 
     def test_modified_during_answer_and_archived_review(self):
         def changes(ws, data, items, history):
@@ -199,6 +242,91 @@ class QATest(unittest.TestCase):
                 self.assertFalse(_terms(left) & _terms(right))
         self.assertTrue(_terms('New Hubble Space Telescope survey') & _terms('Hubble Space Telescope result'))
         self.assertFalse(_terms('Hubble Space Telescope') & _terms('James Webb Space Telescope'))
+        for sep in ('.', ','):
+            self.assertFalse(_terms('Speed 3' + sep + '5') & _terms('Speed 3' + sep + '8'))
+
+    def test_identifier_reason_prefers_complete_alphanumeric_name(self):
+        item = self.create('Zeta9 Speed 3', 'Zeta9 Speed 3 结果')
+        request = dict(self.request(), keys=[item['id']], versions={item['id']: 1})
+        self.confirm(self.service.ask(request)['thread'])
+        self.create('Zeta9 Speed 3 followup', 'Zeta9 Speed 3 数据')
+        self.assertIn('共同标识：zeta9', self.service.get({})['reviews'][0]['reason'])
+
+    def test_keep_original_legacy_draft_is_idempotent_and_future_changes_remind(self):
+        thread = self.confirm(self.service.ask(self.request())['thread'])
+        added = self.create('Atlas9 old', 'Atlas9 早期资料')
+        reminder = self.service.get({})['reviews'][0]
+        payload = {'threadId': thread['id'], 'turnId': thread['turns'][0]['id'], 'index': 0,
+                   'changes': [{k: c[k] for k in ('id', 'revision', 'kind')} for c in reminder['changes']]}
+        draft = self.service.review(payload)['thread']
+        with self.service._db(write=True) as db:
+            stored = self.service._load(db, draft['id'])
+            stored['turns'][0]['_review']['changes'][0].pop('published')
+            self.service._save(db, stored)
+        draft = self.service.get({'id': [draft['id']]})['thread']
+        self.assertTrue(draft['turns'][0]['canKeepOriginal'])
+        keep = {'threadId': draft['id'], 'turnId': draft['turns'][0]['id'], 'keepOriginal': True}
+        for invalid in (dict(keep, index=0), dict(keep, resolveReview=True)):
+            with self.assertRaises(ValueError):
+                self.service.confirm(invalid)
+        results = []
+        def keep_once():
+            try:
+                results.append(self.service.confirm(keep)['thread'])
+            except Exception as exc:
+                results.append(exc)
+        workers = [threading.Thread(target=keep_once) for _ in range(2)]
+        for worker in workers: worker.start()
+        for worker in workers: worker.join()
+        self.assertTrue(all(isinstance(result, dict) for result in results), results)
+        kept = results[0]
+        self.assertEqual(results[1], kept)
+        self.assertTrue(kept['turns'][0]['keptOriginal'])
+        self.assertTrue(kept['turns'][0]['reviewResolved'])
+        self.assertFalse(kept['turns'][0]['claims'][0]['confirmed'])
+        self.assertEqual(self.service.confirm(keep)['thread'], kept)
+        self.assertEqual(self.service.get({})['reviews'], [])
+        self.assertTrue(self.service.get({'id': [thread['id']]})['thread']['turns'][0]['claims'][0]['confirmed'])
+        later = self.create('Atlas9 later', 'Atlas9 更新资料')
+        self.assertEqual(self.service.get({})['reviews'][0]['changes'][0]['id'], later['id'])
+
+    def test_keep_original_rejects_stale_and_conflicting_review(self):
+        thread = self.confirm(self.service.ask(self.request())['thread'])
+        self.create('Atlas9 earlier', 'Atlas9 历史资料')
+        reminder = self.service.get({})['reviews'][0]
+        payload = {'threadId': thread['id'], 'turnId': thread['turns'][0]['id'], 'index': 0,
+                   'changes': [{k: c[k] for k in ('id', 'revision', 'kind')} for c in reminder['changes']]}
+        def conflict(ws, data, items, history):
+            result = response(ws, data, items, history)
+            result['assessment'] = 'conflict'
+            return result
+        with patch('lab.qa_evidence.answer', side_effect=conflict):
+            draft = self.service.review(payload)['thread']
+        self.assertFalse(draft['turns'][0]['canKeepOriginal'])
+        keep = {'threadId': draft['id'], 'turnId': draft['turns'][0]['id'], 'keepOriginal': True}
+        with self.assertRaises(ValueError):
+            self.service.confirm(keep)
+        draft = self.service.review(payload)['thread']
+        self.create('Atlas9 latest', 'Atlas9 后续资料')
+        with self.assertRaises(ValueError):
+            self.service.confirm({'threadId': draft['id'], 'turnId': draft['turns'][0]['id'], 'keepOriginal': True})
+
+    def test_kept_candidate_revision_reminds_even_after_matching_text_removed(self):
+        thread = self.confirm(self.service.ask(self.request())['thread'])
+        item = self.create('Atlas9 earlier', 'Atlas9 早期资料')
+        reminder = self.service.get({})['reviews'][0]
+        payload = {'threadId': thread['id'], 'turnId': thread['turns'][0]['id'], 'index': 0,
+                   'changes': [{k: c[k] for k in ('id', 'revision', 'kind')} for c in reminder['changes']]}
+        draft = self.service.review(payload)['thread']
+        self.service.confirm({'threadId': draft['id'], 'turnId': draft['turns'][0]['id'], 'keepOriginal': True})
+        self.ws.store.update(item['id'], title='修订后的标题', tags=[], space=item['space'],
+                             revision=item['revision'], text='修订内容')
+        reminder = self.service.get({})['reviews'][0]
+        self.assertEqual(reminder['changes'][0]['revision'], 2)
+        self.assertIn('已复核资料已更新', reminder['reason'])
+        payload['changes'] = [{k: c[k] for k in ('id', 'revision', 'kind')} for c in reminder['changes']]
+        draft = self.service.review(payload)['thread']
+        self.assertFalse(draft['turns'][0]['canKeepOriginal'])
 
     def test_long_text_has_bounded_windows_and_terms(self):
         long_names = ' '.join('Name' + chr(97 + i // 26 % 26) + chr(97 + i % 26) for i in range(80_000))
@@ -239,6 +367,61 @@ class QATest(unittest.TestCase):
         self.assertEqual({c['id'] for c in review['changes']}, {match['id'], same['id']})
         self.assertNotIn(other['id'], {c['id'] for c in review['changes']})
         self.assertIn('同一来源标识', review['reason'])
+
+    def test_assessment_and_review_requires_changed_evidence(self):
+        def assessed(ws, data, items, history):
+            result = response(ws, data, items, history)
+            result['assessment'] = 'conditional'
+            return result
+        with patch('lab.qa_evidence.answer', side_effect=assessed):
+            thread = self.confirm(self.service.ask(self.request())['thread'])
+        self.assertEqual(thread['turns'][0]['assessment'], 'conditional')
+        added = self.ws.store.create(kind='note', title='Atlas9 old report', pages=[(1, 'Atlas9 旧实验')], tags=[], published='2001-02-03')
+        review = self.service.get({})['reviews'][0]
+        self.assertTrue(review['changes'][0]['published'].startswith('2001-02-03'))
+        payload = {'threadId': thread['id'], 'turnId': thread['turns'][0]['id'], 'index': 0, 'changes': [{k: c[k] for k in ('id', 'revision', 'kind')} for c in review['changes']]}
+        def old_only(ws, data, items, history):
+            return response(ws, data, items[:1], history)
+        with patch('lab.qa_evidence.answer', side_effect=old_only):
+            draft = self.service.review(payload)['thread']
+        self.assertFalse(draft['turns'][0]['claims'][0]['canResolveReview'])
+        with self.assertRaisesRegex(ValueError, '变动'):
+            self.confirm(draft, resolve=True)
+        draft = self.service.review(payload)['thread']
+        self.assertTrue(draft['turns'][0]['claims'][0]['canResolveReview'])
+        self.confirm(draft, resolve=True)
+        self.assertEqual(self.service.get({})['reviews'], [])
+
+    def test_named_titles_and_generic_chinese(self):
+        item = self.create('《星海探测计划》阶段报告', '测试结果')
+        request = dict(self.request(), keys=[item['id']], versions={item['id']: 1})
+        self.confirm(self.service.ask(request)['thread'])
+        self.create('独立报告', '阶段报告显示测试结果具有重要意义')
+        self.assertEqual(self.service.get({})['reviews'], [])
+        matching = self.create('《星海探测计划》后续报告', '另一份实验')
+        self.assertEqual(self.service.get({})['reviews'][0]['changes'][0]['id'], matching['id'])
+
+    def test_assessment_requires_evidence_and_old_turn_defaults(self):
+        def no_evidence(ws, data, items, history):
+            return {'status': 'insufficient', 'message': '资料不足', 'method': 'bm25',
+                    'warnings': [], 'claims': [], 'assessment': 'updated'}
+        with patch('lab.qa_evidence.answer', side_effect=no_evidence):
+            result = self.service.ask(self.request())['thread']
+        self.assertEqual(result['turns'][0]['assessment'], '')
+        with self.service._db(write=True) as db:
+            thread = self.service._load(db, result['id'])
+            del thread['turns'][0]['assessment']
+            self.service._save(db, thread)
+        self.assertEqual(self.service.get({'id': [result['id']]})['thread']['turns'][0]['assessment'], '')
+
+    def test_evidence_preserves_publication_date_of_its_revision(self):
+        item = self.ws.store.create(kind='file', title='Atlas9 report', pages=[(1, 'Atlas9 测试')], tags=[], published='2001-02-03')
+        request = dict(self.request(), keys=[item['id']], versions={item['id']: 1})
+        thread = self.service.ask(request)['thread']
+        evidence = thread['turns'][0]['claims'][0]['evidence'][0]
+        self.assertTrue(evidence['published'].startswith('2001-02-03'))
+        self.ws.store.update(item['id'], title=item['title'], tags=[], space=item['space'], revision=1, published='2005-06-07')
+        self.assertEqual(self.service.get({'id': [thread['id']]})['thread']['turns'][0]['claims'][0]['evidence'][0]['published'], evidence['published'])
 
     def test_concurrent_parent(self):
         t = self.service.ask(self.request())['thread']

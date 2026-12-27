@@ -164,7 +164,7 @@ class QAHttpTests(unittest.TestCase):
         reminder, = self.api()["reviews"]
         self.assertEqual(reminder["turnId"], target["turnId"])
         changes = [{"id": self.key, "revision": 2, "kind": "updated"}]
-        self.assertEqual(reminder["changes"], [dict(changes[0], title=self.note["title"])])
+        self.assertEqual(reminder["changes"], [dict(changes[0], title=self.note["title"], published="")])
         self.assertTrue(self.fetch(thread)["turns"][0]["claims"][0]["needsReview"])
         review = dict(target, changes=changes, method="bm25", limit=3, generator="")
         self.api("qa/review", dict(review, changes=[dict(changes[0], revision=1)]), 400)
@@ -195,3 +195,29 @@ class QAHttpTests(unittest.TestCase):
         self.assertTrue(old["superseded"])
         self.assertFalse(old["needsReview"])
         self.assertEqual(old["evidence"], confirmed["turns"][0]["claims"][0]["evidence"])
+
+    def test_review_cannot_replace_with_old_source_alone(self):
+        from lab.qa_evidence import answer
+
+        thread = self.api("qa/ask", self.ask)["thread"]
+        target = self.target(thread)
+        self.api("qa/confirm", target)
+        self.api("note", dict(self.note, title="Atlas9 后续试验", text="Atlas9 采样频率调整为 500 Hz。"))
+        reminder, = self.api()["reviews"]
+        changes = [{k: c[k] for k in ("id", "revision", "kind")} for c in reminder["changes"]]
+        def old_only(workspace, data, items, history):
+            return answer(workspace, data, items[:1], history)
+        with patch("lab.qa_evidence.answer", side_effect=old_only):
+            draft = self.api("qa/review", dict(target, changes=changes, method="bm25", limit=3, generator=""))["thread"]
+        self.assertFalse(draft["turns"][0]["claims"][0]["canResolveReview"])
+        self.api("qa/confirm", dict(self.target(draft), resolveReview=True), 400)
+        self.assertFalse(self.fetch(thread)["turns"][0]["claims"][0]["superseded"])
+        self.assertEqual(len(self.api()["reviews"]), 1)
+        self.assertTrue(draft["turns"][0]["canKeepOriginal"])
+        keep = dict(threadId=draft["id"], turnId=draft["turns"][0]["id"], keepOriginal=True)
+        kept = self.api("qa/confirm", keep)["thread"]
+        self.assertTrue(kept["turns"][0]["keptOriginal"])
+        self.assertFalse(kept["turns"][0]["claims"][0]["confirmed"])
+        self.assertEqual(self.api()["reviews"], [])
+        self.assertEqual(self.api("qa/confirm", keep)["thread"], kept)
+        self.assertFalse(self.fetch(thread)["turns"][0]["claims"][0]["superseded"])

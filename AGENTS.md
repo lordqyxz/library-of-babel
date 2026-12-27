@@ -87,6 +87,7 @@ npm --prefix frontend run build
 .\.venv\Scripts\python.exe tools/check_stream.py
 .\.venv\Scripts\python.exe tools/check_qa.py
 .\.venv\Scripts\python.exe tools/evaluate_qa.py
+.\.venv\Scripts\python.exe tools/evaluate_qa_change.py
 .\.venv\Scripts\python.exe tools/check_trace.py
 .\.venv\Scripts\python.exe tools/check_review.py
 .\.venv\Scripts\python.exe tools/check_topics.py

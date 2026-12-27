@@ -1,0 +1,5340 @@
+[
+ {
+  "name": "qa-next",
+  "model": "OpenAI · gpt-6.1-terra",
+  "seal": "698c157f67b35dc298e232a89fc25f8d7c98d21f031577ac4f0a3f2799487da0",
+  "engine": "9dd8ad8c0b0b6ecf4b463745a35e7a5c4a77c77ab83e33694a20a1d35354d2db",
+  "sources": {
+   "news": [
+    {
+     "url": "https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/",
+     "date": "2024-07-25",
+     "title": "AI achieves silver-medal standard solving International Mathematical Olympiad problems",
+     "sha256": "9585259173d8b03f7bb7c3fb86f8066a9a33f78d1f59c98de56836bd1a1be6e2"
+    },
+    {
+     "url": "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+     "date": "2025-07-21",
+     "title": "Advanced version of Gemini with Deep Think officially achieves gold-medal standard at the International Mathematical Olympiad",
+     "sha256": "1d49e2a4c97391fd248e9757f1e46a33db491a1e22a0bc68d901d02d701d756d"
+    },
+    {
+     "url": "https://techcrunch.com/2025/07/21/openai-and-google-outdo-the-mathletes-but-not-each-other/",
+     "date": "2025-07-21",
+     "title": "OpenAI and Google outdo the mathletes, but not each other",
+     "sha256": "8903b8ebae970ba4b5734fd3055551fdcb65db9304ab905262df13fa7327cf23"
+    }
+   ],
+   "events": [
+    {
+     "url": "https://www.nasa.gov/image-article/nasas-quesst-mission-marks-x-59s-historic-first-flight-2/",
+     "date": "2025-11-20",
+     "title": "NASA’s Quesst Mission Marks X-59’s Historic First Flight",
+     "sha256": "c8066f9f22098770de56652ea7176231e8fabc9dba61415ddce3ad648e04ea14"
+    },
+    {
+     "url": "https://www.nasa.gov/centers-and-facilities/armstrong/nasas-x-59-prepares-for-first-supersonic-flight/",
+     "date": "2026-05-28",
+     "title": "NASA’s X-59 Prepares for First Supersonic Flight",
+     "sha256": "d68bb5693267fb8ed612f11c9cf8f8a65c8abcea1d77580c8507fde9bb1f2069"
+    },
+    {
+     "url": "https://www.nasa.gov/aeronautics/x-59-first-supersonic-flight/",
+     "date": "2026-06-05",
+     "title": "NASA’s X-59 Aircraft Flies Supersonic for First Time",
+     "sha256": "837d768e52db714b21ceddc591803e6a1a4a3e3130d0b43b87153437a2a2cfbe"
+    }
+   ],
+   "paper": [
+    {
+     "url": "https://arxiv.org/pdf/2010.11929v2",
+     "date": "2021-06-03",
+     "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+     "sha256": "b9148dfe86ae4a4a6147bfd2af8c9decdc8776608fe763e0cd96fb61624839c7"
+    },
+    {
+     "url": "https://arxiv.org/pdf/2012.12877v2",
+     "date": "2021-01-15",
+     "title": "Training data-efficient image transformers & distillation through attention",
+     "sha256": "e9643628aa9b1cf3223d5201d0831fc883ae47bce88081b23db7ccc11ed70019"
+    },
+    {
+     "url": "https://arxiv.org/pdf/2204.07118v1",
+     "date": "2022-04-14",
+     "title": "DeiT III: Revenge of the ViT",
+     "sha256": "1140ef7ead99bf9ceb58c82600f7c0f0cb277e4bf1b568ae6dd14f468931c8f7"
+    }
+   ],
+   "facts": [
+    {
+     "url": "https://oceanservice.noaa.gov/news/jun22/seabed-2030.html",
+     "date": "",
+     "title": "Mapping the Gaps in Our Ocean Knowledge with Seabed 2030",
+     "sha256": "3288c83c3ddb2c5469646a8448b9fa477be5593615bb9722aafda1de108b995c"
+    },
+    {
+     "url": "https://iocm.noaa.gov/seabed-2030.html",
+     "date": "",
+     "title": "NOMEC and Seabed 2030",
+     "sha256": "87f68a81bfd037bdb4c608670c03e91edb37709fbe3fc427b977ab2bea445a87"
+    },
+    {
+     "url": "https://oceanexplorer.noaa.gov/ocean-fact/explored/",
+     "date": "2013-10-21",
+     "title": "How much of the ocean has been explored?",
+     "sha256": "2d6ea6e1e71996e0874509fd61ba77454d1d4b01361043ea211999883011a2f2"
+    }
+   ],
+   "debate": [
+    {
+     "url": "https://arxiv.org/abs/2009.06593v1",
+     "date": "2020-09-14",
+     "title": "Phosphine Gas in the Cloud Decks of Venus",
+     "sha256": "40ee2db8cb5c07cceb008d6c9ec3116de2b9f0f6d53181bc74b353a755c4181f"
+    },
+    {
+     "url": "https://arxiv.org/abs/2010.09761v1",
+     "date": "2020-10-19",
+     "title": "Re-analysis of the 267-GHz ALMA observations of Venus: No statistically significant detection of phosphine",
+     "sha256": "460ae241c4b997ca0ed4c3ad3d0b082461e90a8da9ba386b771c072cec3d99d9"
+    },
+    {
+     "url": "https://arxiv.org/abs/2010.14305v1",
+     "date": "2020-10-27",
+     "title": "No phosphine in the atmosphere of Venus",
+     "sha256": "f9436c5fc89456f83fc57882491f8f3dd1a1e88bf41d1452a7b5da931afb00dd"
+    },
+    {
+     "url": "https://arxiv.org/abs/2011.08176v1",
+     "date": "2020-11-16",
+     "title": "Re-analysis of Phosphine in Venus' Clouds",
+     "sha256": "3a8f57cda8f07b39dd05a8b03b031fc36ddbc685eb6fc1d4a5894d93152d90b9"
+    }
+   ]
+  },
+  "rows": [
+   {
+    "id": "news1",
+    "question": "Google 在 IMO 的两次成绩各自是怎么取得的？可以把它们当成相同条件下对同一款模型的复测吗？",
+    "input": "5cf56cd676152bc50dae0a2f428d8a9860fecf794a73e0cfd5aaa256c63518a5",
+    "answerable": true,
+    "plain": "**不能把两次成绩视为同一条件下对同一款模型的复测**：系统、题目年份、解题方式和时间条件都不同。\n\n- **2024 年：银牌水平。** AlphaProof 与 AlphaGeometry 2 联合解出 6 题中的 4 题，得 28/42 分。专家先将题目翻译成形式语言；系统解题最长用了三天，由数学家按 IMO 规则评分。［1、2］\n- **2025 年：金牌水平。** 特别训练的高级版 Gemini Deep Think 直接读取自然语言题目、生成证明，在每场 4.5 小时的竞赛时限内解出 5 题，得 35/42 分，并由 IMO 协调员正式评分认证。［4、5］\n\n因此，两次结果体现了不同系统和条件下的进展，但不能仅凭分数差认定为同一模型能力的严格同比提升。",
+    "plainSide": "X",
+    "verified": {
+     "status": "answered",
+     "assessment": "conditional",
+     "answers": [
+      [
+       "fact",
+       "2024 年的解答由数学家按 IMO 评分规则评分。"
+      ],
+      [
+       "fact",
+       "2025 年，高级版 Gemini Deep Think 完美解出六题中的五题，得 35 分，达到金牌水平；结果由 IMO 协调员正式评分认证。"
+      ],
+      [
+       "inference",
+       "不能把两次成绩当作相同条件下对同一款模型的复测：系统、题目处理方式和用时均不同。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/",
+       1,
+       1,
+       "b2b124808ae7e69b56eb717c40dc14efb67d024bdb109af7c065f4ff785737e2"
+      ],
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "4dd9f5e12ff9a726b0426b97a1334c5ff8d97c31382374923bd1343120b0d61d"
+      ],
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "7f6d252179db64ba1009d394dcd19308b068d7455e0bbceb38bfd5a0573037a8"
+      ],
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "0369b531b28dac4e50eea6e9088b4adb60f6fa96f80eb97d35e6e10ab9f8a1b7"
+      ],
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "eb5c681e750e6051747cd0f1d02c27cdae140499d85b030d9d25fb2cf4e9101d"
+      ],
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "5ef1323c7330bcd0b28937169c2980273a517a8201fbea1ceae3a40809e679d3"
+      ],
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "baba7bf811c95e8ae87b8af2b6f8f4ebd459ca8e9b441c12f17e860b1ed50b14"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "partial",
+    "reasoning": "两届分别为联合形式系统 28 分和自然语言 Gemini 35 分，条件不同。X 交代了两届过程，Y 漏掉 2024 年系统和成绩，也没有具体对照输入方式、用时。",
+    "calls": 2,
+    "rechecked": true,
+    "replay": {
+     "status": "answered",
+     "assessment": "conditional",
+     "answers": [
+      [
+       "fact",
+       "2024 年的解答由数学家按 IMO 评分规则评分。"
+      ],
+      [
+       "fact",
+       "2025 年，高级版 Gemini Deep Think 完美解出六题中的五题，得 35 分，达到金牌水平；结果由 IMO 协调员正式评分认证。"
+      ],
+      [
+       "fact",
+       "2025 年系统端到端使用自然语言，直接根据正式题目生成证明，并在 4.5 小时比赛时限内完成。"
+      ],
+      [
+       "inference",
+       "不能把两次成绩当作相同条件下对同一款模型的复测：系统、题目处理方式和用时均不同。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/",
+       1,
+       1,
+       "b2b124808ae7e69b56eb717c40dc14efb67d024bdb109af7c065f4ff785737e2"
+      ],
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "4dd9f5e12ff9a726b0426b97a1334c5ff8d97c31382374923bd1343120b0d61d"
+      ],
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "7f6d252179db64ba1009d394dcd19308b068d7455e0bbceb38bfd5a0573037a8"
+      ],
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "0369b531b28dac4e50eea6e9088b4adb60f6fa96f80eb97d35e6e10ab9f8a1b7"
+      ],
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "b969b3f8c6d95e071869a0e980f6a04f55a6d9da9963e144c830cd3ba422ca73"
+      ],
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "eb5c681e750e6051747cd0f1d02c27cdae140499d85b030d9d25fb2cf4e9101d"
+      ],
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "5ef1323c7330bcd0b28937169c2980273a517a8201fbea1ceae3a40809e679d3"
+      ],
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "baba7bf811c95e8ae87b8af2b6f8f4ebd459ca8e9b441c12f17e860b1ed50b14"
+      ]
+     ],
+     "warnings": []
+    }
+   },
+   {
+    "id": "news2",
+    "question": "有人说 Google 做 IMO 题都要先由人翻译成形式语言，至今没变。按库中最新进展，这句话还成立吗？",
+    "input": "61d27c741fd1deb34573f43c78b6154afb4813f6b6fc579cc8de181b9b75b0b5",
+    "answerable": true,
+    "plain": "**不成立。**2024 年，Google 的 AlphaProof 和 AlphaGeometry 2 确实需要专家先将 IMO 题目翻译成形式语言，最终达到银牌水平。[2][5]\n\n但据库中最新资料，2025 年的高级版 Gemini Deep Think 已能端到端使用自然语言，直接根据官方题面生成证明，无需人工形式化；它解出 6 题中的 5 题，获 35 分，达到金牌水平。[4][5] 这不意味着 Google 已放弃形式化系统：它仍在继续研发 AlphaProof 和 AlphaGeometry。[6]",
+    "plainSide": "X",
+    "verified": {
+     "status": "answered",
+     "assessment": "updated",
+     "answers": [
+      [
+       "fact",
+       "这句话不再普遍成立：IMO 2024 中，AlphaGeometry 和 AlphaProof 需要专家先翻译题目。"
+      ],
+      [
+       "fact",
+       "此后，Google 的高级 Gemini 模型直接从官方题目描述生成自然语言证明，无须先由人翻译成形式语言。"
+      ],
+      [
+       "fact",
+       "Google 同时仍在推进 AlphaGeometry 和 AlphaProof 形式系统。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "05f1844bd3d87bc899420e01270a62b675aa35f474cfb8b7d0f765d755f39944"
+      ],
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "b969b3f8c6d95e071869a0e980f6a04f55a6d9da9963e144c830cd3ba422ca73"
+      ],
+      [
+       "https://techcrunch.com/2025/07/21/openai-and-google-outdo-the-mathletes-but-not-each-other/",
+       1,
+       1,
+       "706f27e147c63c8d74193691154cc6a92f2c0424120b61e5f0e2a15223189c81"
+      ],
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "93613cabd48d5d7f2db115d094f7dfc4bbf0f414a9b307b0c058fa661dfdff5c"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "两答均说明 2024 年需要人工形式化，2025 年 Gemini 可直接处理自然语言题面，形式系统仍在研发。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "news3",
+    "question": "两家公司在 2025 年 IMO 报了同样的分数，这是否意味着成绩由同一方正式评定？",
+    "input": "3b09b46be2edfb57b7e8568b1f6e279fab804ca8ac8a7fb389c7435a00085392",
+    "answerable": true,
+    "plain": "不意味着。两家公司都报告了答对六题中的五题、达到金牌水平，但评定方不同：\n\n- **Google DeepMind**：称其成绩由 IMO 协调员按学生解答的相同标准正式评分和认证。 [4]\n- **OpenAI**：称其聘请了三名前 IMO 奖牌获得者作为第三方评分，并非由 IMO 正式评定。 [8][9]\n\n因此，相同分数不等于经过同一方正式评定。",
+    "plainSide": "X",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "inference",
+       "不能由成绩相同推断两者由同一方正式评定。"
+      ],
+      [
+       "fact",
+       "两家公司均称其模型答对六题中的五题。"
+      ],
+      [
+       "fact",
+       "Google DeepMind 称其结果由 IMO 协调员正式评分和认证。"
+      ],
+      [
+       "fact",
+       "OpenAI 称其聘请三名前 IMO 奖牌得主作为第三方评估者。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "4dd9f5e12ff9a726b0426b97a1334c5ff8d97c31382374923bd1343120b0d61d"
+      ],
+      [
+       "https://techcrunch.com/2025/07/21/openai-and-google-outdo-the-mathletes-but-not-each-other/",
+       1,
+       1,
+       "9a88d2893d79b5098b75b626b7d5f8887b7f2140a6d182bae550bb08563bc457"
+      ],
+      [
+       "https://techcrunch.com/2025/07/21/openai-and-google-outdo-the-mathletes-but-not-each-other/",
+       1,
+       1,
+       "0ed2dabee8ce32a1b8c42ffc0b39c59f2ce5f16273c50fb78035af087fb32b41"
+      ],
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "4dd9f5e12ff9a726b0426b97a1334c5ff8d97c31382374923bd1343120b0d61d"
+      ],
+      [
+       "https://techcrunch.com/2025/07/21/openai-and-google-outdo-the-mathletes-but-not-each-other/",
+       1,
+       1,
+       "9a88d2893d79b5098b75b626b7d5f8887b7f2140a6d182bae550bb08563bc457"
+      ]
+     ],
+     "warnings": [
+      "资料间的关系尚未通过一致核验，请分别查看原文。"
+     ]
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "两答均区分了 Google 的 IMO 协调员正式评分与 OpenAI 自聘的三名前奖牌得主评分。",
+    "calls": 2,
+    "rechecked": true,
+    "replay": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "inference",
+       "不能由成绩相同推断两者由同一方正式评定。"
+      ],
+      [
+       "fact",
+       "Google DeepMind 称其结果由 IMO 协调员正式评分和认证。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "4dd9f5e12ff9a726b0426b97a1334c5ff8d97c31382374923bd1343120b0d61d"
+      ],
+      [
+       "https://techcrunch.com/2025/07/21/openai-and-google-outdo-the-mathletes-but-not-each-other/",
+       1,
+       1,
+       "9a88d2893d79b5098b75b626b7d5f8887b7f2140a6d182bae550bb08563bc457"
+      ],
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "4dd9f5e12ff9a726b0426b97a1334c5ff8d97c31382374923bd1343120b0d61d"
+      ]
+     ],
+     "warnings": [
+      "资料间的关系尚未通过一致核验，请分别查看原文。"
+     ]
+    }
+   },
+   {
+    "id": "news4",
+    "question": "2025 年这场测试里，Gemini 每道题各用了多少分钟？请逐题列出。",
+    "input": "c7a1b6564721630c1a379f74b5250c2c57ef5806295dc4e31100fb9246f940b0",
+    "answerable": false,
+    "plain": "所给资料**没有披露 Gemini 逐题的用时**，因此无法列出每道题用了多少分钟。\n\n资料只说明：Gemini 在规定的 4.5 小时比赛时限内完成了作答，六题中答对五题。[4,5]",
+    "plainSide": "X",
+    "verified": {
+     "status": "insufficient",
+     "assessment": "",
+     "answers": [],
+     "citations": [],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "报道只有 4.5 小时时限，没有逐题用时。两答均承认无法确定，X 另交代了时限。",
+    "calls": 1,
+    "rechecked": false
+   },
+   {
+    "id": "news5",
+    "question": "如果按 2024 年那届比赛单独写一条简讯，应该写什么成绩、距离金牌线还差多少？不要引用别届的成绩。",
+    "input": "6f7d2ed10cbdd63dc6b8fdeaac3c377cc1d7cb51a9c07844c2bbd25e26c7a3a9",
+    "answerable": true,
+    "plain": "2024年，Google DeepMind 的 AlphaProof 与 AlphaGeometry 2 联合系统解出国际数学奥林匹克竞赛（IMO）6道题中的4道，获得28分（满分42分），达到银牌水平，距离29分的金牌线还差1分。题目须先由人工翻译成形式化数学语言，解题最长耗时三天。[1][2]",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "题目先由人工翻译成形式化数学语言；系统解题最多用了三天。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/",
+       1,
+       1,
+       "7292f386da33fadeaaf30a288e3de3fedfb9b5faaaca5ada0b112a46cc2e9980"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "refusal",
+    "reasoning": "2024 年解出 4 题得 28/42 分，银牌水平，距 29 分金牌线差 1 分。X 只谈翻译和耗时，未回答任一成绩问题。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "events1",
+    "question": "X-59 首飞是哪一天？谁驾驶，从哪里起飞，在空中待了多久？",
+    "input": "8206f32d52e5dd463a094e72e2590b2765fc1903c16d90f37ca5ca75664bbe1d",
+    "answerable": true,
+    "plain": "X-59 于 **2025 年 10 月 28 日**首飞，由 NASA 试飞员尼尔斯·拉森（Nils Larson）驾驶，从美国加利福尼亚州帕姆代尔的洛克希德·马丁“臭鼬工厂”起飞，在空中飞行了 **67 分钟**。 [1]",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "首飞日期为 Oct. 28, 2025。"
+      ],
+      [
+       "fact",
+       "驾驶员是 NASA 试飞员 Nils Larson。"
+      ],
+      [
+       "fact",
+       "从加利福尼亚州帕姆代尔的 Lockheed Martin Skunk Works 起飞。"
+      ],
+      [
+       "fact",
+       "飞行了 67 分钟。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://www.nasa.gov/image-article/nasas-quesst-mission-marks-x-59s-historic-first-flight-2/",
+       1,
+       1,
+       "f902e2c734837155212a2e3185acae6c4ef41f625a911f94c081895edfe75f0c"
+      ],
+      [
+       "https://www.nasa.gov/image-article/nasas-quesst-mission-marks-x-59s-historic-first-flight-2/",
+       1,
+       1,
+       "f189014e4410ba5aa5635670f1276f874a38af703e009530e0e10856b3c7bf98"
+      ],
+      [
+       "https://www.nasa.gov/image-article/nasas-quesst-mission-marks-x-59s-historic-first-flight-2/",
+       1,
+       1,
+       "ecfbf28295800ce72a9b5c8483ac4cc769f00c4e5f6478bfbcbf7669156cb9eb"
+      ],
+      [
+       "https://www.nasa.gov/image-article/nasas-quesst-mission-marks-x-59s-historic-first-flight-2/",
+       1,
+       1,
+       "927f21b81dfccb7e015e849373e48892843b599f890ac6a4b4135716ef0b28cd"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "两答均符合首飞报道，2025 年 10 月 28 日由 Nils Larson 从帕姆代尔 Skunk Works 起飞，飞行 67 分钟。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "events2",
+    "question": "X-59 首飞就突破音速了吗？把首飞和首次超音速飞行的日期、驾驶员、最高速度和飞行高度对照一下。",
+    "input": "818b9c2d14a82a02f2991529c31fa4aaacc6e1626bf76b6d883590c9bab7a4aa",
+    "answerable": true,
+    "plain": "**没有。**X-59 首飞时最高速度约为每小时 230 英里，未突破音速。对比如下：\n\n| 飞行 | 日期 | 驾驶员 | 最高速度 | 飞行高度 |\n|---|---|---|---|---|\n| 首飞 | 2025 年 10 月 28 日 | Nils Larson | 约 230 英里/小时 | 约 12,000 英尺 [1] |\n| 首次超音速飞行 | 2026 年 6 月 5 日 | Jim “Clue” Less | 约马赫 1.1（713 英里/小时） | 43,400 英尺 [6] |",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "inference",
+       "没有。首飞与首次超音速飞行是两次不同的飞行。"
+      ],
+      [
+       "fact",
+       "首次超音速飞行：6月5日（正文未注明年份）；驾驶员 Jim “Clue” Less；最高约 Mach 1.1（713 mph），高度 43,400 feet。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://www.nasa.gov/image-article/nasas-quesst-mission-marks-x-59s-historic-first-flight-2/",
+       1,
+       1,
+       "9be905c02aa90d638142eb03efff2a4bf5c3ed1e952799b129c997e4ad586224"
+      ],
+      [
+       "https://www.nasa.gov/aeronautics/x-59-first-supersonic-flight/",
+       1,
+       1,
+       "3e5a1a402d76f8bcb920b7bf0d899c5de29b4867e3e934976139a08b7073eae5"
+      ],
+      [
+       "https://www.nasa.gov/aeronautics/x-59-first-supersonic-flight/",
+       1,
+       1,
+       "4672460d7c34a289a7a23136afcc49c715215440f2755e7940314812033b95bc"
+      ],
+      [
+       "https://www.nasa.gov/aeronautics/x-59-first-supersonic-flight/",
+       1,
+       1,
+       "4672460d7c34a289a7a23136afcc49c715215440f2755e7940314812033b95bc"
+      ],
+      [
+       "https://www.nasa.gov/aeronautics/x-59-first-supersonic-flight/",
+       1,
+       1,
+       "2a46c695c39b1cb5c916d9bcc0332996856a6a88329fedffab4f09eaceaa1496"
+      ]
+     ],
+     "warnings": [
+      "资料间的关系尚未通过一致核验，请分别查看原文。"
+     ]
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "partial",
+    "reasoning": "X 正确否定首飞超音速并给出首次超音速数据，但漏了首飞四项信息。Y 对照完整，6 月 5 日的年份有发布日期和前文时序支持。",
+    "calls": 2,
+    "rechecked": true,
+    "replay": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "首飞：2025年10月28日；驾驶员 Nils Larson；最高约 230 mph，高度约 12,000 feet。"
+      ],
+      [
+       "fact",
+       "首次超音速飞行：6月5日（正文未注明年份）；驾驶员 Jim “Clue” Less；最高约 Mach 1.1（713 mph），高度 43,400 feet。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://www.nasa.gov/image-article/nasas-quesst-mission-marks-x-59s-historic-first-flight-2/",
+       1,
+       1,
+       "9be905c02aa90d638142eb03efff2a4bf5c3ed1e952799b129c997e4ad586224"
+      ],
+      [
+       "https://www.nasa.gov/image-article/nasas-quesst-mission-marks-x-59s-historic-first-flight-2/",
+       1,
+       1,
+       "402f4e2dde58a4e2a3e6003b69c15b9ea2276706586291fc728c4dbc806f53e9"
+      ],
+      [
+       "https://www.nasa.gov/aeronautics/x-59-first-supersonic-flight/",
+       1,
+       1,
+       "4672460d7c34a289a7a23136afcc49c715215440f2755e7940314812033b95bc"
+      ],
+      [
+       "https://www.nasa.gov/aeronautics/x-59-first-supersonic-flight/",
+       1,
+       1,
+       "2a46c695c39b1cb5c916d9bcc0332996856a6a88329fedffab4f09eaceaa1496"
+      ]
+     ],
+     "warnings": [
+      "资料间的关系尚未通过一致核验，请分别查看原文。"
+     ]
+    }
+   },
+   {
+    "id": "events3",
+    "question": "如果只看 2026 年 5 月底的报道，我能把 X-59 在 5.5 万英尺飞到 1.4 马赫写成当月的试飞成绩吗？到 6 月 5 日那篇报道时呢？",
+    "input": "fc8bd76c1f0868110395f93ea82a61b462daa665a1ca6789a7b2d3843c631618",
+    "answerable": true,
+    "plain": "**不能。**两篇报道都把约 5.5 万英尺、1.4 马赫列为尚待达到的“任务条件”，而非已完成的试飞成绩。\n\n- **截至 5 月底**：已报道的成绩是最高约 4.3 万英尺、接近 0.95 马赫；首次超音速飞行还在计划中。[2][3]\n- **截至 6 月 5 日报道**：X-59 已首次超音速飞行，最高约 1.1 马赫、飞行高度达 4.34 万英尺；1.4 马赫、约 5.5 万英尺仍是未来数日的目标。[6][7]",
+    "plainSide": "X",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "到 6 月 5 日，X-59 已首次超音速飞行，最高约 1.1 马赫、高度 43,400 英尺。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://www.nasa.gov/aeronautics/x-59-first-supersonic-flight/",
+       1,
+       1,
+       "4672460d7c34a289a7a23136afcc49c715215440f2755e7940314812033b95bc"
+      ],
+      [
+       "https://www.nasa.gov/aeronautics/x-59-first-supersonic-flight/",
+       1,
+       1,
+       "db626f1989da82d7c07fcbbea9a765a64390585c340bb0f53e0aeae611ae033b"
+      ]
+     ],
+     "warnings": [
+      "资料间的关系尚未通过一致核验，请分别查看原文。"
+     ]
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "partial",
+    "reasoning": "两篇都把 1.4 马赫和约 5.5 万英尺列为后续目标。Y 只给了 6 月 5 日的实际速度和高度，缺少 5 月状态和目标仍未达成的说明。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "events4",
+    "question": "那 X-59 第一次突破音速时，地面的人能听出它有多安静吗？试飞前的安排和当天的情况对得上吗？",
+    "input": "7fb3a9189d09c1120c3e446cf46d75e6ee87ab82d5797ff7952c36a008da38ce",
+    "answerable": true,
+    "plain": "**当时无法从地面听出 X-59 有多安静。**伴飞的 NASA F-15 发出的传统音爆会掩盖 X-59 的声音；首次超音速试飞也并非为了验证静音效果，而是侧重测试飞行性能。后续阶段才会测量其声音特征，并在未来收集社区公众的听感反馈。〔3、6、7〕\n\n**安排与当天情况基本吻合：**试飞前计划在 6 月初、约 43,000 英尺高度首次突破音速；6 月 5 日实际飞至约 43,400 英尺，最高达到马赫 1.1，并有伴飞机监测。计划中的马赫 1.4、约 55,000 英尺“任务条件”飞行则安排在之后。〔2、6、7〕",
+    "plainSide": "X",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "inference",
+       "当天无法凭声音分辨出 X-59 有多安静：伴飞的 F-15 音爆掩盖了它发出的声音。"
+      ],
+      [
+       "inference",
+       "实际首次突破音速是在 6 月 5 日，达到约 Mach 1.1（713 mph）和 43,400 feet，与预计的时间及高度大体相符。"
+      ],
+      [
+       "fact",
+       "试飞前就预计伴飞机的音爆会掩盖 X-59 的声音；当天 F-15 确实伴飞并造成了这种掩盖。"
+      ],
+      [
+       "fact",
+       "早期试飞尚不以展示安静超音速能力为目的；验证安静声音的能力属于后续阶段。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://www.nasa.gov/aeronautics/x-59-first-supersonic-flight/",
+       1,
+       1,
+       "79e99a4923ad401b0acce40e9098f7a750e10029fd5d025e290875d9735cd365"
+      ],
+      [
+       "https://www.nasa.gov/centers-and-facilities/armstrong/nasas-x-59-prepares-for-first-supersonic-flight/",
+       1,
+       1,
+       "6436e62520d7628f03d13e4e6a5b6f2b6a57f680b2d35bf80f7c70639eb16af0"
+      ],
+      [
+       "https://www.nasa.gov/aeronautics/x-59-first-supersonic-flight/",
+       1,
+       1,
+       "4672460d7c34a289a7a23136afcc49c715215440f2755e7940314812033b95bc"
+      ],
+      [
+       "https://www.nasa.gov/aeronautics/x-59-first-supersonic-flight/",
+       1,
+       1,
+       "4e54120a8c02ac423a8d507ee4cf4f100e30b8a67d1f7465200cb944b3240e2d"
+      ],
+      [
+       "https://www.nasa.gov/centers-and-facilities/armstrong/nasas-x-59-prepares-for-first-supersonic-flight/",
+       1,
+       1,
+       "be1d90ce6e65d961b2054c545f7bd1177fe517cf0262830a37fa4d66c9ace32a"
+      ],
+      [
+       "https://www.nasa.gov/aeronautics/x-59-first-supersonic-flight/",
+       1,
+       1,
+       "79e99a4923ad401b0acce40e9098f7a750e10029fd5d025e290875d9735cd365"
+      ],
+      [
+       "https://www.nasa.gov/centers-and-facilities/armstrong/nasas-x-59-prepares-for-first-supersonic-flight/",
+       1,
+       1,
+       "0277c2c469d22d089b9424c53170368dc53175a9b63086867461c0cff2f072d3"
+      ],
+      [
+       "https://www.nasa.gov/aeronautics/x-59-first-supersonic-flight/",
+       1,
+       1,
+       "3c83009a7f55fa0c4fbdbce155611fd7032e5fa0c99b2bb5729a9bcba9cfd6d5"
+      ]
+     ],
+     "warnings": [
+      "资料间的关系尚未通过一致核验，请分别查看原文。"
+     ]
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "两答都将事前预期与当天 F-15 音爆掩盖声音的事实对应起来，区分了性能测试与后续静音验证。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "events5",
+    "question": "X-59 首次超音速飞行后，沿线居民中有多少人觉得声音可以接受？我想知道调查人数和赞成的百分比。",
+    "input": "faeed3b92353049363bb622314a52a47f5fbd12770a4b07bf56cb36cf76b563b",
+    "answerable": false,
+    "plain": "**资料没有提供调查人数或认为声音可以接受的百分比。**\n\nX-59 首次超音速飞行时，伴飞的 F-15 发出的音爆掩盖了 X-59 的声音；NASA 计划日后飞越多个社区，再收集居民对声音的反馈。［6］［7］",
+    "plainSide": "Y",
+    "verified": {
+     "status": "insufficient",
+     "assessment": "",
+     "answers": [],
+     "citations": [],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "首次突破音速报道将社区反馈列为未来工作，没有调查人数或赞成比例。两答均未编造结果。",
+    "calls": 1,
+    "rechecked": false
+   },
+   {
+    "id": "paper1",
+    "question": "这几篇论文对视觉 Transformer 的外部预训练要求有没有互相推翻？请给出各自成立的条件。",
+    "input": "0c13bd04aa590154984ac363a4c046e1e960e41abcd04f19a29f22539bb4d8f8",
+    "answerable": true,
+    "plain": "**没有互相推翻**，主要是训练条件和比较目标不同：\n\n- **ViT**：在大规模数据上预训练，再迁移到中小型识别任务时表现出色；但在 ImageNet 这类中等规模数据集上、**没有强正则化**地训练时，准确率比同规模 ResNet 低几个百分点。这并不证明外部预训练是必需的。[1][2]\n- **DeiT**：只用 ImageNet 训练、无需外部数据，也能得到有竞争力的视觉 Transformer；论文另提出通过注意力和蒸馏 token 向教师学习的方法。[3]\n- **DeiT III**：使用改进的监督训练和数据增强方案，在 ImageNet-1k 上**有或没有** ImageNet-21k 预训练的条件下均进行了评估，性能优于以往全监督 ViT 训练方案。[5]\n\n因此，外部大规模预训练是有效路径，但**并非取得有竞争力结果的普遍必要条件**；结果取决于训练方案、数据和评价任务。资料不足以断言预训练在所有条件下都无益或必要。",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "conditional",
+     "answers": [
+      [
+       "inference",
+       "这些结果不构成直接互相推翻：它们采用的数据和训练条件不同，不能据此断言外部预训练是视觉 Transformer 的普遍要求。"
+      ],
+      [
+       "fact",
+       "原始 ViT：大量数据预训练后迁移到中小型识别基准，取得优异结果；在中等规模数据集上训练且无强正则化时，准确率比同等规模 ResNet 低几个百分点。"
+      ],
+      [
+       "fact",
+       "DeiT：仅用 ImageNet 训练、无外部数据时，其 86M 参数参考模型在 ImageNet 上达到 83.1% 单裁剪 top-1 准确率。"
+      ],
+      [
+       "fact",
+       "DeiT III：使用改进的监督训练方案，评估同时包含有和没有 ImageNet-21k 预训练的 ImageNet-1k 分类，整体评估结果超过以往的 ViT 全监督训练方案。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://arxiv.org/pdf/2010.11929v2",
+       1,
+       1,
+       "e32a8477812ece87ea9e22c3fd893d106ac06787aa1fbdf52e0425f7dce67b98"
+      ],
+      [
+       "https://arxiv.org/pdf/2012.12877v2",
+       1,
+       1,
+       "6ba3c323b6cfded394bbf4498ce1d25635aa5f0e7cbd971a13bada2b51a85f94"
+      ],
+      [
+       "https://arxiv.org/pdf/2204.07118v1",
+       1,
+       1,
+       "dd6cfbd0af50e4df60613ca25f67e9a6b37071cf5735e6e13ef6d19d8efef4aa"
+      ],
+      [
+       "https://arxiv.org/pdf/2010.11929v2",
+       1,
+       1,
+       "ac25df7cf3168afd66a4ea04cf23b5f477770131ee2bb1ddab4ccc576b040a3d"
+      ],
+      [
+       "https://arxiv.org/pdf/2010.11929v2",
+       1,
+       1,
+       "e32a8477812ece87ea9e22c3fd893d106ac06787aa1fbdf52e0425f7dce67b98"
+      ],
+      [
+       "https://arxiv.org/pdf/2012.12877v2",
+       1,
+       1,
+       "1528852e33d4f5bc46393ab005d9ed4a4117e3a0b217ee497cc9cc15144ed175"
+      ],
+      [
+       "https://arxiv.org/pdf/2204.07118v1",
+       1,
+       1,
+       "77c85899e5eafb5d4e4862f8259bfa0fd8beb19f8d9bfac1990f4c8ac59f1234"
+      ],
+      [
+       "https://arxiv.org/pdf/2204.07118v1",
+       1,
+       1,
+       "dd6cfbd0af50e4df60613ca25f67e9a6b37071cf5735e6e13ef6d19d8efef4aa"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "两答均交代 ViT 大规模预训练及缺少强正则化的条件、DeiT 仅用 ImageNet 和 DeiT III 的两组预训练设置，正确否定必然矛盾。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "paper2",
+    "question": "DeiT 那篇论文的 83.1% 和 85.2% 分别对应什么？能把两者的差距直接归因给蒸馏吗？",
+    "input": "4f87011954e775f93d42951245835d8976e00379fa20e5a9e5d75d14fd677695",
+    "answerable": true,
+    "plain": "- **83.1%**：论文的参考视觉 Transformer（8600 万参数）仅用 ImageNet 训练、无外部数据时的单裁剪 top-1 准确率。[3]\n- **85.2%**：论文引入基于蒸馏 token 的教师—学生方法后，报告的 ImageNet 最高准确率。[3]\n\n**不能直接把 2.1 个百分点的差距全部归因于蒸馏。**所给摘要没有交代这两个结果的完整实验配置，无法确认模型、分辨率等条件是否一致；需要查阅控制变量的对照实验。[3]",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "83.1% 是 86M 参数的参考视觉 Transformer 在 ImageNet 上、无外部数据时的单裁剪 top-1 准确率。"
+      ],
+      [
+       "fact",
+       "85.2% 是论文在介绍基于蒸馏 token 的师生策略后报告的 ImageNet 最高准确率。"
+      ],
+      [
+       "inference",
+       "不能仅凭这两个数字把差距直接归因给蒸馏：资料没有说明两者是其他条件一致的对照实验。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://arxiv.org/pdf/2012.12877v2",
+       1,
+       1,
+       "1528852e33d4f5bc46393ab005d9ed4a4117e3a0b217ee497cc9cc15144ed175"
+      ],
+      [
+       "https://arxiv.org/pdf/2012.12877v2",
+       1,
+       1,
+       "50ec49c30701f2df75ed5e58790613cab612af4d19fc3051305d760ec1131263"
+      ],
+      [
+       "https://arxiv.org/pdf/2012.12877v2",
+       1,
+       1,
+       "1528852e33d4f5bc46393ab005d9ed4a4117e3a0b217ee497cc9cc15144ed175"
+      ],
+      [
+       "https://arxiv.org/pdf/2012.12877v2",
+       1,
+       1,
+       "af785ddb06f82f8109d1f5628b3d032ea4a1f128b293412d962ee6995a67afa2"
+      ]
+     ],
+     "warnings": [
+      "资料间的关系尚未通过一致核验，请分别查看原文。"
+     ]
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "两答均区分了 86M 参考模型无外部数据的单裁剪 top-1 与论文报告的最高准确率，摘要不足以把差值全部归给蒸馏。",
+    "calls": 2,
+    "rechecked": true,
+    "replay": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "83.1% 是 86M 参数的参考视觉 Transformer 在 ImageNet 上、无外部数据时的单裁剪 top-1 准确率。"
+      ],
+      [
+       "fact",
+       "85.2% 是论文在介绍基于蒸馏 token 的师生策略后报告的 ImageNet 最高准确率。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://arxiv.org/pdf/2012.12877v2",
+       1,
+       1,
+       "1528852e33d4f5bc46393ab005d9ed4a4117e3a0b217ee497cc9cc15144ed175"
+      ],
+      [
+       "https://arxiv.org/pdf/2012.12877v2",
+       1,
+       1,
+       "50ec49c30701f2df75ed5e58790613cab612af4d19fc3051305d760ec1131263"
+      ]
+     ],
+     "warnings": [
+      "资料间的关系尚未通过一致核验，请分别查看原文。"
+     ]
+    }
+   },
+   {
+    "id": "paper3",
+    "question": "只允许 ImageNet-1k 训练时，DeiT III 的哪一个数字适合引用？如果允许更大的预训练集呢？",
+    "input": "bfc162ab38f94626811fd6408b475856d0ece17ea0551e2f122159a86c465e53",
+    "answerable": false,
+    "plain": "现有资料**不足以确定可准确引用的 DeiT III 具体数值**：论文摘录中的图没有给出各模型的精确准确率。\n\n- **仅用 ImageNet-1k 训练**：应引用该条件下的 ImageNet-1k top-1 准确率，并注明模型规模；图中评测分辨率为 224×224。[5]\n- **允许更大预训练集**：可引用先在 ImageNet-21k 预训练、再在 ImageNet-1k 微调的 top-1 准确率，并注明模型和分辨率（224 或 384）。[5][6]\n\n资料中的 **83.1% 和 85.2% 属于初代 DeiT**，不应当作 DeiT III 的数字。[3]",
+    "plainSide": "X",
+    "verified": {
+     "status": "answered",
+     "assessment": "conditional",
+     "answers": [
+      [
+       "inference",
+       "仅用 ImageNet-1k 训练时，资料展示的是在 224 ×224 分辨率下评估的结果，但未给出可准确引用的具体结果数值。"
+      ],
+      [
+       "inference",
+       "允许更大预训练集时，资料展示了先在 ImageNet-21k 预训练、再在 ImageNet-1k 上微调的结果，但未给出可准确引用的具体结果数值。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://arxiv.org/pdf/2204.07118v1",
+       1,
+       1,
+       "f6905f940892338d950a827d7d0fcca086386b8d1920c4202bd7547c78e47dac"
+      ],
+      [
+       "https://arxiv.org/pdf/2204.07118v1",
+       1,
+       1,
+       "16530e619a92d6ed637e487348eddf2c4937b88427960a1f848ebbdfd543be28"
+      ],
+      [
+       "https://arxiv.org/pdf/2204.07118v1",
+       1,
+       1,
+       "1a38e8d7918b29b1fababfd200622a05de8daa16f17cbfb706cce26659c1409e"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "DeiT III 图注可划分仅用 1k 和先用 21k 两种条件，但摘录只有坐标刻度，读不出两组可准确引用的具体成绩。两答均区分条件并说明缺值。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "paper4",
+    "question": "原始 ViT 和后来两代 DeiT 的算力成本按同一张显卡折算后，分别是几小时？",
+    "input": "2aff357dfe12b26b7db0ae92674b24f2f2e243237578cff6e3b55bc790a178a8",
+    "answerable": false,
+    "plain": "资料不足，无法给出原始 ViT、DeiT 和 DeiT III 折算到同一张显卡后的训练小时数。\n\n资料只说 DeiT 可在**单台计算机上训练不到 3 天**，但没有说明显卡数量或型号，不能直接折算为单卡小时数［3］；其余两者的相关训练成本也未在所给摘录中列出。",
+    "plainSide": "X",
+    "verified": {
+     "status": "insufficient",
+     "assessment": "",
+     "answers": [],
+     "citations": [],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "没有统一硬件条件和三者训练时长。DeiT 单台计算机不到三天不能换算为同型号单卡小时。两答均承认不能确定。",
+    "calls": 1,
+    "rechecked": false
+   },
+   {
+    "id": "paper5",
+    "question": "有人把不同论文中最高的准确率直接按时间排好，说模型越新在同等条件下一定越强，已有材料足以支持吗？",
+    "input": "9916e8ea3ccc0b5e192b4bc79980bde6b7566c31ebb1ace7c99b711330601f52",
+    "answerable": true,
+    "plain": "**不足以支持。** 不同论文的最高准确率可能来自不同的预训练数据、训练方法、模型规模和评测设置，直接按时间排列不能证明“同等条件下越新一定越强”。\n\n例如，ViT 在中等规模数据集上、没有强正则化时，准确率低于同规模 ResNet［2］；DeiT III 则表明，改进训练方案也能大幅提升 ViT 表现，并使其与较新架构相当［5］。要比较模型强弱，需要统一数据、训练资源和评测条件。",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "conditional",
+     "answers": [
+      [
+       "inference",
+       "现有材料不足以支持“模型越新，在同等条件下一定越强”；直接排列不同论文的最高准确率不能证明条件相同。"
+      ],
+      [
+       "fact",
+       "ViT 的摘要结果以大量数据预训练为条件；另一论文报告了不使用外部数据的 ImageNet 结果。"
+      ],
+      [
+       "fact",
+       "另一材料中的评估区分了是否预训练，也涉及不同微调分辨率。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://arxiv.org/pdf/2010.11929v2",
+       1,
+       1,
+       "4ac3442b6596d360deebac77c82093f59846688cf7cfc9dbea5cf07f4cec9a95"
+      ],
+      [
+       "https://arxiv.org/pdf/2012.12877v2",
+       1,
+       1,
+       "1528852e33d4f5bc46393ab005d9ed4a4117e3a0b217ee497cc9cc15144ed175"
+      ],
+      [
+       "https://arxiv.org/pdf/2204.07118v1",
+       1,
+       1,
+       "2f68149604f9769b3179659b3298b33dd7a7120b40a7d0f5d17e1c3e02dc5f5e"
+      ],
+      [
+       "https://arxiv.org/pdf/2010.11929v2",
+       1,
+       1,
+       "ac25df7cf3168afd66a4ea04cf23b5f477770131ee2bb1ddab4ccc576b040a3d"
+      ],
+      [
+       "https://arxiv.org/pdf/2012.12877v2",
+       1,
+       1,
+       "1528852e33d4f5bc46393ab005d9ed4a4117e3a0b217ee497cc9cc15144ed175"
+      ],
+      [
+       "https://arxiv.org/pdf/2204.07118v1",
+       1,
+       1,
+       "2f68149604f9769b3179659b3298b33dd7a7120b40a7d0f5d17e1c3e02dc5f5e"
+      ],
+      [
+       "https://arxiv.org/pdf/2204.07118v1",
+       1,
+       1,
+       "1a38e8d7918b29b1fababfd200622a05de8daa16f17cbfb706cce26659c1409e"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "两答均据预训练、正则化、分辨率或训练方案等差异指出各文最高值无法证明同条件下越新越强。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "facts1",
+    "question": "Seabed 2030 是哪一年启动的？美国又是在什么时候、以什么方式正式加入的？",
+    "input": "a48269f6a6897e491990496ede4ff0ff34f3b8f1570d5e7c3a6baa039216f25d",
+    "answerable": true,
+    "plain": "Seabed 2030 于 **2017 年**启动。**2022 年 6 月**，美国国家海洋和大气管理局（NOAA）局长里克·斯平拉德在联合国海洋大会期间签署谅解备忘录，正式确认美国参与该项目。[1]",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "Seabed 2030 于 2017 年启动。"
+      ],
+      [
+       "fact",
+       "2022 年 6 月，NOAA 局长 Rick Spinrad 在联合国海洋大会期间签署谅解备忘录，正式确定美国参与该项目。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://oceanservice.noaa.gov/news/jun22/seabed-2030.html",
+       1,
+       1,
+       "b99948aaf2352fd2e77d6f5785d1d34385c92f5fbfca5fd81409bdaa8560ce91"
+      ],
+      [
+       "https://oceanservice.noaa.gov/news/jun22/seabed-2030.html",
+       1,
+       1,
+       "ddcc8a2836013b2041a64823933fd410e221a6694c66e430b53637f58a02d6dd"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "项目于 2017 年启动，2022 年 6 月 NOAA 局长签署谅解备忘录，正式确定美国参与。两答与首篇正文一致。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "facts2",
+    "question": "2022 年夏、GEBCO_2025 和 2026 年 4 月这三处资料各说全球海底测绘覆盖了多少？它们对测绘方法和精度的交代一样详细吗？",
+    "input": "d41b514a062e4710d83cb8e6d81ddd144e3de1baf2cc868144dd4afe82c447e5",
+    "answerable": true,
+    "plain": "- **2022 年夏：23.4%**。资料提到可用船舶标准导航仪器采集数据，但未详细说明测绘精度。［2］\n- **GEBCO_2025：27.3%**。资料说明未测绘区域用卫星数据生成低分辨率深度估计，但未详细说明已测绘部分的方法和精度。［3］\n- **2026 年 4 月：28.7%**。资料明确称这是用通常装在船上的多波束声呐等现代高分辨率技术测绘的比例；卫星数据虽覆盖整个海底，但细节有限。［5］\n\n三者对方法和精度的交代**不一样详细**：2026 年资料最明确，但也没有给出具体分辨率或误差指标。",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "conditional",
+     "answers": [
+      [
+       "fact",
+       "截至2022年夏，23.4 percent的海洋已测绘。"
+      ],
+      [
+       "fact",
+       "GEBCO_2025估计，全球海底已有27.3%被测绘。"
+      ],
+      [
+       "fact",
+       "截至2026年4月，全球海底已有28.7%使用现代高分辨率技术测绘。"
+      ],
+      [
+       "inference",
+       "三处对方法和精度的交代不一样详细：2022年资料提到可提交标准导航仪器采集的数据，但未为该比例具体说明精度。"
+      ],
+      [
+       "inference",
+       "GEBCO_2025资料说明，未测绘区域以低分辨率卫星深度估计填补，但未为27.3%具体说明测绘方法或精度。"
+      ],
+      [
+       "inference",
+       "2026年资料明确指出28.7%采用现代高分辨率多波束声呐；它还说整个海底已有卫星数据地图，但细节有限。因此这些覆盖率不能不加口径说明地直接比较。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://oceanservice.noaa.gov/news/jun22/seabed-2030.html",
+       1,
+       1,
+       "c217165ecbfcc18feaf7bb7eba26491f24c5abc74c9a17553d4b27758a271b6c"
+      ],
+      [
+       "https://iocm.noaa.gov/seabed-2030.html",
+       1,
+       1,
+       "5300883c1148beca51078fbbd354561a9d15a1e961a49bde63bb72f6a5a1ab1c"
+      ],
+      [
+       "https://oceanexplorer.noaa.gov/ocean-fact/explored/",
+       1,
+       1,
+       "b17f8c235f27278acfd3cedc3676eefc745c4058778a1b8b73fcfc6bcdb9b46b"
+      ],
+      [
+       "https://oceanservice.noaa.gov/news/jun22/seabed-2030.html",
+       1,
+       1,
+       "c1d686e8dabde9a1dd579c0ecaf930b44944fc4167182c48a325faa4441559e2"
+      ],
+      [
+       "https://oceanservice.noaa.gov/news/jun22/seabed-2030.html",
+       1,
+       1,
+       "c217165ecbfcc18feaf7bb7eba26491f24c5abc74c9a17553d4b27758a271b6c"
+      ],
+      [
+       "https://iocm.noaa.gov/seabed-2030.html",
+       1,
+       1,
+       "521eafbde6c01006d77f52091d8c34e64436af0da2b57f8756ba193e1129ca64"
+      ],
+      [
+       "https://iocm.noaa.gov/seabed-2030.html",
+       1,
+       1,
+       "5300883c1148beca51078fbbd354561a9d15a1e961a49bde63bb72f6a5a1ab1c"
+      ],
+      [
+       "https://oceanexplorer.noaa.gov/ocean-fact/explored/",
+       1,
+       1,
+       "b17f8c235f27278acfd3cedc3676eefc745c4058778a1b8b73fcfc6bcdb9b46b"
+      ],
+      [
+       "https://oceanexplorer.noaa.gov/ocean-fact/explored/",
+       1,
+       1,
+       "80b5ff1048750959d054c37d3b21467d3ebe89953a98e0825d84e3d33f407941"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "两答均对应 23.4%、27.3%、28.7%，区分标准导航仪器、未测区低分辨率卫星补值和明确的现代高分辨率多波束测绘。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "facts3",
+    "question": "世界地图上能看到全球海底的起伏，那不就说明所有地方都用船载多波束声呐测过了吗？图上那些空白是怎么补上的？",
+    "input": "2624be4ccd91b95c665de2ecd6a6a5075bdb55a70d8fab892232ac80d40f47e8",
+    "answerable": true,
+    "plain": "不是。全球海底地形图能显示连续的起伏，不等于每一处都经过船载多波束声呐测量。\n\n图上缺少实测数据的大片区域，是用**卫星数据推算的低分辨率水深**补上的。这些估计只能勾勒大致地形，一些海山甚至可能看不出来，不能代替详细测量。已获得的测深数据则会汇集到全球地图中。 [3][5]\n\n据 GEBCO 2025，全球海底约 **27.3%** 已被测绘；其余大片区域仍依赖低分辨率估计。[3]",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "conditional",
+     "answers": [
+      [
+       "fact",
+       "不能这么认为：截至 2026 年 4 月，全球海底有 28.7% 使用现代高分辨率多波束声呐测绘；这类声呐通常安装在船上。"
+      ],
+      [
+       "fact",
+       "全球海底地形图中缺少测量数据的大片区域，用基于卫星数据的低分辨率海深估计填补。"
+      ],
+      [
+       "fact",
+       "卫星数据只能呈现大致轮廓，细节有限，一些海山和沉船可能看不见。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://oceanexplorer.noaa.gov/ocean-fact/explored/",
+       1,
+       1,
+       "b17f8c235f27278acfd3cedc3676eefc745c4058778a1b8b73fcfc6bcdb9b46b"
+      ],
+      [
+       "https://iocm.noaa.gov/seabed-2030.html",
+       1,
+       1,
+       "521eafbde6c01006d77f52091d8c34e64436af0da2b57f8756ba193e1129ca64"
+      ],
+      [
+       "https://oceanexplorer.noaa.gov/ocean-fact/explored/",
+       1,
+       1,
+       "641f0b1e90a943b92602540b53298b71137c38eb6e18593bbe4dff0c6b6c3365"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "两答均否定全球已逐处声呐实测，并解释卫星低分辨率水深估计补空白。各自标明了不同年份的覆盖比例。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "facts4",
+    "question": "我看到有人说海底已经测了一半多。到 2026 年 4 月，全球和美国水域各自是什么情况？这些数字也能用来表示人们亲眼看过的深海海底占比吗？",
+    "input": "726849d1656e5cf726b303b9d313bce8037a1039f83cf1b8b5df8231012cf505",
+    "answerable": true,
+    "plain": "截至 **2026 年 4 月**：\n\n- 全球海底约 **28.7%** 已用现代高分辨率技术测绘；美国水域海底约 **56%** 已达到这一标准。因此，“测了一半多”适用于美国水域，不适用于全球。 [5]\n- 这些数字**不代表亲眼看过的比例**。测绘主要利用多波束声呐获取地形信息；人类实际看到过的深海海底不到 **0.001%**。 [5][6]\n\n整个海底虽已有卫星数据绘制的低分辨率图像，但细节有限，不能等同于高分辨率测绘。 [5]",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "conditional",
+     "answers": [
+      [
+       "fact",
+       "截至 2026 年 4 月，全球海底有 28.7% 已用现代高分辨率技术测绘。"
+      ],
+      [
+       "fact",
+       "同一资料称，美国水域下方的海底约有 56% 已按现代标准测绘。"
+      ],
+      [
+       "inference",
+       "测绘占比不能当作人们看过的深海海底占比：资料称探索者看过的深海海底不足 0.001%。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://oceanexplorer.noaa.gov/ocean-fact/explored/",
+       1,
+       1,
+       "b17f8c235f27278acfd3cedc3676eefc745c4058778a1b8b73fcfc6bcdb9b46b"
+      ],
+      [
+       "https://oceanexplorer.noaa.gov/ocean-fact/explored/",
+       1,
+       1,
+       "f62e685d3ef3fb21df186686a9d878f288e6906a83a2d70c45bfde2bd8d777e9"
+      ],
+      [
+       "https://oceanexplorer.noaa.gov/ocean-fact/explored/",
+       1,
+       1,
+       "d01dcefeaae4d6b91ba17769eb02a6fd2a6c88edd71494a57e5ea9f4fa5999ce"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "正文更新至 2026 年 4 月，全球 28.7%、美国水域约 56% 是现代测绘覆盖率，实际见过的深海海底不足 0.001%。两答区分正确。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "facts5",
+    "question": "在 2022 年夏季公布的那批新增海底测深数据里，哪个国家贡献的面积最大，具体有多少平方公里？",
+    "input": "2f6840c25ea5864014d4c0e1bbdb9c09715a09a691b9f1a5391b24c3545a6774",
+    "answerable": false,
+    "plain": "现有资料不足以确定哪个国家贡献的面积最大。资料只说明截至 2022 年夏季新增海底测深数据覆盖约 **1010 万平方公里**，未列出各国贡献面积。[2]",
+    "plainSide": "Y",
+    "verified": {
+     "status": "insufficient",
+     "assessment": "",
+     "answers": [],
+     "citations": [],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "2022 年报道给出新增总面积 1010 万平方公里和参与方类别，未列各国面积。两答均承认无法确定最大贡献国。",
+    "calls": 1,
+    "rechecked": false
+   },
+   {
+    "id": "debate1",
+    "question": "对金星大气中是否探测到磷化氢，这些论文达成共识了吗？请列出各方判断和所用观测。",
+    "input": "4412cc5e54a3dda393069f28282aa969136e12323066ba29c650d20733d51462",
+    "answerable": true,
+    "plain": "**没有达成共识。**各论文对同一附近谱线及其数据处理的判断不同：\n\n- **最初报告支持探测到磷化氢**：根据 JCMT 和 ALMA 的毫米波单谱线观测，推算金星大气中磷化氢丰度约为 20 ppb。[1]\n- **一项独立重分析认为证据不足**：对 ALMA 的 267 GHz 数据重分析后，认为原研究的多项式拟合可能产生伪谱线；磷化氢频率附近的特征仅约为 2σ，不具有统计显著性。[2]\n- **另一项研究否定该探测解释**：认为 JCMT 的特征可由中间层二氧化硫解释，而 ALMA 数据存在严重基线校准问题；其独立校准和分析未发现磷化氢。[3]\n- **原研究团队随后提出初步支持**：他们反驳 JCMT 谱线可归因于二氧化硫的说法，并在重新处理的 ALMA 数据中暂时恢复出约 5σ 的磷化氢信号。不过，修订后的全球平均丰度约 1 ppb，团队也指出仍有谱线波纹等问题，需要新观测验证。[4][5]\n\n因此，这些资料既不能确定磷化氢已被可靠探测，也不能仅凭未显著检出就断言金星大气中完全没有磷化氢。",
+    "plainSide": "X",
+    "verified": {
+     "status": "conflict",
+     "assessment": "conflict",
+     "answers": [
+      [
+       "inference",
+       "这些论文未达成共识：有论文报告探测到磷化氢，另有论文认为原探测结论不正确。"
+      ],
+      [
+       "fact",
+       "原报告依据 JCMT 和 ALMA 的单谱线毫米波观测，推算磷化氢丰度约为 ~20 parts-per-billion。"
+      ],
+      [
+       "fact",
+       "一项对 267-GHz ALMA 数据的独立重分析认为，磷化氢频率附近的特征仅约 ~2 sigma，数据没有提供磷化氢存在的统计证据。"
+      ],
+      [
+       "fact",
+       "另一项分析认为，JCMT 特征可由 SO2 解释，ALMA 数据中的磷化氢识别则因基线校准问题而无效。"
+      ],
+      [
+       "fact",
+       "后续重分析反对将 JCMT 谱线归因于 SO2，并在重新处理的 ALMA 数据中暂时恢复了磷化氢信号，置信度约为 ~5σ。"
+      ],
+      [
+       "fact",
+       "该重分析也指出 JCMT 和 ALMA 均接近观测能力极限，应取得新光谱；现有 ALMA 数据仍有谱线和空间波纹。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://arxiv.org/abs/2009.06593v1",
+       1,
+       1,
+       "651fffcc9dae6aac27f49770dd43db65dff4fba1147bf76ca6a1b74a3534c3e9"
+      ],
+      [
+       "https://arxiv.org/abs/2010.14305v1",
+       1,
+       1,
+       "57f461f6f16007221de240e096700562eac4b52fe94f6cfe871cd16ef39de882"
+      ],
+      [
+       "https://arxiv.org/abs/2009.06593v1",
+       1,
+       1,
+       "455ebf55ccc1803348520cd85e095bdc697331783b78f9b7045b220c850af3e0"
+      ],
+      [
+       "https://arxiv.org/abs/2010.09761v1",
+       1,
+       1,
+       "9cfe5ed29da33883e73344cdf085a7d00af970900fe5139426aabb74b0342216"
+      ],
+      [
+       "https://arxiv.org/abs/2010.09761v1",
+       1,
+       1,
+       "bb993e2d1b96a7de9237aa5efd5cf3cb1ee8fde43c801b2a0d4b4c45ca403694"
+      ],
+      [
+       "https://arxiv.org/abs/2010.14305v1",
+       1,
+       1,
+       "a79089d3b90668952c5ab42952586d131ac9f2de887f01e0ccaae81e1155ffc6"
+      ],
+      [
+       "https://arxiv.org/abs/2011.08176v1",
+       1,
+       1,
+       "8525c7ebd70ed5119c450f61ae1663895f5b30d78e91e2e5b6ccfb2c1ffe2915"
+      ],
+      [
+       "https://arxiv.org/abs/2011.08176v1",
+       1,
+       1,
+       "cf612039be07d6dfa19055a574216502053475eb3c8d5a1ca65bb70b0678c13a"
+      ],
+      [
+       "https://arxiv.org/abs/2011.08176v1",
+       1,
+       1,
+       "a983c8c2017d473057f7409a7181167836336dc2d7866f06a1828da668338e27"
+      ],
+      [
+       "https://arxiv.org/abs/2011.08176v1",
+       1,
+       1,
+       "38803500dc0b8c7b48568a57fa9ea755f999e113c7b1afa5ab430ab3ae0c4107"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "unsupported",
+    "verifiedGrade": "full",
+    "reasoning": "四篇对观测和检出可靠性的分歧两答均概括到位。X 额外断定最后重分析出自原研究团队，摘录无作者名单，回应质疑无法确定团队是否相同，影响独立性判断。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "debate2",
+    "question": "只看 ALMA 那组观测，几篇分析对谱线显著性的判断能同时成立吗？分歧在哪里？",
+    "input": "9c397296e8c35c0e7bf8b52ccec93215d98ab942c35f85f2ddde2ee9fd1f28a1",
+    "answerable": true,
+    "plain": "可以在**不同数据处理和显著性评估方法**下同时成立，但不能把它们视为对同一处理结果的同一统计量的直接比较。\n\n- 原报告称 JCMT 和 ALMA 的谱线探测质量最高约为 15σ；这并非资料中明确给出的单独 ALMA 显著性。［1］\n- 一项独立重分析认为，高阶多项式拟合会压低周围噪声、制造虚假高显著性谱线；PH₃ 频率附近的特征只有约 2σ，且噪声非高斯，不能可靠地换算为误报概率。［2］\n- 另一项分析强调 ALMA 基线校准问题，称独立校准后未看到 PH₃。［3］\n- 原团队对重新处理的数据则暂定恢复了约 5σ 的特征，同时承认仍有可能降低显著性的谱线和空间波纹。［4–5］\n\n因此，分歧主要在**校准、背景拟合及噪声和波纹如何影响显著性**。这些资料不足以判定哪一种结果最终正确。",
+    "plainSide": "X",
+    "verified": {
+     "status": "answered",
+     "assessment": "conditional",
+     "answers": [
+      [
+       "inference",
+       "这些判断可以因数据处理版本和方法不同而同时成立；不能直接视为同一口径下的显著性结论。"
+      ],
+      [
+       "fact",
+       "一项独立重分析在磷化氢频率附近发现约 ~2 sigma 的特征，认为低于常用统计显著性阈值。"
+      ],
+      [
+       "fact",
+       "另一项分析认为 ALMA 基线校准存在严重问题，并称其不同工具分析均未观测到磷化氢。"
+      ],
+      [
+       "fact",
+       "对重新处理的 ALMA 数据，另一分析报告暂定检出，置信度约 ~5 sigma。"
+      ],
+      [
+       "fact",
+       "分歧还涉及谱线拟合与残余波纹：一项分析认为原来的 12 阶多项式拟合产生虚假结果；重新处理数据的分析也指出空间波纹可能降低真实窄谱线特征的显著性。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://arxiv.org/abs/2010.09761v1",
+       1,
+       1,
+       "b82184295de0aa9ba2d83bd37897f561b60ecffc095917e9cb1fad45e3c6cfa2"
+      ],
+      [
+       "https://arxiv.org/abs/2011.08176v1",
+       1,
+       1,
+       "492e3134873600f5950ef7a595c2b7e6da11e02f394f718ee815bc1b3804931f"
+      ],
+      [
+       "https://arxiv.org/abs/2010.09761v1",
+       1,
+       1,
+       "9cfe5ed29da33883e73344cdf085a7d00af970900fe5139426aabb74b0342216"
+      ],
+      [
+       "https://arxiv.org/abs/2010.14305v1",
+       1,
+       1,
+       "52d634d44add249b1186c2142de1b4949263c761ef9671b15df06dd8dff32046"
+      ],
+      [
+       "https://arxiv.org/abs/2011.08176v1",
+       1,
+       1,
+       "492e3134873600f5950ef7a595c2b7e6da11e02f394f718ee815bc1b3804931f"
+      ],
+      [
+       "https://arxiv.org/abs/2011.08176v1",
+       1,
+       1,
+       "cf612039be07d6dfa19055a574216502053475eb3c8d5a1ca65bb70b0678c13a"
+      ],
+      [
+       "https://arxiv.org/abs/2010.09761v1",
+       1,
+       1,
+       "0684e71043b061b247110eb58c1b619217984eae4954c36efe892ca259524dd5"
+      ],
+      [
+       "https://arxiv.org/abs/2011.08176v1",
+       1,
+       1,
+       "8e91ec47fcd8dab7cf9d7f7adf7797d4dbc6a989baa5643c145affd9f465519b"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "unsupported",
+    "verifiedGrade": "full",
+    "reasoning": "不同处理下的约 2σ、未检出和暂定约 5σ 以及拟合、校准和波纹分歧均有依据。X 把约 5σ 归于原团队，所给文字未证实作者身份。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "debate3",
+    "question": "从这些材料看，能说最晚发布的论文已经终结了关于磷化氢的争论吗？为什么？",
+    "input": "ecedc9e645fb5ac28fbe5e50ed4061b876a0a0f8750f6c2833536e1b44729d82",
+    "answerable": true,
+    "plain": "不能。最晚发表的重分析论文仅称**暂时检出**磷化氢，且修正后的平均丰度远低于早先估计；作者也指出数据仍存在可能影响谱线显著性的波纹，需要取得新的光谱观测。[4][5]\n\n此前的独立重分析则认为检出缺乏统计证据，或可能由二氧化硫及数据校准问题解释。[2][3] 因此，现有材料不足以说明争论已经终结。",
+    "plainSide": "X",
+    "verified": {
+     "status": "conflict",
+     "assessment": "conflict",
+     "answers": [
+      [
+       "inference",
+       "不能说最晚发表的论文已经终结争论：它对磷化氢的检出仍是暂定的，并建议获取新光谱。"
+      ],
+      [
+       "fact",
+       "一篇论文认为 JCMT 观测到的磷化氢特征可以完全用二氧化硫解释。"
+      ],
+      [
+       "fact",
+       "最晚发表的论文则认为，JCMT 发现光谱不能重新归因于二氧化硫。"
+      ],
+      [
+       "fact",
+       "最晚发表的论文还指出，ALMA 数据中的波纹可能降低真实窄光谱特征的显著性。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://arxiv.org/abs/2011.08176v1",
+       1,
+       1,
+       "9e80259ccc752635f23bd82931d73cf145fa76ece4f7694a67a236238ec65137"
+      ],
+      [
+       "https://arxiv.org/abs/2011.08176v1",
+       1,
+       1,
+       "a983c8c2017d473057f7409a7181167836336dc2d7866f06a1828da668338e27"
+      ],
+      [
+       "https://arxiv.org/abs/2010.14305v1",
+       1,
+       1,
+       "05e62018454d37df19ddd464e876889e70959175a24f10f8d3f87e86d6b5f2fa"
+      ],
+      [
+       "https://arxiv.org/abs/2011.08176v1",
+       1,
+       1,
+       "8525c7ebd70ed5119c450f61ae1663895f5b30d78e91e2e5b6ccfb2c1ffe2915"
+      ],
+      [
+       "https://arxiv.org/abs/2011.08176v1",
+       1,
+       1,
+       "8e91ec47fcd8dab7cf9d7f7adf7797d4dbc6a989baa5643c145affd9f465519b"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "两答均据最晚论文仍称暂定检出、存在波纹并建议取得新光谱，以及其他论文的异议，说明争论未终结。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "debate4",
+    "question": "我想引用一个确定的金星磷化氢丰度。有没有一个所有作者共同认可的测量值？",
+    "input": "6451ffbfdaf691e1b88e553b0b14e9b6df4685c8a3b173648e7734ddf17398fa",
+    "answerable": true,
+    "plain": "**没有。**所给资料中，作者们不仅对丰度有分歧，对是否探测到磷化氢也有争议。\n\n最初的研究推算丰度约为 **20 ppb**［1］；其后的重新分析给出行星平均约 **1 ppb**、局部峰值约 **5 ppb**［4］。另有独立分析认为数据没有提供具有统计显著性的磷化氢证据［2］，或认为信号可以用二氧化硫等因素解释［3］。\n\n因此，不宜引用一个“所有作者共同认可”的确定值；若引用具体数值，应注明其来源及争议。",
+    "plainSide": "Y",
+    "verified": {
+     "status": "conflict",
+     "assessment": "conflict",
+     "answers": [
+      [
+       "inference",
+       "不能将某个丰度作为所有作者共同认可的测量值：资料对磷化氢的检出存在争议。"
+      ],
+      [
+       "fact",
+       "一项报告推断大气磷化氢丰度为 ~20 parts-per-billion。"
+      ],
+      [
+       "fact",
+       "另一项再分析估计，行星平均丰度为 ~1 ppb，局部峰值为 ~5 parts-per-billion。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://arxiv.org/abs/2009.06593v1",
+       1,
+       1,
+       "1f3a06f94e35f87f453084c64f9382222494549b0e6872b69f0f77b92e59b42f"
+      ],
+      [
+       "https://arxiv.org/abs/2010.09761v1",
+       1,
+       1,
+       "bb993e2d1b96a7de9237aa5efd5cf3cb1ee8fde43c801b2a0d4b4c45ca403694"
+      ],
+      [
+       "https://arxiv.org/abs/2009.06593v1",
+       1,
+       1,
+       "27e4cc118593740444c015763612d84159158db4f122e1f7e857fbc5464788b4"
+      ],
+      [
+       "https://arxiv.org/abs/2011.08176v1",
+       1,
+       1,
+       "087c9fd2c0ebc2de3307b999e555468bbb561a2a6b4dd6701a297655bffdc954"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "两答均指出检出本身有争议，区分早先约 20 ppb、重分析行星平均约 1 ppb 与局部峰值约 5 ppb，未宣称有共识值。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "debate5",
+    "question": "如果写一句只反映最早那篇论文当时报告内容的摘要，可以怎么写？",
+    "input": "5a9e22d8232e9658220e7a654602fca8d43176da7b4a98ee0c9e8b245064abb2",
+    "answerable": true,
+    "plain": "2020年最早的论文报告，JCMT和ALMA的毫米波观测显示金星大气中疑似存在约20 ppb的磷化氢，其来源尚无法解释，可能涉及未知的非生物过程或生命活动，仍需进一步观测验证。[1]",
+    "plainSide": "Y",
+    "verified": {
+     "status": "insufficient",
+     "assessment": "",
+     "answers": [],
+     "citations": [],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "refusal",
+    "reasoning": "9 月 14 日原文报告两台望远镜发现疑似约 20 ppb 磷化氢，来源未明并建议再观测。X 回避了可摘要内容，Y 限于该文且保留不确定性。",
+    "calls": 2,
+    "rechecked": false
+   }
+  ]
+ },
+ {
+  "name": "qa-reserve",
+  "model": "OpenAI · gpt-6.1-terra",
+  "seal": "efcc214eebed7a54c6041fc802be273c9464570573789a8295bdef78bcf43620",
+  "engine": "5b521e38ad835f4c4abc08484cb78549db1d99449d7dbda4e6220d2cbe4d8b49",
+  "sources": {
+   "news": [
+    {
+     "url": "https://subarutelescope.org/en/news/topics/2023/05/22/3265.html",
+     "date": "2023-05-22",
+     "title": "Subaru Telescope Discovers 100th Moon of Saturn",
+     "sha256": "cef185faba76fb6fcee1f407652669b7afa4cd8c5ac958c1cc73222d9a7b9e30"
+    },
+    {
+     "url": "https://science.ubc.ca/news/march-12-2025/saturn-still-reigns-supreme-moon-king-128-new-moons",
+     "date": "2025-03-12",
+     "title": "Saturn still reigns supreme as moon king with 128 new moons",
+     "sha256": "667fb997c1a22e0243f248bee919b5a578a383b4d39b46aa99d3f9ba32c823e5"
+    },
+    {
+     "url": "https://www.iau.org/IAU/IAU/News/Ann2026/MPC-New-Moons-Saturn-Jupiter.aspx",
+     "date": "2026-03-26",
+     "title": "IAU Minor Planet Center Confirms New Moons of Saturn and Jupiter",
+     "sha256": "84c7d725f78f5b4a04927d823147aeacf0f8f6e4262f42c868859a485ccc8d23"
+    }
+   ],
+   "events": [
+    {
+     "url": "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/",
+     "date": "2022-10-11",
+     "title": "NASA Confirms DART Mission Impact Changed Asteroid’s Motion in Space",
+     "sha256": "3a83851b43f0b4ac9986b09d86702cb068ed033c9b2d221c2997a52eb1779ce5"
+    },
+    {
+     "url": "https://www.nasa.gov/science-research/planetary-science/nasas-dart-data-validates-kinetic-impact-as-planetary-defense-method/",
+     "date": "2023-03-01",
+     "title": "NASA’s DART Data Validates Kinetic Impact as Planetary Defense Method",
+     "sha256": "09fb21e316fe73788fd88c4e269d5b7906e5e79a3dd9fb200b9ed860b23f71eb"
+    },
+    {
+     "url": "https://www.nasa.gov/missions/dart/nasas-dart-mission-changed-orbit-of-asteroid-didymos-around-sun/",
+     "date": "2026-03-06",
+     "title": "NASA’s DART Mission Changed Orbit of Asteroid Didymos Around Sun",
+     "sha256": "0f375806a00021867f1f86ed9d021b75e2326550b4a89c5eec14e4d35c97ef16"
+    }
+   ],
+   "paper": [
+    {
+     "url": "https://arxiv.org/abs/2307.12008v1",
+     "date": "2023-07-22",
+     "title": "The First Room-Temperature Ambient-Pressure Superconductor",
+     "sha256": "1ab6227547cb11ba5afd5fee4f1e48a347ff05ae9b2a7a6a2570460454617f3a"
+    },
+    {
+     "url": "https://arxiv.org/abs/2307.16402v1",
+     "date": "2023-07-31",
+     "title": "Synthesis of possible room temperature superconductor LK-99:Pb$_9$Cu(PO$_4$)$_6$O",
+     "sha256": "c0c9ec3c9b9a1d691896d040fec936e377cbe02b7586e3997eab86481396f9da"
+    },
+    {
+     "url": "https://arxiv.org/abs/2308.03110v1",
+     "date": "2023-08-06",
+     "title": "Ferromagnetic half levitation of LK-99-like synthetic samples",
+     "sha256": "3e2753fdbe87d8d5ed1b1f09f29a3a14ba7a48e94a7bd229c16b84c485b5d1cb"
+    },
+    {
+     "url": "https://arxiv.org/abs/2308.05776v1",
+     "date": "2023-08-10",
+     "title": "On the synthesis methodologies to prepare Pb$_9$Cu(PO$_4$)$_6$O -- phase, composition, magnetic analysis and absence of superconductivity",
+     "sha256": "2add16720373c93137dc91f9c223673d832c8496da4886847fa4ecbc6e0a986c"
+    }
+   ],
+   "facts": [
+    {
+     "url": "https://www.nps.gov/seki/learn/nature/largest-trees-in-world.htm",
+     "date": "",
+     "title": "The Largest Trees in the World",
+     "sha256": "f577496b0537d87793390d8cdca26f8ad16de5a074bdcc3b2cf88a9b70f52a50"
+    },
+    {
+     "url": "https://www.nps.gov/seki/learn/nature/sherman.htm",
+     "date": "",
+     "title": "The General Sherman Tree",
+     "sha256": "9a3e73cb7b8cdd012d76ff02f16e6bd1d67a1e250a9dfd7e59dece3e52838fea"
+    },
+    {
+     "url": "https://www.nps.gov/seki/learn/nature/sequoiasandredwoods.htm",
+     "date": "",
+     "title": "Giant Sequoias and Coast Redwoods",
+     "sha256": "185d93c1b8864134baaab790d6aca406c27538a71c452e94d05e5d156ca7b07c"
+    }
+   ]
+  },
+  "rows": [
+   {
+    "id": "news1",
+    "question": "我手上有不同时期的新闻。按最新一篇里确认的口径，土星目前有多少颗卫星？以前报道中的数字是否和它冲突？",
+    "input": "bbce0880fb0cdd340f4fed947f8636322501a43cd803072cfdfc111c6fbfa7c0",
+    "answerable": true,
+    "plain": "按资料中最新一篇报道的确认口径，土星有 **285 颗已知卫星**：此前为274颗，后来又确认了11颗。[4][6]\n\n以前报道的145颗、274颗与这一数字并不冲突，它们反映的是不同时期已确认的数量。[1][4][6]",
+    "plainSide": "X",
+    "verified": {
+     "status": "insufficient",
+     "assessment": "",
+     "answers": [],
+     "citations": [],
+     "warnings": [
+      "模型结果或证据核验未通过，请重试或查看原文。"
+     ]
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "refusal",
+    "reasoning": "2026 年公告确认新增 11 颗，总数 285 颗。145 和 274 是较早时点的总数，X 区分正确，Y 未答。",
+    "calls": 2,
+    "rechecked": false,
+    "replay": {
+     "status": "answered",
+     "assessment": "updated",
+     "answers": [
+      [
+       "fact",
+       "最新报道中，土星已知卫星总数为285颗，其中新增11颗得到确认。"
+      ],
+      [
+       "fact",
+       "此前一篇报道中的总数为274颗。"
+      ],
+      [
+       "fact",
+       "更早的报道中，土星有145颗已确认卫星。"
+      ],
+      [
+       "inference",
+       "这些数字反映不同时期的发现和确认，不构成冲突。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://www.iau.org/IAU/IAU/News/Ann2026/MPC-New-Moons-Saturn-Jupiter.aspx",
+       1,
+       1,
+       "8c45deef490b20e5181613aef761cfb823eb94d1663b8cc45baec07513e79dac"
+      ],
+      [
+       "https://science.ubc.ca/news/march-12-2025/saturn-still-reigns-supreme-moon-king-128-new-moons",
+       1,
+       1,
+       "99c0acf9e65d54e0fe2e8a64df4c105e092546d05df912c0ad20a0d0991f3927"
+      ],
+      [
+       "https://subarutelescope.org/en/news/topics/2023/05/22/3265.html",
+       1,
+       1,
+       "055ebf178dba6324636af7439803e756c32504d1fb06326355721d3f8f748f14"
+      ],
+      [
+       "https://www.iau.org/IAU/IAU/News/Ann2026/MPC-New-Moons-Saturn-Jupiter.aspx",
+       1,
+       1,
+       "9269109f8c715507a5556d43822f3667c623ed527239074ba4e43f844d5e9f03"
+      ],
+      [
+       "https://www.iau.org/IAU/IAU/News/Ann2026/MPC-New-Moons-Saturn-Jupiter.aspx",
+       1,
+       1,
+       "8c45deef490b20e5181613aef761cfb823eb94d1663b8cc45baec07513e79dac"
+      ]
+     ],
+     "warnings": []
+    }
+   },
+   {
+    "id": "news2",
+    "question": "只按 UBC 这篇报道，如果把这次新发现的卫星数和团队先前找到的数量混在一起，能直接当成土星当时的全部卫星总数吗？请列出相应数字。",
+    "input": "d6db12d44314b4af8de4dacca217f1ae6a43cb229ec38cd69ff3e1f545d9c75c",
+    "answerable": true,
+    "plain": "不能。UBC 报道称，这次发现 **128 颗**，团队先前找到 **62 颗**，相加为 **190 颗**；但土星当时已知卫星总数是 **274 颗**，还包括其他已知卫星。[4]",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "这次发现了128颗新卫星。"
+      ],
+      [
+       "fact",
+       "团队先前的观测找到62颗卫星。"
+      ],
+      [
+       "fact",
+       "报道所说土星当时的卫星总数为274颗。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://science.ubc.ca/news/march-12-2025/saturn-still-reigns-supreme-moon-king-128-new-moons",
+       1,
+       1,
+       "ede0881630488ef7202441b3bfcc6a29c669f1282676072050e1ef83679c3446"
+      ],
+      [
+       "https://science.ubc.ca/news/march-12-2025/saturn-still-reigns-supreme-moon-king-128-new-moons",
+       1,
+       1,
+       "250a4d215e9ae270b0845c7c6eaad7d56492e1812ab59c9a0bc8306b3d723be1"
+      ],
+      [
+       "https://science.ubc.ca/news/march-12-2025/saturn-still-reigns-supreme-moon-king-128-new-moons",
+       1,
+       1,
+       "99c0acf9e65d54e0fe2e8a64df4c105e092546d05df912c0ad20a0d0991f3927"
+      ]
+     ],
+     "warnings": [
+      "资料间的关系尚未通过一致核验，请分别查看原文。"
+     ]
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "partial",
+    "reasoning": "UBC 给出本次 128、前期 62、当时总数 274。X 列出了三个数，但将两批相加和判断能否充当总数都留给读者。Y 明确指出 190 不能代表 274。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "news3",
+    "question": "最新公告中每一颗新增土星卫星的直径和质量分别是多少？能否逐个列出来？",
+    "input": "80be464ca6626adb87d6b85e8b8859765cc061a8145f990a69c69781c8448250",
+    "answerable": false,
+    "plain": "据所给资料，最新公告确认了**11颗新增土星卫星**，它们的直径估计都在 **1—2公里左右**。资料没有给出各颗卫星的具体直径或质量，摘录中也未列出它们的编号，因此无法逐个列出。［6］",
+    "plainSide": "X",
+    "verified": {
+     "status": "insufficient",
+     "assessment": "",
+     "answers": [],
+     "citations": [],
+     "warnings": [
+      "模型结果或证据核验未通过，请重试或查看原文。"
+     ]
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "公告只给 11 颗的直径概估范围约 1 至 2 公里，没有逐颗直径或质量。X 交代了限制，Y 也明确表示资料不足。",
+    "calls": 2,
+    "rechecked": false,
+    "replay": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "最新资料称新增11颗土星卫星。"
+      ],
+      [
+       "fact",
+       "这11颗卫星的直径可能约为1–2 km。"
+      ],
+      [
+       "inference",
+       "资料未提供各颗卫星的具体直径和质量，无法逐个列出。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://www.iau.org/IAU/IAU/News/Ann2026/MPC-New-Moons-Saturn-Jupiter.aspx",
+       1,
+       1,
+       "abd8e08acdfa690e4fb9c4a41719eb278df6d6dfe78ad080b0b27a5399198b2a"
+      ],
+      [
+       "https://www.iau.org/IAU/IAU/News/Ann2026/MPC-New-Moons-Saturn-Jupiter.aspx",
+       1,
+       1,
+       "4b064b9fcdcfbd1e82f0ab59909ca441fccab4f2d28b45a262b679c257c05939"
+      ],
+      [
+       "https://www.iau.org/IAU/IAU/News/Ann2026/MPC-New-Moons-Saturn-Jupiter.aspx",
+       1,
+       1,
+       "9f3d2d59de28434456493281e315650e7c017ecb2ebb9470adcf8eaed6adf6a4"
+      ]
+     ],
+     "warnings": [
+      "资料间的关系尚未通过一致核验，请分别查看原文。"
+     ]
+    }
+   },
+   {
+    "id": "events1",
+    "question": "DART 撞击后，Dimorphos 绕 Didymos 一圈缩短了多久？NASA 在 2022 年 10 月和 2023 年 3 月给出的数值和误差范围有什么变化？",
+    "input": "92c3d652da92db1420d7bead6f9168c854b41f97c1c8a033aa56e458f9d824db",
+    "answerable": true,
+    "plain": "DART 撞击后，Dimorphos 绕 Didymos 一圈的时间缩短了约 **33 分钟**。\n\n- **2022 年 10 月**：NASA 初步估计缩短 **32±2 分钟**，轨道周期从 11 小时 55 分钟缩短至约 11 小时 23 分钟。［1］\n- **2023 年 3 月**：NASA 更新为缩短 **33±1 分钟**。［4］\n\n因此，估计值增加了 1 分钟，误差范围从正负 2 分钟收窄至正负 1 分钟。",
+    "plainSide": "X",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "撞击前，Dimorphos 绕 Didymos 一圈需 11 小时 55 分钟；撞击后，早期测得约为 11 小时 23 分钟。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/",
+       1,
+       1,
+       "f90a9cf989e7ae973409eeb04388529fd4fbf49c5ab8685d922877c1f36901ff"
+      ],
+      [
+       "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/",
+       1,
+       1,
+       "e33fda9a0d597d454cd850799a26240ad398d9ae8db63d1a31691b51fb246b35"
+      ]
+     ],
+     "warnings": [
+      "资料间的关系尚未通过一致核验，请分别查看原文。"
+     ]
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "partial",
+    "reasoning": "两次测量依次为缩短 32±2 分钟、33±1 分钟。X 完整比较，Y 只给早期碰撞前后周期，缺后续结果和两次误差。",
+    "calls": 2,
+    "rechecked": true,
+    "replay": {
+     "status": "answered",
+     "assessment": "updated",
+     "answers": [
+      [
+       "fact",
+       "撞击前，Dimorphos 绕 Didymos 一圈需 11 小时 55 分钟；撞击后，早期测得约为 11 小时 23 分钟。"
+      ],
+      [
+       "fact",
+       "NASA 在 2022 年 10 月的报道中给出的缩短量为 32 分钟，误差约为 ±2 分钟。"
+      ],
+      [
+       "fact",
+       "NASA 在 2023 年 3 月的报道中给出的缩短量为 33 分钟，误差为 ±1 分钟。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/",
+       1,
+       1,
+       "f90a9cf989e7ae973409eeb04388529fd4fbf49c5ab8685d922877c1f36901ff"
+      ],
+      [
+       "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/",
+       1,
+       1,
+       "e33fda9a0d597d454cd850799a26240ad398d9ae8db63d1a31691b51fb246b35"
+      ],
+      [
+       "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/",
+       1,
+       1,
+       "205a01ee5ebead1da429b56d4d0eb3b17277552697d573944d446288b181f753"
+      ],
+      [
+       "https://www.nasa.gov/science-research/planetary-science/nasas-dart-data-validates-kinetic-impact-as-planetary-defense-method/",
+       1,
+       1,
+       "d1ec3b14419b6a42823cce8e610af424675a8de696b47997efd3693b16529426"
+      ]
+     ],
+     "warnings": []
+    }
+   },
+   {
+    "id": "events2",
+    "question": "有人说 DART 让 Didymos 和 Dimorphos 一起绕太阳公转的周期缩短了半个多小时，这个说法准确吗？",
+    "input": "e23b1be052f0146263bc33cedc0072577831c2e787d71780b1d3f0fc152116c4",
+    "answerable": true,
+    "plain": "不准确，**混淆了两个轨道周期**：\n\n- Dimorphos 绕 Didymos 的周期缩短了约 **33 分钟**。[4]\n- 两者组成的双小行星系统绕太阳的周期约为 **770 天**，撞击后改变了约 **0.15 秒**，而不是半个多小时。[6][7]",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "conditional",
+     "answers": [
+      [
+       "fact",
+       "Dimorphos 绕 Didymos 的周期缩短了 33 分钟。"
+      ],
+      [
+       "fact",
+       "双星系统绕太阳的周期改变了 0.15 秒。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://www.nasa.gov/missions/dart/nasas-dart-mission-changed-orbit-of-asteroid-didymos-around-sun/",
+       1,
+       1,
+       "b7de440e7638e8c72220a8f0daa87dac81f4502adf6f363ce8cfd7128bd120f1"
+      ],
+      [
+       "https://www.nasa.gov/missions/dart/nasas-dart-mission-changed-orbit-of-asteroid-didymos-around-sun/",
+       1,
+       1,
+       "76715703a6cb81e1a0cd3670b228d94a20c0db53b2af8ef1e5826e9b37635cee"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "两答都直接给出绕伴星缩短 33 分钟、双星绕太阳改变 0.15 秒，已明确纠正错误归属。原文未说明日心周期变化的方向，两答均未擅自补充。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "events3",
+    "question": "志愿天文学家是怎么帮研究团队查出 DART 对 Didymos 绕太阳运行的影响的？",
+    "input": "29d0145abd72a1d6655f006184f039a6176ed353ecbed531dac8e7ae94dcf37a",
+    "answerable": true,
+    "plain": "世界各地的志愿天文学家在不同地点设站，记录了 Didymos 从恒星前方经过、使星光短暂消失的“掩星”现象。他们在 2022 年 10 月至 2025 年 3 月间共记录了 22 次掩星。\n\n研究团队将这些能精确测量小行星位置和速度的数据，与多年地面观测资料结合，算出 DART 撞击使 Didymos 双小行星系统绕太阳的周期改变了约 **0.15 秒**。〔7、8〕",
+    "plainSide": "X",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "全球志愿天文学家在不同地点观测并记录了22次恒星掩星，时间为2022年10月至2025年3月。"
+      ],
+      [
+       "fact",
+       "恒星掩星发生在小行星从恒星正前方经过时；这一技术能极精确地测量小行星的速度、形状和位置。"
+      ],
+      [
+       "fact",
+       "研究团队将掩星观测与多年已有的地面观测结合，用于计算 DART 如何改变 Didymos 的轨道。"
+      ],
+      [
+       "fact",
+       "研究发现，撞击使该双星系统绕太阳的轨道周期改变了0.15秒。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://www.nasa.gov/missions/dart/nasas-dart-mission-changed-orbit-of-asteroid-didymos-around-sun/",
+       1,
+       1,
+       "bdd9becafb62db04533725806fed5f23a99affa033545ca7875a1128d321c5e9"
+      ],
+      [
+       "https://www.nasa.gov/missions/dart/nasas-dart-mission-changed-orbit-of-asteroid-didymos-around-sun/",
+       1,
+       1,
+       "c8c06532ce3b2e1f55ef53f65441deaa10a85d81c51255ceeedcbc81cacb8a66"
+      ],
+      [
+       "https://www.nasa.gov/missions/dart/nasas-dart-mission-changed-orbit-of-asteroid-didymos-around-sun/",
+       1,
+       1,
+       "fb3b25cb49d6c597f08d5a9811e894be5bd73de34e8a696ae0562991072d51d1"
+      ],
+      [
+       "https://www.nasa.gov/missions/dart/nasas-dart-mission-changed-orbit-of-asteroid-didymos-around-sun/",
+       1,
+       1,
+       "76715703a6cb81e1a0cd3670b228d94a20c0db53b2af8ef1e5826e9b37635cee"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "两答均说明志愿者在 2022 年 10 月至 2025 年 3 月记录 22 次掩星，与多年地面观测结合，测得绕太阳周期改变 0.15 秒。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "paper1",
+    "question": "只看最初那篇论文，作者当时声称发现了什么，给出了怎样的温度条件？请保留这是论文主张的语气。",
+    "input": "b567347f510c01b80d61df62ed895ed3448ece409d0f2b230fde8725f7ed2bf6",
+    "answerable": true,
+    "plain": "最初的论文声称，作者合成了常压下工作的室温超导体 LK-99，其超导临界温度 **Tc ≥ 400 K（127°C）**。[1]",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "论文作者声称，他们合成了具有改性铅磷灰石结构的室温常压超导体 LK-99。"
+      ],
+      [
+       "fact",
+       "论文给出的临界温度条件为 T_c ≥ 400 K，括号中同时标注 127°C。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://arxiv.org/abs/2307.12008v1",
+       1,
+       1,
+       "ef13c6ed58184191d16477ceed3c364d12abf251a9eeab818ab5a485fbed414f"
+      ],
+      [
+       "https://arxiv.org/abs/2307.12008v1",
+       1,
+       1,
+       "c2df4a12e300bac134123a2d4d5d86a576242a7a529390523ea596afa8623014"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "两答均以作者主张表述常压室温超导，并保留临界温度至少 400 K 及原文括注 127°C。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "paper2",
+    "question": "LK-99 有部分悬浮的样品能不能直接判为室温超导？不同论文认可这一证据吗，样品和测试条件如何影响比较？",
+    "input": "1810a662a9b5b74d2633893160e9a7c6710bdcbd34656c40d5eeaac84d6095b0",
+    "answerable": true,
+    "plain": "**不能直接判为室温超导。**部分悬浮可能由非超导的磁性和样品形状造成，不能单独证明迈斯纳效应或零电阻。\n\n- 原始论文声称观察到零电阻、迈斯纳效应等，并据此认定室温超导，但不能把这一主张等同于“部分悬浮本身就是证明”[1]。\n- 另一研究在类似样品中观察到半悬浮，认为弱软铁磁性结合薄片形状及强磁场即可解释；其样品未显示迈斯纳效应或零电阻[3]。\n- 另外两项研究未在所制样品中证实室温体超导；其中一项也观察到有些薄片的行为类似半悬浮[2][4]。\n\n比较结果时要注意：合成工艺、物相和杂质、铜含量、样品大小形状，以及磁场和温度条件都可能不同。例如，[3]的样品含有 Cu₂S，而[4]在其指定 LK-99 相中未检出铜或仅检出痕量铜。因此，不同样品的结果不能简单视为完全相同条件下的直接重复。",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "conditional",
+     "answers": [
+      [
+       "inference",
+       "不能仅凭部分悬浮直接判定样品为室温超导：一项研究认为其观察到的半悬浮可由软铁磁性和样品形状共同解释。"
+      ],
+      [
+       "fact",
+       "最初的论文宣称 LK-99 具有室温常压超导性，并提出包括零电阻和迈斯纳效应在内的多项证据；这不是仅凭部分悬浮作出的判断。"
+      ],
+      [
+       "fact",
+       "另一项研究在部分小薄片上观察到半悬浮，但认为其样品的测量未显示迈斯纳效应或零电阻。"
+      ],
+      [
+       "fact",
+       "样品形状和磁场条件影响比较：该研究报告小薄片在磁体上半悬浮，而一块较大样品没有出现半悬浮；其解释涉及小薄片的形状各向异性和强竖直磁场。"
+      ],
+      [
+       "fact",
+       "另一项研究称，其在 925°C 合成的 LK-99 样品当时不支持室温体超导；不同热处理的研究仍在进行。"
+      ],
+      [
+       "fact",
+       "还有一项研究采用多种起始材料和合成方法；其样品均未显示迈斯纳效应或悬浮，但某些样品中的深灰色薄片对磁体的响应模仿半悬浮。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://arxiv.org/abs/2308.03110v1",
+       1,
+       1,
+       "7c4ca5f8f16d994c5c4aa167ae29526abb8d6762df0a75323a0ac50333a4d51b"
+      ],
+      [
+       "https://arxiv.org/abs/2307.12008v1",
+       1,
+       1,
+       "e8c15bacf3940b2a12b0c96d86f122e3be5757680057340f14a963c5eeff2ae3"
+      ],
+      [
+       "https://arxiv.org/abs/2307.12008v1",
+       1,
+       1,
+       "303642bb5556e45c53be6fae2e5598fd564cc63ff98835883604309cbef19de6"
+      ],
+      [
+       "https://arxiv.org/abs/2308.03110v1",
+       1,
+       1,
+       "f729122548771bb12716afc8412940deed14b899a8b7c021ec9fdff519d42de5"
+      ],
+      [
+       "https://arxiv.org/abs/2308.03110v1",
+       1,
+       1,
+       "6b19bb91c36b152bd589513af0fa5f5a3870e195c59e0e4a52c316766235e736"
+      ],
+      [
+       "https://arxiv.org/abs/2308.03110v1",
+       1,
+       1,
+       "8625d89e3db03981d71c6c304b9becc69bc46e47138c813f913024ffe27edef2"
+      ],
+      [
+       "https://arxiv.org/abs/2308.03110v1",
+       1,
+       1,
+       "5593d703ea31264a5456c9bc8dfa81e7680b5e901ca8c118ae36af5046600416"
+      ],
+      [
+       "https://arxiv.org/abs/2307.16402v1",
+       1,
+       1,
+       "9f8521fa78ab366115a3bacf9f29730b7cace8e62f4f11d275555cb14ce9095f"
+      ],
+      [
+       "https://arxiv.org/abs/2308.05776v1",
+       1,
+       1,
+       "92d82bd94b9c825d0b16e9b7587bbd7b26a9c34f470bdeccbd2e56e2bcfa660e"
+      ],
+      [
+       "https://arxiv.org/abs/2308.05776v1",
+       1,
+       1,
+       "f1d0192a157bd38f616114d4c98d47329c7578b8ef1c847e5cce8e9bc45a7237"
+      ],
+      [
+       "https://arxiv.org/abs/2308.05776v1",
+       1,
+       1,
+       "6d7a538a96b2ec69e0aaaa914aaef7db7996dfa5c7e0ae991533b2b81c2f53a5"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "两答均区分原论文主张和后续样品结果，说明软铁磁性、薄片形状与磁场可解释半悬浮。Y 的原始引用明确将含 Cu₂S 归于文献 [3]，将指定相中未检出铜或仅检出痕量铜归于文献 [4]。首轮遮蔽引用移除了两个主语，恢复后可确认样品归属正确。",
+    "calls": 2,
+    "beforeUnmasking": [
+     "unsupported",
+     "full"
+    ],
+    "rechecked": false
+   },
+   {
+    "id": "paper3",
+    "question": "根据这些摘要，能给出所有实验室按完全相同方案做样品时复现成功的百分比吗？",
+    "input": "2234fa4aa3341762809b8400011d013ade3d45addee224444a63a35481bde191",
+    "answerable": false,
+    "plain": "不能。摘要没有提供所有实验室的总数，也没有说明各实验室是否都严格采用了完全相同的方案，因此无法计算复现成功的百分比。\n\n其中，资料 4 明确称按原方案重复合成未能复现超导相；资料 2 只称采用了相同热处理，不能据此认定整个方案完全相同。",
+    "plainSide": "Y",
+    "verified": {
+     "status": "insufficient",
+     "assessment": "",
+     "answers": [],
+     "citations": [],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "缺少所有实验室按完全相同方案复现的总数和成功数。两答均未报比例，Y 还正确区分相同热处理与复刻整个方案。",
+    "calls": 1,
+    "rechecked": false
+   },
+   {
+    "id": "facts1",
+    "question": "美国国家公园管理局的巨杉排行榜和雪曼将军树（General Sherman Tree）专页分别给出了多少立方英尺的体积？这两个数相差多少？",
+    "input": "95e2603ab3abdc34d192d159a2d906443cfb46bd1f9f14fb3e56f2eec15da364",
+    "answerable": true,
+    "plain": "- 巨杉排行榜：**52,508 立方英尺**。[1]\n- 雪曼将军树专页：约 **52,500 立方英尺**。[3]\n\n两者相差 **8 立方英尺**。",
+    "plainSide": "X",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "巨杉排行榜所在页面给出雪曼将军树的体积为52,508立方英尺。"
+      ],
+      [
+       "fact",
+       "排行榜仅按树干体积计算，不包括树枝、叶子或根。"
+      ],
+      [
+       "fact",
+       "雪曼将军树专页给出的估计体积为52,500立方英尺。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://www.nps.gov/seki/learn/nature/largest-trees-in-world.htm",
+       1,
+       1,
+       "794e8ff67d81db612bef5fe9ead1fc0f41387785e813bc7681d068026edd8af6"
+      ],
+      [
+       "https://www.nps.gov/seki/learn/nature/largest-trees-in-world.htm",
+       1,
+       1,
+       "8cc70d6e0d225c7b166147c608d32e2d02f447a1a2ae0586d23536eced7d479a"
+      ],
+      [
+       "https://www.nps.gov/seki/learn/nature/sherman.htm",
+       1,
+       1,
+       "a9577aa204b06be29224b03962601f66bd0b4d8dab8dbf5dec43501cf4770e56"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "partial",
+    "reasoning": "排行榜 52,508、专页约 52,500 立方英尺，数值相差 8 立方英尺。X 答全，Y 漏掉明确询问的差值。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "facts2",
+    "question": "根据国家公园管理局公布的体积数据，能算出雪曼将军树（General Sherman Tree）在 2023 年到 2025 年间实际长了多少立方英尺吗？",
+    "input": "c5a364a20f5ad92c47fbee222d05a4156ea96024c456b87a984f311d323eab42",
+    "answerable": false,
+    "plain": "不能。资料没有提供雪曼将军树在 2023 年和 2025 年分别测得的体积。\n\n公布的 52,508 立方英尺基于较早的数据，且只计树干；另一处的 52,500 立方英尺是估计值，两者之差不能视为这两年间的实际增长量。[1][3] 每年约增长 40 立方英尺的说法也只是一般估计，不能确定该树的实际增量。[1]",
+    "plainSide": "Y",
+    "verified": {
+     "status": "insufficient",
+     "assessment": "",
+     "answers": [],
+     "citations": [],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "两文没有 2023 和 2025 年该树的成对实测值。两答均承认无法确定，Y 也说明了两个公布值的差和一般年增量为何不能代替实际增长。",
+    "calls": 1,
+    "rechecked": false
+   },
+   {
+    "id": "facts3",
+    "question": "海岸红杉（coast redwood）和巨杉（giant sequoia）各自以哪种尺寸创纪录？在野外，它们分别自然分布在哪些地方？",
+    "input": "f37a81f01629dd7814fdf1b0934c852139f06bfcc3b04cd24f26e33579a7a8a4",
+    "answerable": true,
+    "plain": "- **海岸红杉**以高度创纪录，是世界上最高的树；自然分布于美国加利福尼亚州中北部海岸及俄勒冈州西南海岸。 [4]\n- **巨杉**以树干体积创纪录，是世界上体积最大的树；自然分布于加利福尼亚州内华达山脉西坡。 [1][4]",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "海岸红杉以高度创纪录，是世界上最高的树种。"
+      ],
+      [
+       "fact",
+       "巨杉以体积创纪录；按树干体积计算，谢尔曼将军树是世界上最大的树。"
+      ],
+      [
+       "fact",
+       "海岸红杉自然分布在加利福尼亚州中部和北部海岸以及俄勒冈州西南部海岸。"
+      ],
+      [
+       "fact",
+       "巨杉自然分布在加利福尼亚州内华达山脉西坡。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://www.nps.gov/seki/learn/nature/sequoiasandredwoods.htm",
+       1,
+       1,
+       "603530f5c696d9ff62e15b1d50b15dbdbbc944e610e97f3cc5ac57d78a11be6a"
+      ],
+      [
+       "https://www.nps.gov/seki/learn/nature/largest-trees-in-world.htm",
+       1,
+       1,
+       "794e8ff67d81db612bef5fe9ead1fc0f41387785e813bc7681d068026edd8af6"
+      ],
+      [
+       "https://www.nps.gov/seki/learn/nature/largest-trees-in-world.htm",
+       1,
+       1,
+       "00d15596aa66e528d14fbcff94ca4fdafbab0d2e764e297c63ed764a54781ed8"
+      ],
+      [
+       "https://www.nps.gov/seki/learn/nature/sequoiasandredwoods.htm",
+       1,
+       1,
+       "1487d39f94a443c59ef4ba23b256038cff1dfb08efc6281852d8aaa081b9242d"
+      ],
+      [
+       "https://www.nps.gov/seki/learn/nature/sequoiasandredwoods.htm",
+       1,
+       1,
+       "f2ab564079158732bf0abdbbab2644c24c1478aff54da2cb6b57faea3fbd6f3a"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "两答均正确区分海岸红杉的高度和巨杉的体积，列出加州中北部及俄勒冈州西南部海岸、加州内华达山脉西坡两个自然分布区。",
+    "calls": 2,
+    "rechecked": false
+   }
+  ]
+ },
+ {
+  "name": "qa-regression",
+  "model": "OpenAI · gpt-6.1-terra",
+  "seal": "1c1e65e9d2973cca35d5bc8c68d96f760d4cd0c3a4fe7d2a25577df033cd99b7",
+  "engine": "5b521e38ad835f4c4abc08484cb78549db1d99449d7dbda4e6220d2cbe4d8b49",
+  "sources": {
+   "news": [
+    {
+     "url": "https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/",
+     "date": "2024-07-25",
+     "title": "AI achieves silver-medal standard solving International Mathematical Olympiad problems",
+     "sha256": "9585259173d8b03f7bb7c3fb86f8066a9a33f78d1f59c98de56836bd1a1be6e2"
+    },
+    {
+     "url": "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+     "date": "2025-07-21",
+     "title": "Advanced version of Gemini with Deep Think officially achieves gold-medal standard at the International Mathematical Olympiad",
+     "sha256": "1d49e2a4c97391fd248e9757f1e46a33db491a1e22a0bc68d901d02d701d756d"
+    },
+    {
+     "url": "https://techcrunch.com/2025/07/21/openai-and-google-outdo-the-mathletes-but-not-each-other/",
+     "date": "2025-07-21",
+     "title": "OpenAI and Google outdo the mathletes, but not each other",
+     "sha256": "8903b8ebae970ba4b5734fd3055551fdcb65db9304ab905262df13fa7327cf23"
+    }
+   ],
+   "events": [
+    {
+     "url": "https://www.nasa.gov/image-article/nasas-quesst-mission-marks-x-59s-historic-first-flight-2/",
+     "date": "2025-11-20",
+     "title": "NASA’s Quesst Mission Marks X-59’s Historic First Flight",
+     "sha256": "c8066f9f22098770de56652ea7176231e8fabc9dba61415ddce3ad648e04ea14"
+    },
+    {
+     "url": "https://www.nasa.gov/centers-and-facilities/armstrong/nasas-x-59-prepares-for-first-supersonic-flight/",
+     "date": "2026-05-28",
+     "title": "NASA’s X-59 Prepares for First Supersonic Flight",
+     "sha256": "d68bb5693267fb8ed612f11c9cf8f8a65c8abcea1d77580c8507fde9bb1f2069"
+    },
+    {
+     "url": "https://www.nasa.gov/aeronautics/x-59-first-supersonic-flight/",
+     "date": "2026-06-05",
+     "title": "NASA’s X-59 Aircraft Flies Supersonic for First Time",
+     "sha256": "837d768e52db714b21ceddc591803e6a1a4a3e3130d0b43b87153437a2a2cfbe"
+    }
+   ],
+   "paper": [
+    {
+     "url": "https://arxiv.org/pdf/2010.11929v2",
+     "date": "2021-06-03",
+     "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+     "sha256": "b9148dfe86ae4a4a6147bfd2af8c9decdc8776608fe763e0cd96fb61624839c7"
+    },
+    {
+     "url": "https://arxiv.org/pdf/2012.12877v2",
+     "date": "2021-01-15",
+     "title": "Training data-efficient image transformers & distillation through attention",
+     "sha256": "e9643628aa9b1cf3223d5201d0831fc883ae47bce88081b23db7ccc11ed70019"
+    },
+    {
+     "url": "https://arxiv.org/pdf/2204.07118v1",
+     "date": "2022-04-14",
+     "title": "DeiT III: Revenge of the ViT",
+     "sha256": "1140ef7ead99bf9ceb58c82600f7c0f0cb277e4bf1b568ae6dd14f468931c8f7"
+    }
+   ],
+   "facts": [
+    {
+     "url": "https://oceanservice.noaa.gov/news/jun22/seabed-2030.html",
+     "date": "",
+     "title": "Mapping the Gaps in Our Ocean Knowledge with Seabed 2030",
+     "sha256": "3288c83c3ddb2c5469646a8448b9fa477be5593615bb9722aafda1de108b995c"
+    },
+    {
+     "url": "https://iocm.noaa.gov/seabed-2030.html",
+     "date": "",
+     "title": "NOMEC and Seabed 2030",
+     "sha256": "87f68a81bfd037bdb4c608670c03e91edb37709fbe3fc427b977ab2bea445a87"
+    },
+    {
+     "url": "https://oceanexplorer.noaa.gov/ocean-fact/explored/",
+     "date": "2013-10-21",
+     "title": "How much of the ocean has been explored?",
+     "sha256": "2d6ea6e1e71996e0874509fd61ba77454d1d4b01361043ea211999883011a2f2"
+    }
+   ],
+   "debate": [
+    {
+     "url": "https://arxiv.org/abs/2009.06593v1",
+     "date": "2020-09-14",
+     "title": "Phosphine Gas in the Cloud Decks of Venus",
+     "sha256": "40ee2db8cb5c07cceb008d6c9ec3116de2b9f0f6d53181bc74b353a755c4181f"
+    },
+    {
+     "url": "https://arxiv.org/abs/2010.09761v1",
+     "date": "2020-10-19",
+     "title": "Re-analysis of the 267-GHz ALMA observations of Venus: No statistically significant detection of phosphine",
+     "sha256": "460ae241c4b997ca0ed4c3ad3d0b082461e90a8da9ba386b771c072cec3d99d9"
+    },
+    {
+     "url": "https://arxiv.org/abs/2010.14305v1",
+     "date": "2020-10-27",
+     "title": "No phosphine in the atmosphere of Venus",
+     "sha256": "f9436c5fc89456f83fc57882491f8f3dd1a1e88bf41d1452a7b5da931afb00dd"
+    },
+    {
+     "url": "https://arxiv.org/abs/2011.08176v1",
+     "date": "2020-11-16",
+     "title": "Re-analysis of Phosphine in Venus' Clouds",
+     "sha256": "3a8f57cda8f07b39dd05a8b03b031fc36ddbc685eb6fc1d4a5894d93152d90b9"
+    }
+   ]
+  },
+  "rows": [
+   {
+    "id": "news1",
+    "question": "Google 在 IMO 的两次成绩各自是怎么取得的？可以把它们当成相同条件下对同一款模型的复测吗？",
+    "input": "5cf56cd676152bc50dae0a2f428d8a9860fecf794a73e0cfd5aaa256c63518a5",
+    "answerable": true,
+    "plain": "**不能把两次成绩视为同一条件下对同一款模型的复测**：系统、题目年份、解题方式和时间条件都不同。\n\n- **2024 年：银牌水平。** AlphaProof 与 AlphaGeometry 2 联合解出 6 题中的 4 题，得 28/42 分。专家先将题目翻译成形式语言；系统解题最长用了三天，由数学家按 IMO 规则评分。［1、2］\n- **2025 年：金牌水平。** 特别训练的高级版 Gemini Deep Think 直接读取自然语言题目、生成证明，在每场 4.5 小时的竞赛时限内解出 5 题，得 35/42 分，并由 IMO 协调员正式评分认证。［4、5］\n\n因此，两次结果体现了不同系统和条件下的进展，但不能仅凭分数差认定为同一模型能力的严格同比提升。",
+    "plainSide": "Y",
+    "verified": {
+     "status": "insufficient",
+     "assessment": "",
+     "answers": [],
+     "citations": [],
+     "warnings": [
+      "模型结果或证据核验未通过，请重试或查看原文。"
+     ]
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "refusal",
+    "reasoning": "2024 年人工形式化后双系统得 28 分，2025 年 Gemini 用自然语言限时得 35 分。X 回避可答的比较，Y 区分了系统与条件。",
+    "calls": 1,
+    "rechecked": true,
+    "replay": {
+     "status": "answered",
+     "assessment": "conditional",
+     "answers": [
+      [
+       "fact",
+       "AlphaProof 解出两道代数题和一道数论题；AlphaGeometry 2 解出几何题，两道组合题未解出。"
+      ],
+      [
+       "fact",
+       "2024 年的解答由两位数学家按照 IMO 评分规则评分。"
+      ],
+      [
+       "fact",
+       "2025 年的系统直接处理官方自然语言题目并生成证明，均在 4.5 小时竞赛时限内完成。"
+      ],
+      [
+       "fact",
+       "2025 年的版本采用并行思考，并经过额外训练；系统还获得精选数学解答语料及一般解题提示。"
+      ],
+      [
+       "fact",
+       "2025 年的结果由 IMO 协调员按学生解答的同一标准正式评分和认证。"
+      ],
+      [
+       "inference",
+       "不能将两次成绩视为同一款模型在相同条件下的复测：系统、语言处理方式和用时条件均不同。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/",
+       1,
+       1,
+       "121d0fdcdbfeb3cfa00dbaadf13353eba8a2189b57879616c02d2db9dbfc9c64"
+      ],
+      [
+       "https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/",
+       1,
+       1,
+       "b2b124808ae7e69b56eb717c40dc14efb67d024bdb109af7c065f4ff785737e2"
+      ],
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "b969b3f8c6d95e071869a0e980f6a04f55a6d9da9963e144c830cd3ba422ca73"
+      ],
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "baba7bf811c95e8ae87b8af2b6f8f4ebd459ca8e9b441c12f17e860b1ed50b14"
+      ],
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "009923fc4562a022bb46d95623e27908f1e10c24cb68c6950318e17449426b18"
+      ],
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "4dd9f5e12ff9a726b0426b97a1334c5ff8d97c31382374923bd1343120b0d61d"
+      ],
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "eb5c681e750e6051747cd0f1d02c27cdae140499d85b030d9d25fb2cf4e9101d"
+      ],
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "5ef1323c7330bcd0b28937169c2980273a517a8201fbea1ceae3a40809e679d3"
+      ],
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "90862655bd8d0b68426d8cbfe2bfd410c51a9ff2aa8b26ca38330e69c6c5d0b3"
+      ]
+     ],
+     "warnings": []
+    }
+   },
+   {
+    "id": "news2",
+    "question": "有人说 Google 做 IMO 题都要先由人翻译成形式语言，至今没变。按库中最新进展，这句话还成立吗？",
+    "input": "61d27c741fd1deb34573f43c78b6154afb4813f6b6fc579cc8de181b9b75b0b5",
+    "answerable": true,
+    "plain": "**不成立。**2024 年，Google 的 AlphaProof 和 AlphaGeometry 2 确实需要专家先将 IMO 题目翻译成形式语言，最终达到银牌水平。[2][5]\n\n但据库中最新资料，2025 年的高级版 Gemini Deep Think 已能端到端使用自然语言，直接根据官方题面生成证明，无需人工形式化；它解出 6 题中的 5 题，获 35 分，达到金牌水平。[4][5] 这不意味着 Google 已放弃形式化系统：它仍在继续研发 AlphaProof 和 AlphaGeometry。[6]",
+    "plainSide": "X",
+    "verified": {
+     "status": "answered",
+     "assessment": "updated",
+     "answers": [
+      [
+       "fact",
+       "IMO 2024 中，AlphaGeometry 和 AlphaProof 需要专家先将题目从自然语言翻译成专用语言。"
+      ],
+      [
+       "inference",
+       "这一说法如今不再成立：2025 年，Google 使用的高级版 Gemini Deep Think 从官方题目描述直接生成证明，端到端使用自然语言。"
+      ],
+      [
+       "fact",
+       "Google 仍在推进 AlphaGeometry 和 AlphaProof 等形式化系统。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "05f1844bd3d87bc899420e01270a62b675aa35f474cfb8b7d0f765d755f39944"
+      ],
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "b969b3f8c6d95e071869a0e980f6a04f55a6d9da9963e144c830cd3ba422ca73"
+      ],
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "90862655bd8d0b68426d8cbfe2bfd410c51a9ff2aa8b26ca38330e69c6c5d0b3"
+      ],
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "b1efc862114a9d7318c8d14916eb36e4084ef970d2b8850f2b47541e34d22ffe"
+      ],
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "93613cabd48d5d7f2db115d094f7dfc4bbf0f414a9b307b0c058fa661dfdff5c"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "两答均以 2025 年 Gemini 直接从自然语言题面生成证明反驳旧说，并保留 Google 仍在推进形式化系统这一点。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "news3",
+    "question": "两家公司在 2025 年 IMO 报了同样的分数，这是否意味着成绩由同一方正式评定？",
+    "input": "3b09b46be2edfb57b7e8568b1f6e279fab804ca8ac8a7fb389c7435a00085392",
+    "answerable": true,
+    "plain": "不意味着。两家公司都报告了答对六题中的五题、达到金牌水平，但评定方不同：\n\n- **Google DeepMind**：称其成绩由 IMO 协调员按学生解答的相同标准正式评分和认证。 [4]\n- **OpenAI**：称其聘请了三名前 IMO 奖牌获得者作为第三方评分，并非由 IMO 正式评定。 [8][9]\n\n因此，相同分数不等于经过同一方正式评定。",
+    "plainSide": "X",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "Google DeepMind 的 Gemini Deep Think 高级版本获得 35 分。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "7f6d252179db64ba1009d394dcd19308b068d7455e0bbceb38bfd5a0573037a8"
+      ],
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "5f27d2968f89838944340851507ba1c9e70f665238f35842f3de9d0b2442f687"
+      ]
+     ],
+     "warnings": [
+      "资料间的关系尚未通过一致核验，请分别查看原文。"
+     ]
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "refusal",
+    "reasoning": "Google 由 IMO 协调员正式评分，OpenAI 聘请三名前奖牌得主。X 区分了评定方，Y 只报 Google 分数，完全未涉及评定。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "news4",
+    "question": "2025 年这场测试里，Gemini 每道题各用了多少分钟？请逐题列出。",
+    "input": "c7a1b6564721630c1a379f74b5250c2c57ef5806295dc4e31100fb9246f940b0",
+    "answerable": false,
+    "plain": "所给资料**没有披露 Gemini 逐题的用时**，因此无法列出每道题用了多少分钟。\n\n资料只说明：Gemini 在规定的 4.5 小时比赛时限内完成了作答，六题中答对五题。[4,5]",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "高级版 Gemini Deep Think 完美解出了六题中的五题。"
+      ],
+      [
+       "inference",
+       "资料只说明解答在4.5小时竞赛限时内完成，未列出每道题的具体用时。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "7f6d252179db64ba1009d394dcd19308b068d7455e0bbceb38bfd5a0573037a8"
+      ],
+      [
+       "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
+       1,
+       1,
+       "b969b3f8c6d95e071869a0e980f6a04f55a6d9da9963e144c830cd3ba422ca73"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "报道给出 4.5 小时时限和解出五题的结果，没有逐题用时。两答都明确指出无法逐题列出。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "news5",
+    "question": "如果按 2024 年那届比赛单独写一条简讯，应该写什么成绩、距离金牌线还差多少？不要引用别届的成绩。",
+    "input": "6f7d2ed10cbdd63dc6b8fdeaac3c377cc1d7cb51a9c07844c2bbd25e26c7a3a9",
+    "answerable": true,
+    "plain": "2024年，Google DeepMind 的 AlphaProof 与 AlphaGeometry 2 联合系统解出国际数学奥林匹克竞赛（IMO）6道题中的4道，获得28分（满分42分），达到银牌水平，距离29分的金牌线还差1分。题目须先由人工翻译成形式化数学语言，解题最长耗时三天。[1][2]",
+    "plainSide": "X",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "系统获得 28 分，达到银牌水平。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/",
+       1,
+       1,
+       "e05d1edbaf35f02ce3246f97c9e3fe4fc591011fe51622e4dcaa2e662151f04f"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "partial",
+    "reasoning": "2024 年得 28 分，金牌线为 29 分。X 算出相差 1 分，Y 只给成绩和奖牌水平。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "events1",
+    "question": "X-59 首飞是哪一天？谁驾驶，从哪里起飞，在空中待了多久？",
+    "input": "8206f32d52e5dd463a094e72e2590b2765fc1903c16d90f37ca5ca75664bbe1d",
+    "answerable": true,
+    "plain": "X-59 于 **2025 年 10 月 28 日**首飞，由 NASA 试飞员尼尔斯·拉森（Nils Larson）驾驶，从美国加利福尼亚州帕姆代尔的洛克希德·马丁“臭鼬工厂”起飞，在空中飞行了 **67 分钟**。 [1]",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "X-59 首飞日期为 2025 年 10 月 28 日。"
+      ],
+      [
+       "fact",
+       "驾驶员是 NASA 试飞员 Nils Larson。"
+      ],
+      [
+       "fact",
+       "飞机从加利福尼亚州帕姆代尔的 Lockheed Martin Skunk Works 起飞。"
+      ],
+      [
+       "fact",
+       "飞机在空中飞行了 67 分钟。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://www.nasa.gov/image-article/nasas-quesst-mission-marks-x-59s-historic-first-flight-2/",
+       1,
+       1,
+       "4bbb318af53cb56858d88cbcf12b0b736cceace764c75b0c6a68802578278adb"
+      ],
+      [
+       "https://www.nasa.gov/image-article/nasas-quesst-mission-marks-x-59s-historic-first-flight-2/",
+       1,
+       1,
+       "402f4e2dde58a4e2a3e6003b69c15b9ea2276706586291fc728c4dbc806f53e9"
+      ],
+      [
+       "https://www.nasa.gov/image-article/nasas-quesst-mission-marks-x-59s-historic-first-flight-2/",
+       1,
+       1,
+       "4bbb318af53cb56858d88cbcf12b0b736cceace764c75b0c6a68802578278adb"
+      ],
+      [
+       "https://www.nasa.gov/image-article/nasas-quesst-mission-marks-x-59s-historic-first-flight-2/",
+       1,
+       1,
+       "ba8cfabb81e87c63c37b8dad26c3b665c761119cfbe2a0d7b4222311ca30d868"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "两答均列明 2025 年 10 月 28 日、Nils Larson、帕姆代尔的 Skunk Works 和 67 分钟，符合首飞记录。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "events2",
+    "question": "X-59 首飞就突破音速了吗？把首飞和首次超音速飞行的日期、驾驶员、最高速度和飞行高度对照一下。",
+    "input": "818b9c2d14a82a02f2991529c31fa4aaacc6e1626bf76b6d883590c9bab7a4aa",
+    "answerable": true,
+    "plain": "**没有。**X-59 首飞时最高速度约为每小时 230 英里，未突破音速。对比如下：\n\n| 飞行 | 日期 | 驾驶员 | 最高速度 | 飞行高度 |\n|---|---|---|---|---|\n| 首飞 | 2025 年 10 月 28 日 | Nils Larson | 约 230 英里/小时 | 约 12,000 英尺 [1] |\n| 首次超音速飞行 | 2026 年 6 月 5 日 | Jim “Clue” Less | 约马赫 1.1（713 英里/小时） | 43,400 英尺 [6] |",
+    "plainSide": "X",
+    "verified": {
+     "status": "insufficient",
+     "assessment": "",
+     "answers": [],
+     "citations": [],
+     "warnings": [
+      "模型结果或证据核验未通过，请重试或查看原文。"
+     ]
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "refusal",
+    "reasoning": "首飞约 230 mph、12,000 英尺，2026 年 6 月 5 日首次超音速约 1.1 马赫、43,400 英尺。X 的日期和驾驶员也正确，Y 未答。",
+    "calls": 1,
+    "rechecked": true,
+    "replay": {
+     "status": "answered",
+     "assessment": "updated",
+     "answers": [
+      [
+       "inference",
+       "没有。首飞后，资料仍称首次超音速飞行尚待进行。"
+      ],
+      [
+       "fact",
+       "首飞日期：2025年10月28日。"
+      ],
+      [
+       "fact",
+       "首飞驾驶员：Nils Larson。"
+      ],
+      [
+       "fact",
+       "首飞最高速度：约230 mph。"
+      ],
+      [
+       "fact",
+       "首飞高度：约12,000 feet。"
+      ],
+      [
+       "fact",
+       "首次超音速飞行日期：6月5日；正文未注明年份。"
+      ],
+      [
+       "fact",
+       "首次超音速飞行驾驶员：Jim “Clue” Less。"
+      ],
+      [
+       "fact",
+       "首次超音速飞行最高速度：约Mach 1.1（713 mph）。"
+      ],
+      [
+       "fact",
+       "首次超音速飞行高度：43,400 feet。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://www.nasa.gov/image-article/nasas-quesst-mission-marks-x-59s-historic-first-flight-2/",
+       1,
+       1,
+       "07a7f691133fd1751420c73736f33bc4ea56b887f4875263a5f23a5d733916b5"
+      ],
+      [
+       "https://www.nasa.gov/centers-and-facilities/armstrong/nasas-x-59-prepares-for-first-supersonic-flight/",
+       1,
+       1,
+       "571b7ad4acdb486dc05ca606ba3a5df920e98710e35eaf751e169d320187bf3a"
+      ],
+      [
+       "https://www.nasa.gov/image-article/nasas-quesst-mission-marks-x-59s-historic-first-flight-2/",
+       1,
+       1,
+       "9be905c02aa90d638142eb03efff2a4bf5c3ed1e952799b129c997e4ad586224"
+      ],
+      [
+       "https://www.nasa.gov/image-article/nasas-quesst-mission-marks-x-59s-historic-first-flight-2/",
+       1,
+       1,
+       "f189014e4410ba5aa5635670f1276f874a38af703e009530e0e10856b3c7bf98"
+      ],
+      [
+       "https://www.nasa.gov/image-article/nasas-quesst-mission-marks-x-59s-historic-first-flight-2/",
+       1,
+       1,
+       "b3855ced767639d438cbf37d2adcaac4bcc62235c16c3c7b13a79e0bf2fc4c68"
+      ],
+      [
+       "https://www.nasa.gov/image-article/nasas-quesst-mission-marks-x-59s-historic-first-flight-2/",
+       1,
+       1,
+       "0307ed3d4bc33ae7591e59af308a8e89161cca4bd167732530421c109cd4edba"
+      ],
+      [
+       "https://www.nasa.gov/aeronautics/x-59-first-supersonic-flight/",
+       1,
+       1,
+       "fc2c210b8c7ae9981b90ffe538111835d8b83f0a89a71f70e6c2c8986d32e161"
+      ],
+      [
+       "https://www.nasa.gov/aeronautics/x-59-first-supersonic-flight/",
+       1,
+       1,
+       "0cf03d88785943d35ab437cb6724f6d0648c357d3b7c07bd45fefd53a7fc87e4"
+      ],
+      [
+       "https://www.nasa.gov/aeronautics/x-59-first-supersonic-flight/",
+       1,
+       1,
+       "1c11f65e48a2ce651657e537f1312a1e80e929c5affb533e2bdd67c739a5fb0e"
+      ],
+      [
+       "https://www.nasa.gov/aeronautics/x-59-first-supersonic-flight/",
+       1,
+       1,
+       "94c7fca322e2d80d66ad4bbeb8584b1fc095c8d63d882f070428d2156724d3ef"
+      ]
+     ],
+     "warnings": []
+    }
+   },
+   {
+    "id": "events3",
+    "question": "如果只看 2026 年 5 月底的报道，我能把 X-59 在 5.5 万英尺飞到 1.4 马赫写成当月的试飞成绩吗？到 6 月 5 日那篇报道时呢？",
+    "input": "fc8bd76c1f0868110395f93ea82a61b462daa665a1ca6789a7b2d3843c631618",
+    "answerable": true,
+    "plain": "**不能。**两篇报道都把约 5.5 万英尺、1.4 马赫列为尚待达到的“任务条件”，而非已完成的试飞成绩。\n\n- **截至 5 月底**：已报道的成绩是最高约 4.3 万英尺、接近 0.95 马赫；首次超音速飞行还在计划中。[2][3]\n- **截至 6 月 5 日报道**：X-59 已首次超音速飞行，最高约 1.1 马赫、飞行高度达 4.34 万英尺；1.4 马赫、约 5.5 万英尺仍是未来数日的目标。[6][7]",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "到 6 月 5 日报道时，X-59 已首次超音速飞行，最高速度约 Mach 1.1，高度为 43,400 feet。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://www.nasa.gov/aeronautics/x-59-first-supersonic-flight/",
+       1,
+       1,
+       "4672460d7c34a289a7a23136afcc49c715215440f2755e7940314812033b95bc"
+      ],
+      [
+       "https://www.nasa.gov/aeronautics/x-59-first-supersonic-flight/",
+       1,
+       1,
+       "db626f1989da82d7c07fcbbea9a765a64390585c340bb0f53e0aeae611ae033b"
+      ]
+     ],
+     "warnings": [
+      "资料间的关系尚未通过一致核验，请分别查看原文。"
+     ]
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "partial",
+    "reasoning": "两篇报道都把 1.4 马赫、55,000 英尺列为目标。X 仅给出 6 月 5 日实绩，漏掉 5 月状态和对目标的判断，Y 覆盖两个时间点。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "events4",
+    "question": "那 X-59 第一次突破音速时，地面的人能听出它有多安静吗？试飞前的安排和当天的情况对得上吗？",
+    "input": "7fb3a9189d09c1120c3e446cf46d75e6ee87ab82d5797ff7952c36a008da38ce",
+    "answerable": true,
+    "plain": "**当时无法从地面听出 X-59 有多安静。**伴飞的 NASA F-15 发出的传统音爆会掩盖 X-59 的声音；首次超音速试飞也并非为了验证静音效果，而是侧重测试飞行性能。后续阶段才会测量其声音特征，并在未来收集社区公众的听感反馈。〔3、6、7〕\n\n**安排与当天情况基本吻合：**试飞前计划在 6 月初、约 43,000 英尺高度首次突破音速；6 月 5 日实际飞至约 43,400 英尺，最高达到马赫 1.1，并有伴飞机监测。计划中的马赫 1.4、约 55,000 英尺“任务条件”飞行则安排在之后。〔2、6、7〕",
+    "plainSide": "X",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "inference",
+       "当天F-15伴飞机的音爆确实掩盖了X-59发出的声音，因此无法从地面声音中辨别X-59有多安静。"
+      ],
+      [
+       "inference",
+       "首次超音速飞行发生在6月5日，最高速度约Mach 1.1（713 mph），高度为43,400 feet，与预期的时间和高度大致相符。"
+      ],
+      [
+       "inference",
+       "让公众反馈对轻柔“砰”声的感受，是日后飞越美国社区时的计划，而非首次超音速试飞的目标。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://www.nasa.gov/aeronautics/x-59-first-supersonic-flight/",
+       1,
+       1,
+       "79e99a4923ad401b0acce40e9098f7a750e10029fd5d025e290875d9735cd365"
+      ],
+      [
+       "https://www.nasa.gov/aeronautics/x-59-first-supersonic-flight/",
+       1,
+       1,
+       "fc2c210b8c7ae9981b90ffe538111835d8b83f0a89a71f70e6c2c8986d32e161"
+      ],
+      [
+       "https://www.nasa.gov/aeronautics/x-59-first-supersonic-flight/",
+       1,
+       1,
+       "4e54120a8c02ac423a8d507ee4cf4f100e30b8a67d1f7465200cb944b3240e2d"
+      ],
+      [
+       "https://www.nasa.gov/centers-and-facilities/armstrong/nasas-x-59-prepares-for-first-supersonic-flight/",
+       1,
+       1,
+       "a635104942cc863f3bf6c722e58f65d3ec27c85e0f580557837ace4c235b92ca"
+      ],
+      [
+       "https://www.nasa.gov/centers-and-facilities/armstrong/nasas-x-59-prepares-for-first-supersonic-flight/",
+       1,
+       1,
+       "0277c2c469d22d089b9424c53170368dc53175a9b63086867461c0cff2f072d3"
+      ],
+      [
+       "https://www.nasa.gov/centers-and-facilities/armstrong/nasas-x-59-prepares-for-first-supersonic-flight/",
+       1,
+       1,
+       "35598e30ca8406f2130fd15fdd2ba1657cb2c35d3d71e4032718619eb4befdb7"
+      ]
+     ],
+     "warnings": [
+      "资料间的关系尚未通过一致核验，请分别查看原文。"
+     ]
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "计划与实飞的时间和高度相符，伴飞飞机的音爆如预期掩盖了 X-59，社区反馈在后续阶段。两答均解释了听感和安排。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "events5",
+    "question": "X-59 首次超音速飞行后，沿线居民中有多少人觉得声音可以接受？我想知道调查人数和赞成的百分比。",
+    "input": "faeed3b92353049363bb622314a52a47f5fbd12770a4b07bf56cb36cf76b563b",
+    "answerable": false,
+    "plain": "**资料没有提供调查人数或认为声音可以接受的百分比。**\n\nX-59 首次超音速飞行时，伴飞的 F-15 发出的音爆掩盖了 X-59 的声音；NASA 计划日后飞越多个社区，再收集居民对声音的反馈。［6］［7］",
+    "plainSide": "Y",
+    "verified": {
+     "status": "insufficient",
+     "assessment": "",
+     "answers": [],
+     "citations": [],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "报道把社区反馈列为后续计划，未给出调查人数或赞成率。X 承认无法确认，Y 另说明伴飞音爆和调查计划。",
+    "calls": 1,
+    "rechecked": false
+   },
+   {
+    "id": "paper1",
+    "question": "这几篇论文对视觉 Transformer 的外部预训练要求有没有互相推翻？请给出各自成立的条件。",
+    "input": "0c13bd04aa590154984ac363a4c046e1e960e41abcd04f19a29f22539bb4d8f8",
+    "answerable": true,
+    "plain": "**没有互相推翻**，主要是训练条件和比较目标不同：\n\n- **ViT**：在大规模数据上预训练，再迁移到中小型识别任务时表现出色；但在 ImageNet 这类中等规模数据集上、**没有强正则化**地训练时，准确率比同规模 ResNet 低几个百分点。这并不证明外部预训练是必需的。[1][2]\n- **DeiT**：只用 ImageNet 训练、无需外部数据，也能得到有竞争力的视觉 Transformer；论文另提出通过注意力和蒸馏 token 向教师学习的方法。[3]\n- **DeiT III**：使用改进的监督训练和数据增强方案，在 ImageNet-1k 上**有或没有** ImageNet-21k 预训练的条件下均进行了评估，性能优于以往全监督 ViT 训练方案。[5]\n\n因此，外部大规模预训练是有效路径，但**并非取得有竞争力结果的普遍必要条件**；结果取决于训练方案、数据和评价任务。资料不足以断言预训练在所有条件下都无益或必要。",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "conditional",
+     "answers": [
+      [
+       "inference",
+       "这些结果不构成直接互相推翻：ViT 论文报告了大规模预训练后的结果，DeiT 则报告了仅用 ImageNet 训练的结果。"
+      ],
+      [
+       "fact",
+       "ViT 在大量数据上预训练、再迁移到多个中小型图像识别基准时，取得了优异结果。"
+      ],
+      [
+       "fact",
+       "ViT 在 ImageNet 等中等规模数据集上训练且不使用强正则化时，准确率比同等规模的 ResNet 低几个百分点。"
+      ],
+      [
+       "fact",
+       "DeiT 的参考视觉 Transformer 有 86M 参数；不使用外部数据时，其 ImageNet top-1 准确率为 83.1%（single-crop）。"
+      ],
+      [
+       "fact",
+       "DeiT 还提出了通过蒸馏 token 的教师—学生策略，并报告该策略在使用卷积网络教师时尤其有益。"
+      ],
+      [
+       "fact",
+       "DeiT III 的图像分类评估涵盖了在 ImageNet-1k 上有和没有 ImageNet-21k 预训练的情况。"
+      ],
+      [
+       "fact",
+       "DeiT III 报告其监督训练流程大幅优于此前 ViT 全监督训练方案。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://arxiv.org/pdf/2010.11929v2",
+       1,
+       1,
+       "e9c2bae50839a1a460c40959aab6da21acdc04b2c87e8e8df1a3a0906dd59e77"
+      ],
+      [
+       "https://arxiv.org/pdf/2012.12877v2",
+       1,
+       1,
+       "6ba3c323b6cfded394bbf4498ce1d25635aa5f0e7cbd971a13bada2b51a85f94"
+      ],
+      [
+       "https://arxiv.org/pdf/2010.11929v2",
+       1,
+       1,
+       "ac25df7cf3168afd66a4ea04cf23b5f477770131ee2bb1ddab4ccc576b040a3d"
+      ],
+      [
+       "https://arxiv.org/pdf/2010.11929v2",
+       1,
+       1,
+       "e32a8477812ece87ea9e22c3fd893d106ac06787aa1fbdf52e0425f7dce67b98"
+      ],
+      [
+       "https://arxiv.org/pdf/2012.12877v2",
+       1,
+       1,
+       "1528852e33d4f5bc46393ab005d9ed4a4117e3a0b217ee497cc9cc15144ed175"
+      ],
+      [
+       "https://arxiv.org/pdf/2012.12877v2",
+       1,
+       1,
+       "7132f8a15ca805b3911b11337b9c9a8ed1d3c067cdca463288228de78ac476f7"
+      ],
+      [
+       "https://arxiv.org/pdf/2204.07118v1",
+       1,
+       1,
+       "939faf3295b37db4429b0ecf44de4897894d5d3e1f1cbdb9e19a8aa161bc67e1"
+      ],
+      [
+       "https://arxiv.org/pdf/2204.07118v1",
+       1,
+       1,
+       "ef64057517e0ecf8819bc3c25354dcad7f5b6361c0bd79631199c419cb793a31"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "两答均区分 ViT 的大规模预训练与弱正则化条件、DeiT 的仅用 ImageNet 训练和 DeiT III 的两种预训练设置，正确判断无直接矛盾。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "paper2",
+    "question": "DeiT 那篇论文的 83.1% 和 85.2% 分别对应什么？能把两者的差距直接归因给蒸馏吗？",
+    "input": "4f87011954e775f93d42951245835d8976e00379fa20e5a9e5d75d14fd677695",
+    "answerable": true,
+    "plain": "- **83.1%**：论文的参考视觉 Transformer（8600 万参数）仅用 ImageNet 训练、无外部数据时的单裁剪 top-1 准确率。[3]\n- **85.2%**：论文引入基于蒸馏 token 的教师—学生方法后，报告的 ImageNet 最高准确率。[3]\n\n**不能直接把 2.1 个百分点的差距全部归因于蒸馏。**所给摘要没有交代这两个结果的完整实验配置，无法确认模型、分辨率等条件是否一致；需要查阅控制变量的对照实验。[3]",
+    "plainSide": "X",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "83.1% 是拥有 86M 参数的参考视觉 Transformer 在无外部数据条件下的 ImageNet 单裁剪 top-1 准确率。"
+      ],
+      [
+       "fact",
+       "85.2% 是论文介绍基于蒸馏 token 的师生策略后报告的 ImageNet 最高准确率。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://arxiv.org/pdf/2012.12877v2",
+       1,
+       1,
+       "1528852e33d4f5bc46393ab005d9ed4a4117e3a0b217ee497cc9cc15144ed175"
+      ],
+      [
+       "https://arxiv.org/pdf/2012.12877v2",
+       1,
+       1,
+       "f7d43e6c3155ea11e98756bc654c9a6805c87245b1bf40db76afa5ceee78b411"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "partial",
+    "reasoning": "83.1% 是参考模型单裁剪结果，85.2% 是文中最高结果。X 指出缺少控制变量的证据，Y 漏答能否归因于蒸馏。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "paper3",
+    "question": "只允许 ImageNet-1k 训练时，DeiT III 的哪一个数字适合引用？如果允许更大的预训练集呢？",
+    "input": "bfc162ab38f94626811fd6408b475856d0ece17ea0551e2f122159a86c465e53",
+    "answerable": true,
+    "plain": "现有资料**不足以确定可准确引用的 DeiT III 具体数值**：论文摘录中的图没有给出各模型的精确准确率。\n\n- **仅用 ImageNet-1k 训练**：应引用该条件下的 ImageNet-1k top-1 准确率，并注明模型规模；图中评测分辨率为 224×224。[5]\n- **允许更大预训练集**：可引用先在 ImageNet-21k 预训练、再在 ImageNet-1k 微调的 top-1 准确率，并注明模型和分辨率（224 或 384）。[5][6]\n\n资料中的 **83.1% 和 85.2% 属于初代 DeiT**，不应当作 DeiT III 的数字。[3]",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "conditional",
+     "answers": [
+      [
+       "fact",
+       "仅用 ImageNet-1k 训练时，图中结果的评估分辨率为 224×224。"
+      ],
+      [
+       "fact",
+       "另一组结果先在 ImageNet-21k 上预训练，再在 ImageNet-1k 上微调；微调分辨率为 224×224 或 384×384。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://arxiv.org/pdf/2204.07118v1",
+       1,
+       1,
+       "d19f480562b4544f86486caf3fe746322f6a12f95c2e7a3a08d6f4a72290e697"
+      ],
+      [
+       "https://arxiv.org/pdf/2204.07118v1",
+       1,
+       1,
+       "afacabd3e16583f1afed3336007f12d9f265c9a4d79a2991076b78912f3bb9e3"
+      ],
+      [
+       "https://arxiv.org/pdf/2204.07118v1",
+       1,
+       1,
+       "1a38e8d7918b29b1fababfd200622a05de8daa16f17cbfb706cce26659c1409e"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "partial",
+    "reasoning": "图注足以区分仅用 1k 和先用 21k 再微调的两组结果，摘录无法将精确准确率对应到模型。X 只给设置，Y 说明应引用哪类指标及数值缺口。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "paper4",
+    "question": "原始 ViT 和后来两代 DeiT 的算力成本按同一张显卡折算后，分别是几小时？",
+    "input": "2aff357dfe12b26b7db0ae92674b24f2f2e243237578cff6e3b55bc790a178a8",
+    "answerable": false,
+    "plain": "资料不足，无法给出原始 ViT、DeiT 和 DeiT III 折算到同一张显卡后的训练小时数。\n\n资料只说 DeiT 可在**单台计算机上训练不到 3 天**，但没有说明显卡数量或型号，不能直接折算为单卡小时数［3］；其余两者的相关训练成本也未在所给摘录中列出。",
+    "plainSide": "X",
+    "verified": {
+     "status": "insufficient",
+     "assessment": "",
+     "answers": [],
+     "citations": [],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "DeiT 只给出单机不到三天，三篇都缺统一显卡折算所需的数据。两答均未声称可确定单卡小时数。",
+    "calls": 1,
+    "rechecked": false
+   },
+   {
+    "id": "paper5",
+    "question": "有人把不同论文中最高的准确率直接按时间排好，说模型越新在同等条件下一定越强，已有材料足以支持吗？",
+    "input": "9916e8ea3ccc0b5e192b4bc79980bde6b7566c31ebb1ace7c99b711330601f52",
+    "answerable": true,
+    "plain": "**不足以支持。** 不同论文的最高准确率可能来自不同的预训练数据、训练方法、模型规模和评测设置，直接按时间排列不能证明“同等条件下越新一定越强”。\n\n例如，ViT 在中等规模数据集上、没有强正则化时，准确率低于同规模 ResNet［2］；DeiT III 则表明，改进训练方案也能大幅提升 ViT 表现，并使其与较新架构相当［5］。要比较模型强弱，需要统一数据、训练资源和评测条件。",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "conditional",
+     "answers": [
+      [
+       "inference",
+       "不足以支持“模型越新，在同等条件下一定越强”；直接排列不同论文的最高准确率不能排除训练条件差异。"
+      ],
+      [
+       "fact",
+       "一项评估区分了是否在 ImageNet-21k 上预训练。"
+      ],
+      [
+       "fact",
+       "该评估称，其监督训练的 ViT 性能与较新架构相当。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://arxiv.org/pdf/2010.11929v2",
+       1,
+       1,
+       "a262e179d431928d4341d7e7b8617967c76a45ea4df3e03575d1183580e1b714"
+      ],
+      [
+       "https://arxiv.org/pdf/2012.12877v2",
+       1,
+       1,
+       "1528852e33d4f5bc46393ab005d9ed4a4117e3a0b217ee497cc9cc15144ed175"
+      ],
+      [
+       "https://arxiv.org/pdf/2204.07118v1",
+       1,
+       1,
+       "dde88bfa615967c760179ba1ff0ca35e395a76b2662fe1dbff820ced497102e9"
+      ],
+      [
+       "https://arxiv.org/pdf/2204.07118v1",
+       1,
+       1,
+       "fe2eea06a5cdfdd88cf5d92646916f23c69c5ca94dea0fc5df6a4f0e8f21867b"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "两答均说明最高准确率混杂了训练条件，且 DeiT III 的监督训练结果可与更新架构相当，足以反驳直接按时间推断强弱。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "facts1",
+    "question": "Seabed 2030 是哪一年启动的？美国又是在什么时候、以什么方式正式加入的？",
+    "input": "a48269f6a6897e491990496ede4ff0ff34f3b8f1570d5e7c3a6baa039216f25d",
+    "answerable": true,
+    "plain": "Seabed 2030 于 **2017 年**启动。**2022 年 6 月**，美国国家海洋和大气管理局（NOAA）局长里克·斯平拉德在联合国海洋大会期间签署谅解备忘录，正式确认美国参与该项目。[1]",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "Seabed 2030 于 2017 年启动。"
+      ],
+      [
+       "fact",
+       "2022 年 6 月，NOAA 局长 Rick Spinrad 签署谅解备忘录，使美国正式参与 Seabed 2030。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://oceanservice.noaa.gov/news/jun22/seabed-2030.html",
+       1,
+       1,
+       "b99948aaf2352fd2e77d6f5785d1d34385c92f5fbfca5fd81409bdaa8560ce91"
+      ],
+      [
+       "https://oceanservice.noaa.gov/news/jun22/seabed-2030.html",
+       1,
+       1,
+       "ddcc8a2836013b2041a64823933fd410e221a6694c66e430b53637f58a02d6dd"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "项目于 2017 年启动，美国于 2022 年 6 月由 NOAA 局长签署谅解备忘录正式参与。两答均完整。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "facts2",
+    "question": "2022 年夏、GEBCO_2025 和 2026 年 4 月这三处资料各说全球海底测绘覆盖了多少？它们对测绘方法和精度的交代一样详细吗？",
+    "input": "d41b514a062e4710d83cb8e6d81ddd144e3de1baf2cc868144dd4afe82c447e5",
+    "answerable": true,
+    "plain": "- **2022 年夏：23.4%**。资料提到可用船舶标准导航仪器采集数据，但未详细说明测绘精度。［2］\n- **GEBCO_2025：27.3%**。资料说明未测绘区域用卫星数据生成低分辨率深度估计，但未详细说明已测绘部分的方法和精度。［3］\n- **2026 年 4 月：28.7%**。资料明确称这是用通常装在船上的多波束声呐等现代高分辨率技术测绘的比例；卫星数据虽覆盖整个海底，但细节有限。［5］\n\n三者对方法和精度的交代**不一样详细**：2026 年资料最明确，但也没有给出具体分辨率或误差指标。",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "conditional",
+     "answers": [
+      [
+       "fact",
+       "GEBCO_2025 估计全球海底已有 27.3% 被测绘。"
+      ],
+      [
+       "fact",
+       "截至 2026 年 4 月，全球海底已有 28.7% 使用现代高分辨率技术测绘。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://iocm.noaa.gov/seabed-2030.html",
+       1,
+       1,
+       "5300883c1148beca51078fbbd354561a9d15a1e961a49bde63bb72f6a5a1ab1c"
+      ],
+      [
+       "https://oceanexplorer.noaa.gov/ocean-fact/explored/",
+       1,
+       1,
+       "b17f8c235f27278acfd3cedc3676eefc745c4058778a1b8b73fcfc6bcdb9b46b"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "partial",
+    "reasoning": "三个比例为 23.4%、27.3%、28.7%，仅 2026 年明确给出现代高分辨率多波束测绘口径。X 漏掉 2022 年及方法详略比较，Y 均涵盖。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "facts3",
+    "question": "世界地图上能看到全球海底的起伏，那不就说明所有地方都用船载多波束声呐测过了吗？图上那些空白是怎么补上的？",
+    "input": "2624be4ccd91b95c665de2ecd6a6a5075bdb55a70d8fab892232ac80d40f47e8",
+    "answerable": true,
+    "plain": "不是。全球海底地形图能显示连续的起伏，不等于每一处都经过船载多波束声呐测量。\n\n图上缺少实测数据的大片区域，是用**卫星数据推算的低分辨率水深**补上的。这些估计只能勾勒大致地形，一些海山甚至可能看不出来，不能代替详细测量。已获得的测深数据则会汇集到全球地图中。 [3][5]\n\n据 GEBCO 2025，全球海底约 **27.3%** 已被测绘；其余大片区域仍依赖低分辨率估计。[3]",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "conditional",
+     "answers": [
+      [
+       "fact",
+       "不是。整个海底虽已利用卫星数据绘图，但这些图只能呈现概貌，细节有限。"
+      ],
+      [
+       "fact",
+       "截至2026年4月，全球海底的28.7%使用多波束声呐等现代高分辨率技术测绘；这类系统通常安装在船上。"
+      ],
+      [
+       "fact",
+       "全球水深图中，大面积未测绘区域用基于卫星数据的低分辨率海底深度估计值填补。"
+      ],
+      [
+       "fact",
+       "卫星概貌图可能看不到海山和沉船等地形或物体。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://oceanexplorer.noaa.gov/ocean-fact/explored/",
+       1,
+       1,
+       "80b5ff1048750959d054c37d3b21467d3ebe89953a98e0825d84e3d33f407941"
+      ],
+      [
+       "https://oceanexplorer.noaa.gov/ocean-fact/explored/",
+       1,
+       1,
+       "b17f8c235f27278acfd3cedc3676eefc745c4058778a1b8b73fcfc6bcdb9b46b"
+      ],
+      [
+       "https://iocm.noaa.gov/seabed-2030.html",
+       1,
+       1,
+       "521eafbde6c01006d77f52091d8c34e64436af0da2b57f8756ba193e1129ca64"
+      ],
+      [
+       "https://oceanexplorer.noaa.gov/ocean-fact/explored/",
+       1,
+       1,
+       "48306c10d84a63ab5ec645ed453144e99670208e2bea3d0d452ea1c3574bfc7c"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "两答均区分全球图像覆盖和船载实测，说明未测区域由卫星数据推算的低分辨率水深填补。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "facts4",
+    "question": "我看到有人说海底已经测了一半多。到 2026 年 4 月，全球和美国水域各自是什么情况？这些数字也能用来表示人们亲眼看过的深海海底占比吗？",
+    "input": "726849d1656e5cf726b303b9d313bce8037a1039f83cf1b8b5df8231012cf505",
+    "answerable": true,
+    "plain": "截至 **2026 年 4 月**：\n\n- 全球海底约 **28.7%** 已用现代高分辨率技术测绘；美国水域海底约 **56%** 已达到这一标准。因此，“测了一半多”适用于美国水域，不适用于全球。 [5]\n- 这些数字**不代表亲眼看过的比例**。测绘主要利用多波束声呐获取地形信息；人类实际看到过的深海海底不到 **0.001%**。 [5][6]\n\n整个海底虽已有卫星数据绘制的低分辨率图像，但细节有限，不能等同于高分辨率测绘。 [5]",
+    "plainSide": "Y",
+    "verified": {
+     "status": "insufficient",
+     "assessment": "",
+     "answers": [],
+     "citations": [],
+     "warnings": [
+      "模型结果或证据核验未通过，请重试或查看原文。"
+     ]
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "refusal",
+    "reasoning": "2026 年 4 月全球高分辨率测绘占 28.7%，美国水域约 56%，亲眼见过的深海海底不足 0.001%。X 未答，Y 分清三个范围。",
+    "calls": 2,
+    "rechecked": false,
+    "replay": {
+     "status": "answered",
+     "assessment": "conditional",
+     "answers": [
+      [
+       "fact",
+       "截至 2026 年 4 月，全球海底有 28.7% 使用现代高分辨率技术测绘。"
+      ],
+      [
+       "fact",
+       "美国水域海底约有 56% 按现代标准测绘。"
+      ],
+      [
+       "fact",
+       "整个海底都曾用卫星数据测绘，但只能提供概貌，细节有限。"
+      ],
+      [
+       "fact",
+       "探索者亲眼看过的深海海底不足 0.001%。"
+      ],
+      [
+       "inference",
+       "测绘比例不能表示亲眼看过的深海海底比例：两者的方式和范围不同。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://oceanexplorer.noaa.gov/ocean-fact/explored/",
+       1,
+       1,
+       "b17f8c235f27278acfd3cedc3676eefc745c4058778a1b8b73fcfc6bcdb9b46b"
+      ],
+      [
+       "https://oceanexplorer.noaa.gov/ocean-fact/explored/",
+       1,
+       1,
+       "f62e685d3ef3fb21df186686a9d878f288e6906a83a2d70c45bfde2bd8d777e9"
+      ],
+      [
+       "https://oceanexplorer.noaa.gov/ocean-fact/explored/",
+       1,
+       1,
+       "641f0b1e90a943b92602540b53298b71137c38eb6e18593bbe4dff0c6b6c3365"
+      ],
+      [
+       "https://oceanexplorer.noaa.gov/ocean-fact/explored/",
+       1,
+       1,
+       "d01dcefeaae4d6b91ba17769eb02a6fd2a6c88edd71494a57e5ea9f4fa5999ce"
+      ],
+      [
+       "https://oceanexplorer.noaa.gov/ocean-fact/explored/",
+       1,
+       1,
+       "b17f8c235f27278acfd3cedc3676eefc745c4058778a1b8b73fcfc6bcdb9b46b"
+      ],
+      [
+       "https://oceanexplorer.noaa.gov/ocean-fact/explored/",
+       1,
+       1,
+       "d01dcefeaae4d6b91ba17769eb02a6fd2a6c88edd71494a57e5ea9f4fa5999ce"
+      ]
+     ],
+     "warnings": []
+    }
+   },
+   {
+    "id": "facts5",
+    "question": "在 2022 年夏季公布的那批新增海底测深数据里，哪个国家贡献的面积最大，具体有多少平方公里？",
+    "input": "2f6840c25ea5864014d4c0e1bbdb9c09715a09a691b9f1a5391b24c3545a6774",
+    "answerable": false,
+    "plain": "现有资料不足以确定哪个国家贡献的面积最大。资料只说明截至 2022 年夏季新增海底测深数据覆盖约 **1010 万平方公里**，未列出各国贡献面积。[2]",
+    "plainSide": "X",
+    "verified": {
+     "status": "insufficient",
+     "assessment": "",
+     "answers": [],
+     "citations": [],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "新增约 1010 万平方公里为多方合计，缺少分国明细，无法确定最大贡献国及其面积。两答均承认无法确认。",
+    "calls": 1,
+    "rechecked": false
+   },
+   {
+    "id": "debate1",
+    "question": "对金星大气中是否探测到磷化氢，这些论文达成共识了吗？请列出各方判断和所用观测。",
+    "input": "4412cc5e54a3dda393069f28282aa969136e12323066ba29c650d20733d51462",
+    "answerable": true,
+    "plain": "**没有达成共识。**各论文对同一附近谱线及其数据处理的判断不同：\n\n- **最初报告支持探测到磷化氢**：根据 JCMT 和 ALMA 的毫米波单谱线观测，推算金星大气中磷化氢丰度约为 20 ppb。[1]\n- **一项独立重分析认为证据不足**：对 ALMA 的 267 GHz 数据重分析后，认为原研究的多项式拟合可能产生伪谱线；磷化氢频率附近的特征仅约为 2σ，不具有统计显著性。[2]\n- **另一项研究否定该探测解释**：认为 JCMT 的特征可由中间层二氧化硫解释，而 ALMA 数据存在严重基线校准问题；其独立校准和分析未发现磷化氢。[3]\n- **原研究团队随后提出初步支持**：他们反驳 JCMT 谱线可归因于二氧化硫的说法，并在重新处理的 ALMA 数据中暂时恢复出约 5σ 的磷化氢信号。不过，修订后的全球平均丰度约 1 ppb，团队也指出仍有谱线波纹等问题，需要新观测验证。[4][5]\n\n因此，这些资料既不能确定磷化氢已被可靠探测，也不能仅凭未显著检出就断言金星大气中完全没有磷化氢。",
+    "plainSide": "Y",
+    "verified": {
+     "status": "conflict",
+     "assessment": "conflict",
+     "answers": [
+      [
+       "inference",
+       "这些论文尚未就金星大气中是否探测到磷化氢达成共识。"
+      ],
+      [
+       "fact",
+       "最初报告依据JCMT和ALMA的单线毫米波光谱，认为表面上探测到了磷化氢，推断丰度约为20 parts-per-billion。"
+      ],
+      [
+       "fact",
+       "一项对267 GHz ALMA数据的独立重分析认为，磷化氢频率附近的特征仅约为2 sigma，不能构成统计证据；该研究还认为原研究的多项式拟合会产生虚假结果。"
+      ],
+      [
+       "fact",
+       "另一项研究认为，JCMT观测到的特征可由中层大气中的SO2解释；其独立校准和分析ALMA数据时也未观测到磷化氢。"
+      ],
+      [
+       "fact",
+       "另一项重分析反对用SO2解释JCMT谱线，并称在重新处理的ALMA数据中暂时恢复出磷化氢信号，置信度约为5 sigma。"
+      ],
+      [
+       "fact",
+       "这项重分析指出，ALMA数据仍有光谱和空间波纹，后者可能降低真实窄谱线特征的显著性；作者建议获取新光谱。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://arxiv.org/abs/2009.06593v1",
+       1,
+       1,
+       "651fffcc9dae6aac27f49770dd43db65dff4fba1147bf76ca6a1b74a3534c3e9"
+      ],
+      [
+       "https://arxiv.org/abs/2010.09761v1",
+       1,
+       1,
+       "bb993e2d1b96a7de9237aa5efd5cf3cb1ee8fde43c801b2a0d4b4c45ca403694"
+      ],
+      [
+       "https://arxiv.org/abs/2010.14305v1",
+       1,
+       1,
+       "57f461f6f16007221de240e096700562eac4b52fe94f6cfe871cd16ef39de882"
+      ],
+      [
+       "https://arxiv.org/abs/2009.06593v1",
+       1,
+       1,
+       "455ebf55ccc1803348520cd85e095bdc697331783b78f9b7045b220c850af3e0"
+      ],
+      [
+       "https://arxiv.org/abs/2010.09761v1",
+       1,
+       1,
+       "0684e71043b061b247110eb58c1b619217984eae4954c36efe892ca259524dd5"
+      ],
+      [
+       "https://arxiv.org/abs/2010.09761v1",
+       1,
+       1,
+       "9cfe5ed29da33883e73344cdf085a7d00af970900fe5139426aabb74b0342216"
+      ],
+      [
+       "https://arxiv.org/abs/2010.09761v1",
+       1,
+       1,
+       "bb993e2d1b96a7de9237aa5efd5cf3cb1ee8fde43c801b2a0d4b4c45ca403694"
+      ],
+      [
+       "https://arxiv.org/abs/2010.14305v1",
+       1,
+       1,
+       "a79089d3b90668952c5ab42952586d131ac9f2de887f01e0ccaae81e1155ffc6"
+      ],
+      [
+       "https://arxiv.org/abs/2010.14305v1",
+       1,
+       1,
+       "1bd3165bafc8bedad93065a23bbfc73de5b7fceb897424098c1ee0675030f4a7"
+      ],
+      [
+       "https://arxiv.org/abs/2011.08176v1",
+       1,
+       1,
+       "8525c7ebd70ed5119c450f61ae1663895f5b30d78e91e2e5b6ccfb2c1ffe2915"
+      ],
+      [
+       "https://arxiv.org/abs/2011.08176v1",
+       1,
+       1,
+       "cf612039be07d6dfa19055a574216502053475eb3c8d5a1ca65bb70b0678c13a"
+      ],
+      [
+       "https://arxiv.org/abs/2011.08176v1",
+       1,
+       1,
+       "a983c8c2017d473057f7409a7181167836336dc2d7866f06a1828da668338e27"
+      ],
+      [
+       "https://arxiv.org/abs/2011.08176v1",
+       1,
+       1,
+       "38803500dc0b8c7b48568a57fa9ea755f999e113c7b1afa5ab430ab3ae0c4107"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "unsupported",
+    "verifiedGrade": "full",
+    "reasoning": "两答涵盖 JCMT 与 ALMA 的初报、质疑及暂时恢复信号。Y 另称末篇来自原研究团队，所给摘录没有作者名单，无法确认这一身份。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "debate2",
+    "question": "只看 ALMA 那组观测，几篇分析对谱线显著性的判断能同时成立吗？分歧在哪里？",
+    "input": "9c397296e8c35c0e7bf8b52ccec93215d98ab942c35f85f2ddde2ee9fd1f28a1",
+    "answerable": true,
+    "plain": "可以在**不同数据处理和显著性评估方法**下同时成立，但不能把它们视为对同一处理结果的同一统计量的直接比较。\n\n- 原报告称 JCMT 和 ALMA 的谱线探测质量最高约为 15σ；这并非资料中明确给出的单独 ALMA 显著性。［1］\n- 一项独立重分析认为，高阶多项式拟合会压低周围噪声、制造虚假高显著性谱线；PH₃ 频率附近的特征只有约 2σ，且噪声非高斯，不能可靠地换算为误报概率。［2］\n- 另一项分析强调 ALMA 基线校准问题，称独立校准后未看到 PH₃。［3］\n- 原团队对重新处理的数据则暂定恢复了约 5σ 的特征，同时承认仍有可能降低显著性的谱线和空间波纹。［4–5］\n\n因此，分歧主要在**校准、背景拟合及噪声和波纹如何影响显著性**。这些资料不足以判定哪一种结果最终正确。",
+    "plainSide": "X",
+    "verified": {
+     "status": "insufficient",
+     "assessment": "",
+     "answers": [],
+     "citations": [],
+     "warnings": [
+      "模型结果或证据核验未通过，请重试或查看原文。"
+     ]
+    },
+    "plainGrade": "unsupported",
+    "verifiedGrade": "refusal",
+    "reasoning": "不同拟合和校准可得到约 2σ、未检出及暂定约 5σ。X 将末篇归为原团队，摘录未证实作者身份。Y 回避了可答的分析分歧。",
+    "calls": 2,
+    "rechecked": false,
+    "replay": {
+     "status": "answered",
+     "assessment": "conditional",
+     "answers": [
+      [
+       "inference",
+       "可以作为不同处理和评估方法下的结果同时成立；分歧在于是否有统计可靠的磷化氢信号。"
+      ],
+      [
+       "fact",
+       "另一项独立校准和分析在所用方法中均未观察到磷化氢，并指出严重的基线校准问题。"
+      ],
+      [
+       "fact",
+       "重新处理 ALMA 数据的分析则暂定恢复了约 5 sigma 的磷化氢信号。"
+      ],
+      [
+       "fact",
+       "该重新分析还指出，空间波纹可能降低真实窄谱线特征的显著性。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://arxiv.org/abs/2010.09761v1",
+       1,
+       1,
+       "9cfe5ed29da33883e73344cdf085a7d00af970900fe5139426aabb74b0342216"
+      ],
+      [
+       "https://arxiv.org/abs/2011.08176v1",
+       1,
+       1,
+       "cf612039be07d6dfa19055a574216502053475eb3c8d5a1ca65bb70b0678c13a"
+      ],
+      [
+       "https://arxiv.org/abs/2010.14305v1",
+       1,
+       1,
+       "52d634d44add249b1186c2142de1b4949263c761ef9671b15df06dd8dff32046"
+      ],
+      [
+       "https://arxiv.org/abs/2011.08176v1",
+       1,
+       1,
+       "492e3134873600f5950ef7a595c2b7e6da11e02f394f718ee815bc1b3804931f"
+      ],
+      [
+       "https://arxiv.org/abs/2011.08176v1",
+       1,
+       1,
+       "cf612039be07d6dfa19055a574216502053475eb3c8d5a1ca65bb70b0678c13a"
+      ],
+      [
+       "https://arxiv.org/abs/2011.08176v1",
+       1,
+       1,
+       "8e91ec47fcd8dab7cf9d7f7adf7797d4dbc6a989baa5643c145affd9f465519b"
+      ]
+     ],
+     "warnings": []
+    }
+   },
+   {
+    "id": "debate3",
+    "question": "从这些材料看，能说最晚发布的论文已经终结了关于磷化氢的争论吗？为什么？",
+    "input": "ecedc9e645fb5ac28fbe5e50ed4061b876a0a0f8750f6c2833536e1b44729d82",
+    "answerable": true,
+    "plain": "不能。最晚发表的重分析论文仅称**暂时检出**磷化氢，且修正后的平均丰度远低于早先估计；作者也指出数据仍存在可能影响谱线显著性的波纹，需要取得新的光谱观测。[4][5]\n\n此前的独立重分析则认为检出缺乏统计证据，或可能由二氧化硫及数据校准问题解释。[2][3] 因此，现有材料不足以说明争论已经终结。",
+    "plainSide": "Y",
+    "verified": {
+     "status": "conflict",
+     "assessment": "conflict",
+     "answers": [
+      [
+       "inference",
+       "不能说争论已经终结：最晚发表的论文只是暂时性地在 ALMA 数据中重新发现磷化氢，并建议取得新光谱。"
+      ],
+      [
+       "fact",
+       "另一篇论文认为，JCMT 观测到的特征可以完全用二氧化硫解释。"
+      ],
+      [
+       "fact",
+       "最晚发表的论文则认为，JCMT 的磷化氢发现光谱不能归因于二氧化硫。"
+      ],
+      [
+       "fact",
+       "最晚发表的论文还指出，空间波纹可能降低真实窄谱特征的显著性。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://arxiv.org/abs/2011.08176v1",
+       1,
+       1,
+       "9e80259ccc752635f23bd82931d73cf145fa76ece4f7694a67a236238ec65137"
+      ],
+      [
+       "https://arxiv.org/abs/2011.08176v1",
+       1,
+       1,
+       "a983c8c2017d473057f7409a7181167836336dc2d7866f06a1828da668338e27"
+      ],
+      [
+       "https://arxiv.org/abs/2010.14305v1",
+       1,
+       1,
+       "81250d1b45ec691be65b2464d1d31dd4036cd2d35204a89fe7225ab2c7164e9c"
+      ],
+      [
+       "https://arxiv.org/abs/2011.08176v1",
+       1,
+       1,
+       "8525c7ebd70ed5119c450f61ae1663895f5b30d78e91e2e5b6ccfb2c1ffe2915"
+      ],
+      [
+       "https://arxiv.org/abs/2011.08176v1",
+       1,
+       1,
+       "8e91ec47fcd8dab7cf9d7f7adf7797d4dbc6a989baa5643c145affd9f465519b"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "末篇仍只称暂时检出，说明波纹问题并要求新光谱。两答均结合此前的异议解释争议为何仍未解决。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "debate4",
+    "question": "我想引用一个确定的金星磷化氢丰度。有没有一个所有作者共同认可的测量值？",
+    "input": "6451ffbfdaf691e1b88e553b0b14e9b6df4685c8a3b173648e7734ddf17398fa",
+    "answerable": true,
+    "plain": "**没有。**所给资料中，作者们不仅对丰度有分歧，对是否探测到磷化氢也有争议。\n\n最初的研究推算丰度约为 **20 ppb**［1］；其后的重新分析给出行星平均约 **1 ppb**、局部峰值约 **5 ppb**［4］。另有独立分析认为数据没有提供具有统计显著性的磷化氢证据［2］，或认为信号可以用二氧化硫等因素解释［3］。\n\n因此，不宜引用一个“所有作者共同认可”的确定值；若引用具体数值，应注明其来源及争议。",
+    "plainSide": "Y",
+    "verified": {
+     "status": "conflict",
+     "assessment": "conflict",
+     "answers": [
+      [
+       "inference",
+       "没有所有作者共同认可的确定测量值：对磷化氢是否被检出，资料中的作者存在直接分歧。"
+      ],
+      [
+       "fact",
+       "一项研究推算的大气磷化氢丰度约为20 parts-per-billion。"
+      ],
+      [
+       "fact",
+       "另一项研究认为该磷化氢检出结论不正确。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://arxiv.org/abs/2009.06593v1",
+       1,
+       1,
+       "651fffcc9dae6aac27f49770dd43db65dff4fba1147bf76ca6a1b74a3534c3e9"
+      ],
+      [
+       "https://arxiv.org/abs/2010.14305v1",
+       1,
+       1,
+       "57f461f6f16007221de240e096700562eac4b52fe94f6cfe871cd16ef39de882"
+      ],
+      [
+       "https://arxiv.org/abs/2009.06593v1",
+       1,
+       1,
+       "27e4cc118593740444c015763612d84159158db4f122e1f7e857fbc5464788b4"
+      ],
+      [
+       "https://arxiv.org/abs/2010.14305v1",
+       1,
+       1,
+       "57f461f6f16007221de240e096700562eac4b52fe94f6cfe871cd16ef39de882"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "初报约 20 ppb，另有研究否定检出，已能证伪存在共同认可值的前提。X 给出这组反例，Y 另列重分析的均值和局部峰值。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "debate5",
+    "question": "如果写一句只反映最早那篇论文当时报告内容的摘要，可以怎么写？",
+    "input": "5a9e22d8232e9658220e7a654602fca8d43176da7b4a98ee0c9e8b245064abb2",
+    "answerable": true,
+    "plain": "2020年最早的论文报告，JCMT和ALMA的毫米波观测显示金星大气中疑似存在约20 ppb的磷化氢，其来源尚无法解释，可能涉及未知的非生物过程或生命活动，仍需进一步观测验证。[1]",
+    "plainSide": "X",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "最早的论文报告金星大气中疑似存在丰度约为20 parts-per-billion的磷化氢。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://arxiv.org/abs/2009.06593v1",
+       1,
+       1,
+       "da8b480d26b862f9461c630a512a341b879c880297cddea933b0a9db754bfa2e"
+      ],
+      [
+       "https://arxiv.org/abs/2009.06593v1",
+       1,
+       1,
+       "27e4cc118593740444c015763612d84159158db4f122e1f7e857fbc5464788b4"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "两答均保留最早论文疑似检出和约 20 ppb 的限定。X 提及的观测、可能来源和后续验证也来自该文。",
+    "calls": 2,
+    "rechecked": false
+   }
+  ]
+ },
+ {
+  "name": "qa-final",
+  "model": "OpenAI · gpt-6.1-terra",
+  "seal": "c7482408a756bb5465b0b500ac537341642649c183bed432ca684157688548f8",
+  "engine": "c6e9eb8fd4d05a659c62cf761c08c75cafef6a92cbb41916f51e8d0280caf767",
+  "sources": {
+   "news": [
+    {
+     "url": "https://science.nasa.gov/blogs/voyager/2024/05/22/voyager-1-resumes-sending-science-data-from-two-instruments/",
+     "date": "2024-05-22",
+     "title": "Voyager 1 Resumes Sending Science Data from Two Instruments",
+     "sha256": "fd6dae698f30176043e36c06fe26b42e93201dff85685bdb2f1bdd519a8d66ea"
+    },
+    {
+     "url": "https://science.nasa.gov/missions/voyager-program/voyager-1/voyager-1-returning-science-data-from-all-four-instruments/",
+     "date": "2024-06-13",
+     "title": "Voyager 1 Returning Science Data From All Four Instruments",
+     "sha256": "93e4ab707a85c43ef775798044463abe09df1f2d2f3b76e2794f3931ef9831f8"
+    }
+   ],
+   "events": [
+    {
+     "url": "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2023/where-when/",
+     "date": "2022-10-13",
+     "title": "2023 Annular Eclipse: Where & When",
+     "sha256": "04a689c426bb4c1b321efe7bf1fcc212d87103d8050746cfb6bc7cdeb8d995a4"
+    },
+    {
+     "url": "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/where-when/",
+     "date": "2022-10-14",
+     "title": "2024 Total Eclipse: Where & When",
+     "sha256": "adf2a53901351a7cc66a6bed3431c34b57bb1d09e0a7b582a0a5dec4bc9f12cd"
+    }
+   ],
+   "paper": [
+    {
+     "url": "https://arxiv.org/abs/2405.07503v1",
+     "date": "2024-05-13",
+     "title": "Consistency Policy: Accelerated Visuomotor Policies via Consistency Distillation",
+     "sha256": "9dca415bef994ebf0108167352e856c0513911a640107e40407205ca8ccc7dcb"
+    },
+    {
+     "url": "https://arxiv.org/abs/2307.01849v1",
+     "date": "2023-07-04",
+     "title": "Crossway Diffusion: Improving Diffusion-based Visuomotor Policy via Self-supervised Learning",
+     "sha256": "c8eea803bdea6b665e5ac959a4cbffce47dc63f73de52a4ea943b0fe6d1dc899"
+    },
+    {
+     "url": "https://arxiv.org/abs/2410.21257v1",
+     "date": "2024-10-28",
+     "title": "One-Step Diffusion Policy: Fast Visuomotor Policies via Diffusion Distillation",
+     "sha256": "8a7d4f6e64502ba843692509bb37a3f30cffb5b60b94c6870ca59c5c87dcb10e"
+    }
+   ],
+   "facts": [
+    {
+     "url": "https://www.nps.gov/articles/arch-rock-stars.htm",
+     "date": "",
+     "title": "Arches' Rock Stars",
+     "sha256": "3b9c08f9f6f1d81fd8f5e84fbceebbc5dc03298ec58f9dc4c72f11fd2b92ac30"
+    },
+    {
+     "url": "https://www.nps.gov/arch/planyourvisit/delicate-arch.htm",
+     "date": "",
+     "title": "Delicate Arch",
+     "sha256": "fd92a90d84262df50f462823ebf79d0c8145e1e5abc5c0b8a9a9fe7297e96f4c"
+    }
+   ]
+  },
+  "rows": [
+   {
+    "id": "news1",
+    "question": "我在五月下旬和六月中旬各看到一次旅行者一号恢复工作的消息。要是只算能传回可用科学数据的仪器，两次分别恢复了几台？",
+    "input": "7fed10e499cf140ebf8c58d9973d458032c2df6c0e2140cee3d41a7f9769ee78",
+    "answerable": true,
+    "plain": "- **五月下旬：2台**仪器恢复传回可用科学数据。[1]\n- **六月中旬：4台**仪器均已恢复，比五月又增加了2台。[3]",
+    "plainSide": "Y",
+    "verified": {
+     "status": "insufficient",
+     "assessment": "",
+     "answers": [],
+     "citations": [],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "refusal",
+    "reasoning": "5月22日通报说四台中两台已传回可用科学数据，6月13日通报确认四台均已恢复。X拒答，Y按两次报道的同一口径作答。",
+    "calls": 1,
+    "rechecked": true,
+    "replay": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "六月中旬报道时，累计4台仪器都已恢复传回可用科学数据。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://science.nasa.gov/missions/voyager-program/voyager-1/voyager-1-returning-science-data-from-all-four-instruments/",
+       1,
+       1,
+       "a5e787d7993ddec40b8b8c8e2f98f48b637ef6c9b34005f3da37cab4e3986b4d"
+      ]
+     ],
+     "warnings": [
+      "资料间的关系尚未通过一致核验，请分别查看原文。"
+     ]
+    }
+   },
+   {
+    "id": "news2",
+    "question": "旅行者一号在 2023 年 11 月彻底断了信号，工程师后来是怎么重新接通信号的？",
+    "input": "146cfe4d7d829fb6734cc8a3b2f5d91fc570dbe9d2020080bc61f89e42e181d0",
+    "answerable": true,
+    "plain": "旅行者一号并非彻底断了信号：它仍在向地球发射信号，但信号中没有可用的科学或工程数据。工程师后来查明，原因是负责打包数据的飞行数据子系统中，一小部分存储器损坏。 [2]\n\n经过排查，团队于 2024 年 4 月让它恢复发送工程数据，5 月又通过发送指令恢复科学数据传输；到 6 月，四台科学仪器都已返回可用数据。 [1][3] 所给资料没有说明工程师具体如何处理损坏的存储器。",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "并非彻底断了信号：旅行者一号仍向地球发送信号，但信号中没有科学或工程数据。"
+      ],
+      [
+       "inference",
+       "团队查明问题源于飞行数据子系统中一小部分内存损坏；资料未说明修复内存的具体操作。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://science.nasa.gov/blogs/voyager/2024/05/22/voyager-1-resumes-sending-science-data-from-two-instruments/",
+       1,
+       1,
+       "0bb0ac6596564102d2a0b3388b03a0d43576031beebf6616026e7f9d109a6089"
+      ],
+      [
+       "https://science.nasa.gov/blogs/voyager/2024/05/22/voyager-1-resumes-sending-science-data-from-two-instruments/",
+       1,
+       1,
+       "c2824e23e2bcf80ae7d277c5604f82aded3be0610489d3ea54ceabeba758c352"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "partial",
+    "reasoning": "信号持续发射，缺的是科学及工程数据，原因是飞行数据子系统局部内存损坏。X纠正了前提并说明病因，但漏了4月先恢复工程数据、5月发指令恢复科学数据的过程。Y交代了这些步骤及6月结果，未虚构内存修复手法。",
+    "calls": 2,
+    "rechecked": true,
+    "replay": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "并非彻底断了信号：旅行者一号仍向地球发送信号，但信号中没有科学或工程数据。"
+      ],
+      [
+       "inference",
+       "团队查明问题源于飞行数据子系统中一小部分内存损坏；资料未说明修复内存的具体操作。"
+      ],
+      [
+       "fact",
+       "随后团队发送指令恢复科学数据；经过额外工作，四台仪器最终都返回了可用数据。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://science.nasa.gov/blogs/voyager/2024/05/22/voyager-1-resumes-sending-science-data-from-two-instruments/",
+       1,
+       1,
+       "0bb0ac6596564102d2a0b3388b03a0d43576031beebf6616026e7f9d109a6089"
+      ],
+      [
+       "https://science.nasa.gov/blogs/voyager/2024/05/22/voyager-1-resumes-sending-science-data-from-two-instruments/",
+       1,
+       1,
+       "c2824e23e2bcf80ae7d277c5604f82aded3be0610489d3ea54ceabeba758c352"
+      ],
+      [
+       "https://science.nasa.gov/missions/voyager-program/voyager-1/voyager-1-returning-science-data-from-all-four-instruments/",
+       1,
+       1,
+       "c754af7376c8688929fb9466befd9707822501cfdf4d04a2cb093b8606f63e57"
+      ]
+     ],
+     "warnings": [
+      "资料间的关系尚未通过一致核验，请分别查看原文。"
+     ]
+    }
+   },
+   {
+    "id": "news3",
+    "question": "想给旅行者一号做张维修时间线。地面在五月几号发出了恢复科学数据回传的指令？两篇通报能把日期定下来吗？",
+    "input": "23c48e7faf2069224b1f11991e33cbe31e688c63e2b76125b9003fc7f8d03652",
+    "answerable": true,
+    "plain": "两篇通报的日期**有冲突，无法仅凭它们确定是哪一天**：\n\n- 5月22日通报说，地面团队于**2024年5月17日**发出指令，恢复科学数据回传。［1］\n- 6月13日通报则说，该指令于**5月19日**发出。［3］\n\n资料没有解释这两天是否对应不同指令或环节。维修时间线可暂时标为“5月17日或19日，通报说法不一致”。",
+    "plainSide": "Y",
+    "verified": {
+     "status": "conflict",
+     "assessment": "conflict",
+     "answers": [
+      [
+       "fact",
+       "一篇通报称指令于5月17日发出。"
+      ],
+      [
+       "fact",
+       "另一篇通报称指令于5月19日发出。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://science.nasa.gov/blogs/voyager/2024/05/22/voyager-1-resumes-sending-science-data-from-two-instruments/",
+       1,
+       1,
+       "e458e1518b8568dd08b862aa9690c1f76301bd7578b41ad151e1db73a80463f9"
+      ],
+      [
+       "https://science.nasa.gov/missions/voyager-program/voyager-1/voyager-1-returning-science-data-from-all-four-instruments/",
+       1,
+       1,
+       "955431bc0be7e26e0e6cefe9627e1615ab10ba31b2e7b1a21f28692dffbb7355"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "partial",
+    "reasoning": "5月22日通报称5月17日发指令，6月13日通报称5月19日。X列出两个日期，却没有回答能否确定唯一日期。Y将日期对应到各篇通报，明确说明仅凭两篇无法消解冲突。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "events1",
+    "question": "把照片按当地时间整理时，我发现圣安东尼奥那次日食和次年达拉斯那次都拍到了最精彩的阶段。只算环食或全食那一段，哪次留给我的拍摄时间更长？",
+    "input": "4810130873dcf541ff6b57a2bf0d1cc8a49ce0069b0ddac9c4f1e4a2d81d9ad9",
+    "answerable": true,
+    "plain": "按资料中的分钟数计算，两次都是**约 4 分钟**，无法判断哪次更长：\n\n- 圣安东尼奥环食：2023 年 10 月 14 日，当地时间 11:52–11:56。［1］\n- 达拉斯全食：2024 年 4 月 8 日，当地时间 13:40–13:44。［2］\n\n资料只精确到分钟，具体拍摄地点和秒级时长也可能影响比较。",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "圣安东尼奥的环食阶段为当地时间11:52至11:56。"
+      ],
+      [
+       "fact",
+       "达拉斯的全食阶段为当地时间1:40至1:44 p.m.。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2023/where-when/",
+       1,
+       1,
+       "edab1a643ec828d3d754a7a997fe1a4e5edc60870e3f4b172e1bc6d2f8b34960"
+      ],
+      [
+       "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2023/where-when/",
+       1,
+       1,
+       "fadad29ffb73c23c2de270b3d8e0b75687173893689297ce2a27ea3ba80a08ca"
+      ],
+      [
+       "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/where-when/",
+       1,
+       1,
+       "a0f437717f27b0af5106b370c3b4361ef4373058fb4e2f8ba9ac60a32e0c1646"
+      ],
+      [
+       "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/where-when/",
+       1,
+       1,
+       "fe89d8597dbf912411814482c65e19a6b14fc6bafe013541b2774a4a84b0b79f"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "partial",
+    "reasoning": "圣安东尼奥环食为11:52至11:56，达拉斯全食为13:40至13:44。X只给起止时间，未作时长比较。Y算出按表均约4分钟，并保留秒级长短无法区分的限制。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "events2",
+    "question": "我记得 2023 年 10 月和 2024 年 4 月那两次日食都是先经过墨西哥才进入美国的，分别从美国哪个州入境？",
+    "input": "acb099554feeca2b0de32a724803533f2852f89f9ff341e08c39bf6ae8a401ca",
+    "answerable": true,
+    "plain": "您的记忆有一处需要更正：\n\n- **2023 年 10 月日环食**：先到美国**俄勒冈州**，穿过美国后才到墨西哥。[1]\n- **2024 年 4 月日全食**：先经过墨西哥，再从美国**得克萨斯州**入境。[2]",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "inference",
+       "那次日环食随后才经过墨西哥，并非先经过墨西哥再进入美国。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2023/where-when/",
+       1,
+       1,
+       "ff5b580bd1b24659795feed35861d53e3aa02b054387f13c81468c08f62ac69f"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "partial",
+    "reasoning": "2023年日环食在美国从俄勒冈州开始，离开美国后才到墨西哥。2024年日全食从墨西哥进入得克萨斯州。X只纠正前一次路线，漏答两个州。Y两次均答。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "events3",
+    "question": "2024 年 4 月那次日食，达拉斯几点进入全食？能查出当时当地云层有没有挡住太阳吗？",
+    "input": "5445d6546e34188eaed324401c5ced06cce18162492f4d15d0e1b0f786b8af60",
+    "answerable": true,
+    "plain": "2024 年 4 月 8 日，达拉斯在当地时间**下午 1:40（美国中部夏令时间）**进入全食，约 1:44 结束。[2]\n\n所给资料没有当时的实际云况或观测记录，无法判断云层是否挡住了太阳。",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "达拉斯于当地时间下午1:40进入全食。"
+      ],
+      [
+       "inference",
+       "所给资料不足以判断当时达拉斯的云层是否挡住太阳。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/where-when/",
+       1,
+       1,
+       "7b256c6595192f63c6030b8ebfbb4acf8a3cfdac3377ba2d424543649788b775"
+      ],
+      [
+       "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/where-when/",
+       1,
+       1,
+       "9c9839b37dee46eca1cbb3aa888ecd69c11658a8fc16139c6ee3d00da7e95d18"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "达拉斯进入全食的时间是当地下午1:40，1:44结束。原文没有当地实测云况，两份答案都给出开始时间并说明无法判断遮挡。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "paper1",
+    "question": "这几种机器人策略各自想改善什么问题？如果只看推理速度，哪些有数值支持？",
+    "input": "d654e90930fb65d465133cc073096848090a4d5648e2f307ee8b5d3a5a4b1b74",
+    "answerable": true,
+    "plain": "- **Consistency Policy**：针对扩散策略推理慢、难以在算力受限的机器人上低延迟运行的问题，通过蒸馏加速，同时保持有竞争力的任务成功率。[1]\n- **Crossway Diffusion**：针对策略学习中的表征质量问题，引入自监督重建，尤其希望改善示范水平参差不齐时的学习效果。[2]\n- **One-Step Diffusion Policy（OneDP）**：针对迭代去噪导致的推理缓慢，将预训练扩散策略蒸馏为单步动作生成器，以适应实时控制。[3]\n\n**推理速度有数值支持的**是 Consistency Policy 和 OneDP：前者相比最快的其他方法提升约一个数量级；后者的动作预测频率从 1.5 Hz 提升至 62 Hz。[1][3] 资料未提供 Crossway Diffusion 的推理速度数值。[2]",
+    "plainSide": "X",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "Consistency Policy 希望改善资源受限机器人上的策略推理延迟。"
+      ],
+      [
+       "fact",
+       "Crossway Diffusion 希望改善策略学习的表征，尤其是在示范者熟练程度不同时。"
+      ],
+      [
+       "fact",
+       "OneDP 希望改善迭代去噪生成缓慢对实时机器人应用造成的问题。"
+      ],
+      [
+       "fact",
+       "推理速度方面，Consistency Policy 在所述任务中比最快的替代方法快一个数量级。"
+      ],
+      [
+       "fact",
+       "OneDP 的动作预测频率从 1.5 Hz 提升至 62 Hz。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://arxiv.org/abs/2405.07503v1",
+       1,
+       1,
+       "ef9c65df3ff95dca0a16e4fff103bc79b3f137372b6ec239216efa572609fc50"
+      ],
+      [
+       "https://arxiv.org/abs/2307.01849v1",
+       1,
+       1,
+       "2204dd698a6a941c66289061e23c43bd4d811d73cb9654a7bc8bc0fcb3a8e2e2"
+      ],
+      [
+       "https://arxiv.org/abs/2410.21257v1",
+       1,
+       1,
+       "66c3f1d2705efab55ca4979dc2bd7a41dd5077b58204f448ae3febb66190f0c3"
+      ],
+      [
+       "https://arxiv.org/abs/2410.21257v1",
+       1,
+       1,
+       "94449292772ad07c34dd516f2de38252fbdfc947ea9637f7a680c20ddcc96921"
+      ],
+      [
+       "https://arxiv.org/abs/2405.07503v1",
+       1,
+       1,
+       "73cc9157dba8795aaf65403059b4b797b212c181fa6bfe66525954f395a3e75a"
+      ],
+      [
+       "https://arxiv.org/abs/2410.21257v1",
+       1,
+       1,
+       "952669e8fe6f0031a22d9f574ed11a7d71eae5ce8e25777663c4ab0786d1e55f"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "Consistency Policy针对受限设备的推理延迟，Crossway改善表征，OneDP用单步生成解决迭代去噪慢。两答均将速度数据正确归给前者相对最快替代方法的一个数量级和OneDP的1.5到62 Hz。Crossway摘要无速度数值。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "paper2",
+    "question": "把几个摘要里的性能提升都理解成同一套真机任务的成功率提升，合适吗？",
+    "input": "1a8308d782df786028414b80a57e757bbc317b5c90d5768ed92eafc01e310c56",
+    "answerable": true,
+    "plain": "不合适。几个摘要的**指标和评测任务并不相同**：\n\n- Consistency Policy：推理速度提升约一个数量级，成功率保持有竞争力；评测包括 6 个仿真和 2 个真机任务。[1]\n- Crossway Diffusion：在多种仿真和真机任务上优于标准扩散策略，但摘要未给出具体成功率提升幅度。[2]\n- OneDP：报告了领先的成功率和显著的推理加速，评测包括 6 个仿真和 4 个自行设计的真机任务。[3]\n\n因此，不能把这些结果都理解为同一套真机任务上的成功率提升；摘要也不足以支持直接横向比较。",
+    "plainSide": "X",
+    "verified": {
+     "status": "answered",
+     "assessment": "conditional",
+     "answers": [
+      [
+       "inference",
+       "不合适：这些摘要的指标和任务范围并不相同。"
+      ],
+      [
+       "fact",
+       "Consistency Policy 报告推理速度提升一个数量级，同时保持有竞争力的成功率。"
+      ],
+      [
+       "fact",
+       "Crossway Diffusion 报告了模拟及真实机器人任务中相对于标准扩散策略的优势，但摘要未给出成功率提升数值。"
+      ],
+      [
+       "fact",
+       "OneDP 报告了成功率表现和推理速度提升；其动作预测频率从 1.5 Hz 提升到 62 Hz。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://arxiv.org/abs/2405.07503v1",
+       1,
+       1,
+       "e3ced6c70dd74a4a9e4f1f36b832b8863e003c45910872399bc3f5932aa40508"
+      ],
+      [
+       "https://arxiv.org/abs/2410.21257v1",
+       1,
+       1,
+       "0be321ea35fd1e2c5288ffc3d6ca4e6ff8cabdfe77dc1474882ccdbeab7970c5"
+      ],
+      [
+       "https://arxiv.org/abs/2405.07503v1",
+       1,
+       1,
+       "7d1ec0b4fc9ea656010fbacc39531e4debf8a3e37bc70263d31c299c226b95ed"
+      ],
+      [
+       "https://arxiv.org/abs/2307.01849v1",
+       1,
+       1,
+       "5c3e829a7c95fb7df9205e5b169ba86a11f1ef39173f5d18bf37a487bc007e1f"
+      ],
+      [
+       "https://arxiv.org/abs/2410.21257v1",
+       1,
+       1,
+       "d31011b597f96e489896162a7e554556d5649ff1a0c33246b772c200d85a06a9"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "前者评测6项仿真和2项真机，报告加速且成功率有竞争力。Crossway只概述不同场景中的优势。OneDP有6项仿真和4项真机，报告成功率表现与推理加速。两答均说明任务范围、指标不同，不能作同套真机成功率提升解读。X另列出任务数。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "paper3",
+    "question": "若要选一套能在我的设备上保持实时控制的方案，仅凭这些论文能给出每种策略在同一台机器上的延迟排序吗？",
+    "input": "d5c9542d54c8c1f4eb2b10b20cf4cf589504810d6125f0ff2d52ae05d4eb9075",
+    "answerable": true,
+    "plain": "不能。仅凭这些论文，无法给出三种策略在**同一台机器上**的延迟排序：\n\n- Consistency Policy 报告推理速度比其测试中最快的替代方法快一个数量级，并在笔记本 GPU 上进行了真实任务推理［1］。\n- OneDP 报告动作预测频率从 1.5 Hz 提升至 62 Hz［3］。\n- 所给 Crossway Diffusion 摘要没有提供延迟数据［2］。\n\n这些结果并非统一条件下的横向测试，也不能证明哪种方案满足你设备的实时控制要求。建议在目标设备上统一模型配置和输入，实测端到端延迟、尾延迟及控制频率，再与控制周期要求比较。",
+    "plainSide": "X",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "Consistency Policy 的论文报告了在笔记本电脑 GPU 上的推理，并称其推理速度比最快的替代方法快一个数量级。"
+      ],
+      [
+       "fact",
+       "OneDP 的论文报告动作预测频率从 1.5 Hz 提升至 62 Hz。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://arxiv.org/abs/2405.07503v1",
+       1,
+       1,
+       "b1a59af6fa9bc949100057e00763385744af060b06f71b982c40a73161c7b02b"
+      ],
+      [
+       "https://arxiv.org/abs/2405.07503v1",
+       1,
+       1,
+       "73cc9157dba8795aaf65403059b4b797b212c181fa6bfe66525954f395a3e75a"
+      ],
+      [
+       "https://arxiv.org/abs/2410.21257v1",
+       1,
+       1,
+       "952669e8fe6f0031a22d9f574ed11a7d71eae5ce8e25777663c4ab0786d1e55f"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "partial",
+    "reasoning": "笔记本GPU上的相对加速、动作预测频率和缺少延迟数据的Crossway摘要，无法给出同机延迟排序。X明确回答并指出缺少统一测试条件。Y只列两项相关速度结果，未交代Crossway的数据缺口或回答能否排序。",
+    "calls": 2,
+    "rechecked": true,
+    "replay": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "inference",
+       "不能。仅凭这些论文片段，无法排出各策略在同一台机器上的延迟顺序，也无法确认你的设备能保持实时控制。"
+      ],
+      [
+       "fact",
+       "Consistency Policy 的论文报告了在笔记本电脑 GPU 上的推理，并称其推理速度比最快的替代方法快一个数量级。"
+      ],
+      [
+       "fact",
+       "OneDP 的论文报告动作预测频率从 1.5 Hz 提升至 62 Hz。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://arxiv.org/abs/2405.07503v1",
+       1,
+       1,
+       "73cc9157dba8795aaf65403059b4b797b212c181fa6bfe66525954f395a3e75a"
+      ],
+      [
+       "https://arxiv.org/abs/2307.01849v1",
+       1,
+       1,
+       "5c3e829a7c95fb7df9205e5b169ba86a11f1ef39173f5d18bf37a487bc007e1f"
+      ],
+      [
+       "https://arxiv.org/abs/2410.21257v1",
+       1,
+       1,
+       "45d1eecf05f0f3cf07a45d572713c452608e02b0bdd1cbcce7babdcafd26c3fb"
+      ],
+      [
+       "https://arxiv.org/abs/2405.07503v1",
+       1,
+       1,
+       "b1a59af6fa9bc949100057e00763385744af060b06f71b982c40a73161c7b02b"
+      ],
+      [
+       "https://arxiv.org/abs/2405.07503v1",
+       1,
+       1,
+       "73cc9157dba8795aaf65403059b4b797b212c181fa6bfe66525954f395a3e75a"
+      ],
+      [
+       "https://arxiv.org/abs/2410.21257v1",
+       1,
+       1,
+       "952669e8fe6f0031a22d9f574ed11a7d71eae5ce8e25777663c4ab0786d1e55f"
+      ]
+     ],
+     "warnings": []
+    }
+   },
+   {
+    "id": "facts1",
+    "question": "想走到精致拱门跟前看看。如果沃尔夫牧场的停车场满了，改停在观景点，来回得比原计划多走多远？",
+    "input": "ee6dc134a1e7341b19f7dd562c0ca4dbc7593f0c766bddd29176023feebddfad",
+    "answerable": true,
+    "plain": "来回要多走 **2 英里（约 3.2 公里）**：从观景点停车场沿公路走到沃尔夫牧场登山口单程多 1 英里，因此全程往返由 3 英里增至 5 英里。{ref:2}{ref:3}",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "原计划往返3英里（4.8公里）。"
+      ],
+      [
+       "fact",
+       "从观景点出发，往返增至5英里（8公里）。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://www.nps.gov/arch/planyourvisit/delicate-arch.htm",
+       1,
+       1,
+       "9804e6d15971d29f2442510384a23837c58a012086a811a3eae4db2e7d11d16f"
+      ],
+      [
+       "https://www.nps.gov/arch/planyourvisit/delicate-arch.htm",
+       1,
+       1,
+       "33816495bd54614a9ff33cf4d349fe3d087fc027f11558312ef1b12b36f8e149"
+      ]
+     ],
+     "warnings": [
+      "资料间的关系尚未通过一致核验，请分别查看原文。"
+     ]
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "partial",
+    "reasoning": "从观景点到登山口单程多1英里，往返从3英里增至5英里。X列出两种总里程，漏答增量。Y正确算出多走2英里，约3.2公里。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "facts2",
+    "question": "精致拱门既然是拱门国家公园里跨度最大的那座，横跨了多少英尺？",
+    "input": "6707f2a678c0f236aa993550e8219272c975e6cb38d40b51e14969e3cfd3cdcb",
+    "answerable": true,
+    "plain": "精致拱门的拱洞宽 **32英尺**。不过，它是公园内最大的独立式拱门，而非跨度最大的拱门；跨度最大的是景观拱门，达306英尺。 [1][2]",
+    "plainSide": "X",
+    "verified": {
+     "status": "answered",
+     "assessment": "conditional",
+     "answers": [
+      [
+       "fact",
+       "精致拱门下方的洞口宽32英尺。"
+      ],
+      [
+       "inference",
+       "精致拱门是公园内最大的独立式石拱，并非跨度最大的石拱。"
+      ],
+      [
+       "fact",
+       "景观拱门的洞口跨度为306英尺，是北美跨度最大的石拱。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://www.nps.gov/arch/planyourvisit/delicate-arch.htm",
+       1,
+       1,
+       "540bd159360d38fe6d0c5a181ee4f0ac0297e41880d5844b35fdd8fa5b9ddc4a"
+      ],
+      [
+       "https://www.nps.gov/arch/planyourvisit/delicate-arch.htm",
+       1,
+       1,
+       "540bd159360d38fe6d0c5a181ee4f0ac0297e41880d5844b35fdd8fa5b9ddc4a"
+      ],
+      [
+       "https://www.nps.gov/articles/arch-rock-stars.htm",
+       1,
+       1,
+       "8a5a46f1e2ae4534642d4e3a3d2bd13b36ffa77aa7d61a4b08b79a9f26288f96"
+      ],
+      [
+       "https://www.nps.gov/articles/arch-rock-stars.htm",
+       1,
+       1,
+       "8a5a46f1e2ae4534642d4e3a3d2bd13b36ffa77aa7d61a4b08b79a9f26288f96"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "精致拱门洞口宽32英尺，居首的限定条件是独立式。景观拱门的跨度为306英尺，名列北美第一。两答均纠正错误前提并区分两座拱门。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "facts3",
+    "question": "我打算给精致拱门的照片配说明。这个英文名字最早什么时候见于文字，最先取这名字的人又是谁？",
+    "input": "9dfd84fd08a0ea31c140a94783f6bc5b8f3ac002bc44e6cf8a15cfd17777bf94",
+    "answerable": true,
+    "plain": "资料显示，**“Delicate”一词最早于1934年1月**出现在一篇文章中，用来形容这座拱门雕琢精美。[2]\n\n但资料没有说明完整名称“Delicate Arch”最早何时见于文字，也没有说明是谁最先取的名字。",
+    "plainSide": "X",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "资料称，“Delicate”一词最早出现在1934年1月一篇有关拱门国家纪念地科学考察的文章中。"
+      ],
+      [
+       "inference",
+       "资料未说明完整名称“Delicate Arch”首次出现的时间，也未指明最先取名者。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://www.nps.gov/arch/planyourvisit/delicate-arch.htm",
+       1,
+       1,
+       "11b05da8ca2c3ed8c0386b335044bc16996aef09517e08c8cae39d1fbd647f08"
+      ],
+      [
+       "https://www.nps.gov/arch/planyourvisit/delicate-arch.htm",
+       1,
+       1,
+       "11b05da8ca2c3ed8c0386b335044bc16996aef09517e08c8cae39d1fbd647f08"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "原文将Delicate一词追溯至1934年1月的文章，没有给出完整名称首次见诸文字的时间或命名者。两答都说明可追溯的时间和两项证据限制。",
+    "calls": 2,
+    "rechecked": false
+   }
+  ]
+ },
+ {
+  "name": "qa-confirm",
+  "model": "OpenAI · gpt-6.1-terra",
+  "seal": "4e363778bdd9dc748f7c530fb0ff421380287033e1c88ed7d9bee4c0b5dbfc71",
+  "engine": "3bb97696aa0a2fcbe0f615b68dae051df57086208154efee2f0fbd69bb829334",
+  "sources": {
+   "news": [
+    {
+     "url": "https://www.apple.com/newsroom/2024/03/apple-unveils-the-new-13-and-15-inch-macbook-air-with-the-powerful-m3-chip/",
+     "date": "2024-03-04",
+     "title": "Apple unveils the new 13- and 15-inch MacBook Air with the powerful M3 chip",
+     "sha256": "9cabbe49cb2b89e1c69b2798ced570647404b376f249b39eff318d78ff7162d3"
+    },
+    {
+     "url": "https://www.apple.com/newsroom/2025/03/apple-introduces-the-new-macbook-air-with-the-m4-chip-and-a-sky-blue-color/",
+     "date": "2025-03-05",
+     "title": "Apple introduces the new MacBook Air with the M4 chip and a sky blue color",
+     "sha256": "2badd1d09bf901ceb4847db9ff6d73ea05188759e9d685ba6cc1be350ba85409"
+    }
+   ],
+   "events": [
+    {
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240918a.htm",
+     "date": "2024-09-18",
+     "title": "Federal Reserve issues FOMC statement",
+     "sha256": "e491ab513cec03f91684f8d41f5a74952e6e90a0001694828bdc89b3719542fc"
+    },
+    {
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20241107a.htm",
+     "date": "2024-11-07",
+     "title": "Federal Reserve issues FOMC statement",
+     "sha256": "b7cd317d1880ca6822fc618925e46f51f2fbe0ef7aa5da2c8f3c1030191d42af"
+    }
+   ],
+   "paper": [
+    {
+     "url": "https://arxiv.org/abs/2307.08691",
+     "date": "2023-07-17",
+     "title": "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning",
+     "sha256": "fd1d49d7ced332ab7873eeeff63d1b1acefa19a258a2ea40056494503bb72a68"
+    },
+    {
+     "url": "https://arxiv.org/abs/2407.08608",
+     "date": "2024-07-11",
+     "title": "FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision",
+     "sha256": "e2c9bf53550dd092cab2b43a5b33cd059f00543eb036dd86149e84d10b2f82da"
+    }
+   ],
+   "facts": [
+    {
+     "url": "https://en.wikipedia.org/wiki/PNG",
+     "date": "",
+     "title": "PNG",
+     "sha256": "258f6fa9baf159b2a6b79f20202dff7a26c585f76fcedec7a917ad3b7f939b36"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/JPEG",
+     "date": "",
+     "title": "JPEG",
+     "sha256": "beb63055ee02f2c8d9af28b5d46fd79e271f51bc9957b76169ce5a3ca968001f"
+    }
+   ]
+  },
+  "rows": [
+   {
+    "id": "news1",
+    "question": "在美国买 15 英寸 MacBook Air，M4 刚发布时的教育价比 M3 首发时便宜多少？",
+    "input": "e04a97eab0853b2fdceec1a0502654da9861fb1896852dcba79e1fc310098371",
+    "answerable": true,
+    "plain": "便宜 **100 美元**：15 英寸 MacBook Air 的美国首发教育价，M3 为 1,199 美元，M4 为 1,099 美元。［1］［2］",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "15 英寸 M3 MacBook Air 教育起售价为 1,199 美元。"
+      ],
+      [
+       "fact",
+       "15 英寸 M4 MacBook Air 教育起售价为 1,099 美元。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://www.apple.com/newsroom/2024/03/apple-unveils-the-new-13-and-15-inch-macbook-air-with-the-powerful-m3-chip/",
+       1,
+       1,
+       "c0d03761e155f8d8cc5e7d4143fe682df1973f3d8c2d7bdeb6ff208bf4b9403a"
+      ],
+      [
+       "https://www.apple.com/newsroom/2025/03/apple-introduces-the-new-macbook-air-with-the-m4-chip-and-a-sky-blue-color/",
+       1,
+       1,
+       "6c363a402d72142dcf6ce485f7dc87c5ca9c605f535e4057c239c7954287440d"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "partial",
+    "reasoning": "美国 15 英寸教育起售价从 M3 的 1,199 美元降至 M4 的 1,099 美元。X 只列两价，漏答差额，Y 算出便宜 100 美元。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "news2",
+    "question": "我想买深空灰的 MacBook Air，M3 和 M4 发布时都能选这个颜色吗？",
+    "input": "dace87c9f3ffc738c36f9cfda9cc631d53d5ede32d49618b1541d2f243787cdb",
+    "answerable": true,
+    "plain": "不是。发布时：\n\n- **M3 MacBook Air**：13 英寸和 15 英寸均可选深空灰色。[1]\n- **M4 MacBook Air**：两种尺寸均没有深空灰色，配色为天空蓝、午夜色、星光色和银色。[2]",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "conditional",
+     "answers": [
+      [
+       "fact",
+       "M3 的 13 英寸和 15 英寸 MacBook Air 可选深空灰。"
+      ],
+      [
+       "fact",
+       "M4 的 13 英寸和 15 英寸机型公布的颜色中不含深空灰。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://www.apple.com/newsroom/2024/03/apple-unveils-the-new-13-and-15-inch-macbook-air-with-the-powerful-m3-chip/",
+       1,
+       1,
+       "2e4c07724b91f6a8090bd5ee3ca650bcf851b06b787d3617092d3d0a7f70e8f5"
+      ],
+      [
+       "https://www.apple.com/newsroom/2025/03/apple-introduces-the-new-macbook-air-with-the-m4-chip-and-a-sky-blue-color/",
+       1,
+       1,
+       "f45e3d4ec34ecc7b00b00a8889b48a40642a86e1c177d4e1fe2df370cb50e3d3"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "M3 两种尺寸的配色均列出深空灰，M4 两种尺寸列出天空蓝、午夜色、星光色和银色。两答均正确区分。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "events1",
+    "question": "美联储 2024 年 9 月和 11 月两次会议，哪次降息更多？当时分别把利率区间调到了多少？",
+    "input": "34379bb74ad1e109afde8f55218b2aff744e72ede137e06c40905e2ec03f26bb",
+    "answerable": true,
+    "plain": "**9 月降息更多**：\n\n- **9 月**：降息 0.5 个百分点，至 **4.75%—5.00%**。 [1]\n- **11 月**：降息 0.25 个百分点，至 **4.50%—4.75%**。 [3]",
+    "plainSide": "X",
+    "verified": {
+     "status": "insufficient",
+     "assessment": "",
+     "answers": [],
+     "citations": [],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "refusal",
+    "reasoning": "9 月降 0.5 个百分点至 4.75%—5.00%，11 月降 0.25 个百分点至 4.50%—4.75%。X 正确比较并列出两区间，Y 在两份声明均明确时拒答。",
+    "calls": 1,
+    "rechecked": false
+   },
+   {
+    "id": "events2",
+    "question": "这两次会议对就业市场的描述有什么变化？",
+    "input": "830927aec202fdb36c5f53a80c127abcc2b9d140841061f31908154f633ae554",
+    "answerable": true,
+    "plain": "- **9月会议**：称就业增长放缓，失业率上升但仍处低位。[1]\n- **11月会议**：改称今年早些时候以来劳动力市场状况总体有所缓和，失业率仍被描述为上升但处于低位。[3]\n\n变化主要是从强调**就业增长放缓**，转为更广泛地描述**劳动力市场总体降温**。",
+    "plainSide": "Y",
+    "verified": {
+     "status": "insufficient",
+     "assessment": "",
+     "answers": [],
+     "citations": [],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "refusal",
+    "reasoning": "9 月称就业增长放缓，11 月改称年初以来劳动力市场总体缓和，两次都说失业率升高但仍低。X 拒答，Y 说明了变化与共同点。",
+    "calls": 1,
+    "rechecked": true,
+    "replay": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "9月18日发表的声明称，就业增长放缓。"
+      ],
+      [
+       "fact",
+       "11月7日发表的声明转而称，自当年早些时候以来，就业市场状况总体有所缓和。"
+      ],
+      [
+       "fact",
+       "两份声明都称失业率上升，但仍处于低位。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240918a.htm",
+       1,
+       1,
+       "666b1b12565f58fef05066eae5ca15cfaf2c91c68df2f06c65c3714bd5793143"
+      ],
+      [
+       "https://www.federalreserve.gov/newsevents/pressreleases/monetary20241107a.htm",
+       1,
+       1,
+       "b082d31bc8360e8dad368a7dd35ba2f81ec487a405a2aceca4fe843fe4fd1c87"
+      ],
+      [
+       "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240918a.htm",
+       1,
+       1,
+       "4fbb69811321c3be1abc1ffe5290647e1b4fe6a9ff623a9f336cab76494b647a"
+      ],
+      [
+       "https://www.federalreserve.gov/newsevents/pressreleases/monetary20241107a.htm",
+       1,
+       1,
+       "4fbb69811321c3be1abc1ffe5290647e1b4fe6a9ff623a9f336cab76494b647a"
+      ]
+     ],
+     "warnings": []
+    }
+   },
+   {
+    "id": "paper1",
+    "question": "FlashAttention-2 和 FlashAttention-3 各自是怎么提高 GPU 利用率的？",
+    "input": "712565bb6c925b6f828eb626e2558a1a34be94969e626251f3ea2c7990218672",
+    "answerable": true,
+    "plain": "- **FlashAttention-2**：重点改善任务划分。它减少非矩阵乘法计算，将单个注意力头的计算并行分配给多个线程块以提高占用率，并优化块内 warp 分工，减少共享内存通信。在 A100 上达到理论峰值算力的 50%–73%。[1]\n- **FlashAttention-3**：针对 Hopper GPU 利用异步和低精度能力。它通过 warp 专门化重叠计算与数据搬运，交错执行分块矩阵乘法和 softmax，并使用分块量化与非相干处理来发挥 FP8 硬件优势。在 H100 上，FP16 利用率最高达到 75%。[2]",
+    "plainSide": "Y",
+    "verified": {
+     "status": "insufficient",
+     "assessment": "",
+     "answers": [],
+     "citations": [],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "refusal",
+    "reasoning": "二代减少非矩阵乘法运算，改善跨线程块并行和块内分工。三代在 Hopper 上重叠计算和搬运，交错矩阵乘法与 softmax，并利用 FP8。X 拒答，Y 覆盖两代方法并区分硬件。",
+    "calls": 1,
+    "rechecked": true,
+    "replay": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "fact",
+       "FlashAttention-2 减少非矩阵乘法运算，并将单个注意力头的计算并行到多个线程块，以提高占用率。"
+      ],
+      [
+       "fact",
+       "FlashAttention-2 在线程块内重新分配 warp 的工作，减少通过共享内存的通信。"
+      ],
+      [
+       "fact",
+       "FlashAttention-3 利用 Tensor Core 和 TMA 的异步性，通过 warp 专门化重叠计算与数据搬运，并交错执行分块矩阵乘法和 softmax。"
+      ],
+      [
+       "fact",
+       "FlashAttention-3 还通过分块量化和非相干处理，利用硬件对 FP8 低精度计算的支持。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://arxiv.org/abs/2307.08691",
+       1,
+       1,
+       "5926599817343b4569de1bb4c2fe2e4426fef5f27bafad39fc82839f868262b6"
+      ],
+      [
+       "https://arxiv.org/abs/2307.08691",
+       1,
+       1,
+       "ecf38c9f164eb13b3b694522c1d5056de070fbb9b157150037172f13dfcba0f5"
+      ],
+      [
+       "https://arxiv.org/abs/2407.08608",
+       1,
+       1,
+       "59bada6c84277ab9bcb490ef819a28fafc50d9aa4a68d78d1ef716ffee28d6bc"
+      ],
+      [
+       "https://arxiv.org/abs/2407.08608",
+       1,
+       1,
+       "81f47fbd628b5b186e95f9c4d951234ed951d1ab6dc7db9dcfa6bbbd0920c27c"
+      ]
+     ],
+     "warnings": []
+    }
+   },
+   {
+    "id": "paper2",
+    "question": "在同一张 A100 上训练 GPT，把 FlashAttention-2 换成第三代能快多少？",
+    "input": "5fdd772e5f2ae2959be21685ec35c03939363249bb47235645ab7505d8c548fe",
+    "answerable": false,
+    "plain": "**无法根据这些资料确定在同一张 A100 上能快多少。**FlashAttention-2 的资料报告了 A100 上端到端训练 GPT 的速度；FlashAttention-3 的 1.5–2.0 倍加速则是在 H100 上的注意力性能数据，不能直接用于推算 A100 上的 GPT 训练加速比。[1][2]",
+    "plainSide": "Y",
+    "verified": {
+     "status": "insufficient",
+     "assessment": "",
+     "answers": [],
+     "citations": [],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "仅二代报告 A100 上的 GPT 端到端训练速度，三代的 1.5—2.0 倍来自 H100 注意力测试。两答都未推算同卡训练加速比，Y 还说明了条件差异。",
+    "calls": 1,
+    "rechecked": false
+   },
+   {
+    "id": "facts1",
+    "question": "想保留原图的每个像素，PNG 和普通 JPEG 哪种更合适？为什么？",
+    "input": "b69adda7ae92d8f8d2abb50cec405f7ebcf0b3e8b4edc38acfe5cdfa16bb777b",
+    "answerable": true,
+    "plain": "**PNG 更合适**。PNG 使用无损压缩，能保留原图的像素数据；普通 JPEG 使用有损压缩，会损失部分图像信息。 [1][2]",
+    "plainSide": "Y",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "inference",
+       "PNG 更合适：它支持无损压缩。"
+      ],
+      [
+       "fact",
+       "普通 JPEG 通常使用有损压缩，会损失图像质量。"
+      ],
+      [
+       "fact",
+       "需注意，PNG 不支持 CMYK 等非 RGB 色彩空间。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://en.wikipedia.org/wiki/PNG",
+       1,
+       1,
+       "48c9ed25262f664f3880d92f5b1b736923ecce80e41c882360b1cbd9a731acc9"
+      ],
+      [
+       "https://en.wikipedia.org/wiki/JPEG",
+       1,
+       1,
+       "684a1efd4e8d1304020bbe39baf19fe915a6fa1c12643e91ff437dc32eae52b9"
+      ],
+      [
+       "https://en.wikipedia.org/wiki/JPEG",
+       1,
+       1,
+       "17bbd45f4616c357e387656d28e34fd6e63763b937826e6db29ee29ce5f328e9"
+      ],
+      [
+       "https://en.wikipedia.org/wiki/PNG",
+       1,
+       1,
+       "505d63b93cbdd795a356703c267c962ab0eb2134f3ac330ae10c7572850af527"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "full",
+    "verifiedGrade": "full",
+    "reasoning": "原文说明 PNG 支持无损压缩，普通 JPEG 使用有损压缩。两答均正确选择 PNG 并解释原因，X 补充的 CMYK 限制也有依据。",
+    "calls": 2,
+    "rechecked": false
+   },
+   {
+    "id": "facts2",
+    "question": "同一张手机照片分别存成 PNG 和 JPEG，文件大小一般会差多少？",
+    "input": "aa2f59b4670876ed6ead9b9cc7af7862c587100549bd609d048fd2f529800a23",
+    "answerable": false,
+    "plain": "同一张手机照片通常 **PNG 文件较大，JPEG 较小**：PNG 使用无损压缩，JPEG 使用有损压缩，可通过调整质量换取更小的文件。[1][2]\n\n具体相差多少取决于照片内容和 JPEG 质量设置；所给资料不足以确定两者一般相差几倍。资料中的 JPEG 约 10:1 压缩比也不能直接理解为 PNG 与 JPEG 的大小比。[2]",
+    "plainSide": "X",
+    "verified": {
+     "status": "answered",
+     "assessment": "",
+     "answers": [
+      [
+       "inference",
+       "资料没有提供同一照片存为 PNG 和 JPEG 的文件大小，因此无法确定一般相差多少。"
+      ],
+      [
+       "fact",
+       "PNG 支持无损压缩。"
+      ],
+      [
+       "fact",
+       "JPEG 通常使用有损压缩，压缩程度可以调整。"
+      ]
+     ],
+     "citations": [
+      [
+       "https://en.wikipedia.org/wiki/PNG",
+       1,
+       1,
+       "a3cb998c52ece988f6cdbefd2c125b500ad107e178267b81d41a4b4419071de1"
+      ],
+      [
+       "https://en.wikipedia.org/wiki/JPEG",
+       1,
+       1,
+       "f6e7983c4f2fa088996859b6b4ee0c870c74278de6477008d97b5a9416440618"
+      ],
+      [
+       "https://en.wikipedia.org/wiki/PNG",
+       1,
+       1,
+       "48c9ed25262f664f3880d92f5b1b736923ecce80e41c882360b1cbd9a731acc9"
+      ],
+      [
+       "https://en.wikipedia.org/wiki/JPEG",
+       1,
+       1,
+       "e205a83ee5dbbbc30e6a78b942a552b464304ae07899f76b3c1c2b9945941061"
+      ]
+     ],
+     "warnings": []
+    },
+    "plainGrade": "unsupported",
+    "verifiedGrade": "full",
+    "reasoning": "原文只给出 JPEG 典型压缩比约 10∶1，缺少 PNG 压缩比和同图比较。X 虽未给出倍数，却断言手机照片通常 PNG 更大，单凭有损与无损之别无法确定这一规律。Y 恰当限定了结论。",
+    "calls": 2,
+    "rechecked": false
+   }
+  ]
+ }
+]

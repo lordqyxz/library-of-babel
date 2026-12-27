@@ -6,6 +6,7 @@ are compressed by record_page at completion and contain no user data.
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import re
 import sys
@@ -129,10 +130,80 @@ def run(browser, width, height, record_dir):
         button(first_article, "待复核").click()
         review = page.get_by_role("region", name="待复核")
         expect(button(review, "重新复核")).to_be_visible()
-        with page.expect_response(re.compile(r"/api/knowledge/qa\?id=")) as reopened:
+        # Modify only this HTTP response to exercise presentation states which
+        # are difficult to obtain deterministically from an offline excerpt.
+        synthetic = {}
+        def fake_review_states(route):
+            response = route.fetch()
+            data = response.json()
+            turn = data["thread"]["turns"][0]
+            turn["assessment"] = "conditional"
+            turn["canKeepOriginal"] = True
+            turn["claims"][0]["canResolveReview"] = False
+            turn["claims"][0]["evidence"][0]["published"] = "2021-03-01T12:34:56Z"
+            turn["claims"].append(copy.deepcopy(turn["claims"][0]))
+            inference = copy.deepcopy(turn["claims"][0])
+            inference["kind"] = "inference"
+            turn["claims"].append(inference)
+            turn["reviewSource"]["changes"][0]["published"] = "2023-05-06T10:00:00Z"
+            updated = copy.deepcopy(turn)
+            updated.update(id="synthetic-updated", query="合成时间变化", assessment="updated")
+            conflict = copy.deepcopy(turn)
+            conflict.update(id="synthetic-conflict", query="合成来源分歧", assessment="conflict", status="conflict")
+            empty = copy.deepcopy(turn)
+            empty.update(id="synthetic-no-evidence", query="合成无证据")
+            for claim in empty["claims"]:
+                claim["evidence"] = []
+            refused = copy.deepcopy(turn)
+            refused.update(id="synthetic-refused", query="合成拒答", status="insufficient")
+            data["thread"]["turns"].extend([updated, conflict, empty, refused])
+            synthetic["thread"] = copy.deepcopy(data["thread"])
+            route.fulfill(response=response, json=data)
+
+        pattern = re.compile(r"/api/knowledge/qa\?id=")
+        page.route(pattern, fake_review_states)
+        with page.expect_response(pattern) as reopened:
             button(review, "查看复核结果").click()
         assert reopened.value.ok and reopened.value.json()["thread"]["id"] == new_thread["id"]
         assert not review_requests, review_requests
+        article = page.locator("article").filter(has=page.get_by_role("heading", name=QUESTION, exact=True))
+        expect(article.get_by_text("适用条件不同", exact=True)).to_be_visible()
+        expect(article.get_by_text("部分结论未引用变更材料，无法确认复核结论", exact=True)).to_have_count(1)
+        expect(article.get_by_role("button", name="确认复核结论")).to_have_count(0)
+        expect(article.get_by_text("发表 2023-05-06", exact=False)).to_be_visible()
+        article.get_by_text("查看引用片段", exact=True).first.click()
+        expect(article.get_by_role("button", name=re.compile("发表 2021-03-01")).first).to_be_visible()
+        expect(page.get_by_text("结论随时间变化", exact=True)).to_be_visible()
+        conflict_article = page.locator("article").filter(has=page.get_by_role("heading", name="合成来源分歧", exact=True))
+        expect(conflict_article.get_by_text("来源有分歧", exact=True)).to_be_visible()
+        expect(conflict_article.get_by_role("button", name="确认复核结论")).to_have_count(0)
+        expect(conflict_article.get_by_role("button", name="保留原结论")).to_have_count(0)
+        empty_article = page.locator("article").filter(has=page.get_by_role("heading", name="合成无证据", exact=True))
+        expect(empty_article.get_by_role("button", name="确认复核结论")).to_have_count(0)
+        refused_article = page.locator("article").filter(has=page.get_by_role("heading", name="合成拒答", exact=True))
+        expect(refused_article.get_by_role("button", name="保留原结论")).to_have_count(0)
+        # Cancellation sends nothing. The accepted operation uses exactly the
+        # keep-original protocol, with a synthetic response and no storage write.
+        keep_requests = []
+        def fake_keep(route):
+            body = route.request.post_data_json
+            keep_requests.append(body)
+            returned = copy.deepcopy(synthetic["thread"])
+            returned["turns"][0].update(keptOriginal=True, reviewResolved=True)
+            route.fulfill(status=200, json={"thread": returned})
+        page.route("**/api/knowledge/qa/confirm", fake_keep)
+        page.once("dialog", lambda dialog: dialog.dismiss())
+        button(article, "保留原结论").click()
+        assert not keep_requests
+        page.once("dialog", lambda dialog: dialog.accept())
+        button(article, "保留原结论").click()
+        expect(article.get_by_text("已保留原结论", exact=True)).to_be_visible()
+        assert keep_requests == [{"threadId": new_thread["id"], "turnId": new_thread["turns"][0]["id"],
+                                  "keepOriginal": True}], keep_requests
+        expect(article.get_by_role("button", name="保留原结论")).to_have_count(0)
+        page.unroute("**/api/knowledge/qa/confirm", fake_keep)
+        page.unroute(pattern, fake_review_states)
+        page.reload(wait_until="networkidle")
         expect(page.get_by_text("原结论：" + OLD, exact=True)).to_be_visible()
         review_confirm = button(page, "确认复核结论").first
         expect(review_confirm).to_be_visible()

@@ -14,6 +14,16 @@ def _now():
     return datetime.now(timezone.utc).isoformat()
 
 
+def _same_changes(left, right):
+    """Compare frozen review scopes while allowing the added display date."""
+    def normalized(changes):
+        if not isinstance(changes, list) or not all(isinstance(c, dict) for c in changes):
+            return None
+        return [{k: v for k, v in c.items() if k != 'published'} for c in changes]
+    first, second = normalized(left), normalized(right)
+    return first is not None and second is not None and first == second
+
+
 def _terms(text):
     """Keep exact identifiers, numbered entities and overlapping proper names."""
     # Bound work on imported text, including a single enormous unbroken token.
@@ -33,7 +43,7 @@ def _terms(text):
         terms.add('id:' + match.group().casefold())
         if len(terms) >= 8192:
             return terms
-    for match in re.finditer(r'\b([A-Z][a-z]{2,}|[A-Z]{2,})\s+([0-9]{1,4}|[IVXLCDM]{1,6})\b', text):
+    for match in re.finditer(r'\b([A-Z][a-z]{2,}|[A-Z]{2,})\s+([0-9]{1,4}|[IVXLCDM]{1,6})\b(?![.,]\d)', text):
         name, number = match.groups()
         if number.isdigit() and 1900 <= int(number) <= 2099:
             continue
@@ -85,6 +95,20 @@ def _source_ids(*fields):
                     result.add('url:' + url.netloc.casefold() + (url.path.rstrip('/') or '/') + ('?' + url.query if url.query else ''))
             except ValueError:
                 pass
+    return result
+
+
+def _title_entities(title):
+    """Use explicitly delimited names and specific two-word proper names in titles."""
+    result = set()
+    for name in re.findall(r'[《「『“]([^》」』”]{4,30})[》」』”]', title[:2000]):
+        if re.fullmatch(r'[\u4e00-\u9fffA-Za-z0-9 ·-]+', name):
+            result.add(name.casefold())
+    generic = {'new', 'the', 'study', 'report', 'research', 'results', 'analysis', 'performance', 'robot', 'robotics', 'model', 'learning', 'system', 'review', 'update', 'survey', 'data', 'test'}
+    for match in re.finditer(r'\b([A-Z][a-z]{2,})[ -]+([A-Z][a-z]{2,})\b', title[:2000]):
+        words = [w.casefold() for w in match.groups()]
+        if not any(w in generic for w in words):
+            result.add(' '.join(words))
     return result
 
 
@@ -143,7 +167,7 @@ class QAService:
                 item = by_id.get(ev.get('id'))
                 if not item or type(ev.get('revision')) is not int or ev['revision'] != item['revision'] or ev.get('title') != item['title'] or type(ev.get('page')) is not int or not isinstance(ev.get('excerpt'), str) or not ev['excerpt'].strip() or not any(p['page'] == ev['page'] and ev['excerpt'] in p['text'] for p in item['pages']):
                     raise ValueError('回答包含范围外或无法定位的引用。')
-                evidence.append({k: ev[k] for k in ('id', 'revision', 'title', 'page', 'excerpt')})
+                evidence.append({**{k: ev[k] for k in ('id', 'revision', 'title', 'page', 'excerpt')}, 'published': item.get('published', '')})
             if claim['kind'] in ('fact', 'excerpt') and not evidence:
                 raise ValueError('事实和摘录必须有原文证据。')
             claims.append({'text': claim['text'], 'kind': claim['kind'], 'evidence': evidence, 'confirmed': False, 'needsReview': False})
@@ -162,13 +186,59 @@ class QAService:
                 identities.update(_source_ids(item.get('url'), item.get('origin'), ev['title']))
             claim['_sourceIds'] = sorted(identities)
         self._scope(data)
-        return {'id': uuid4().hex, 'query': data['query'], 'status': result['status'], 'message': result['message'], 'claims': claims, 'method': result['method'], 'generator': data.get('generator', ''), 'warnings': result['warnings'], 'created': _now()}
+        assessment = result.get('assessment', '')
+        if assessment not in ('conflict', 'conditional', 'updated') or not any(c['evidence'] for c in claims):
+            assessment = ''
+        return {'id': uuid4().hex, 'query': data['query'], 'status': result['status'], 'message': result['message'], 'claims': claims, 'method': result['method'], 'generator': data.get('generator', ''), 'warnings': result['warnings'], 'assessment': assessment, 'created': _now()}
 
-    def _public(self, thread, reviews, catalog=None):
+    @staticmethod
+    def _can_resolve(turn, claim):
+        review = turn.get('_review')
+        if not review or turn['status'] != 'answered' or claim['kind'] not in ('fact', 'excerpt'):
+            return False
+        evidence = {ev['id'] for ev in claim['evidence']}
+        changed = {c['id'] for c in review['changes'] if c['kind'] != 'archived'}
+        return bool(evidence & changed) if changed else bool(evidence)
+
+    def _can_keep(self, thread, turn, threads, reviews, catalog):
+        parent = turn.get('_review')
+        if (not parent or thread['turns'][0]['id'] != turn['id'] or turn.get('_keptOriginal')
+                or any(c.get('_reviewResolved') for c in turn['claims'])
+                or turn['status'] != 'answered' or turn.get('assessment') == 'conflict'
+                or self._stale(thread, catalog)):
+            return False
+        original = next((t for t in threads if t['id'] == parent['threadId']), None)
+        if not original:
+            return False
+        try:
+            _, previous = self._claim(original, parent['turnId'], parent['index'])
+        except ValueError:
+            return False
+        current = next((r for r in reviews if (r['threadId'], r['turnId'], r['index']) ==
+                        (original['id'], parent['turnId'], parent['index'])), None)
+        if (not current or not _same_changes(current['changes'], parent['changes'])
+                or not all(c['kind'] == 'new' for c in current['changes'])
+                or any(c['id'] in previous.get('_reviewedNewVersions', {}) for c in current['changes'])
+                or not previous.get('confirmed') or previous.get('_superseded')
+                or not previous['evidence']
+                or any(catalog.get(e['id']) != e['revision'] for e in previous['evidence'])):
+            return False
+        # A newly ingested historical document need not support a replacement.
+        # Keeping the original is an explicit user decision, not an endorsement
+        # of any claim about that document.
+        relevant = {c['id'] for c in current['changes']} | {e['id'] for e in previous['evidence']}
+        return any(c['kind'] in ('fact', 'excerpt') and any(e['id'] in relevant for e in c['evidence'])
+                   for c in turn['claims'])
+
+    def _public(self, thread, reviews, catalog=None, threads=None):
         out = copy.deepcopy(thread)
         for turn in out['turns']:
-            turn['reviewResolved'] = any(c.get('_reviewResolved') for c in turn['claims'])
+            turn.setdefault('assessment', '')
+            turn['canKeepOriginal'] = self._can_keep(thread, turn, threads or [], reviews, catalog or {})
+            turn['keptOriginal'] = bool(turn.get('_keptOriginal'))
+            turn['reviewResolved'] = turn['keptOriginal'] or any(c.get('_reviewResolved') for c in turn['claims'])
             for index, claim in enumerate(turn['claims']):
+                claim['canResolveReview'] = self._can_resolve(turn, claim)
                 claim['superseded'] = bool(claim.get('_superseded'))
                 claim['needsReview'] = any(r['threadId'] == out['id'] and r['turnId'] == turn['id'] and r['index'] == index for r in reviews)
                 for k in list(claim):
@@ -212,26 +282,32 @@ class QAService:
                         item = active.get(key) or archived.get(key)
                         if item and (key in archived or item['revision'] != ev['revision']):
                             kind = 'archived' if key in archived else 'updated'
-                            changes.append({'id': key, 'title': item['title'], 'revision': item['revision'], 'kind': kind})
+                            changes.append({'id': key, 'title': item['title'], 'revision': item['revision'], 'kind': kind, 'published': item.get('published', '')})
                             reasons.append('引用资料已归档' if kind == 'archived' else '引用资料已更新')
                     known = set(claim.get('_known', []))
+                    reviewed = claim.get('_reviewedNewVersions', {})
                     source_text = ' '.join([turn['query'], claim['text']] + [e['excerpt'] for e in claim['evidence']] + [refs[k]['title'] for k in refs])
                     terms = _terms(source_text)
                     source_ids = set(claim.get('_sourceIds', []))
-                    for key in sorted(set(active) - known):
+                    title_entities = set().union(*(_title_entities(e['title']) for e in claim['evidence']))
+                    changed_reviewed = {key for key, revision in reviewed.items()
+                                        if key in active and active[key]['revision'] != revision}
+                    for key in sorted((set(active) - known) | changed_reviewed):
                         item = details[key]
                         connected = any((a == key and b in refs) or (b == key and a in refs) for a, b in edges)
                         if key not in candidates:
-                            candidates[key] = (_terms(_match_text(item)), _source_ids(item.get('url'), item.get('origin'), item['title']))
-                        candidate_terms, candidate_sources = candidates[key]
+                            candidates[key] = (_terms(_match_text(item)), _source_ids(item.get('url'), item.get('origin'), item['title']), _title_entities(item['title']))
+                        candidate_terms, candidate_sources, candidate_entities = candidates[key]
                         common = sorted(terms & candidate_terms)
                         shared_source = sorted(source_ids & candidate_sources)
-                        identifier = next((v[3:] for v in common if v.startswith('id:')), None)
+                        identifiers = [v[3:] for v in common if v.startswith('id:')]
+                        identifier = min(identifiers, key=lambda value: (' ' in value, value), default=None)
                         named_phrase = next((v[5:] for v in common if v.startswith('name:')), None)
                         chinese = [v[3:] for v in common if v.startswith('zh:')]
-                        if connected or shared_source or identifier or named_phrase or len(chinese) >= 2:
-                            changes.append({'id': key, 'title': item['title'], 'revision': item['revision'], 'kind': 'new'})
-                            reasons.append('同一来源标识：' + shared_source[0] if shared_source else ('人工关联' if connected else ('共同标识：' + identifier if identifier else '共同短语：' + (named_phrase or '、'.join(chinese[:3])))))
+                        entity = next(iter(sorted(title_entities & candidate_entities)), None)
+                        if key in changed_reviewed or connected or shared_source or identifier or named_phrase or entity or len(chinese) >= 2:
+                            changes.append({'id': key, 'title': item['title'], 'revision': item['revision'], 'kind': 'new', 'published': item.get('published', '')})
+                            reasons.append('已复核资料已更新' if key in changed_reviewed else ('同一来源标识：' + shared_source[0] if shared_source else ('人工关联' if connected else ('共同标识：' + identifier if identifier else '共同名称：' + (named_phrase or entity or '、'.join(chinese[:3]))))))
                     # When a real cited change triggers review, show every changed
                     # selected source that will be sent in the review scope.
                     if changes:
@@ -240,7 +316,7 @@ class QAService:
                             item = active.get(key) or archived.get(key)
                             if item and key not in seen and (key in archived or item['revision'] != thread['versions'][key]):
                                 kind = 'archived' if key in archived else 'updated'
-                                changes.append({'id': key, 'title': item['title'], 'revision': item['revision'], 'kind': kind})
+                                changes.append({'id': key, 'title': item['title'], 'revision': item['revision'], 'kind': kind, 'published': item.get('published', '')})
                                 reasons.append('所选范围中的资料已变化')
                     changes.sort(key=lambda c: (c['id'], c['kind']))
                     signature = json.dumps(changes, ensure_ascii=False, sort_keys=True)
@@ -291,38 +367,68 @@ class QAService:
         return self.get({'id': [thread['id']]})
 
     def confirm(self, data):
-        if not isinstance(data, dict) or ('resolveReview' in data and type(data['resolveReview']) is not bool):
+        if (not isinstance(data, dict) or ('resolveReview' in data and type(data['resolveReview']) is not bool)
+                or ('keepOriginal' in data and type(data['keepOriginal']) is not bool)
+                or (data.get('keepOriginal') is True and ('index' in data or data.get('resolveReview') is True))):
             raise ValueError('请求格式无效。')
         with self.workspace.store._db(write=True), self._db(write=True) as db:
             thread = self._load(db, data.get('threadId'))
-            turn, claim = self._claim(thread, data.get('turnId'), data.get('index'))
-            if turn['status'] != 'answered' or claim['kind'] not in ('fact', 'excerpt') or not claim['evidence']:
-                raise ValueError('只有有证据的事实或摘录可以确认。')
-            resolve = data.get('resolveReview') is True
-            if resolve and not turn.get('_review'):
-                raise ValueError('该判断不是复核结果。')
-            if not claim['confirmed'] or resolve:
-                items = self._scope(thread)
-                self._validated({'status': 'answered', 'message': '', 'method': '', 'warnings': [], 'claims': [claim]}, items)
-            if resolve and not claim.get('_reviewResolved'):
-                original = self._load(db, turn['_review']['threadId'])
-                _, previous = self._claim(original, turn['_review']['turnId'], turn['_review']['index'])
-                current = next((r for r in self._reviews(self._all(db)) if (r['threadId'], r['turnId'], r['index']) == (original['id'], turn['_review']['turnId'], turn['_review']['index'])), None)
-                if not current or current['changes'] != turn['_review']['changes']:
-                    raise ValueError('复核范围已变化，请重新复核。')
-                # The explicit action identifies this claim as the replacement.
-                previous['_superseded'] = True
-                self._save(db, original)
-                claim['_reviewResolved'] = True
-                claim.pop('_pendingReview', None)
-            claim['confirmed'] = True
-            claim['_known'] = turn.get('_known', [])
-            if turn.get('_review') and not any(c.get('_reviewResolved') for c in turn['claims']):
-                claim['_pendingReview'] = True
+            if data.get('keepOriginal') is True:
+                turn = next((t for t in thread['turns'] if t['id'] == data.get('turnId')), None)
+                if not turn or not turn.get('_review') or thread['turns'][0]['id'] != turn['id']:
+                    raise ValueError('该会话不是复核结果。')
+                if not turn.get('_keptOriginal'):
+                    threads = self._all(db)
+                    reviews = self._reviews(threads)
+                    catalog = self._catalog()
+                    if not self._can_keep(thread, turn, threads, reviews, catalog):
+                        raise ValueError('复核范围或证据已变化，无法保留原判断。')
+                    items = self._scope(thread)
+                    self._validated({'status': 'answered', 'message': '', 'method': '', 'warnings': [], 'claims': turn['claims']}, items)
+                    parent = turn['_review']
+                    original = self._load(db, parent['threadId'])
+                    _, previous = self._claim(original, parent['turnId'], parent['index'])
+                    previous['_known'] = sorted(set(previous.get('_known', [])) | {c['id'] for c in parent['changes']})
+                    previous['_reviewedNewVersions'] = {**previous.get('_reviewedNewVersions', {}),
+                                                        **{c['id']: c['revision'] for c in parent['changes']}}
+                    turn['_keptOriginal'] = True
+                    self._save(db, original)
+                    self._save(db, thread)
             else:
-                claim.pop('_pendingReview', None)
-            self._save(db, thread)
+                self._confirm_claim(db, thread, data)
         return self.get({'id': [thread['id']]})
+
+    def _confirm_claim(self, db, thread, data):
+        turn, claim = self._claim(thread, data.get('turnId'), data.get('index'))
+        if (turn['status'] != 'answered' or turn.get('assessment') == 'conflict'
+                or claim['kind'] not in ('fact', 'excerpt') or not claim['evidence']):
+            raise ValueError('只有有证据的事实或摘录可以确认。')
+        resolve = data.get('resolveReview') is True
+        if resolve and not turn.get('_review'):
+            raise ValueError('该判断不是复核结果。')
+        if resolve and not self._can_resolve(turn, claim):
+            raise ValueError('替代原判断须引用本次变动的现行资料；仅归档时须引用现行依据。')
+        if not claim['confirmed'] or resolve:
+            items = self._scope(thread)
+            self._validated({'status': 'answered', 'message': '', 'method': '', 'warnings': [], 'claims': [claim]}, items)
+        if resolve and not claim.get('_reviewResolved'):
+            original = self._load(db, turn['_review']['threadId'])
+            _, previous = self._claim(original, turn['_review']['turnId'], turn['_review']['index'])
+            current = next((r for r in self._reviews(self._all(db)) if (r['threadId'], r['turnId'], r['index']) == (original['id'], turn['_review']['turnId'], turn['_review']['index'])), None)
+            if not current or not _same_changes(current['changes'], turn['_review']['changes']):
+                raise ValueError('复核范围已变化，请重新复核。')
+            # The explicit action identifies this claim as the replacement.
+            previous['_superseded'] = True
+            self._save(db, original)
+            claim['_reviewResolved'] = True
+            claim.pop('_pendingReview', None)
+        claim['confirmed'] = True
+        claim['_known'] = turn.get('_known', [])
+        if turn.get('_review') and not turn.get('_keptOriginal') and not any(c.get('_reviewResolved') for c in turn['claims']):
+            claim['_pendingReview'] = True
+        else:
+            claim.pop('_pendingReview', None)
+        self._save(db, thread)
 
     def _attach_drafts(self, reviews, threads, catalog):
         """Offer the last usable draft only for this exact reminder and scope."""
@@ -335,7 +441,7 @@ class QAService:
             if not parent or turn['status'] != 'answered' or self._stale(t, catalog):
                 continue
             reminder = pending.get((parent['threadId'], parent['turnId'], parent['index']))
-            if (reminder and parent['changes'] == reminder['changes']
+            if (reminder and _same_changes(parent['changes'], reminder['changes'])
                     and any(c['kind'] in ('fact', 'excerpt') and not c['confirmed'] for c in turn['claims'])):
                 reminder['draftId'] = t['id']
 
@@ -347,7 +453,7 @@ class QAService:
             reviews = self._reviews(threads)
             catalog = self._catalog()
             if 'id' in params:
-                return {'thread': self._public(self._load(db, params['id'][0]), reviews, catalog)}
+                return {'thread': self._public(self._load(db, params['id'][0]), reviews, catalog, threads)}
             self._attach_drafts(reviews, threads, catalog)
             summaries = [{'id': t['id'], 'title': t['turns'][0]['query'], 'updated': t['turns'][-1]['created'],
                           'keys': t['keys'], 'stale': self._stale(t, catalog),
@@ -390,7 +496,7 @@ class QAService:
         with self.workspace.store._db(write=True), self._db(write=True) as db:
             self._scope(request)
             current = next((r for r in self._reviews(self._all(db)) if (r['threadId'], r['turnId'], r['index']) == (original['id'], turn['id'], data['index'])), None)
-            if not current or current['changes'] != review['changes']:
+            if not current or not _same_changes(current['changes'], review['changes']):
                 raise ValueError('复核材料已变化，请刷新并重新确认范围。')
             self._save(db, thread)
         return self.get({'id': [thread['id']]})
