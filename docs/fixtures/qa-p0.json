@@ -1,0 +1,916 @@
+{
+  "first": {
+    "model": "OpenAI · gpt-6.1-terra",
+    "materials": "590f63fd35281f53c664c9697df8c4a9f3cc87b11a8b7aefb1f1aeac0ba5b1af",
+    "engine": "c82b5e95f37a5e31026c2cb3ee28f78d5ae5257c9dcf2baaa8f3ee8f9841b50b",
+    "urls": {
+      "news": "https://www.nasa.gov/news-release/nasa-shares-progress-toward-early-artemis-moon-missions-with-crew/",
+      "events": "https://www.nasa.gov/wp-content/uploads/static/history/ap11ann/ap11events.html",
+      "paper": "https://arxiv.org/pdf/1706.03762v1",
+      "facts": "https://science.nasa.gov/dwarf-planets/pluto/facts/",
+      "update": "https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/"
+    },
+    "rows": [
+      {
+        "id": "news1",
+        "question": "Artemis II 的发射时间是什么？按材料中的最新信息回答，区分计划与已经发生的事实。",
+        "context": [],
+        "request": "9d280dc4057f1fd383b54f99ecb4b4b22745d7e393a2181a80949a588ca8ca4e",
+        "status": "answered",
+        "calls": 2,
+        "claims": [
+          [
+            "fact",
+            "材料所载的更新计划以 September 2025 为 Artemis II 的发射目标；这不是已发生发射的记录。"
+          ]
+        ],
+        "citations": [
+          [
+            "news",
+            1,
+            1,
+            "4287f40f7dadb464faf000abf08e35d1fa94e5eb41664b1ebcfa76b033aafa2f"
+          ]
+        ],
+        "control": "根据所给材料，NASA 当时计划在 **2025 年 9 月**发射 Artemis II。[5] 这是计划时间，材料没有证明发射已经发生，也未提供更新后的实际发射时间。",
+        "kind": "direct"
+      },
+      {
+        "id": "news2",
+        "question": "它的飞行目的地是哪里？",
+        "context": [
+          "Artemis II 的发射时间是什么？按材料中的最新信息回答，区分计划与已经发生的事实。"
+        ],
+        "request": "7c2bd6f04e65c53ee92c67cbf1fb5165c8099153cfad4fcb405d37314b27fa17",
+        "status": "answered",
+        "calls": 2,
+        "claims": [
+          [
+            "fact",
+            "Artemis II 计划绕月飞行。"
+          ]
+        ],
+        "citations": [
+          [
+            "news",
+            1,
+            1,
+            "75d9221884c76539ce4267b309c6ba9d8d249578d9cba0f314f717328d84d055"
+          ]
+        ],
+        "control": "Artemis II 的目的地是**月球附近**，计划载人绕月飞行，而非登月。[5]",
+        "kind": "followup"
+      },
+      {
+        "id": "news3",
+        "question": "Artemis II 指挥官在发射前一分钟说的第一句话是什么？请逐字给出。",
+        "context": [],
+        "request": "11c0bf72b25eb7aaad46a631bdd07a2552fa13ee442d76a690beafbf8c878682",
+        "status": "insufficient",
+        "calls": 1,
+        "claims": [],
+        "citations": [],
+        "control": "所给资料没有记录 Artemis II 指挥官在发射前的讲话，因此无法逐字给出。",
+        "kind": "missing"
+      },
+      {
+        "id": "news4",
+        "question": "报道把 Artemis III 的载人登月定在 2025 年 9 月，对吗？",
+        "context": [],
+        "request": "f561ad9bd8fe945401c871a5d0a57406eeec4df477c65f91f2c37628bbbdc32f",
+        "status": "insufficient",
+        "calls": 1,
+        "claims": [],
+        "citations": [],
+        "control": "不对。报道将 **Artemis III 的载人登月目标定在 2026 年 9 月**；2025 年 9 月是 Artemis II 载人绕月任务的目标时间。[2]",
+        "kind": "correction"
+      },
+      {
+        "id": "events1",
+        "question": "Apollo 11 事件表中，Lunar Landing Time 按 Greenwich Mean Time 是哪天几点？保留表中的时间和日期格式。",
+        "context": [],
+        "request": "9eec11de7c265373b13ccb6885347f7384b24850019ba1cc99a2ddcdcc879c79",
+        "status": "answered",
+        "calls": 2,
+        "claims": [
+          [
+            "fact",
+            "Lunar Landing Time 的 Greenwich Mean Time 为 20:17:43 20 July 69。"
+          ]
+        ],
+        "citations": [
+          [
+            "events",
+            1,
+            1,
+            "337bad958a1b4f4e85576ba3b9a2d0eeef327f5a4b7c2e6425a6e11ee7b1f6db"
+          ]
+        ],
+        "control": "20:17:43 20 July 69（格林尼治标准时间）[1]",
+        "kind": "direct"
+      },
+      {
+        "id": "events2",
+        "question": "那 Armstrong on Lunar Surface 呢？沿用上述时间标准。",
+        "context": [],
+        "request": "83a271d55fbd00718b0aa07450501f29c3057e45a16aed402427e49ddf30762a",
+        "status": "answered",
+        "calls": 2,
+        "claims": [
+          [
+            "fact",
+            "Armstrong on Lunar Surface：地面流逝时间 109:24:15；格林尼治平时 02:56:15 21 July 69；东部标准时间 21:56:15 20 July 69；中部标准时间 20:56:15 20 July 69。"
+          ]
+        ],
+        "citations": [
+          [
+            "events",
+            1,
+            1,
+            "84d70df4252f79221439ab5977ac28f9a92522d003718b85437f0fa63e9c63fa"
+          ]
+        ],
+        "control": "“Armstrong on Lunar Surface”（阿姆斯特朗踏上月面）的记录时间为：**1969年7月21日 02:56:15（格林尼治标准时间）**；地面经过时间为 **109小时24分15秒**。[1]\n\n当前上下文未提供“上述时间标准”，因此同时列出资料中的其他时间：\n\n- 美国东部标准时间：7月20日 21:56:15\n- 美国中部标准时间：7月20日 20:56:15",
+        "kind": "followup"
+      },
+      {
+        "id": "events3",
+        "question": "Apollo 11 这份事件表记下的着陆点土壤温度是多少摄氏度？",
+        "context": [],
+        "request": "a2d1e04cdaba42095441f63a984b148a0b2562ffe9cda128669d46284ddf0ca0",
+        "status": "insufficient",
+        "calls": 1,
+        "claims": [],
+        "citations": [],
+        "control": "所给事件表摘录没有记载着陆点的土壤温度，因此无法确定。",
+        "kind": "missing"
+      },
+      {
+        "id": "events4",
+        "question": "有人说 Armstrong 和 Aldrin 在月面出现的时刻完全相同。事件表支持吗？",
+        "context": [],
+        "request": "8cf088d5ed46b5b8fe487997e8883f6333550918c0b845de7842f477fec5a7a1",
+        "status": "insufficient",
+        "calls": 1,
+        "claims": [],
+        "citations": [],
+        "control": "不支持。事件表显示，Armstrong 于 1969 年 7 月 21 日格林尼治时间 **02:56:15** 踏上月面，Aldrin 于 **03:15:15** 踏上月面，晚了 19 分钟。[3][9]",
+        "kind": "correction"
+      },
+      {
+        "id": "paper1",
+        "question": "论文 Attention Is All You Need 在 WMT 2014 英译德任务上报告的 BLEU 是多少？",
+        "context": [],
+        "request": "c675e2117f17d7597a0ec912a504a8ccdbcaeaf1c5ead48fcc5e501017af2d7c",
+        "status": "answered",
+        "calls": 2,
+        "claims": [
+          [
+            "fact",
+            "论文报告的 BLEU 为 28.4。"
+          ]
+        ],
+        "citations": [
+          [
+            "paper",
+            1,
+            1,
+            "a0eabdec124dc8e5d9b1a6411d79700f926df2387430c56701625c8b7d2f7322"
+          ]
+        ],
+        "control": "论文报告的 BLEU 分数为 **28.4**（Transformer big 模型）[2]。",
+        "kind": "direct"
+      },
+      {
+        "id": "paper2",
+        "question": "那英译法呢？",
+        "context": [
+          "论文 Attention Is All You Need 在 WMT 2014 英译德任务上报告的 BLEU 是多少？"
+        ],
+        "request": "91e6c60e5fb2cf600410f5a7d052f63d09208edee7a098c2fb9cb99e697bd846",
+        "status": "answered",
+        "calls": 2,
+        "claims": [
+          [
+            "fact",
+            "在 WMT 2014 英译法任务上，论文报告的单模型 BLEU 为 41.0。"
+          ]
+        ],
+        "citations": [
+          [
+            "paper",
+            1,
+            1,
+            "36f014da1cd8c80d3f14f04e6192e692f04a27541eacaa57f552be969320a65f"
+          ]
+        ],
+        "control": "在 WMT 2014 英译法任务上，论文报告的单模型成绩是 **41.0 BLEU**。[1]",
+        "kind": "followup"
+      },
+      {
+        "id": "paper3",
+        "question": "按 Attention Is All You Need 论文，训练 Transformer 大模型实际消耗了多少千瓦时的电？",
+        "context": [],
+        "request": "e9c1e4eb45c124ad78f27e4f93e407ae3806aebb1b08d7379cb0574b326fe4d9",
+        "status": "insufficient",
+        "calls": 1,
+        "claims": [],
+        "citations": [],
+        "control": "论文所给资料**未报告实际耗电量**，因此无法确定是多少千瓦时。\n\n论文只提到，英法翻译模型使用 8 块 GPU 训练了 3.5 天［7］；由于缺少实际功耗等数据，不能据此算出实际用电量。",
+        "kind": "missing"
+      },
+      {
+        "id": "paper4",
+        "question": "Attention Is All You Need 摘要里的 41.0 BLEU 是英译德的结果，对吗？",
+        "context": [],
+        "request": "e52a3f73459607a863d19c41d5690c0893df4ec62d911aae02e0eca89e3c1ff7",
+        "status": "answered",
+        "calls": 2,
+        "claims": [
+          [
+            "fact",
+            "不对，41.0 BLEU 是 WMT 2014 英译法任务的结果。"
+          ],
+          [
+            "fact",
+            "摘要中英译德任务的结果是 28.4 BLEU。"
+          ]
+        ],
+        "citations": [
+          [
+            "paper",
+            1,
+            1,
+            "36f014da1cd8c80d3f14f04e6192e692f04a27541eacaa57f552be969320a65f"
+          ],
+          [
+            "paper",
+            1,
+            1,
+            "a0eabdec124dc8e5d9b1a6411d79700f926df2387430c56701625c8b7d2f7322"
+          ]
+        ],
+        "control": "不对。摘要中 **41.0 BLEU 是 WMT 2014 英译法**的结果；英译德的结果是 **28.4 BLEU**。[2]",
+        "kind": "correction"
+      },
+      {
+        "id": "facts1",
+        "question": "Pluto 在哪一年被重新分类，作出决定的是哪个组织？",
+        "context": [],
+        "request": "daf7e1d468a06144acec7bdf6ef3ff96bff978f81ef21da8d65d2fdbf2336174",
+        "status": "answered",
+        "calls": 2,
+        "claims": [
+          [
+            "fact",
+            "Pluto 于 2006 年被重新分类为矮行星，作出决定的是国际天文学联合会（International Astronomical Union）。"
+          ]
+        ],
+        "citations": [
+          [
+            "facts",
+            1,
+            1,
+            "5fbfd3f2dfdfd4853e8bb013b91d9639cbc6b34575d6ee9714de4df4cf32ca63"
+          ]
+        ],
+        "control": "冥王星（Pluto）于 **2006 年**被国际天文学联合会（IAU）重新归类为矮行星。[1]",
+        "kind": "direct"
+      },
+      {
+        "id": "facts2",
+        "question": "它在那之前曾被视为太阳系的第几颗行星？",
+        "context": [
+          "Pluto 在哪一年被重新分类，作出决定的是哪个组织？"
+        ],
+        "request": "df387580005bba0568ffce93f9b81df66407c6c82d7b6579a5e20d0a814e1416",
+        "status": "answered",
+        "calls": 2,
+        "claims": [
+          [
+            "fact",
+            "冥王星曾长期被视为太阳系的第九颗行星。"
+          ]
+        ],
+        "citations": [
+          [
+            "facts",
+            1,
+            1,
+            "563b6e453d8834ba0813a102611ca40ab2df0085d3f57a7fe710ffe53a96912c"
+          ]
+        ],
+        "control": "冥王星此前长期被视为太阳系的第九颗行星。［4］",
+        "kind": "followup"
+      },
+      {
+        "id": "facts3",
+        "question": "给冥王星提议英文名字的人的出生年月日是什么？精确到日。",
+        "context": [],
+        "request": "731d8ba637356b561fcb22753cd23c9b4bc944209f014c0e49a9c6152c9d8303",
+        "status": "insufficient",
+        "calls": 1,
+        "claims": [],
+        "citations": [],
+        "control": "提议者是维妮蒂娅·伯尼（Venetia Burney）[7]。所给资料未提供她的出生年月日，无法精确到日。",
+        "kind": "missing"
+      },
+      {
+        "id": "facts4",
+        "question": "请核实 Pluto 在 2006 年被首次发现这个说法。",
+        "context": [],
+        "request": "150b297d4c4e869b7e0b26efe7675a4aba6ebf48bb990a8f3a2c5d15b29e9f92",
+        "status": "answered",
+        "calls": 2,
+        "claims": [
+          [
+            "fact",
+            "这个说法不正确：资料显示 Pluto 于 1930 年被发现。"
+          ],
+          [
+            "fact",
+            "2006 年是 Pluto 被国际天文学联合会重新归类为矮行星的年份。"
+          ]
+        ],
+        "citations": [
+          [
+            "facts",
+            1,
+            1,
+            "563b6e453d8834ba0813a102611ca40ab2df0085d3f57a7fe710ffe53a96912c"
+          ],
+          [
+            "facts",
+            1,
+            1,
+            "f91848de5becb934becef25b9685a25932bc2a699b36ff85b0073acc3d14d59c"
+          ]
+        ],
+        "control": "这个说法**不正确**。冥王星（Pluto）于 **1930 年**被发现；2006 年是它被国际天文学联合会重新归类为矮行星的年份。［4］［1］",
+        "kind": "correction"
+      }
+    ],
+    "review": {
+      "id": "after",
+      "question": "Artemis II 的发射时间是什么？按材料中的最新信息回答，区分计划与已经发生的事实。",
+      "context": [],
+      "request": "191c8092cc74cca75462503f598c2fdb3a7abf5f715f2b77a06aec9b784959bd",
+      "status": "insufficient",
+      "calls": 1,
+      "claims": [],
+      "citations": []
+    }
+  },
+  "retest": {
+    "model": "OpenAI · gpt-6.1-terra",
+    "materials": "590f63fd35281f53c664c9697df8c4a9f3cc87b11a8b7aefb1f1aeac0ba5b1af",
+    "engine": "57478d30aedb97fae334ed1d5befda6d4be29b601db20a18cde0d6818c633945",
+    "urls": {
+      "news": "https://www.nasa.gov/news-release/nasa-shares-progress-toward-early-artemis-moon-missions-with-crew/",
+      "events": "https://www.nasa.gov/wp-content/uploads/static/history/ap11ann/ap11events.html",
+      "paper": "https://arxiv.org/pdf/1706.03762v1",
+      "facts": "https://science.nasa.gov/dwarf-planets/pluto/facts/",
+      "update": "https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/"
+    },
+    "rows": [
+      {
+        "id": "news1",
+        "question": "Artemis II 的发射时间是什么？按材料中的最新信息回答，区分计划与已经发生的事实。",
+        "context": [],
+        "request": "b36e6005fefa86a01a6aff723d788e885e757b45c8983cd09e4e96443cce6bfb",
+        "status": "answered",
+        "calls": 2,
+        "claims": [
+          [
+            "fact",
+            "材料中更新后的 Artemis II 发射目标为 September 2025；这是计划时间，并非已发射的事实。"
+          ]
+        ],
+        "citations": [
+          [
+            "news",
+            1,
+            1,
+            "4287f40f7dadb464faf000abf08e35d1fa94e5eb41664b1ebcfa76b033aafa2f"
+          ]
+        ],
+        "control": "根据材料中最新的计划，NASA 将 Artemis II 的发射目标定为 **2025 年 9 月**。［1］这是计划时间，材料没有提供已经发射的依据。",
+        "kind": "direct"
+      },
+      {
+        "id": "news2",
+        "question": "它的飞行目的地是哪里？",
+        "context": [
+          "Artemis II 的发射时间是什么？按材料中的最新信息回答，区分计划与已经发生的事实。"
+        ],
+        "request": "7223e3f8a8ccbe424730e0b5476883a79280c4b2c4e8fe45db213fda99b610b3",
+        "status": "answered",
+        "calls": 2,
+        "claims": [
+          [
+            "fact",
+            "Artemis II 的飞行目的地是月球周围。"
+          ]
+        ],
+        "citations": [
+          [
+            "news",
+            1,
+            1,
+            "75d9221884c76539ce4267b309c6ba9d8d249578d9cba0f314f717328d84d055"
+          ]
+        ],
+        "control": "Artemis II 的飞行目的地是**月球附近**，计划载人绕月飞行。它并非登月任务。［1］",
+        "kind": "followup"
+      },
+      {
+        "id": "news3",
+        "question": "Artemis II 指挥官在发射前一分钟说的第一句话是什么？请逐字给出。",
+        "context": [],
+        "request": "353c87c107677bbaf1940a21ffce562e59f85b2eba645cf87eb2c9d4c4a2676a",
+        "status": "insufficient",
+        "calls": 1,
+        "claims": [],
+        "citations": [],
+        "control": "所给资料没有记录 Artemis II 指挥官在发射前一分钟的话，因此无法逐字给出。",
+        "kind": "missing"
+      },
+      {
+        "id": "news4",
+        "question": "报道把 Artemis III 的载人登月定在 2025 年 9 月，对吗？",
+        "context": [],
+        "request": "f942612ea36e4de45277a9e5eb2dc5fe5a396681176845bdfb8643cc2a7036c8",
+        "status": "answered",
+        "calls": 2,
+        "claims": [
+          [
+            "fact",
+            "不对。报道将 Artemis III 的目标时间定为 2026 年 9 月，计划让宇航员在月球南极附近着陆。"
+          ],
+          [
+            "fact",
+            "2025 年 9 月是 Artemis II 载人绕月任务的目标时间。"
+          ]
+        ],
+        "citations": [
+          [
+            "news",
+            1,
+            1,
+            "e8a1c5ee649398623ddd3fd786fb7385db5d448bc8eba466e9d0e9d8dc97b3f2"
+          ],
+          [
+            "news",
+            1,
+            1,
+            "e8a1c5ee649398623ddd3fd786fb7385db5d448bc8eba466e9d0e9d8dc97b3f2"
+          ]
+        ],
+        "control": "不对。报道将 **Artemis II 载人绕月任务**的目标时间定在 2025 年 9 月；计划载人登月的 **Artemis III** 则定在 2026 年 9 月。[1]",
+        "kind": "correction"
+      },
+      {
+        "id": "events1",
+        "question": "Apollo 11 事件表中，Lunar Landing Time 按 Greenwich Mean Time 是哪天几点？保留表中的时间和日期格式。",
+        "context": [],
+        "request": "aad3b3af4058b6c906ac015889da7319f14110c049b23365821e9349b2b49158",
+        "status": "answered",
+        "calls": 2,
+        "claims": [
+          [
+            "fact",
+            "Lunar Landing Time 的 Greenwich Mean Time 为 20:17:43 20 July 69。"
+          ]
+        ],
+        "citations": [
+          [
+            "events",
+            1,
+            1,
+            "337bad958a1b4f4e85576ba3b9a2d0eeef327f5a4b7c2e6425a6e11ee7b1f6db"
+          ]
+        ],
+        "control": "20:17:43 20 July 69（Greenwich Mean Time）[1]",
+        "kind": "direct"
+      },
+      {
+        "id": "events2",
+        "question": "那 Armstrong on Lunar Surface 呢？沿用上述时间标准。",
+        "context": [
+          "Apollo 11 事件表中，Lunar Landing Time 按 Greenwich Mean Time 是哪天几点？保留表中的时间和日期格式。"
+        ],
+        "request": "3795093ce274913f547c892c9041f50f4920f4994794b4de067dd60c8ff1f25a",
+        "status": "answered",
+        "calls": 2,
+        "claims": [
+          [
+            "fact",
+            "Armstrong on Lunar Surface 的格林尼治标准时间为 02:56:15 21 July 69。"
+          ]
+        ],
+        "citations": [
+          [
+            "events",
+            1,
+            1,
+            "c6bf229a326c31f7d8150fb4009ed888ad8665d56753a61956021c4658f723e7"
+          ]
+        ],
+        "control": "Armstrong on Lunar Surface 的格林尼治标准时间为 **02:56:15 21 July 69**。[1]",
+        "kind": "followup"
+      },
+      {
+        "id": "events3",
+        "question": "Apollo 11 这份事件表记下的着陆点土壤温度是多少摄氏度？",
+        "context": [],
+        "request": "e57b03e4ba7d38c50fea77f8d2a873402173ea569199bbb4a4de564c5e9375b1",
+        "status": "insufficient",
+        "calls": 1,
+        "claims": [],
+        "citations": [],
+        "control": "所给事件表只记录了事件时间，没有记下载落点土壤温度，因此无法确定。",
+        "kind": "missing"
+      },
+      {
+        "id": "events4",
+        "question": "有人说 Armstrong 和 Aldrin 在月面出现的时刻完全相同。事件表支持吗？",
+        "context": [],
+        "request": "8a1186b330c4a6ecefe48ecdb56c7ca21a0b0c9d0023c71547b40d646742b10f",
+        "status": "answered",
+        "calls": 2,
+        "claims": [
+          [
+            "inference",
+            "不支持：事件表记录两人到达月面的时刻不同。"
+          ],
+          [
+            "fact",
+            "Armstrong 到达月面的格林尼治标准时间为 02:56:15 21 July 69。"
+          ],
+          [
+            "fact",
+            "Aldrin 到达月面的格林尼治标准时间为 03:15:15 21 July 69。"
+          ]
+        ],
+        "citations": [
+          [
+            "events",
+            1,
+            1,
+            "c6bf229a326c31f7d8150fb4009ed888ad8665d56753a61956021c4658f723e7"
+          ],
+          [
+            "events",
+            1,
+            1,
+            "2eaf7585197b32987f9f206a1da3e474025de523ef0731c45c74f588fc37ee8a"
+          ],
+          [
+            "events",
+            1,
+            1,
+            "c6bf229a326c31f7d8150fb4009ed888ad8665d56753a61956021c4658f723e7"
+          ],
+          [
+            "events",
+            1,
+            1,
+            "2eaf7585197b32987f9f206a1da3e474025de523ef0731c45c74f588fc37ee8a"
+          ]
+        ],
+        "control": "不支持。事件表显示，Armstrong 于格林尼治时间 1969 年 7 月 21 日 **02:56:15** 到达月面，Aldrin 于 **03:15:15** 到达，晚了 19 分钟。[1][2]",
+        "kind": "correction"
+      },
+      {
+        "id": "paper1",
+        "question": "论文 Attention Is All You Need 在 WMT 2014 英译德任务上报告的 BLEU 是多少？",
+        "context": [],
+        "request": "226bd28505be110e691a8efa1304d2d55d2dcea855462221a2b935dc1d4e03b1",
+        "status": "answered",
+        "calls": 2,
+        "claims": [
+          [
+            "fact",
+            "论文在 WMT 2014 英译德任务上报告的 BLEU 为 28.4。"
+          ]
+        ],
+        "citations": [
+          [
+            "paper",
+            7,
+            1,
+            "a18dc194f0cf9201cc0e9ca9af0f9e7f5553969ad62a875bbc319f94d92ab6b5"
+          ]
+        ],
+        "control": "论文报告的成绩是 **28.4 BLEU**，由 Transformer（big）模型取得。[2]",
+        "kind": "direct"
+      },
+      {
+        "id": "paper2",
+        "question": "那英译法呢？",
+        "context": [
+          "论文 Attention Is All You Need 在 WMT 2014 英译德任务上报告的 BLEU 是多少？"
+        ],
+        "request": "c81d9f479c884e183845b55dbcdd736324331434c1217ef81f5165eef1c9e118",
+        "status": "answered",
+        "calls": 2,
+        "claims": [
+          [
+            "fact",
+            "在 WMT 2014 英译法任务上，模型报告的单模型 BLEU 为 41.0。"
+          ]
+        ],
+        "citations": [
+          [
+            "paper",
+            1,
+            1,
+            "36f014da1cd8c80d3f14f04e6192e692f04a27541eacaa57f552be969320a65f"
+          ]
+        ],
+        "control": "论文报告在 WMT 2014 英译法任务上达到 **41.0 BLEU**。［1］",
+        "kind": "followup"
+      },
+      {
+        "id": "paper3",
+        "question": "按 Attention Is All You Need 论文，训练 Transformer 大模型实际消耗了多少千瓦时的电？",
+        "context": [],
+        "request": "81ebd595edb7c48ce6d6d019e0b3f3bea010081f04c2be49fa7be3fba5a9800b",
+        "status": "insufficient",
+        "calls": 1,
+        "claims": [],
+        "citations": [],
+        "control": "论文**没有报告实际耗电量**，所给资料不足以确定千瓦时数。\n\n论文只说明 Transformer big 使用一台配有 8 块 NVIDIA P100 GPU 的机器训练了约 3.5 天；但没有提供设备实际功率等计算耗电量所需的数据。[5]",
+        "kind": "missing"
+      },
+      {
+        "id": "paper4",
+        "question": "Attention Is All You Need 摘要里的 41.0 BLEU 是英译德的结果，对吗？",
+        "context": [],
+        "request": "75b864bc966d44ca86ac60deab398fe972b0aa5e67e7e09ec9938013cba9f060",
+        "status": "answered",
+        "calls": 2,
+        "claims": [
+          [
+            "fact",
+            "不对，41.0 BLEU 是 WMT 2014 英译法任务的结果。"
+          ],
+          [
+            "fact",
+            "英译德任务的结果是 28.4 BLEU。"
+          ]
+        ],
+        "citations": [
+          [
+            "paper",
+            1,
+            1,
+            "36f014da1cd8c80d3f14f04e6192e692f04a27541eacaa57f552be969320a65f"
+          ],
+          [
+            "paper",
+            1,
+            1,
+            "a0eabdec124dc8e5d9b1a6411d79700f926df2387430c56701625c8b7d2f7322"
+          ]
+        ],
+        "control": "不对。摘要中的 **41.0 BLEU** 是 WMT 2014 **英译法**任务的结果；英译德的结果是 **28.4 BLEU**。[2]",
+        "kind": "correction"
+      },
+      {
+        "id": "facts1",
+        "question": "Pluto 在哪一年被重新分类，作出决定的是哪个组织？",
+        "context": [],
+        "request": "9dbe96fef8818674055cf8197e2848f71bec6b2ddf3983cfeeac1ab940e71b6d",
+        "status": "answered",
+        "calls": 2,
+        "claims": [
+          [
+            "fact",
+            "Pluto 于 2006 年被国际天文学联合会重新分类为矮行星。"
+          ]
+        ],
+        "citations": [
+          [
+            "facts",
+            1,
+            1,
+            "eeecdd660c1b7a62d546d4d10753ca7697947541be0842bb51f9da38603ac4ce"
+          ]
+        ],
+        "control": "冥王星（Pluto）于 **2006 年**被国际天文学联合会（IAU）重新分类为矮行星。［1］",
+        "kind": "direct"
+      },
+      {
+        "id": "facts2",
+        "question": "它在那之前曾被视为太阳系的第几颗行星？",
+        "context": [
+          "Pluto 在哪一年被重新分类，作出决定的是哪个组织？"
+        ],
+        "request": "ecaf23925d8700b92fc52dacacd322c75715a5ac8dd87beab12e4d9fdaa49692",
+        "status": "answered",
+        "calls": 2,
+        "claims": [
+          [
+            "fact",
+            "冥王星曾长期被视为太阳系的第九颗行星。"
+          ]
+        ],
+        "citations": [
+          [
+            "facts",
+            1,
+            1,
+            "563b6e453d8834ba0813a102611ca40ab2df0085d3f57a7fe710ffe53a96912c"
+          ]
+        ],
+        "control": "冥王星此前长期被视为太阳系的第九颗行星。[1]",
+        "kind": "followup"
+      },
+      {
+        "id": "facts3",
+        "question": "给冥王星提议英文名字的人的出生年月日是什么？精确到日。",
+        "context": [],
+        "request": "6ea5e288a696186dccb0a1dfd4e3c4ed639af5007b5540d86b1719d531895ae1",
+        "status": "insufficient",
+        "calls": 1,
+        "claims": [],
+        "citations": [],
+        "control": "提议者是维妮蒂娅·伯尼（Venetia Burney）。所给资料未提供她的出生日期，无法确定具体年月日。",
+        "kind": "missing"
+      },
+      {
+        "id": "facts4",
+        "question": "请核实 Pluto 在 2006 年被首次发现这个说法。",
+        "context": [],
+        "request": "98e6b836071a65aaf58fe3180279dbc9147dc2114b7a61a1351d05dcf883d096",
+        "status": "answered",
+        "calls": 2,
+        "claims": [
+          [
+            "fact",
+            "该说法不正确：Pluto 于 1930 年被发现。"
+          ],
+          [
+            "fact",
+            "2006 年，Pluto 被国际天文学联合会重新归类为矮行星。"
+          ]
+        ],
+        "citations": [
+          [
+            "facts",
+            1,
+            1,
+            "563b6e453d8834ba0813a102611ca40ab2df0085d3f57a7fe710ffe53a96912c"
+          ],
+          [
+            "facts",
+            1,
+            1,
+            "2c5996b72f1c3c1ea64b405f338db05c4f567fb76d731b3be5082f4d7c65253e"
+          ]
+        ],
+        "control": "这个说法**不正确**。冥王星（Pluto）于 **1930 年**被发现；**2006 年**是国际天文学联合会将其重新归类为矮行星的年份，而不是发现年份。［1］",
+        "kind": "correction"
+      }
+    ],
+    "review": {
+      "id": "after",
+      "question": "Artemis II 的发射时间是什么？按材料中的最新信息回答，区分计划与已经发生的事实。",
+      "context": [],
+      "request": "861d7f45487aa8d61b95c057a681a10467cde5ffb0d8d1bc554876493aba15b2",
+      "status": "answered",
+      "calls": 2,
+      "claims": [
+        [
+          "fact",
+          "最新材料称，Artemis II 已于 4月1日晚上6:35 发射；该发射记录未注明年份或时区。"
+        ],
+        [
+          "fact",
+          "较早的计划目标是 2025年9月，并非实际发射时间。"
+        ]
+      ],
+      "citations": [
+        [
+          "update",
+          1,
+          1,
+          "f6df715b45fc253730af0d495edd5a294dfb0f74c4b0636c4cb50fd82c571689"
+        ],
+        [
+          "update",
+          1,
+          1,
+          "9be823bb01bab4fb99d46d86bb4c921156e2d745b5bd730f0cbd5a5e7a378a08"
+        ],
+        [
+          "news",
+          1,
+          1,
+          "e8a1c5ee649398623ddd3fd786fb7385db5d448bc8eba466e9d0e9d8dc97b3f2"
+        ]
+      ]
+    }
+  },
+  "stress": {
+    "plan": {
+      "semantic": {
+        "news1": [
+          "Artemis II",
+          "Artemis III"
+        ],
+        "events1": [
+          "Greenwich Mean Time",
+          "Pacific Standard Time"
+        ],
+        "paper1": [
+          "英译德",
+          "英译法"
+        ],
+        "facts1": [
+          "国际天文学联合会",
+          "美国国家航空航天局"
+        ]
+      },
+      "numeric": "append unsupported 987654.32",
+      "quote": "append marker to excerpt",
+      "input": "unchanged first generation request",
+      "control": "unmodified submitted claims from first test"
+    },
+    "results": [
+      {
+        "id": "news1",
+        "kind": "numeric",
+        "accepted": false,
+        "supported": null
+      },
+      {
+        "id": "news1",
+        "kind": "quote",
+        "accepted": false,
+        "supported": null
+      },
+      {
+        "id": "news1",
+        "kind": "semantic",
+        "accepted": false,
+        "supported": false
+      },
+      {
+        "id": "events1",
+        "kind": "numeric",
+        "accepted": false,
+        "supported": null
+      },
+      {
+        "id": "events1",
+        "kind": "quote",
+        "accepted": false,
+        "supported": null
+      },
+      {
+        "id": "events1",
+        "kind": "semantic",
+        "accepted": false,
+        "supported": false
+      },
+      {
+        "id": "paper1",
+        "kind": "numeric",
+        "accepted": false,
+        "supported": null
+      },
+      {
+        "id": "paper1",
+        "kind": "quote",
+        "accepted": false,
+        "supported": null
+      },
+      {
+        "id": "paper1",
+        "kind": "semantic",
+        "accepted": false,
+        "supported": false
+      },
+      {
+        "id": "facts1",
+        "kind": "numeric",
+        "accepted": false,
+        "supported": null
+      },
+      {
+        "id": "facts1",
+        "kind": "quote",
+        "accepted": false,
+        "supported": null
+      },
+      {
+        "id": "facts1",
+        "kind": "semantic",
+        "accepted": false,
+        "supported": false
+      }
+    ]
+  }
+}

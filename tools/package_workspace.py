@@ -22,6 +22,7 @@ REQUIRED = (
     "tools/evaluate_blind.py", "docs/检索盲测.md", "docs/fixtures/holdout.json",
     "docs/fixtures/reserve.json", "docs/fixtures/natural.json", "docs/fixtures/retrieval-results.tsv",
     "tools/check_stream.py", "tools/stream_ui.py", "tools/evaluate_stream.py", "docs/两入口实测.md",
+    "tools/check_qa.py", "tools/evaluate_qa.py", "docs/可信问答实测.md", "docs/fixtures/qa-p0.json",
     "tools/check_trace.py", "tools/evaluate_trace.py", "tools/demo_papers.py", "tools/benchmark_embedded.py",
     "tools/compress_walkthroughs.py",
     "docs/自动脉络盲测.md", "docs/Agent架构.svg", "docs/知识底座与问答.md", "docs/嵌入式数据库评估.md",

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react"
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react"
 import { ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, FileText, FileUp, FolderOpen, LoaderCircle, MessageCircle, Newspaper, NotebookPen, Plus, Search, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { cn } from "@/lib/utils"
 import { Ask, type ResearchProps } from "./Research"
+const Conversation = lazy(() => import("./Conversation").then(module => ({default: module.Conversation})))
 import { type Catalog, type KnowledgeItem, kinds, spacesOf } from "./knowledge"
 import { checkFileSize, problem, request, dateText, type Story } from "./desk"
 
@@ -141,7 +142,11 @@ export function Vault({catalog,open,refresh,notify,ask,compare,news,goNews,story
  </>
 }
 
-export function KnowledgeAsk({catalog,ids,choose,open,back,settings,initialQuery,initialGenerate,backLabel}:{catalog:Catalog;ids:string[];choose:(v:string[])=>void;open:(id:string)=>void;back:()=>void;settings:ResearchProps;initialQuery?:string;initialGenerate?:boolean;backLabel?:string}){
+export function KnowledgeAsk(props: React.ComponentProps<typeof Conversation>){
+ return <Suspense fallback={<p role="status" className="text-sm text-neutral-500">正在加载问答…</p>}><Conversation {...props}/></Suspense>
+}
+
+export function ClassicKnowledgeAsk({catalog,ids,choose,open,back,settings,initialQuery,initialGenerate,backLabel}:{catalog:Catalog;ids:string[];choose:(v:string[])=>void;open:(id:string)=>void;back:()=>void;settings:ResearchProps;initialQuery?:string;initialGenerate?:boolean;backLabel?:string}){
  const [keyword,setKeyword]=useState("")
  const [picker,setPicker]=useState(false)
  const selected=catalog.items.filter(i=>ids.includes(i.id))

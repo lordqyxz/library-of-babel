@@ -52,6 +52,7 @@
 | --- | --- | --- |
 | 启动、HTTP、应用编排、工具与任务记录 | `__main__.py`、`server.py`、`workspace.py`、`runtime.py` | `main.tsx`、`Automation.tsx` |
 | 文件提取、知识条目、版本与关系 | `importer.py`、`knowledge.py` | `Vault.tsx`、`ItemEditor.tsx`、`ItemPanel.tsx`、`RelationMap.tsx` |
+| 多轮问答、逐条核验、人工确认与变更提醒 | `qa_evidence.py` 处理检索候选、原文与模型核验，`qa_service.py` 在独立 SQLite 文件保存会话和确认状态 | `Conversation.tsx` 从知识库或提醒打开，`MinimalApp.tsx` 在动态读取提醒。旧版问答保留在 `Vault.tsx` |
 | 动态、共享关注与研究脉络 | `stream.py` 使用知识库快照和关注匹配生成动态，`topics.py` 负责范围 | `stream.ts`、`ActivityFeed.tsx`、`TraceView.tsx`。保留每个来源，明确区分同源线索、手动关联、判断引用 |
 | 模型自动构图 | `trace_service.py` 校验范围与版本并冻结基线，`trace_inference.py` 准备选段、推断与核验 | `TraceInference.tsx` 和 `TraceView.tsx` 显示机器判断及来源。与人工关联、个人判断分开保存 |
 | 主动复核 | `review.py` 抽取和比较原句，`active_review.py` 限定时序、范围与版本 | `review.ts`、`ResearchSpace.tsx`、`TopicMemory.tsx`。资料发现与已保存判断分开，只有确认后才能写入 |
@@ -84,6 +85,8 @@ npm --prefix frontend run check
 npm --prefix frontend run build
 .\.venv\Scripts\python.exe tools/check_minimal.py
 .\.venv\Scripts\python.exe tools/check_stream.py
+.\.venv\Scripts\python.exe tools/check_qa.py
+.\.venv\Scripts\python.exe tools/evaluate_qa.py
 .\.venv\Scripts\python.exe tools/check_trace.py
 .\.venv\Scripts\python.exe tools/check_review.py
 .\.venv\Scripts\python.exe tools/check_topics.py
@@ -94,6 +97,7 @@ npm --prefix frontend run build
 
 - `npm ci` 用于首次安装或锁文件变更。前端修改后构建并核对当前首页引用的脚本、样式都存在。桌面验收覆盖 1440 × 900 和 1280 × 800，检查长标题、空状态、错误恢复、键盘操作与横向溢出。
 - `tools/check_stream.py` 使用临时库核验同源折叠、范围隔离、判断引用和返回位置。真实材料回放及其限制见[两入口实测](docs/两入口实测.md)。
+- `tools/check_qa.py` 验收固定版本的多轮问答、引用定位、逐条确认、更新复核和取消外发。普通提问与错误注入须分开计分。详见[可信问答实测](docs/可信问答实测.md)。不要将对话历史、个人确认或相同来源的重复片段当作新的独立证据。
 - `tools/check_trace.py` 用模拟模型检查自动梳理。参阅[盲测记录](docs/自动脉络盲测.md)区分引用定位、模型关系和经核实的判断修订。问答与业务资料扩展见[知识底座与问答](docs/知识底座与问答.md)，可选数据库实验只在临时环境运行。
 - 录屏仅供本机验收。用 `tools/compress_walkthroughs.py` 的 `record_page` 或验收脚本的 `--record-dir` 在录制结束时直接输出去重、保留原始时间的 MP4。核对尺寸、时长、字幕和播放效果。原始录屏、成片、对照页和备份都不得提交或上传。仓库文档与打包清单不能依赖本机视频。
 - 本机复核保持离线。模型复核先固定旧判断再读新资料，写入前须由用户检查。`tools/check_semantic.py` 使用模拟模型与隔离库。使用 `tools/evaluate_semantic.py --audit` 核查已封存的引用，操作见[语义复核盲测](docs/语义复核盲测.md)。

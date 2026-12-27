@@ -16,6 +16,7 @@ from .runtime import Runtime
 from .signals import analyze
 from .topics import Topics
 from .topic_memory import TopicMemory
+from .qa_service import QAService
 from .trace_service import TraceService
 from .concepts import Concepts, build_trace
 
@@ -39,8 +40,10 @@ class Workspace:
         from .semantic_topics import SemanticTopics
         self.semantic_topics = SemanticTopics(self)
         self.traces = TraceService(self, folder)
+        self.qa = QAService(self, folder)
         self.concepts = Concepts(folder / "concepts.sqlite3", self.store)
         self._archive_lock = Lock()
+        self._retrieval_lock = Lock()
         self._cache: dict[tuple[str, int], Document] = {}
         rt = self.runtime
         rt.register("files", "文档解析", "读取 PDF、TXT 和 Markdown 的可检索文字及原始页码。", self._file)
@@ -58,6 +61,12 @@ class Workspace:
         rt.register("compare", "研究对照", "逐项对照所选资料的原文证据。", self._compare, access="按模型设置")
         rt.register("trace", "自动梳理", "冻结早期判断，用较晚的材料检查变化并校验两端原句。",
                     self._trace, access="按模型设置")
+        rt.register("qa_ask", "知识库问答", "在固定资料版本中查找依据，逐项核对回答。",
+                    self.qa.ask, optional=False, access="按模型设置")
+        rt.register("qa_confirm", "确认回答", "检查原文版本，仅记录用户选中的结论。",
+                    self.qa.confirm, optional=False)
+        rt.register("qa_review", "复核回答", "按已核对的变更范围重新查证，保留原来的确认。",
+                    self.qa.review, optional=False, access="按模型设置")
 
     def _trace(self, data: dict) -> dict:
         result = self.traces.run(data)
@@ -187,6 +196,11 @@ class Workspace:
         return {"items": items, "_summary": f"锁定 {len(items)} 份资料的当前版本"}
 
     def _retrieve(self, data: dict) -> dict:
+        # Conversations and the classic query route share the document/embedding cache.
+        with self._retrieval_lock:
+            return self._retrieve_scoped(data)
+
+    def _retrieve_scoped(self, data: dict) -> dict:
         items = data["_previous"]["items"]
         lib = Library(self.library.client)
         lib.providers = self.library.providers
@@ -207,7 +221,7 @@ class Workspace:
             if total > 1200:
                 raise ValueError("所选资料超过 1200 个片段，请缩小范围。")
             lib.documents[item["id"]] = doc
-        # 查询由服务器锁串行化。缓存只包含本次范围，按 id 和修订号复用嵌入。
+        # 缓存只包含本次范围，按 id 和修订号复用嵌入。
         self._cache = {(item["id"], item["revision"]): lib.documents[item["id"]] for item in items}
         answer = lib.search(data.get("query"), list(by_id), data.get("method", "hybrid"),
                             data.get("limit", 3), data.get("generator", ""))
@@ -266,6 +280,8 @@ class Workspace:
             return self.concepts.list()
         if path == "/api/knowledge/trace":
             return self.traces.get(params.get("focus", [""])[0])
+        if path == "/api/knowledge/qa":
+            return self.qa.get(params)
         if path == "/api/knowledge/stream":
             from .stream import build
             return build(self)
@@ -299,6 +315,14 @@ class Workspace:
 
     def post(self, path: str, data: dict[str, Any]) -> dict:
         run = self.runtime.run
+        qa_step = {
+            "/api/knowledge/qa/ask": ("qa_ask", "提问与核验"),
+            "/api/knowledge/qa/confirm": ("qa_confirm", "确认回答"),
+            "/api/knowledge/qa/review": ("qa_review", "变更复核"),
+        }.get(path)
+        if qa_step:
+            name, label = qa_step
+            return run("知识库问答", label, [(name, data)])["result"]
         if path == "/api/knowledge/trace":
             return run("研究脉络", "自动梳理", [("trace", data)])["result"]
         if path == "/api/knowledge/models":

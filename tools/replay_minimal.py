@@ -214,6 +214,8 @@ def minimal(p, w, s, items, task):
     target = items[-1]
     if task == "ask":
         s.click(button(nav, "具身智能"), "具身智能")
+        s.click(button(nav, "知识库"), "知识库")
+        s.click(button(p, "向这些资料提问"), "向这些资料提问")
         return check_question(p, w, s, items, False)
     if task == "intake":
         s.click(button(nav, re.compile("^待阅读")), "待阅读")
@@ -239,26 +241,56 @@ def minimal(p, w, s, items, task):
 
 
 def check_question(p, w, s, items, legacy):
-    key = "输入问题" if legacy else "向专题材料提问"
-    s.fill(p.get_by_label(key, exact=True), FREQUENCY, "填写问题")
-    with p.expect_response("**/api/query") as answer:
-        s.click(button(p, "提交问题" if legacy else "提问"), "提问")
-    s.click(button(p, "查看出处 [1]"), "核实出处")
-    dialog = p.get_by_role("dialog", name="报道摘要")
-    expect(dialog).to_contain_text("400Hz")
+    if legacy:
+        key = "输入问题" if legacy else "向专题材料提问"
+        s.fill(p.get_by_label(key, exact=True), FREQUENCY, "填写问题")
+        with p.expect_response("**/api/query") as answer:
+            s.click(button(p, "提交问题" if legacy else "提问"), "提问")
+        s.click(button(p, "查看出处 [1]"), "核实出处")
+        dialog = p.get_by_role("dialog", name="报道摘要")
+        expect(dialog).to_contain_text("400Hz")
+        result = s.end()
+        assert answer.value.ok
+        assert answer.value.json()["method"] == answer.value.request.post_data_json["method"]
+        assert set(answer.value.request.post_data_json["keys"]) == {
+            row["item"]["id"] for row in topic(w, "embodied")["materials"]}
+        assert answer.value.json()["evidenceStatus"] == "sufficient"
+        assert any(x["url"] == items[0]["url"] for x in answer.value.json()["sources"].values())
+        p.keyboard.press("Escape")
+        p.get_by_label("输入问题", exact=True).fill(SUCCESS)
+        with p.expect_response("**/api/query") as reject:
+            button(p, "提交问题").click()
+        expect(p.get_by_role("heading", name="证据不足", exact=True)).to_be_visible()
+        assert reject.value.json()["evidenceStatus"] == "insufficient"
+        return result
+    s.fill(p.get_by_label("输入问题", exact=True), FREQUENCY, "填写问题")
+    with p.expect_response("**/api/knowledge/qa/ask") as answer:
+        s.click(button(p, "提交问题"), "提问")
+    assert answer.value.ok, answer.value.text()
+    payload = answer.value.json()["thread"]
+    turn = payload["turns"][-1]
+    submitted = answer.value.request.post_data_json
+    assert set(submitted["keys"]) == {row["item"]["id"] for row in topic(w, "embodied")["materials"]}
+    assert submitted["versions"] == payload["versions"]
+    assert turn["status"] == "answered"
+    assert turn["method"] == submitted["method"] or (turn["method"] == "bm25" and turn["warnings"]), turn
+    evidence = [ev for claim in turn["claims"] for ev in claim["evidence"]]
+    assert any(ev["id"] == items[0]["id"] and "400" in ev["excerpt"] for ev in evidence), evidence
+    s.click(p.get_by_text("查看引用片段").first, "查看引用片段")
+    cited = next(ev for ev in evidence if ev["id"] == items[0]["id"] and "400" in ev["excerpt"])
+    s.click(button(p, re.compile(re.escape(cited["title"]) + r".*v" + str(cited["revision"]))), "核实出处")
+    dialog = p.get_by_role("dialog", name=cited["title"])
+    expect(dialog).to_contain_text("400")
+    expect(dialog).to_contain_text("第 " + str(cited["page"]) + " 页")
     result = s.end()
-    assert answer.value.ok
-    assert answer.value.json()["method"] == answer.value.request.post_data_json["method"]
-    assert set(answer.value.request.post_data_json["keys"]) == {
-        row["item"]["id"] for row in topic(w, "embodied")["materials"]}
-    assert answer.value.json()["evidenceStatus"] == "sufficient"
-    assert any(x["url"] == items[0]["url"] for x in answer.value.json()["sources"].values())
     p.keyboard.press("Escape")
-    p.get_by_label("输入问题", exact=True).fill(SUCCESS)
-    with p.expect_response("**/api/query") as reject:
+    p.get_by_label("继续追问", exact=True).fill(SUCCESS)
+    with p.expect_response("**/api/knowledge/qa/ask") as reject:
         button(p, "提交问题").click()
-    expect(p.get_by_role("heading", name="证据不足", exact=True)).to_be_visible()
-    assert reject.value.json()["evidenceStatus"] == "insufficient"
+    assert reject.value.ok, reject.value.text()
+    refused = reject.value.json()["thread"]["turns"][-1]
+    assert refused["status"] == "insufficient" and not refused["claims"], refused
+    expect(p.get_by_text("依据不足", exact=False).last).to_be_visible()
     return result
 
 

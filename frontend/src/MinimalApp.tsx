@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
 import { Vault, KnowledgeAsk } from "./Vault"
+import type { QAReview } from "./Conversation"
 import { ItemPanel } from "./ItemPanel"
 import { Compare } from "./Compare"
 import { Concepts } from "./Concepts"
@@ -15,7 +16,6 @@ import { Preferences, type Prefs } from "./Settings"
 import {
   bjDay,
   checkFileSize,
-  cloudName,
   problem,
   request,
   read,
@@ -74,12 +74,31 @@ export function MinimalApp() {
     [askQuestion, setAskQuestion] = useState(() => history.state?.question || ""),
     [compareIds, setCompareIds] = useState<string[]>(() => history.state?.ids || []),
     [conceptName, setConceptName] = useState(() => history.state?.name || "")
+  const [qaReviews, setQaReviews] = useState<QAReview[]>([])
+  const [qaFailed, setQaFailed] = useState(false)
+  const [qaRetry, setQaRetry] = useState(0)
+  useEffect(() => {
+    if (page !== "inbox" || !stream) return
+    let current = true
+    setQaReviews([])
+    void request<{ reviews: QAReview[]; threads: { id: string; keys: string[] }[] }>("knowledge/qa")
+      .then(({ reviews, threads }) => {
+        if (!current) return
+        const members = new Set(stream.views.find((v) => v.topic.id === topicId)?.materialIds)
+        const matches = new Set(threads.filter((t) => t.keys.some((k) => members.has(k))).map((t) => t.id))
+        setQaReviews(topicId ? reviews.filter((r) => matches.has(r.threadId)) : reviews)
+        setQaFailed(false)
+      })
+      .catch(() => {
+        if (current) setQaFailed(true)
+      })
+    return () => { current = false }
+  }, [page, topicId, stream, qaRetry])
   const [failedTopics, setFailedTopics] = useState<string[]>([])
   const [returnTo, setReturnTo] = useState<Destination | null>(() => history.state?.from || null)
   const [compareFocus, setCompareFocus] = useState(() => history.state?.focus || "")
   const [compareQuestion, setCompareQuestion] = useState(() => history.state?.compareQuestion || "")
   const [importResult, setImportResult] = useState<{ count: number; failures: string[] } | null>(null)
-  const [initialGenerate, setInitialGenerate] = useState(false)
   const locationRef = useRef({ page, topicId, returnTo })
   locationRef.current = { page, topicId, returnTo }
   const file = useRef<HTMLInputElement>(null),
@@ -128,7 +147,6 @@ export function MinimalApp() {
     const change = () => {
       const p = screen()
       setError("")
-      setInitialGenerate(false)
       setReturnTo(history.state?.from || null)
       setCompareFocus(history.state?.focus || "")
       setCompareQuestion(history.state?.compareQuestion || "")
@@ -159,7 +177,6 @@ export function MinimalApp() {
     if (p === "answer") {
       setAskIds(state.ids || [])
       setAskQuestion(state.question || "")
-      setInitialGenerate(false)
     }
     if (p === "compare") {
       setCompareIds(state.ids || [])
@@ -203,10 +220,7 @@ export function MinimalApp() {
     void load()
   }
   const ask = (ids: string[], question: string) => {
-    const cloud = cloudName(options.generator)
-    if (question.trim() && cloud && !window.confirm(`提问会将问题和命中片段发送至 ${cloud}。继续吗？`)) return
     go("answer", topicId, { ids: ids.slice(0, 100), question, from: current() })
-    setInitialGenerate(true)
   }
   const compare = (ids: string[], focus = "", question = "", conceptName = "") => {
     const from = current()
@@ -592,6 +606,30 @@ export function MinimalApp() {
                 </div>
               )}
               {page === "inbox" && stream && (!topicId || selectedView) && (
+                <>
+                {qaFailed ? (
+                  <Button variant="ghost" size="sm" onClick={() => setQaRetry((n) => n + 1)}>
+                    未能读取复核提醒，点击重试
+                  </Button>
+                ) : qaReviews.length > 0 && (
+                  <section className="mb-8 rounded-2xl bg-neutral-50 px-5 py-4" aria-label="待复核的回答">
+                    <h2 className="text-sm font-medium">待复核的回答</h2>
+                    {qaReviews.map((item) => (
+                      <button
+                        key={`${item.threadId}:${item.turnId}:${item.index}`}
+                        className="mt-3 block w-full text-left text-sm [overflow-wrap:anywhere] hover:underline"
+                        onClick={() => go("answer", topicId, {
+                          threadId: item.threadId, review: { turnId: item.turnId, index: item.index }, from: current(),
+                        })}
+                      >
+                        <span>{item.query}</span>
+                        <span className="ml-2 text-neutral-500">
+                          {item.changes.map((change) => change.title).join("、")} · 查看变化 →
+                        </span>
+                      </button>
+                    ))}
+                  </section>
+                )}
                 <ActivityFeed
                   key={topicId}
                   data={stream}
@@ -607,6 +645,7 @@ export function MinimalApp() {
                   add={() => openModal("topic")}
                   selectFocus={(id) => go("inbox", id)}
                 />
+                </>
               )}
               {page === "space" && !topicId && (
                 <div role="alert" className="text-sm text-neutral-600">
@@ -650,21 +689,21 @@ export function MinimalApp() {
               )}
               {page === "answer" && (
                 <>
-                  <h1 className="mb-6 text-3xl font-medium">知识问答</h1>
+                  <h1 className="mx-auto mb-6 max-w-[760px] text-3xl font-medium">知识问答</h1>
                   <KnowledgeAsk
-                    key={JSON.stringify([askIds, askQuestion])}
                     catalog={scopedCatalog}
                     ids={askIds}
                     choose={(ids) => {
-                      setInitialGenerate(false)
                       setAskIds(ids)
+                      history.replaceState({ ...history.state, ids }, "")
                     }}
                     open={setPanel}
                     back={back}
                     backLabel={backLabel}
                     settings={sets}
                     initialQuery={askQuestion}
-                    initialGenerate={initialGenerate}
+                    threadId={history.state?.threadId}
+                    review={history.state?.review}
                   />
                 </>
               )}

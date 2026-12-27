@@ -37,7 +37,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 import { Ask, Research } from "./Research"
-import { Vault, KnowledgeAsk, SpaceField } from "./Vault"
+import { Vault, ClassicKnowledgeAsk as KnowledgeAsk, SpaceField } from "./Vault"
 import { ItemPanel } from "./ItemPanel"
 import { RelationMap } from "./RelationMap"
 import { Automation } from "./Automation"
