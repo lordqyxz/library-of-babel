@@ -89,9 +89,14 @@ class ChatBackend:
             connection.close()
 
 
-def _cloud_model(provider: str, model: str, key: str) -> ChatBackend:
+def _contains_key(model: str, keys) -> bool:
+    return any(key and key in model for key in keys)
+
+
+def _cloud_model(provider: str, model: str, key: str, other_keys=()) -> ChatBackend:
     if (not isinstance(model, str) or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}", model)
-            or model.lower().startswith("sk-") or model == key):
+            or model.lower().startswith("sk-") or (isinstance(key, str) and key and key in model)
+            or _contains_key(model, other_keys)):
         raise ValueError("请检查模型名称。请勿把密钥填入模型名。")
     if not isinstance(key, str) or not re.fullmatch(r"[!-~]{1,1024}", key):
         raise ValueError("请填写所选服务的 API 密钥，不要包含空格或换行。")
@@ -101,11 +106,87 @@ def _cloud_model(provider: str, model: str, key: str) -> ChatBackend:
 
 
 class RuntimeProviders:
-    """每个本机服务实例独立持有临时配置，不修改环境变量，不写入资料库。"""
+    """临时配置仅在进程内生效。仅正式启动的服务显式接入系统凭据库。"""
 
-    def __init__(self) -> None:
+    def __init__(self, store=None) -> None:
         self._lock = Lock()
+        self._store = store
         self._models: dict[str, ChatBackend] = {}
+        self._saved: dict[str, ChatBackend] = {}
+        self._unreadable: set[str] = set()
+        if store is not None:
+            self._restore(_CLOUD)
+
+    def _known_keys(self) -> set[str]:
+        # 调用方持锁或正在初始化。临时覆盖不会移除原先保存的密钥。
+        keys = {os.getenv(name, "").strip() for name in ("OPENAI_API_KEY", "DEEPSEEK_API_KEY", "LOCAL_API_KEY")}
+        keys.update(b._key for b in (*self._models.values(), *self._saved.values()))
+        return keys
+
+    def _model_snapshot(self):
+        with self._lock:
+            return self._models.copy(), self._known_keys()
+
+    def _validated(self, provider, model, key):
+        backend = _cloud_model(provider, model, key, self._known_keys())
+        if len(backend._key) < 12:
+            raise ValueError("请检查 API 密钥是否完整。")
+        return backend
+
+    def _restore(self, providers):
+        pending = {}
+        keys = set()
+        for provider in providers:
+            self._saved.pop(provider, None)
+            self._unreadable.discard(provider)
+            try:
+                saved = self._store.read(provider)
+                if saved is not None:
+                    model, key = saved
+                    if isinstance(key, str) and len(key) >= 12:
+                        keys.add(key)
+                    pending[provider] = self._validated(provider, model, key)
+            except (OSError, TypeError, ValueError):
+                self._unreadable.add(provider)
+        # 启动时先读完两个服务，再检查型号，避免依赖恢复顺序。
+        for provider, backend in pending.items():
+            if _contains_key(backend.model, keys):
+                self._unreadable.add(provider)
+            else:
+                self._models[provider] = self._saved[provider] = backend
+
+    def storage_status(self):
+        with self._lock:
+            return {"available": self._store is not None, "saved": sorted(self._saved),
+                    "unreadable": sorted(self._unreadable),
+                    "temporary": sorted(p for p, b in self._models.items() if self._saved.get(p) is not b)}
+
+    def _persist(self, provider, backend):
+        if self._store is None:
+            raise ValueError("此服务无法使用 Windows 凭据管理器，可改为仅本次使用。")
+        try:
+            self._store.write(provider, backend.model, backend._key)
+        except (ValueError, OSError):
+            raise ValueError("未能写入 Windows 凭据管理器，当前配置未变。") from None
+        self._saved[provider] = backend
+        self._unreadable.discard(provider)
+
+    def switch(self, provider, expected, model):
+        with self._lock:
+            if self._models.get(provider) is not expected:
+                raise ValueError("临时配置不存在或已变化，请重新配置。")
+            replacement = self._validated(provider, model, expected._key)
+            if self._saved.get(provider) is expected:
+                # Do not restore a key that was removed or replaced by a different instance.
+                try:
+                    current = self._store.read(provider)
+                except (ValueError, OSError):
+                    raise ValueError("无法核对已保存的配置，请重新配置。") from None
+                if current != (expected.model, expected._key):
+                    raise ValueError("已保存的配置发生变化，请重新配置。")
+                self._persist(provider, replacement)
+            self._models[provider] = replacement
+            return replacement
 
     def configure(self, data: dict) -> dict:
         provider = data.get("provider")
@@ -113,13 +194,27 @@ class RuntimeProviders:
             raise ValueError("请选择 OpenAI 或 DeepSeek。")
         with self._lock:
             if data.get("clear") is True:
+                if set(data) - {"provider", "clear", "forget"} or type(data.get("forget", False)) is not bool:
+                    raise ValueError("请检查要清除的服务。")
+                if data.get("forget"):
+                    if self._store is None:
+                        raise ValueError("此服务无法删除已保存的配置。")
+                    try:
+                        self._store.delete(provider)
+                    except (ValueError, OSError):
+                        raise ValueError("未能删除已保存的配置，请重试。") from None
+                    self._saved.pop(provider, None)
+                    self._unreadable.discard(provider)
                 self._models.pop(provider, None)
+                if not data.get("forget") and self._store is not None:
+                    self._restore((provider,))
                 return {"ok": True}
-            if set(data) != {"provider", "key", "model"}:
+            if (set(data) - {"remember"} != {"provider", "key", "model"}
+                    or type(data.get("remember", False)) is not bool):
                 raise ValueError("请检查服务、模型名和密钥。")
-            backend = _cloud_model(provider, data["model"], data["key"])
-            if len(backend._key) < 12:
-                raise ValueError("请检查 API 密钥是否完整。")
+            backend = self._validated(provider, data["model"], data["key"])
+            if data.get("remember"):
+                self._persist(provider, backend)
             self._models[provider] = backend
             return {"name": _CLOUD[provider][0] + " · " + backend.model}
 
@@ -134,12 +229,12 @@ def backends(ollama_port: int, local_models: list[str],
     result = {}
     local_key = os.getenv("LOCAL_API_KEY", "").strip()
     cloud_keys = {p: os.getenv(p.upper() + "_API_KEY", "").strip() for p in _CLOUD}
-    temporary = runtime.snapshot() if runtime else {}
-    secrets = {local_key, *cloud_keys.values(), *(m._key for m in temporary.values())}
+    temporary, secrets = runtime._model_snapshot() if runtime else ({}, set())
+    secrets.update((local_key, *cloud_keys.values()))
 
     def valid_model(name: str) -> bool:
         return (isinstance(name, str) and bool(name.strip()) and name.isprintable()
-                and name not in secrets and not name.lower().startswith("sk-"))
+                and not _contains_key(name, secrets) and not name.lower().startswith("sk-"))
 
     def valid_key(key: str) -> bool:
         return key.isascii() and key.isprintable() and " " not in key

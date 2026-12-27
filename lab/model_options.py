@@ -1,10 +1,9 @@
-"""Explicit OpenAI model discovery and in-memory provider switching."""
+"""Explicit OpenAI model discovery and switching for the active provider configuration."""
 import json
-import os
 import re
 from http.client import HTTPSConnection
 
-from .chat import _cloud_model, backends
+from .chat import _contains_key, backends
 
 
 MAX_RESPONSE = 2_000_000
@@ -15,13 +14,12 @@ _EXCLUDED = re.compile(r'(?:audio|realtime|image|vision|tts|transcrib|speech|emb
 def _safe_model(value, key, other_keys=()):
     return (isinstance(value, str) and 1 <= len(value) <= 128 and bool(_MODEL.fullmatch(value))
             and not _EXCLUDED.search(value)
-            and not any(secret and secret in value for secret in (key, *other_keys)))
+            and not _contains_key(value, (key, *other_keys)))
 
 
 def _secrets(providers):
-    return {os.getenv(name, '') for name in ('OPENAI_API_KEY', 'DEEPSEEK_API_KEY', 'LOCAL_API_KEY')} | {
-        backend._key for backend in providers.snapshot().values()
-    }
+    _, keys = providers._model_snapshot()
+    return keys
 
 
 def _selected(library, generator):
@@ -86,11 +84,5 @@ def switch_model(library, data):
     selected, _ = _selected(library, generator)
     if not _safe_model(model, selected._key, _secrets(library.providers)):
         raise ValueError('请选择有效的 OpenAI 文本模型名称。')
-    providers = library.providers
-    with providers._lock:
-        current = providers._models.get('openai')
-        if current is not selected:
-            raise ValueError('临时 OpenAI 配置不存在或已变化，请重新配置。')
-        replacement = _cloud_model('openai', model, current._key)
-        providers._models['openai'] = replacement
+    replacement = library.providers.switch('openai', selected, model)
     return {'name': 'OpenAI · ' + model}

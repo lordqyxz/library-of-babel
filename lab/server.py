@@ -11,12 +11,13 @@ from urllib.parse import parse_qs, urlsplit
 
 from .chat import backends
 from .history import archive, as_of, timeline
-from .importer import MAX_BYTES
+from .importer import check_upload_size
 from .library import Library
 from .newsroom import Newsroom, today
 from .workspace import Workspace
 
 WEB = Path(__file__).with_name("workspace_static")
+UPLOAD_PATHS = {"/api/import", "/api/knowledge/import"}
 ASSETS = {
     "/": ("index.html", "text/html"),
     "/mark.svg": ("mark.svg", "image/svg+xml"),
@@ -111,6 +112,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._json({"documents": lib.catalog(), "embedder": embedder, "timeline": timeline(),
                             "generators": list(generators),
                             "cloud": [k for k, v in generators.items() if v.cloud],
+                            "credentialStorage": lib.providers.storage_status(),
                             "pdf": find_spec("pypdf") is not None})
             return
         self._json({"error": "没有此入口。"}, 404)
@@ -122,26 +124,29 @@ class Handler(BaseHTTPRequestHandler):
         try:
             size = int(self.headers.get("Content-Length", 0))
             path = urlsplit(self.path)
-            maximum = MAX_BYTES if path.path in {"/api/import", "/api/knowledge/import"} else 65536
-            if path.path in {"/api/knowledge/note", "/api/knowledge/update"}:
-                maximum = 650_000
-            if not 0 < size <= maximum:
-                raise ValueError("请检查请求大小，单个文件须非空且不超过 10 MiB。")
+            args = parse_qs(path.query)
+            if path.path in UPLOAD_PATHS:
+                name = args.get("name", [""])[0].strip()
+                if not name or len(name) > 180 or re.search(r"[\\/\x00-\x1f]", name):
+                    raise ValueError("文件名无效。")
+                check_upload_size(name, size)
+            else:
+                maximum = 650_000 if path.path in {"/api/knowledge/note", "/api/knowledge/update"} else 65536
+                if not 0 < size <= maximum:
+                    raise ValueError(f"请求正文须非空且不超过 {maximum} 字节。")
             body = self.rfile.read(size)
             if len(body) != size:
                 raise ValueError("没有收到完整的文件。")
             with self.server.lock if path.path in {"/api/query", "/api/import", "/api/remove"} else nullcontext():
-                result = self._dispatch(path.path, parse_qs(path.query), body)
+                result = self._dispatch(path.path, args, body)
             self._json(result)
         except (ValueError, RecursionError) as exc:
             self._json({"error": str(exc)}, 400)
 
     def _dispatch(self, path: str, args: dict, body: bytes) -> dict:
         lib = self.server.library
-        if path in {"/api/import", "/api/knowledge/import"}:
-            name = args.get("name", [""])[0].strip()
-            if not name or len(name) > 180 or re.search(r"[\\/\x00-\x1f]", name):
-                raise ValueError("文件名无效。")
+        if path in UPLOAD_PATHS:
+            name = args["name"][0].strip()
             space = args.get("space", ["默认空间"])[0] if path == "/api/knowledge/import" else None
             return self.server.workspace.upload(name, body, space)
         data = json.loads(body)

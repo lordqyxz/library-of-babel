@@ -1,0 +1,61 @@
+{
+  "engine": {
+    "paper_passages": "f6ec082259197c8edced50426153e6b3d6e28c044bfc7183dc042a33b29ec391",
+    "paper_review": "ef015458d5eb1718b88f9af404d48f03104f22e658b102cc2605d55a5b4d9982",
+    "semantic_review": "07a21c4e4382f43e95db8e0b964ac8e1eddc907fb7e5cf85b4fa376149233789",
+    "semantic_topics": "69ef397ee33d6eefe4e060f9769d469e2a16fbb837f277312127b57e0739eba9",
+    "semantic_transport": "7678454054d5818ecf86b7986196621bb6683073de4bdf559e13cbdf2a588b92",
+    "active_review": "9291b307d71c04d8e0e22517813520c6cb89e1559fe1d67169d92dcb9ad8d8d1",
+    "review": "2092e24097299af7af8b7aa8347e59450b2578c9e32f5cc7f92872dfb8e35064",
+    "ranking": "c0299ceb389acde1103d7229e3eb04452b19728ab21e651c8dd2ee0da2ff2b79",
+    "knowledge": "a052a687f1bb1ab15d9fdec2e19a2ecb2144fa270598abaf9723bde0dc56dc8e",
+    "workspace": "94ec561b1d0ab2aaf3307ccf19e767f65bb0129b2dad7271c0a5787c34764a4c",
+    "importer": "63523a02ee98814eb7f1f37e0a8c1f4945903efb02afea4b7462963cc0834eaf"
+  },
+  "generator": "OpenAI · gpt-6.1-terra",
+  "corpusSha256": "7c69b2735d8fc75afb38265b66b98a015c4adce3368bfcfd2cbc0a9fb91999d2",
+  "baselines": {
+    "2608.20974": {
+      "status": "invalid"
+    },
+    "2609.30436": {
+      "status": "invalid"
+    },
+    "2602.03782": {
+      "statement": "在 OpenVLA 的同类任务的新测试样本上，采用相同量化设置时，QVLA 的平均任务成功率预计高于 AWQ。",
+      "observation": "论文报告，在 OpenVLA 上，QVLA 没有性能损失，而 AWQ 的平均成功率下降了 4.7%。",
+      "falsifier": "在新测试样本上使用相同量化设置和一致的成功率统计口径比较两种方法；若 QVLA 的平均任务成功率不高于 AWQ，则预测不成立。",
+      "status": "ok",
+      "evidence": [
+        {
+          "paper": "2602.03782",
+          "page": 8,
+          "start": 2954,
+          "length": 141,
+          "sha256": "0cf88f6aaa2c37c65ab5fcbf1c3d7bf9b17cdaf5343a6b81e6d5cd7d274560b3"
+        }
+      ]
+    },
+    "2609.25376": {
+      "status": "invalid"
+    }
+  },
+  "baselineSha256": "49967c560b7c4094d4fe565d5351e553f5ab0a8f712dc171b4de78063a7a6b31",
+  "reviews": {
+    "2602.03782": {
+      "statement": "在 OpenVLA 的同类任务的新测试样本上，采用相同量化设置时，QVLA 的平均任务成功率预计高于 AWQ。",
+      "reason": "原论文在 OpenVLA 上观察到 QVLA 没有性能损失，而 AWQ 的平均成功率下降了 4.7%。新资料实测了 OpenVLA-OFT 上的 AWQ，但其 QVLA 数值来自原论文报告，并非在新样本上与 AWQ 同条件直接比较。因此，现有证据不足以检验针对 OpenVLA 的原预测。",
+      "impact": "insufficient",
+      "status": "ok",
+      "evidence": [
+        {
+          "paper": "2611.05093",
+          "page": 2,
+          "start": 0,
+          "length": 246,
+          "sha256": "d3aeeaee9fa4c7580c7ab86112945b7f3c90fd6d81be7ac6942002ce0912c67d"
+        }
+      ]
+    }
+  }
+}

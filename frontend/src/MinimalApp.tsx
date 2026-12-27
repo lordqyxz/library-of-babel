@@ -22,7 +22,7 @@ import { RelationMap } from "./RelationMap"
 import { reviewRows, type Proposal } from "./review"
 import type { Memory } from "./TopicMemory"
 import { Preferences, type Prefs } from "./Settings"
-import { bjDay, cloudName, problem, request, read, keep, type Desk, type Library } from "./desk"
+import { bjDay, checkFileSize, cloudName, problem, request, read, keep, type Desk, type Library } from "./desk"
 import { spacesOf, type Catalog } from "./knowledge"
 
 type Topic = { id: string; name: string; question: string; revision: number; pending?: number }
@@ -338,6 +338,7 @@ export function MinimalApp() {
     const failures: string[] = []
     for (const f of files) {
       try {
+        checkFileSize(f)
         const res = await fetch(
           "/api/knowledge/import?name=" +
             encodeURIComponent(f.name) +
@@ -843,7 +844,7 @@ export function MinimalApp() {
             </DialogTitle>
             <DialogDescription>
               {modal === "add"
-                ? "导入文件或创建笔记。"
+                ? "文本型 PDF 每份上限 40 MiB，TXT 和 Markdown 每份上限 10 MiB。"
                 : modal === "topic"
                   ? "创建后可在专题中配置关键词和来源。"
                   : "选择要关联当前资料的专题。"}

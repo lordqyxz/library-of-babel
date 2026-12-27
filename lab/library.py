@@ -42,9 +42,9 @@ class Document:
 class Library:
     """单机单人资料库。调用方负责串行化修改。"""
 
-    def __init__(self, client: Ollama) -> None:
+    def __init__(self, client: Ollama, *, credential_store=None) -> None:
         self.client = client
-        self.providers = RuntimeProviders()
+        self.providers = RuntimeProviders(credential_store)
         self.documents: dict[str, Document] = {}
         for index, (name, pages) in enumerate(NOTES.items()):
             parts = [Passage(i, 1, text) for i, text in enumerate(pages, 1)]

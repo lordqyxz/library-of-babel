@@ -285,6 +285,9 @@ def main():
      first_preview=page.get_by_role('dialog',name='笔记')
      expect(first_preview.get_by_text(new['title']+'\n'+new['pages'][0]['text'],exact=True)).to_be_visible()
      first_preview.get_by_role('button',name='Close').click();expect(first_preview).to_be_hidden()
+     # The title disappears as soon as the preview clears. Wait for the closing overlay too.
+     expect(page.locator('[data-slot="dialog-overlay"]')).to_have_count(0)
+     expect(page.locator('[data-slot="dialog-content"]')).to_have_count(0)
      expect(hint).to_be_visible();hint.click()
      preview=page.get_by_role('dialog',name='笔记')
      expect(preview.get_by_text(old['pages'][0]['text'],exact=True)).to_be_visible()

@@ -32,13 +32,21 @@ CREATE TABLE IF NOT EXISTS kb_versions (
     archived INTEGER NOT NULL, content_id INTEGER NOT NULL REFERENCES kb_content(content_id),
     PRIMARY KEY (id, revision)
 );
+CREATE TABLE IF NOT EXISTS kb_publication_dates (
+    id TEXT NOT NULL, revision INTEGER NOT NULL, published TEXT NOT NULL,
+    PRIMARY KEY (id, revision),
+    FOREIGN KEY (id, revision) REFERENCES kb_versions(id, revision)
+);
 CREATE TABLE IF NOT EXISTS kb_links (
     a TEXT NOT NULL REFERENCES kb_items(id), b TEXT NOT NULL REFERENCES kb_items(id),
     PRIMARY KEY (a, b), CHECK (a < b)
 );
 """
 _COLUMNS = """i.id, i.kind, v.title, v.tags, v.space, i.source, i.url, i.origin,
-              i.published, i.created, v.updated, v.revision, v.archived, c.excerpt, c.pageCount"""
+              COALESCE((SELECT pd.published FROM kb_publication_dates pd
+                        WHERE pd.id=i.id AND pd.revision<=v.revision
+                        ORDER BY pd.revision DESC LIMIT 1), i.published) AS published,
+              i.created, v.updated, v.revision, v.archived, c.excerpt, c.pageCount"""
 _FROM = """FROM kb_items i JOIN kb_versions v ON v.id = i.id
            JOIN kb_content c ON c.content_id = v.content_id"""
 _DETAIL = f"SELECT {_COLUMNS}, c.pages {_FROM}"
@@ -153,8 +161,11 @@ def _get(db: sqlite3.Connection, key: str) -> dict:
     return _unpack(row)
 
 
+_MISSING = object()
+
+
 def _revise(db: sqlite3.Connection, old: dict, metadata: tuple[str, str, str],
-            archived: bool, pages: list[dict] | None = None) -> dict:
+            archived: bool, pages: list[dict] | None = None, published=_MISSING) -> dict:
     """在已持有写锁的事务内追加快照，然后切换当前版本。"""
     key, revision = old["id"], old["revision"] + 1
     if pages is not None and pages != old["pages"]:
@@ -168,6 +179,8 @@ def _revise(db: sqlite3.Connection, old: dict, metadata: tuple[str, str, str],
         "INSERT INTO kb_versions VALUES (?,?,?,?,?,?,?,?)",
         (key, revision, *metadata, _now(), archived, content_id),
     )
+    if published is not _MISSING:
+        db.execute("INSERT INTO kb_publication_dates VALUES (?,?,?)", (key, revision, published))
     db.execute("UPDATE kb_items SET current=? WHERE id=?", (revision, key))
     return _get(db, key)
 
@@ -281,7 +294,7 @@ class KnowledgeStore:
             return _get(db, key)
 
     def update(self, key: str, *, title: str, tags: list[str], space: str,
-               revision: int, text: str | None = None) -> dict:
+               revision: int, text: str | None = None, published=_MISSING) -> dict:
         """乐观锁编辑。仅笔记可改正文，省略 text 时保留原文。"""
         if type(revision) is not int or revision < 1:
             raise ValueError("请提供正整数版本号。")
@@ -294,8 +307,14 @@ class KnowledgeStore:
                 raise ValueError("资料已归档，请先恢复再修改。")
             if text is not None and old["kind"] != "note":
                 raise ValueError("仅笔记可以修改正文。")
+            if published is not _MISSING:
+                if old['kind'] != 'file':
+                    raise ValueError('仅文件可以修改发表日期。')
+                if not isinstance(published, str) or (published and not re.fullmatch(r'\d{4}-\d\d-\d\d', published)):
+                    raise ValueError('发表日期应为 YYYY-MM-DD 或留空。')
+                published = _published(published)
             pages = _pages("note", [(old["pages"][0]["page"], text)]) if text is not None else None
-            return _revise(db, old, metadata, False, pages)
+            return _revise(db, old, metadata, False, pages, published)
 
     def archive(self, key: str, archived: bool) -> dict:
         """归档或恢复。重复设置同一状态不产生额外版本。"""

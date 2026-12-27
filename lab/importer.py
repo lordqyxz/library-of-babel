@@ -6,8 +6,16 @@ from io import BytesIO
 from pathlib import Path
 
 MAX_BYTES = 10 * 1024 * 1024
+MAX_PDF_BYTES = 40 * 1024 * 1024
 MAX_PAGES = 100
 MAX_CHARS = 150_000
+
+
+def check_upload_size(filename: str, size: int) -> None:
+    """在接收前和解析前使用同一上限。文件内容仍由对应的解析器验证。"""
+    maximum = MAX_PDF_BYTES if Path(filename).suffix.lower() == ".pdf" else MAX_BYTES
+    if not 0 < size <= maximum:
+        raise ValueError(f"单个文件须非空且不超过 {maximum // (1024 * 1024)} MiB。")
 
 
 def _read_text(content: bytes) -> list[str]:
@@ -47,15 +55,16 @@ def _read_pdf(content: bytes) -> Iterator[str]:
             text = reader.pages[index].extract_text()
         except Exception:
             raise ValueError(f"PDF 第 {index + 1} 页读取失败，请重新导出。") from None
-        yield text or ""
+        # PDF text extraction may produce control characters from font mappings.
+        # Keep layout whitespace, but replace characters the knowledge store rejects.
+        yield re.sub(r"[\x00-\x08\x0b-\x0c\x0e-\x1f\x7f]", " ", text or "")
 
 
 def read_pages(filename: str, content: bytes) -> list[tuple[int, str]]:
     """提取非空页，页码从 1 开始。输入无法识别或超限时抛出 ValueError。"""
     if not isinstance(filename, str) or not isinstance(content, bytes) or not content:
         raise ValueError("文件为空或上传数据无效，请重新选择。")
-    if len(content) > MAX_BYTES:
-        raise ValueError("单个文件不能超过 10 MiB。")
+    check_upload_size(filename, len(content))
     suffix = Path(filename).suffix.lower()
     if suffix not in {".md", ".txt", ".pdf"}:
         raise ValueError("仅支持 PDF、TXT 和 Markdown（.md）文件。")

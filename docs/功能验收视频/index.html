@@ -54,10 +54,10 @@ h2 { margin: 6px 0 5px; font-size: 19px; font-weight: 600; letter-spacing: -.02e
     <nav aria-label="选择演示视频" id="navigation"></nav>
   </aside>
   <main><div class="inner">
-    <div class="heading"><h1>功能验收视频</h1><div class="count"><a href="../语义复核盲测.md">语义复核盲测</a><span id="counter">01 / 30</span></div></div>
+    <div class="heading"><h1>功能验收视频</h1><div class="count"><a href="../语义复核盲测.md">语义复核盲测</a><span id="counter">01 / 32</span></div></div>
     <div class="stage">
-      <div class="player"><video id="player" controls preload="metadata" src="30-语义更新实测.mp4" aria-label="语义更新实测视频">浏览器无法播放此视频。</video></div>
-      <div class="detail"><div><div class="meta"><span id="number">30</span><span id="group" class="badge">极简版</span></div><h2 id="title">语义更新实测</h2><p id="description">离线回放封存的真实 OpenAI Terra 模型输出，核对新旧依据；未自动保存判断。</p></div><button id="next" class="next" type="button">下一个　→</button></div>
+      <div class="player"><video id="player" controls preload="metadata" src="31-论文全文预测.mp4" aria-label="论文全文预测视频">浏览器无法播放此视频。</video></div>
+      <div class="detail"><div><div class="meta"><span id="number">31</span><span id="group" class="badge">极简版</span></div><h2 id="title">论文全文预测</h2><p id="description">离线回放 G 组封存的 OpenAI Terra 真实输出。核对旧预测和反证条件，证据不足时查看待验证草稿并取消。</p></div><button id="next" class="next" type="button">下一个　→</button></div>
       <p class="status" id="status" role="status" aria-live="polite"></p>
     </div>
   </div></main>
@@ -65,6 +65,8 @@ h2 { margin: 6px 0 5px; font-size: 19px; font-weight: 600; letter-spacing: -.02e
 <script>
 "use strict";
 const videos = [
+  {group:"极简版", title:"论文全文预测", file:"31-论文全文预测.mp4", description:"离线回放 G 组封存的 OpenAI Terra 真实输出。核对旧预测和反证条件，证据不足时查看待验证草稿并取消。"},
+  {group:"极简版", title:"密钥保存与清除", file:"32-密钥保存与清除.mp4", description:"用内存模拟凭据库，保存模拟密钥，重启测试服务后核对型号并删除配置。全程离线，未使用真实密钥。"},
   {group:"极简版", title:"语义更新实测", file:"30-语义更新实测.mp4", description:"离线回放封存的真实 OpenAI Terra 模型输出，核对新旧依据；未自动保存判断。"},
   {group:"极简版", title:"模型复核范围", file:"29-模型复核范围.mp4", description:"使用真实公开论文和模拟 401，离线展示明确授权、复核范围及失败后停止请求。"},
   {group:"极简版", title:"哪些旧发现值得回看", file:"27-主动复核.mp4", description:"只导入论文原始摘要。加入后续论文后，核查 PhysBench 和 PhysNote 两侧来源，检查草稿后取消。"},

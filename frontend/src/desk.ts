@@ -2,6 +2,12 @@ import type { Forecast } from "./Forecasts"
 
 export const cloudName = (model: string) => /^(OpenAI|DeepSeek) · /.exec(model)?.[1] || ""
 
+export function checkFileSize(file: File) {
+  const limit = /\.pdf$/i.test(file.name.trim()) ? 40 : 10
+  if (!file.size || file.size > limit * 1024 * 1024)
+    throw new Error(`请选择非空且不超过 ${limit} MiB 的文件。`)
+}
+
 export type Item = {
   id: string
   title: string
@@ -44,6 +50,12 @@ export type Library = {
   embedder: string | null
   generators: string[]
   cloud: string[]
+  credentialStorage?: {
+    available: boolean
+    saved: string[]
+    temporary: string[]
+    unreadable: string[]
+  }
   timeline: {
     day: string
     period: string

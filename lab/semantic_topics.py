@@ -150,7 +150,13 @@ class SemanticTopics:
             return deepcopy(row[1])
 
     def run(self, data):
-        from . import semantic_review
+        study = data.get('study', False)
+        if type(study) is not bool:
+            raise ValueError('请选择有效的复核模式。')
+        if study:
+            from . import paper_review as engine
+        else:
+            from . import semantic_review as engine
         name, backend = self._backend(data)
         key, revision, mode = data.get('id'), data.get('revision'), data.get('mode')
         view = self._view(key, revision)
@@ -162,7 +168,7 @@ class SemanticTopics:
             else:
                 item, = self._items(view, [data['source']], 1)
                 try:
-                    claim = semantic_review.propose(backend, item)
+                    claim = engine.propose(backend, item)
                 except Exception as error:
                     self._model_error(error)
                 if claim is None:
@@ -172,14 +178,23 @@ class SemanticTopics:
                         or not claim['statement'].strip() or len(claim['statement']) > 4000):
                     raise ValueError('模型返回的判断无效，请重试。')
                 prior = {'statement': claim['statement'], 'evidence': self._evidence(claim.get('evidence'), [item], 1)}
+                if study:
+                    for field in ('statement', 'observation', 'falsifier'):
+                        value = claim.get(field)
+                        if (not isinstance(value, str) or not value.strip() or len(value) > 1200
+                                or not re.search(r'[\u3400-\u9fff]', value)
+                                or re.search(r'[\x00-\x08\x0b-\x0c\x0e-\x1f\x7f\ud800-\udfff]', value)):
+                            raise ValueError('模型返回的全文预测格式无效。')
+                        prior[field] = value
             self._validate_prior(self._view(key, revision), prior)
             token = self._put({'id': key, 'revision': revision, 'generator': name, 'identity': self._identity(backend),
-                               'prior': prior})
+                               'study': study, 'prior': prior})
             return {'baseline': {'token': token, **deepcopy(prior)}}
         if mode != 'review':
             raise ValueError('请选择有效的复核阶段。')
         saved = self._get(data.get('token'))
-        if (saved['id'], saved['revision'], saved['generator'], saved['identity']) != (key, revision, name, self._identity(backend)):
+        if ((saved['id'], saved['revision'], saved['generator'], saved['identity'], saved['study'])
+                != (key, revision, name, self._identity(backend), study)):
             raise ValueError('复核范围或模型已变化，请重新选择旧依据。')
         prior = saved['prior']
         self._validate_prior(view, prior)
@@ -188,8 +203,9 @@ class SemanticTopics:
                or not all(_later(item, e) for e in prior['evidence']) for item in items):
             raise ValueError('新资料须严格晚于所有旧依据，且日期可靠。')
         try:
-            result = semantic_review.revise(backend, {'statement': prior['statement'],
-                                                       'evidence': deepcopy(prior['evidence'])}, items)
+            context = {field: deepcopy(prior[field]) for field in ('statement', 'evidence', 'observation', 'falsifier')
+                       if field in prior}
+            result = engine.revise(backend, context, items)
         except Exception as error:
             self._model_error(error)
         if self._get(data.get('token')) != saved:
@@ -203,6 +219,8 @@ class SemanticTopics:
                 or len(result['reason']) > 2000):
             raise ValueError('模型返回的复核格式无效，请重试。')
         impact = result['impact']
+        if study and 'addition' in result:
+            raise ValueError('全文预测复核结果格式无效。')
         if impact == 'insufficient' and result['statement'] != prior['statement']:
             raise ValueError('依据不足时不能改写原判断。')
         evidence = self._evidence(result.get('evidence'), current, 2, 0 if impact == 'insufficient' else 1)

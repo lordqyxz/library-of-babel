@@ -8,7 +8,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { cn } from "@/lib/utils"
 import { Ask, type ResearchProps } from "./Research"
 import { type Catalog, type KnowledgeItem, kinds, spacesOf } from "./knowledge"
-import { problem, request, dateText, type Story } from "./desk"
+import { checkFileSize, problem, request, dateText, type Story } from "./desk"
 
 const icons={note:NotebookPen,file:FileText,news:Newspaper}
 
@@ -68,7 +68,7 @@ export function Vault({catalog,open,refresh,notify,ask,compare,news,goNews,story
    const failed:File[]=[],messages:string[]=[]
    for(const f of files){
      try{
-       if(!f.size||f.size>10*1024*1024)throw Error("文件应非空且不超过 10 MiB")
+       checkFileSize(f)
        const url="/api/knowledge/import?name="+encodeURIComponent(f.name)+"&space="+encodeURIComponent(target.trim())
        const res=await fetch(url,{method:"POST",headers:{"X-Lab":"1"},body:f})
        if(!res.ok)throw Error((await res.json()).error||"未能导入")
@@ -129,7 +129,7 @@ export function Vault({catalog,open,refresh,notify,ask,compare,news,goNews,story
     {!suggestions.length&&<p className="py-6 text-sm leading-6 text-neutral-500">这里会展示订阅中的近期研究。打开报道后，可将其保存到知识库。</p>}
   </section>:<div className="border-y py-16 text-center text-sm text-neutral-500">{filter==="archived"&&!search?"这个范围暂时没有归档资料。":"没有匹配的资料。"}<button className="ml-2 underline" onClick={()=>{setSearch("");setFilter("all");setSpace("")}}>查看全部资料</button></div>}
   <Dialog open={files.length>0} onOpenChange={v=>{if(!v&&!busy)setFiles([])}}><DialogContent>
-    <DialogHeader><DialogTitle>导入知识库</DialogTitle><DialogDescription>保存提取的文字和原页码，重启后仍可查阅。原文件保留在原处。支持文本型 PDF、TXT、Markdown，单份不超过 10 MiB。</DialogDescription></DialogHeader>
+    <DialogHeader><DialogTitle>导入知识库</DialogTitle><DialogDescription>保存文字和原页码，原文件留在原处。文本型 PDF 每份上限 40 MiB，TXT 和 Markdown 每份上限 10 MiB。</DialogDescription></DialogHeader>
     <div className="max-h-36 overflow-y-auto text-sm">{files.map((f,i)=><div key={i} className="truncate py-1">{f.name}</div>)}</div>
     <SpaceField space={target} setSpace={setTarget} catalog={catalog}/>
     {errors.length>0&&<p role="alert" className="max-h-28 overflow-auto text-sm text-red-700 [overflow-wrap:anywhere]">{errors.join("　")}</p>}

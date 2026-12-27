@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Iterator
 
 from . import APP_NAME
+from .credential_store import windows_store
 from .library import Library
 from .ollama import Ollama
 from .server import Server
@@ -59,7 +60,7 @@ def main() -> None:
     args = parser.parse_args()
     port = args.ollama_port or (11435 if args.models else 11434)
     with local_engine(args.models, port) as engine:
-        with Server(args.port, Library(engine)) as server:
+        with Server(args.port, Library(engine, credential_store=windows_store())) as server:
             url = f"http://127.0.0.1:{server.server_port}/"
             print(f"{APP_NAME}   {url}   按 Ctrl+C 退出。知识库保存在本机。", flush=True)
             if args.open:

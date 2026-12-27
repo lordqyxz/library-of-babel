@@ -188,7 +188,8 @@ export function ItemPanel({
     if (draft) {
       const original = draftFor(item, initialSpace)
       if (draft.title !== original.title || draft.text !== original.text ||
-          draft.space !== original.space || draft.tags !== original.tags) {
+          draft.space !== original.space || draft.tags !== original.tags ||
+          draft.published !== original.published) {
         setPopup(close || !item ? "close" : "discard")
         return
       }
@@ -224,6 +225,8 @@ export function ItemPanel({
     const data = {
       title: draft.title.trim(), space: draft.space.trim() || "默认空间",
       tags: tagsOf(draft.tags), ...(note ? { text: draft.text } : {}),
+      ...(item?.kind === "file" && draft.published !== (item.published || "").slice(0, 10)
+        ? { published: draft.published } : {}),
     }
     void run("正在保存…", async () => {
       const { item: updated } = await request<{ item: KnowledgeDetail }>(
@@ -296,7 +299,7 @@ export function ItemPanel({
         </SheetHeader>
         <div ref={scroll} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-7 [overflow-wrap:anywhere] sm:px-10 sm:py-9">
           {draft ? (
-            <ItemEditor draft={draft} note={!item || item.kind === "note"} spaces={spaces}
+            <ItemEditor draft={draft} note={!item || item.kind === "note"} file={item?.kind === "file"} spaces={spaces}
               busy={!!busy} update={setDraft} save={save} />
           ) : item ? (
             <>

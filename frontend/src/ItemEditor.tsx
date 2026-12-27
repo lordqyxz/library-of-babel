@@ -10,6 +10,7 @@ export function draftFor(item: KnowledgeDetail | null, initialSpace: string) {
     text: item?.kind === "note" ? item.pages.map((page) => page.text).join("\n\n") : "",
     space: item?.space || initialSpace || "默认空间",
     tags: item?.tags.join("，") ?? "",
+    published: item?.kind === "file" ? (item.published || "").slice(0, 10) : "",
   }
 }
 
@@ -42,11 +43,12 @@ type EditorProps = {
   update: (draft: Draft) => void
   spaces: string[]
   note: boolean
+  file?: boolean
   save: () => void
   busy: boolean
 }
 
-export function ItemEditor({ draft, update, spaces, note, save, busy }: EditorProps) {
+export function ItemEditor({ draft, update, spaces, note, file, save, busy }: EditorProps) {
   const list = useId()
   const tags = tagsOf(draft.tags)
   return (
@@ -77,7 +79,8 @@ export function ItemEditor({ draft, update, spaces, note, save, busy }: EditorPr
         <div className="grid min-w-0 gap-4 text-sm sm:grid-cols-[2fr_3fr]">
           <label className="grid min-w-0 gap-2">
             <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-              <FolderOpen size={14} />空间
+              <FolderOpen size={14} />
+              空间
             </span>
             <Input
               list={list}
@@ -88,12 +91,15 @@ export function ItemEditor({ draft, update, spaces, note, save, busy }: EditorPr
               className="rounded-xl shadow-none"
             />
             <datalist id={list}>
-              {[...new Set(["默认空间", ...spaces])].map((name) => <option key={name} value={name} />)}
+              {[...new Set(["默认空间", ...spaces])].map((name) => (
+                <option key={name} value={name} />
+              ))}
             </datalist>
           </label>
           <label className="grid min-w-0 gap-2">
             <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-              <Hash size={14} />标签
+              <Hash size={14} />
+              标签
             </span>
             <Input
               value={draft.tags}
@@ -103,10 +109,26 @@ export function ItemEditor({ draft, update, spaces, note, save, busy }: EditorPr
             />
           </label>
         </div>
+        {file && (
+          <label className="grid max-w-xs gap-2 text-sm">
+            <span className="text-xs text-muted-foreground">发表日期（可选）</span>
+            <Input
+              type="date"
+              aria-label="发表日期"
+              value={draft.published}
+              onChange={(e) => update({ ...draft, published: e.target.value })}
+              className="rounded-xl shadow-none"
+            />
+            <span className="text-xs text-muted-foreground">按原始来源填写；留空表示日期未知。</span>
+          </label>
+        )}
         {tags.length > 0 && (
           <div className="-mt-2 flex flex-wrap gap-1.5">
             {tags.slice(0, 20).map((tag) => (
-              <span key={tag} className="rounded-md bg-[#f0f2ed] px-2 py-1 text-xs text-[#536248] [overflow-wrap:anywhere]">
+              <span
+                key={tag}
+                className="rounded-md bg-[#f0f2ed] px-2 py-1 text-xs text-[#536248] [overflow-wrap:anywhere]"
+              >
                 {tag}
               </span>
             ))}

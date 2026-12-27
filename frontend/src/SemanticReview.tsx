@@ -19,6 +19,8 @@ type Impact = "limit" | "refute" | "support" | "insufficient"
 type Baseline = {
   token: string
   statement: string
+  observation?: string
+  falsifier?: string
   evidence: MemoryEvidence[]
   memoryId?: string
   memoryRevision?: number
@@ -30,7 +32,7 @@ type Suggestion = {
   evidence: MemoryEvidence[]
   addition?: string
 }
-type Result = { baseline: Baseline; suggestion: Suggestion; source: string }
+type Result = { baseline: Baseline; suggestion: Suggestion; source: string; study: boolean }
 type Props = {
   topicId: string
   revision: number
@@ -59,6 +61,10 @@ const rank: Record<Impact, number> = { refute: 0, limit: 1, support: 3, insuffic
 const hasAddition = (suggestion: Suggestion) =>
   suggestion.impact === "insufficient" && !!suggestion.addition?.trim() && suggestion.evidence.length > 0
 const resultRank = (suggestion: Suggestion) => (hasAddition(suggestion) ? 2 : rank[suggestion.impact])
+const clip = (text: string, max: number) => {
+  const chars = Array.from(text)
+  return chars.length > max ? chars.slice(0, max).join("") + "…" : text
+}
 const visibleReason = (reason: string) => {
   const text = reason.trimStart()
   const prefix = "原判断保持不变。"
@@ -133,6 +139,7 @@ export function SemanticReview({
     .sort((a, b) => memoryDay(b).localeCompare(memoryDay(a)) || a.id.localeCompare(b.id))
   const [opened, setOpened] = useState(false)
   const [setupOpen, setSetupOpen] = useState(true)
+  const [study, setStudy] = useState(false)
   const [mode, setMode] = useState<"memories" | "materials">(judgments.length ? "memories" : "materials")
   const [oldIds, setOldIds] = useState<string[]>([]),
     [newIds, setNewIds] = useState<string[]>([])
@@ -195,6 +202,7 @@ export function SemanticReview({
     setResults([])
     setInvalidResults([])
     setHasRun(false)
+    setStudy(false)
     setError("")
     if (opened) {
       defaults(judgments.length ? "memories" : "materials")
@@ -292,7 +300,13 @@ export function SemanticReview({
       snapshot = signature,
       abort = new AbortController()
     controller.current = abort
-    const common = { id: topicId, revision, generator, cloudConfirmed: true }
+    const common = {
+      id: topicId,
+      revision,
+      generator,
+      cloudConfirmed: true,
+      ...(study ? { study: true } : {}),
+    }
     const previous =
       mode === "memories"
         ? judgments
@@ -352,6 +366,9 @@ export function SemanticReview({
           typeof baseline.token !== "string" ||
           !baseline.token ||
           typeof baseline.statement !== "string" ||
+          (study &&
+            old.kind === "source" &&
+            (typeof baseline.observation !== "string" || typeof baseline.falsifier !== "string")) ||
           !Array.isArray(baseline.evidence) ||
           !baseline.evidence.every(validEvidence) ||
           (old.kind === "memory" &&
@@ -416,7 +433,7 @@ export function SemanticReview({
           )
         )
           throw Error("模型结果格式或证据版本不符，已停止后续复核。")
-        setResults((current) => [...current, { ...base, suggestion }])
+        setResults((current) => [...current, { ...base, suggestion, study }])
         setSetupOpen(false)
         completed++
       }
@@ -438,8 +455,21 @@ export function SemanticReview({
       }
     }
   }
-  async function draft(result: Result, addition = false) {
-    if (addition && !hasAddition(result.suggestion)) return
+  async function draft(result: Result, addition = false, preserve = false) {
+    if (addition && (result.study || !hasAddition(result.suggestion))) return
+    if (
+      preserve &&
+      (!result.study ||
+        result.baseline.memoryId ||
+        !["support", "insufficient"].includes(result.suggestion.impact))
+    )
+      return
+    if (
+      result.study &&
+      !preserve &&
+      (result.suggestion.impact === "support" || result.suggestion.impact === "insufficient")
+    )
+      return
     setError("")
     const marker = run.current
     try {
@@ -458,7 +488,9 @@ export function SemanticReview({
         )
       )
         throw Error("判断版本已变化，请刷新后重新复核。")
-      const all = [...result.baseline.evidence, ...result.suggestion.evidence]
+      const all = preserve
+        ? result.baseline.evidence
+        : [...result.baseline.evidence, ...result.suggestion.evidence]
       const seen = new Map<string, MemoryEvidence>()
       for (const entry of all) {
         const previous = seen.get(entry.id)
@@ -482,11 +514,19 @@ export function SemanticReview({
         throw Error("证据版本已变化或归档，请刷新后重新复核。")
       setOpened(false)
       useDraft({
-        ...(!addition
+        ...(!addition && !preserve
           ? { memoryId: result.baseline.memoryId, memoryRevision: result.baseline.memoryRevision }
           : {}),
-        statement: addition ? result.suggestion.addition! : result.suggestion.statement,
-        reason: result.suggestion.reason,
+        statement: preserve
+          ? `待验证：${result.baseline.statement}\n检验条件：${result.baseline.falsifier}`
+          : addition
+            ? result.suggestion.addition!
+            : result.suggestion.statement,
+        reason: preserve
+          ? `原文观察：${result.baseline.observation}`
+          : result.study
+            ? `原预测：${clip(result.baseline.statement, 850)}\n复核原因：${clip(result.suggestion.reason, 850)}`
+            : result.suggestion.reason,
         impact: result.suggestion.impact,
         evidence: all,
       })
@@ -526,7 +566,11 @@ export function SemanticReview({
       </div>
     )
   }
-  const ordered = [...results].sort((a, b) => resultRank(a.suggestion) - resultRank(b.suggestion))
+  const ordered = [...results].sort(
+    (a, b) =>
+      (a.study ? rank[a.suggestion.impact] : resultRank(a.suggestion)) -
+      (b.study ? rank[b.suggestion.impact] : resultRank(b.suggestion)),
+  )
   return (
     <>
       <Button variant="ghost" size="sm" className="rounded-full" onClick={openDialog}>
@@ -566,22 +610,39 @@ export function SemanticReview({
                   {(showAll ? ordered : ordered.slice(0, 1)).map((result, index) => (
                     <article key={index} className="border-b pb-4 text-sm">
                       <p className="text-xs text-neutral-500">
-                        {hasAddition(result.suggestion)
+                        {!result.study && hasAddition(result.suggestion)
                           ? "原认识保留 · 可补充"
-                          : labels[result.suggestion.impact]}
+                          : result.study && result.suggestion.impact === "insufficient"
+                            ? "依据不足 · 待验证"
+                            : labels[result.suggestion.impact]}
                       </p>
-                      <p className="mt-2">
-                        <strong>原认识：</strong>
+                      {result.study && result.baseline.observation && (
+                        <p className="mt-2 whitespace-pre-wrap [overflow-wrap:anywhere]">
+                          <strong>原文观察：</strong>
+                          {result.baseline.observation}
+                        </p>
+                      )}
+                      <p className="mt-2 whitespace-pre-wrap [overflow-wrap:anywhere]">
+                        <strong>
+                          {result.study && !result.baseline.memoryId ? "待验证判断：" : "原认识："}
+                        </strong>
                         {result.baseline.statement}
                       </p>
+                      {result.study && result.baseline.falsifier && (
+                        <p className="mt-2 whitespace-pre-wrap [overflow-wrap:anywhere]">
+                          <strong>可能推翻的条件：</strong>
+                          {result.baseline.falsifier}
+                        </p>
+                      )}
                       {result.suggestion.impact !== "insufficient" &&
+                        (!result.study || result.suggestion.impact !== "support") &&
                         result.suggestion.statement.trim() !== result.baseline.statement.trim() && (
                           <p className="mt-2">
                             <strong>建议：</strong>
                             {result.suggestion.statement}
                           </p>
                         )}
-                      {hasAddition(result.suggestion) && (
+                      {!result.study && hasAddition(result.suggestion) && (
                         <p className="mt-2 whitespace-pre-wrap [overflow-wrap:anywhere]">
                           <strong>补充认识：</strong>
                           {result.suggestion.addition}
@@ -602,7 +663,7 @@ export function SemanticReview({
                           <p className="mt-2 text-xs text-neutral-500">未选出可引用的新原句</p>
                         )}
                       </details>
-                      {hasAddition(result.suggestion) && (
+                      {!result.study && hasAddition(result.suggestion) && (
                         <Button
                           size="sm"
                           variant="outline"
@@ -613,17 +674,32 @@ export function SemanticReview({
                           另存补充认识
                         </Button>
                       )}
-                      {result.suggestion.impact !== "insufficient" && (
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          className="mt-3"
-                          disabled={busy}
-                          onClick={() => void draft(result)}
-                        >
-                          {result.baseline.memoryId ? "复核并更新判断" : "复核并新建判断"}
-                        </Button>
-                      )}
+                      {result.study &&
+                        !result.baseline.memoryId &&
+                        (result.suggestion.impact === "support" ||
+                          result.suggestion.impact === "insufficient") && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="mt-3"
+                            disabled={busy}
+                            onClick={() => void draft(result, false, true)}
+                          >
+                            保留为待验证判断
+                          </Button>
+                        )}
+                      {result.suggestion.impact !== "insufficient" &&
+                        (!result.study || result.suggestion.impact !== "support") && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="mt-3"
+                            disabled={busy}
+                            onClick={() => void draft(result)}
+                          >
+                            {result.baseline.memoryId ? "复核并更新判断" : "复核并新建判断"}
+                          </Button>
+                        )}
                     </article>
                   ))}
                   {ordered.length > 1 && (
@@ -641,10 +717,28 @@ export function SemanticReview({
                 <summary className="cursor-pointer text-sm">
                   {ordered.length ? "查看或调整复核范围" : "复核范围与发送说明"}
                 </summary>
+                <label className="flex items-start gap-2 text-sm">
+                  <Checkbox
+                    aria-label="从全文检验预测"
+                    checked={study}
+                    disabled={busy}
+                    onCheckedChange={(checked) => {
+                      setStudy(checked === true)
+                      setResults([])
+                      setInvalidResults([])
+                      setHasRun(false)
+                      setStatus("")
+                      setError("")
+                    }}
+                  />
+                  <span>从全文检验预测</span>
+                </label>
                 <p className="text-sm">
                   模型：{generator}。
                   {cloudName(generator) ? `开始后发送至 ${cloudName(generator)}：` : "开始后发送："}
-                  所选标题、前 4000 字内可用原句及必要的旧判断摘录。
+                  {study
+                    ? "逐页在本机选择的全文片段，每份最多 12000 个正文字符和标题；复核时还包含旧判断与依据。"
+                    : "所选标题、前 4000 字内可用原句及必要的旧判断摘录。"}
                 </p>
                 <label className="grid gap-1 text-sm">
                   旧认识来源
@@ -664,7 +758,8 @@ export function SemanticReview({
                 <p className="text-xs text-neutral-500">按发布日期选择最多 4 条旧认识与 6 份较新的材料。</p>
                 {(sorted.length < items.length || judgments.length < memories.length) && (
                   <p className="text-xs text-neutral-500">
-                    未列出无可靠发布日期的材料，以及依据缺少日期、已归档、已过期或超过 3 份的判断。
+                    未列出无可靠发布日期的材料，以及依据缺少日期、已归档、已过期或超过 3
+                    份的判断。可在文件编辑中补填发表日期。
                   </p>
                 )}
                 <div className="grid gap-4 sm:grid-cols-2">

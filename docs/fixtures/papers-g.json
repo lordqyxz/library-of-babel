@@ -1,0 +1,193 @@
+{
+  "plan": {
+    "cutoff": "2024-12-31",
+    "pick": {
+      "old": 3,
+      "later": 4
+    },
+    "order": {
+      "physical": {
+        "old": [
+          "1804.10332",
+          "2011.02404",
+          "2406.01967",
+          "2010.12070",
+          "1906.00410"
+        ],
+        "later": [
+          "2505.14266",
+          "2510.07094",
+          "2606.22062",
+          "2612.03747",
+          "2504.15414",
+          "2507.23445"
+        ]
+      },
+      "embodied": {
+        "old": [
+          "2402.02500",
+          "2403.03954",
+          "2404.12281",
+          "2410.10803",
+          "2306.14896"
+        ],
+        "later": [
+          "2502.12320",
+          "2510.20406",
+          "2603.14977",
+          "2609.13318",
+          "2605.01581",
+          "2510.15530"
+        ]
+      }
+    },
+    "policy": "One cohort. Choose by subject, title and v1 date only, in the listed order up to the specified counts. Reject only publicly inaccessible, unverifiable or unparseable texts. All source and program fingerprints locked before any model calls. No pair labels or example hypotheses. No replacement after freeze. No new documents shown to old extraction. One claim per earlier source, allow abstention. Review against all later sources in topic in one pass. Retain invalid results. Retry only network failures using the same frozen inputs.",
+    "judging": "Report observation, falsifiability and scope separately. A genuine revision requires a different prediction (limit/refute), a directly relevant later empirical test, comparable method, task, outcome and a matched or explicit boundary condition, plus a manually verified page. Record support, abstention, insufficiency and invalid output separately. Name changes or new method wins alone do not count."
+  },
+  "sources": {
+    "1804.10332": {
+      "title": "Sim-to-Real: Learning Agile Locomotion For Quadruped Robots",
+      "url": "https://arxiv.org/abs/1804.10332v1",
+      "published": "2018-04-27T03:42:55+00:00",
+      "pdfSha256": "0dc10117b0806aea52f485ebf4452bf0aae0da4fbeb3d0c2567250e60ad5c8b2",
+      "extractor": "pypdf",
+      "pagesSha256": "d27bf370a0b0d5b69b7619779bffa1345fe20b4096aa5df2996e97ba26b6ec34",
+      "pageCount": 10,
+      "chars": 51977
+    },
+    "2011.02404": {
+      "title": "Dynamics Randomization Revisited:A Case Study for Quadrupedal Locomotion",
+      "url": "https://arxiv.org/abs/2011.02404v1",
+      "published": "2020-11-04T16:56:40+00:00",
+      "pdfSha256": "e52c2fb01c658c629576c0cb5619910d439f2dd816d79ce3cd93a95a1b29d2eb",
+      "extractor": "pypdf",
+      "pagesSha256": "afdbdf03513332e60c88225409d55e665638d89388ed6f9299908474e74eaffa",
+      "pageCount": 7,
+      "chars": 38265
+    },
+    "2406.01967": {
+      "title": "DrEureka: Language Model Guided Sim-To-Real Transfer",
+      "url": "https://arxiv.org/abs/2406.01967v1",
+      "published": "2024-06-04T04:53:05+00:00",
+      "pdfSha256": "5931e0b03478694579daded847e39fb80115d5d9fa75cd250f059f691fb5f94c",
+      "extractor": "pypdf-offline",
+      "pagesSha256": "cc090616f69d1360d608be3d2344b3ae47c11b6c5ef18b3054c4a440b818a5e2",
+      "pageCount": 28,
+      "chars": 109593
+    },
+    "2505.14266": {
+      "title": "Sampling-Based System Identification with Active Exploration for Legged Robot Sim2Real Learning",
+      "url": "https://arxiv.org/abs/2505.14266v1",
+      "published": "2025-05-20T12:16:26+00:00",
+      "pdfSha256": "c542bc77bfc81a771b4d7f24940ffd12a64e3be0961e7d969e841ab3c9e13b7a",
+      "extractor": "pypdf-offline",
+      "pagesSha256": "b93b3b049ba58e73bbdccb28c1cc74090a0dead773ddf6e0fbf0519565c570c6",
+      "pageCount": 21,
+      "chars": 62743
+    },
+    "2510.07094": {
+      "title": "Sampling Strategies for Robust Universal Quadrupedal Locomotion Policies",
+      "url": "https://arxiv.org/abs/2510.07094v1",
+      "published": "2025-10-08T14:51:42+00:00",
+      "pdfSha256": "338e5d177c3a9c46c03220bb9e415d345cbf7aa078b354cff51cc68fc0e67116",
+      "extractor": "pypdf",
+      "pagesSha256": "2a89d6cd20d8ff98869b9cb58d8b2841742b5f26f9888e8f065416ece688383b",
+      "pageCount": 8,
+      "chars": 42149
+    },
+    "2606.22062": {
+      "title": "How Should a Simulation-to-Reality Transfer Budget Be Spent?",
+      "url": "https://arxiv.org/abs/2606.22062v1",
+      "published": "2026-06-20T14:23:34+00:00",
+      "pdfSha256": "7ed5084cb3878068c10ca4f1fec2b46d4fa500c21ecb7ee60b8fa70754cdf7bf",
+      "extractor": "pypdf",
+      "pagesSha256": "f7ff9d6497c4ed3a8e38201261cf2f868016001185b63831f8a43637c4578760",
+      "pageCount": 5,
+      "chars": 24472
+    },
+    "2612.03747": {
+      "title": "What Matters for Sim-to-Real Locomotion on Your Newly Built Humanoid",
+      "url": "https://arxiv.org/abs/2612.03747v1",
+      "published": "2026-12-02T12:36:19+00:00",
+      "pdfSha256": "3d6c9bcc982d18109fc021a18856f3b651426b0a19c4afe81801f8c408af2cfb",
+      "extractor": "pypdf",
+      "pagesSha256": "49a64b1a8855e25f3b1e67c8190aadccc7542c764bb1c7690cea9d8390f19a6d",
+      "pageCount": 8,
+      "chars": 41426
+    },
+    "2402.02500": {
+      "title": "Point Cloud Matters: Rethinking the Impact of Different Observation Spaces on Robot Learning",
+      "url": "https://arxiv.org/abs/2402.02500v1",
+      "published": "2024-02-04T14:18:45+00:00",
+      "pdfSha256": "76107ad6ebe24239e8ef706ae7c822da501fa86c3db9026784782a95c9ceabce",
+      "extractor": "pypdf",
+      "pagesSha256": "d63b7eadb2d56c5dabdc35cf826aa08aa0b3343464a06cf54fa171a5a8d98b2b",
+      "pageCount": 24,
+      "chars": 87086
+    },
+    "2403.03954": {
+      "title": "3D Diffusion Policy",
+      "url": "https://arxiv.org/abs/2403.03954v1",
+      "published": "2024-03-06T18:58:49+00:00",
+      "pdfSha256": "310f787538aa70b7e6d793205997bbb34ae7030162b2bc4bee85aa0b5d25fa94",
+      "extractor": "pypdf-offline",
+      "pagesSha256": "4d375295285722d5b900b0c61563715f44115f8ec47340a87b0681f2e10c7767",
+      "pageCount": 17,
+      "chars": 72572
+    },
+    "2404.12281": {
+      "title": "RISE: 3D Perception Makes Real-World Robot Imitation Simple and Effective",
+      "url": "https://arxiv.org/abs/2404.12281v1",
+      "published": "2024-04-18T15:57:19+00:00",
+      "pdfSha256": "f024711f0d7a695fe4ae107e4143c0c9f63ec755b3a743b54c8496c1a1bef86f",
+      "extractor": "pypdf",
+      "pagesSha256": "ee891751cf918a38532b72d2de34de632866b84bed7b1c3ca0d4261ecbb75cda",
+      "pageCount": 10,
+      "chars": 49774
+    },
+    "2502.12320": {
+      "title": "Towards Fusing Point Cloud and Visual Representations for Imitation Learning",
+      "url": "https://arxiv.org/abs/2502.12320v1",
+      "published": "2025-02-17T20:46:54+00:00",
+      "pdfSha256": "ebf503f195bf41502a57592bf6dc2bbdd09e5a25759f834c0df602b89df06149",
+      "extractor": "pypdf",
+      "pagesSha256": "905faa1cb7e0f0ea24e896955988525472156b29592dc327677d8bee589f21a5",
+      "pageCount": 14,
+      "chars": 51716
+    },
+    "2510.20406": {
+      "title": "PointMapPolicy: Structured Point Cloud Processing for Multi-Modal Imitation Learning",
+      "url": "https://arxiv.org/abs/2510.20406v1",
+      "published": "2025-10-23T10:17:01+00:00",
+      "pdfSha256": "391dbf4f42695efc4f1957ededb49db8ace0a4a94476665cc2fefc985cf059b8",
+      "extractor": "pypdf-offline",
+      "pagesSha256": "93d216c9c272d1a17fd917bb5ad006add2245fe6d4eba61a70a93fd25374a373",
+      "pageCount": 22,
+      "chars": 63709
+    },
+    "2609.13318": {
+      "title": "Attention-DP3: Spatially Object-aware 3D Diffusion Policy via Geometry-aligned Attentional Conditioning",
+      "url": "https://arxiv.org/abs/2609.13318v1",
+      "published": "2026-09-10T19:05:25+00:00",
+      "pdfSha256": "77de8a673345b4fda93aeb93572cb49ac7fa8701b45dd95ea5632fe5556ad7cf",
+      "extractor": "pypdf",
+      "pagesSha256": "52a8e4e7fa14c7c04a233567bb2dd007eae9335034d25ef2a4b551daa09a6a5b",
+      "pageCount": 19,
+      "chars": 43905
+    },
+    "2605.01581": {
+      "title": "Hydra-DP3: Frequency-Aware Right-Sizing of 3D Diffusion Policies for Visuomotor Control",
+      "url": "https://arxiv.org/abs/2605.01581v1",
+      "published": "2026-05-02T19:07:09+00:00",
+      "pdfSha256": "d2161e6ffcbed4d61f05e4a4abdd26c62cac739431a96642f49aa0bdf119949e",
+      "extractor": "pypdf-offline",
+      "pagesSha256": "d913900a7de565b06cde44ea5514e5676a1dde2e8525646e3e5e98901bd8c515",
+      "pageCount": 23,
+      "chars": 64193
+    }
+  },
+  "excluded": {
+    "2603.14977": "ValueError"
+  },
+  "sha256": "5e6811781a47dcbe320b0443df74cf57e49e0d9bbf3d53461c11435acf7bca54"
+}

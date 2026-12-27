@@ -2,6 +2,7 @@
 import tempfile
 import unittest
 import json
+import lab
 from pathlib import Path
 from unittest.mock import Mock, patch
 
@@ -221,6 +222,111 @@ class SemanticTopicsTests(unittest.TestCase):
         with patch('lab.semantic_review.revise', return_value={**value, 'addition': '  '}):
             self.assertNotIn('addition', self.post(mode='review', token=baseline['token'],
                                                   materials=[self.target])['suggestion'])
+
+    def test_study_source_binds_mode_and_passes_all_prior_fields(self):
+        engine = Mock()
+        engine.propose.return_value = {'statement': '预期结果将可复现。', 'observation': '旧实验得到初步结果。',
+                                       'falsifier': '若测试结果未复现则推翻。',
+                                       'evidence': [self.evidence(self.old)]}
+        engine.revise.return_value = {'impact': 'limit', 'statement': '预测仍需限制条件。',
+                                      'reason': '新实验补充了条件。', 'evidence': [self.evidence(self.new)]}
+        with patch.object(lab, 'paper_review', engine, create=True):
+            with patch('lab.semantic_topics.monotonic', return_value=100):
+                baseline = self.post(mode='baseline', source=self.source, study=True)['baseline']
+                self.assertEqual(baseline['observation'], engine.propose.return_value['observation'])
+                self.assertEqual(baseline['falsifier'], engine.propose.return_value['falsifier'])
+                with self.assertRaises(ValueError):
+                    self.post(mode='review', token=baseline['token'], materials=[self.target])
+                engine.revise.assert_not_called()
+                result = self.post(mode='review', token=baseline['token'], materials=[self.target], study=True)
+                self.assertEqual(result['suggestion'], engine.revise.return_value)
+                context = engine.revise.call_args.args[1]
+                self.assertEqual(set(context), {'statement', 'evidence', 'observation', 'falsifier'})
+                self.assertEqual(context['falsifier'], baseline['falsifier'])
+            with patch('lab.semantic_topics.monotonic', return_value=1900), self.assertRaises(ValueError):
+                self.post(mode='review', token=baseline['token'], materials=[self.target], study=True)
+        self.assertEqual(engine.propose.call_count, 1)
+        self.assertEqual(engine.revise.call_count, 1)
+        self.assertFalse(self.workspace.get('/api/knowledge/topic', {'id': ['embodied']})['memories'])
+
+    def test_study_memory_and_invalid_modes_do_not_invent_fields_or_call_model(self):
+        memory = self.workspace.post('/api/knowledge/topic/memory', {
+            'id': 'embodied', 'revision': 1, 'statement': '人工判断', 'reason': '',
+            'impact': 'initial', 'evidence': [self.source]})['memory']
+        engine = Mock()
+        engine.revise.return_value = {'impact': 'insufficient', 'statement': '人工判断',
+                                      'reason': '依据不足', 'evidence': []}
+        with patch.object(lab, 'paper_review', engine, create=True):
+            with self.assertRaises(ValueError):
+                self.post(mode='baseline', source=self.source, study='true')
+            with self.assertRaises(ValueError):
+                self.post(mode='baseline', source=self.source, study=True, generator='cloud')
+            baseline = self.post(mode='baseline', memory={'id': memory['id'], 'revision': 1},
+                                 study=True)['baseline']
+            self.assertNotIn('observation', baseline)
+            self.assertNotIn('falsifier', baseline)
+            engine.propose.assert_not_called()
+            self.post(mode='review', token=baseline['token'], materials=[self.target], study=True)
+            self.assertEqual(set(engine.revise.call_args.args[1]), {'statement', 'evidence'})
+            engine.revise.return_value['addition'] = '不得混入补充。'
+            with self.assertRaises(ValueError):
+                self.post(mode='review', token=baseline['token'], materials=[self.target], study=True)
+        current = self.workspace.get('/api/knowledge/topic', {'id': ['embodied']})['memories'][0]
+        self.assertEqual((current['revision'], current['history'][0]['statement']), (1, '人工判断'))
+
+    def test_study_rejects_incomplete_prediction_and_changed_sources(self):
+        engine = Mock()
+        engine.propose.return_value = {'statement': '预测有效。', 'observation': '旧实验。',
+                                       'falsifier': '', 'evidence': [self.evidence(self.old)]}
+        with patch.object(lab, 'paper_review', engine, create=True):
+            with self.assertRaises(ValueError):
+                self.post(mode='baseline', source=self.source, study=True)
+            engine.propose.return_value['falsifier'] = '如果条件不满足则推翻。'
+            baseline = self.post(mode='baseline', source=self.source, study=True)['baseline']
+            self.workspace.store.update(self.old['id'], title='old', tags=['具身智能'],
+                                        space='默认空间', revision=1, text='changed original')
+            with self.assertRaises(ValueError):
+                self.post(mode='review', token=baseline['token'], materials=[self.target], study=True)
+            engine.revise.assert_not_called()
+
+    def test_study_real_paper_review_with_fake_model(self):
+        responses = [
+            json.dumps({'statement': '在相同条件下，预测旧观察相比对照更稳定。',
+                        'observation': '旧实验记录了观察结果。',
+                        'falsifier': '复测若未见差异则预测不成立。',
+                        'references': [{'source': 1, 'sentence': 1}]}),
+            json.dumps({'impact': 'insufficient', 'reason': '新材料不足以验证预测，保留原预测。',
+                        'references': []}),
+        ]
+        with patch('lab.chat.ChatBackend.complete', side_effect=responses) as model:
+            prior = self.post(mode='baseline', source=self.source, study=True)['baseline']
+            result = self.post(mode='review', token=prior['token'], materials=[self.target], study=True)
+        self.assertEqual(model.call_count, 2)
+        self.assertEqual(result['suggestion']['impact'], 'insufficient')
+        self.assertEqual(result['suggestion']['statement'], prior['statement'])
+        self.assertNotIn('addition', result['suggestion'])
+
+    def test_study_requires_matching_mode_and_rechecks_file_date_revision(self):
+        ordinary = self.baseline()
+        engine = Mock()
+        with patch.object(lab, 'paper_review', engine, create=True):
+            with self.assertRaises(ValueError):
+                self.post(mode='review', token=ordinary['token'], materials=[self.target], study=True)
+            engine.revise.assert_not_called()
+            item = self.workspace.store.create(kind='file', title='study.pdf', tags=['具身智能'],
+                                               pages=[(1, 'A synthetic paper observation.')])
+            item = self.workspace.store.update(item['id'], title=item['title'], tags=item['tags'],
+                                               space=item['space'], revision=1, published='2024-01-01')
+            engine.propose.return_value = {'statement': '预测将保持稳定。', 'observation': '旧实验记录了观察。',
+                                           'falsifier': '如果测试失败则不成立。',
+                                           'evidence': [self.evidence(item)]}
+            baseline = self.post(mode='baseline', study=True,
+                                 source={'id': item['id'], 'revision': item['revision']})['baseline']
+            self.workspace.store.update(item['id'], title=item['title'], tags=item['tags'],
+                                        space=item['space'], revision=2, published='2024-02-01')
+            with self.assertRaises(ValueError):
+                self.post(mode='review', study=True, token=baseline['token'], materials=[self.target])
+            engine.revise.assert_not_called()
 
 
 if __name__ == '__main__':

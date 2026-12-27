@@ -21,7 +21,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { Textarea } from "@/components/ui/textarea"
-import { cloudName } from "./desk"
+import { checkFileSize, cloudName } from "./desk"
 
 export type ResearchProps = {
   generator: string
@@ -546,7 +546,7 @@ export function Research(props: ResearchProps) {
     for (const [i, file] of files.entries()) {
       setProgress("正在导入 " + (i + 1) + " / " + files.length)
       try {
-        if (!file.size || file.size > 10 * 1024 * 1024) throw new Error("请选择非空且不超过 10 MiB 的文件。")
+        checkFileSize(file)
         const response = await api<{ id: string; documents: Doc[] }>(
           "import?name=" + encodeURIComponent(file.name),
           file,
@@ -621,8 +621,8 @@ export function Research(props: ResearchProps) {
           </div>
         </div>
         <p className="mb-3 text-xs leading-5 text-neutral-500">
-          {pdf ? "PDF、TXT、Markdown" : "TXT、Markdown"} · 单份不超过 10 MiB ·
-          导入的资料仅在本次服务运行期间保留，不会自动存入知识库；需要长期保存时请在知识库导入。
+          {pdf && "文本型 PDF 每份上限 40 MiB，"}TXT 和 Markdown 每份上限 10 MiB。
+          资料仅在本次服务运行期间保留。需要长期保存时请在知识库导入。
         </p>
         <ul className="max-h-72 divide-y divide-neutral-100 overflow-y-auto border-y border-neutral-200">
           {[...docs]

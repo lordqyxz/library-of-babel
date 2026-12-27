@@ -1,0 +1,148 @@
+{
+  "plan": {
+    "cutoff": "2026-09-30",
+    "pick": {
+      "old": 2,
+      "later": 3
+    },
+    "order": {
+      "physical": {
+        "old": [
+          "2608.20974",
+          "2609.30436",
+          "2605.28544",
+          "2505.09315"
+        ],
+        "later": [
+          "2611.28177",
+          "2611.16579",
+          "2612.22613",
+          "2612.24126",
+          "2610.13409",
+          "2612.40291"
+        ]
+      },
+      "embodied": {
+        "old": [
+          "2602.03782",
+          "2609.25376",
+          "2602.13710",
+          "2609.24433"
+        ],
+        "later": [
+          "2611.05093",
+          "2612.35884",
+          "2610.33074",
+          "2611.30178",
+          "2610.02666"
+        ]
+      }
+    },
+    "policy": "Independent follow-up selected by title, benchmark family (NAVSIM driving world models and LIBERO robot policy quantization), and v1 date only, in the listed order up to the specified counts. Reject only publicly inaccessible, unverifiable or unparseable texts. All source and program fingerprints locked before any model calls. No pair labels or example hypotheses. No replacement after freeze. No new documents shown to old extraction. One claim per earlier source, allow abstention. Review against all later sources in topic in one pass. Retain invalid results. Retry only network failures using the same frozen inputs.",
+    "judging": "Report observation, falsifiability and scope separately. A genuine revision requires a different prediction (limit/refute), a directly relevant later empirical test, comparable method, task, outcome and a matched or explicit boundary condition, plus a manually verified page. Record support, abstention, insufficiency and invalid output separately. Name changes or new method wins alone do not count."
+  },
+  "sources": {
+    "2608.20974": {
+      "title": "WA-JEPA: Rethinking the Video JEPA Paradigm for World-Action Modeling in Autonomous Driving",
+      "url": "https://arxiv.org/abs/2608.20974v1",
+      "published": "2026-08-21T10:54:35+00:00",
+      "pdfSha256": "3d239a0bbbfb5cf0307771c02b825bcee89a67b52c8600df072210256aaf23fa",
+      "extractor": "pypdf",
+      "pagesSha256": "5b904583e29a17d9ca55ff34b79e0ac063355e229fba35b1c84f848ae4da922d",
+      "pageCount": 14,
+      "chars": 55285
+    },
+    "2609.30436": {
+      "title": "WALT: Learning World-Model-Aligned Latent Trajectories for Autonomous Driving",
+      "url": "https://arxiv.org/abs/2609.30436v1",
+      "published": "2026-09-24T18:32:44+00:00",
+      "pdfSha256": "70fcf42c93876adbccefee382ae0adc12d9f73e489484eb9a02709b5c3054209",
+      "extractor": "pypdf",
+      "pagesSha256": "79fc004fcba62910282bf455c92867faab1db59324bf779e7378cbcec5eaa0b8",
+      "pageCount": 9,
+      "chars": 46731
+    },
+    "2611.28177": {
+      "title": "Don't Test Where You Trained: Geographic Overlap Inflates End-to-End Driving Scores",
+      "url": "https://arxiv.org/abs/2611.28177v1",
+      "published": "2026-11-20T07:13:01+00:00",
+      "pdfSha256": "27a267305d986ea60dc270a6d35c9647d0afddd0abedda53fd53f0556463843e",
+      "extractor": "pypdf-offline",
+      "pagesSha256": "66282af4ac862db385eed8c6de1408472438d09d5b20ed114368906ffc065a5b",
+      "pageCount": 25,
+      "chars": 56570
+    },
+    "2611.16579": {
+      "title": "ActWorld-JEPA: Action-Conditioned JEPA World Models Meet Latent Planning for End-to-End Autonomous Driving",
+      "url": "https://arxiv.org/abs/2611.16579v1",
+      "published": "2026-11-12T10:10:39+00:00",
+      "pdfSha256": "38a4ae82d53c426d007f2c49f95d437eb800d1a0842e39cf7f00fb490e31a907",
+      "extractor": "pypdf-offline",
+      "pagesSha256": "0126284f03ce6b597a1addc4b989d6d84b6be763eced545e0b0f25b790b250c0",
+      "pageCount": 19,
+      "chars": 83918
+    },
+    "2612.22613": {
+      "title": "DriveRSI: Recursive Self-Improvement of World Action Models for End-to-end Autonomous Driving",
+      "url": "https://arxiv.org/abs/2612.22613v1",
+      "published": "2026-12-14T16:22:23+00:00",
+      "pdfSha256": "ae6caf20f0388b57b61ec24a69aaa46ac388b128c2d59907cb29060f42526c1b",
+      "extractor": "pypdf",
+      "pagesSha256": "58844a0d494363bb5b78078f254a321cf8421a38ffba4842a5fef431160d985a",
+      "pageCount": 18,
+      "chars": 80279
+    },
+    "2602.03782": {
+      "title": "QVLA: Not All Channels Are Equal in Vision-Language-Action Model's Quantization",
+      "url": "https://arxiv.org/abs/2602.03782v1",
+      "published": "2026-02-03T17:43:45+00:00",
+      "pdfSha256": "e53902d1c8f1c07b555a18c058d64a62d415e6e1c0b581b41fe1f25007af17c4",
+      "extractor": "pypdf",
+      "pagesSha256": "648abc7c8f886a068f90027f7292dc2e91e3d9900a44b39911104fbf0cf47e55",
+      "pageCount": 17,
+      "chars": 60369
+    },
+    "2609.25376": {
+      "title": "VLAQuantBench: Closed-Loop Evaluation of Post-Training Quantization for Vision-Language-Action Models",
+      "url": "https://arxiv.org/abs/2609.25376v1",
+      "published": "2026-09-21T20:15:26+00:00",
+      "pdfSha256": "601cef38c58a41e86fc21a11164339bca7f8dac5f2e13466ea2917b0097afd21",
+      "extractor": "pypdf",
+      "pagesSha256": "ac5979c7336ec8a35dda8c1b4e68b76a8805719906fc4cb0f2dbb3fad78f6afd",
+      "pageCount": 28,
+      "chars": 92479
+    },
+    "2611.05093": {
+      "title": "LoopQ: Fair, Closed-Loop Evaluation of Quantized Vision-Language-Action Models",
+      "url": "https://arxiv.org/abs/2611.05093v1",
+      "published": "2026-11-03T15:51:55+00:00",
+      "pdfSha256": "f4a7e820455b398a831e479c92ba2ed933b96104fefd61f072e78e8f5f2f03ca",
+      "extractor": "pypdf",
+      "pagesSha256": "bd32b26a94e7372d0144a700405211452d9d5db751f476289c54057fa3189f26",
+      "pageCount": 23,
+      "chars": 80044
+    },
+    "2612.35884": {
+      "title": "Where Low-Bit VLA Policies Fail: Layer Isolation and Conditional Recovery on LIBERO-Spatial",
+      "url": "https://arxiv.org/abs/2612.35884v1",
+      "published": "2026-12-21T21:36:38+00:00",
+      "pdfSha256": "3cf5e5ccb722fb2212501446c9a9a33cb06908b73c336d451e417fa7ecfe3f98",
+      "extractor": "pypdf",
+      "pagesSha256": "d86b55fe6b014851a1a1347a1968170783e8fd4fdc9e2b41199359eb8d4b0282",
+      "pageCount": 33,
+      "chars": 110925
+    },
+    "2610.33074": {
+      "title": "AGQ: Action-Guided Ultra-Low-Bit Quantization for Vision-Language-Action Models",
+      "url": "https://arxiv.org/abs/2610.33074v1",
+      "published": "2026-10-21T06:22:51+00:00",
+      "pdfSha256": "83342bc4fca848d176a8461c32b20872ebafc9b6cc864254bef181c579ea36b4",
+      "extractor": "pypdf",
+      "pagesSha256": "3eb9371df70cfe22ff82cfa5e04c059ca566111e281923ed1e884110ef976878",
+      "pageCount": 5,
+      "chars": 25159
+    }
+  },
+  "excluded": {},
+  "sha256": "7c69b2735d8fc75afb38265b66b98a015c4adce3368bfcfd2cbc0a9fb91999d2"
+}

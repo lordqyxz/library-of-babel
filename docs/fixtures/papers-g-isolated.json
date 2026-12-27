@@ -1,0 +1,97 @@
+{
+  "engine": {
+    "paper_passages": "f6ec082259197c8edced50426153e6b3d6e28c044bfc7183dc042a33b29ec391",
+    "paper_review": "8afa32301ecacc6e7e96915fcda8232f14df4d8c348df1090800229cd8e6d567",
+    "semantic_review": "07a21c4e4382f43e95db8e0b964ac8e1eddc907fb7e5cf85b4fa376149233789",
+    "semantic_topics": "69ef397ee33d6eefe4e060f9769d469e2a16fbb837f277312127b57e0739eba9",
+    "semantic_transport": "7678454054d5818ecf86b7986196621bb6683073de4bdf559e13cbdf2a588b92",
+    "active_review": "9291b307d71c04d8e0e22517813520c6cb89e1559fe1d67169d92dcb9ad8d8d1",
+    "review": "2092e24097299af7af8b7aa8347e59450b2578c9e32f5cc7f92872dfb8e35064",
+    "ranking": "c0299ceb389acde1103d7229e3eb04452b19728ab21e651c8dd2ee0da2ff2b79",
+    "knowledge": "a052a687f1bb1ab15d9fdec2e19a2ecb2144fa270598abaf9723bde0dc56dc8e",
+    "workspace": "94ec561b1d0ab2aaf3307ccf19e767f65bb0129b2dad7271c0a5787c34764a4c",
+    "importer": "63523a02ee98814eb7f1f37e0a8c1f4945903efb02afea4b7462963cc0834eaf"
+  },
+  "corpusSha256": "5e6811781a47dcbe320b0443df74cf57e49e0d9bbf3d53461c11435acf7bca54",
+  "generator": "OpenAI · isolated blind readers (offline workflow)",
+  "baselines": {
+    "1804.10332": {
+      "status": "invalid"
+    },
+    "2011.02404": {
+      "statement": "在同一四足机器人的侧对步任务中，若仅为原本无速度反馈的策略增加横向速度反馈并重新训练，预计其侧向摔倒率会低于仍无速度反馈的对照策略。",
+      "observation": "论文观察到，缺少速度反馈的侧对步策略无法控制横向速度，且经常向侧面摔倒。",
+      "falsifier": "固定其他观测量、训练条件和步态要求，让两组策略在相同起始条件下重复执行侧对步。若增加横向速度反馈后侧向摔倒率没有降低，预测不成立。",
+      "evidence": [
+        {
+          "paper": "2011.02404",
+          "page": 5,
+          "start": 2452,
+          "length": 106,
+          "sha256": "94ac3a62c06e146a5556b379bfd07ba3bb4ef0e0ded91d8cedcb421be3563390"
+        }
+      ],
+      "status": "ok"
+    },
+    "2406.01967": {
+      "status": "invalid"
+    },
+    "2402.02500": {
+      "statement": "在同一批机器人学习任务上，若保持观测方式和编码器结构相同，预计采用预训练表征相对从头训练带来的平均成功率增益，在训练数据较少时会大于数据充足时。",
+      "observation": "论文报告，在训练数据有限的受测情形中，预训练表征均改善了表现。",
+      "falsifier": "从同一训练集抽取小样本子集，分别在子集和完整训练集上比较预训练与从头训练的策略，使用共同测试集计算平均成功率之差。若小样本组的增益不大于完整数据组，预测不成立。",
+      "evidence": [
+        {
+          "paper": "2402.02500",
+          "page": 8,
+          "start": 117,
+          "length": 135,
+          "sha256": "42fb5e3a715642fbd7a18d9454e7ed9791e6d952750f8e1dba9ee8d827c1a107"
+        }
+      ],
+      "status": "ok"
+    },
+    "2403.03954": {
+      "statement": "在到达目标点的任务中，若 DP3 与 Diffusion Policy 使用相同的五个训练点，预计随着新目标点到训练点最佳拟合平面的距离增大，DP3 相对 Diffusion Policy 的成功率优势会扩大。",
+      "observation": "论文观察到，仅用五个训练点时，DP3 能到达分布在三维空间中的目标点，而 Diffusion Policy 和 IBC 的可达区域近似平面。",
+      "falsifier": "对每组训练点拟合平面，按测试点到平面的距离预先划分远近组。两种方法在相同测试点上重复试验，分别计算成功率差。若远组中 DP3 的成功率优势不大于近组，预测不成立。",
+      "evidence": [
+        {
+          "paper": "2403.03954",
+          "page": 3,
+          "start": 1851,
+          "length": 244,
+          "sha256": "e58064c04094fb5bd164b20bf43d6155434ea6bdff9b91df5f5efe9a0ff5794b"
+        }
+      ],
+      "status": "ok"
+    },
+    "2404.12281": {
+      "status": "invalid"
+    }
+  },
+  "baselineSha256": "e989fc21634e3bc0efc8c9abd28f041771d333f3d57868472a5e437425713ed9",
+  "reviews": {
+    "2011.02404": {
+      "impact": "insufficient",
+      "statement": "在同一四足机器人的侧对步任务中，若仅为原本无速度反馈的策略增加横向速度反馈并重新训练，预计其侧向摔倒率会低于仍无速度反馈的对照策略。",
+      "reason": "原实验记录了无速度反馈时的侧摔现象。新材料中的四足机器人实验比较了不同参数采样或辨识方法，横向速度跟踪误差也不能代替侧向摔倒率。没有实验在同一机器人上固定其他观测量、训练条件和起始状态，仅改变横向速度反馈，再比较反复执行侧对步时的侧摔比例。",
+      "evidence": [],
+      "status": "ok"
+    },
+    "2402.02500": {
+      "impact": "insufficient",
+      "statement": "在同一批机器人学习任务上，若保持观测方式和编码器结构相同，预计采用预训练表征相对从头训练带来的平均成功率增益，在训练数据较少时会大于数据充足时。",
+      "reason": "原实验观察到预训练在少量数据下有益，但没有据此确定增益随数据量如何变化。新材料中，冻结和局部微调都从预训练编码器出发，另有实验在比较预训练与从头训练时同时改变了观测模态。缺少固定任务、观测方式和编码器结构后，分别用训练子集和完整训练集在共同测试集上测得的平均成功率差，无法判断哪种数据量下增益更大。",
+      "evidence": [],
+      "status": "ok"
+    },
+    "2403.03954": {
+      "impact": "insufficient",
+      "statement": "在到达目标点的任务中，若 DP3 与 Diffusion Policy 使用相同的五个训练点，预计随着新目标点到训练点最佳拟合平面的距离增大，DP3 相对 Diffusion Policy 的成功率优势会扩大。",
+      "reason": "原实验描述了可达区域的形状，尚不能据此判断成功率差随距离的变化。新材料报告了其他操作任务的平均表现和干扰物增多时的表现，但没有让 DP3 与 Diffusion Policy 共用五个训练点，按目标点到拟合平面的距离分组，在相同测试点上重复比较到达成功率。因而无法判断远组的优势是否大于近组。",
+      "evidence": [],
+      "status": "ok"
+    }
+  }
+}

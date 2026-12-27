@@ -50,7 +50,8 @@
 | 启动、HTTP、应用编排、工具与任务记录 | `__main__.py`、`server.py`、`workspace.py`、`runtime.py` | `main.tsx`、`Automation.tsx` |
 | 文件提取、知识条目、版本与关系 | `importer.py`、`knowledge.py` | `Vault.tsx`、`ItemEditor.tsx`、`ItemPanel.tsx`、`RelationMap.tsx` |
 | 主动复核 | `review.py` 抽取和比较原句，`active_review.py` 限定时序、范围与版本 | `review.ts`、`ResearchSpace.tsx`、`TopicMemory.tsx`。资料发现与已保存判断分开，只有确认后才能写入 |
-| 模型复核、证据校验与型号选择 | `semantic_topics.py`、`semantic_review.py`、`semantic_transport.py`、`model_options.py` | `SemanticReview.tsx`、`Settings.tsx` |
+| 模型复核、全文预测与证据校验 | `semantic_topics.py`、`semantic_review.py`、`paper_passages.py`、`paper_review.py`、`semantic_transport.py` | `SemanticReview.tsx`，文件发表日期在 `ItemEditor.tsx` |
+| 云端型号与本机凭据 | `chat.py`、`model_options.py`、`credential_store.py` | `Settings.tsx` |
 | 长期专题与研究对照 | `topics.py`、`topic_memory.py`、`concepts.py`、`compare.py` | `ResearchSpace.tsx`、`TopicMemory.tsx`、`Concepts.tsx`、`Compare.tsx`，经典版专题在 `Topics.tsx` |
 | 分块、检索、证据检查、向量缓存与生成 | `ranking.py`、`library.py`、`evidence.py`、`ollama.py`、`chat.py` | `Vault.tsx`、`Research.tsx`、`Settings.tsx` |
 | 订阅、归档、筛选、原文核查与日报 | `feeds.py`、`newsroom.py`、`ledger.py`、`signals.py`、`reader.py`、`investigate.py`、`analysis.py`、`brief.py` | `main.tsx`、`Reading.tsx`、`Research.tsx`、`Forecasts.tsx` |
@@ -80,15 +81,18 @@ npm --prefix frontend run build
 .\.venv\Scripts\python.exe tools/check_review.py
 .\.venv\Scripts\python.exe tools/check_topics.py
 .\.venv\Scripts\python.exe tools/check_semantic.py
+.\.venv\Scripts\python.exe tools/check_paper_review.py
+.\.venv\Scripts\python.exe tools/check_saved_settings.py
 ```
 
 - `npm ci` 用于首次安装或锁文件变更。前端修改后构建并核对当前首页引用的脚本、样式都存在。桌面验收覆盖 1440 × 900 和 1280 × 800，检查长标题、空状态、错误恢复、键盘操作与横向溢出。
 - 本机复核保持离线。模型复核先固定旧判断再读新资料，写入前须由用户检查。`tools/check_semantic.py` 使用模拟模型与隔离库。使用 `tools/evaluate_semantic.py --audit` 核查已封存的引用，操作见[语义复核盲测](docs/语义复核盲测.md)。
+- 全文预测把原文观察、待验证判断和反证条件分开。先按版本冻结旧预测，再加载后续论文。用 `tools/evaluate_papers.py` 核对原始 PDF、抽取文本、预测摘要值与引文位置。可比性需人工查看原页，步骤见[全文预测盲测](docs/全文预测盲测.md)。
 - `tools/check_review.py` 用隔离数据检查主次导航、只读复核、取消、确认和历史。`tools/evaluate_review.py` 复跑[主动复核盲测](docs/主动复核盲测.md)。盲测须先冻结原始材料、基线和程序，配对清单只用于评分，不可把观察结论和解读写入输入。已打开的样本只能用作回归。
 - `tools/check_minimal.py` 检查默认入口和双桌面布局。`tools/replay_minimal.py` 用指定本地快照对照两版流程。`tools/check_topics.py`、`tools/check_concepts.py`、`tools/check_compare.py` 和 `tools/check_workspace.py` 使用隔离数据检查桌面操作。`tools/evaluate_compare.py` 会改写已有实验记录，复测时先在独立副本中运行。
 - 检索改动应分开统计原始排名、正确首条且已展示、误拒和无答案误报。已公布的 `docs/fixtures/` 题集用于回归，新的盲测要在开发者接触题目之前冻结材料和评分规则。步骤见[检索盲测](docs/检索盲测.md)。
 - 服务默认绑定 `127.0.0.1:8766`，保留同源与 `X-Lab` 校验。只读浏览限于受支持的公开来源。使用真实订阅、外部模型或付费接口时，明确说明实际验证范围。
-- 生成服务可选本机、OpenAI 或 DeepSeek。只在用户主动发起时发送所需材料。临时密钥仅留在后端进程内存中，亦可从环境变量读取。禁止把密钥、用户资料、浏览器状态、课堂录音或本机数据库带入提交、日志、截图和测试样例。
+- 生成服务可选本机、OpenAI 或 DeepSeek。只在用户主动发起时发送所需材料。临时密钥仅留在后端进程内存中，亦可从环境变量读取。选择记住时由后端使用当前用户的 Windows 凭据管理器。测试默认注入模拟凭据库，系统测试使用独立的临时目标。禁止把密钥、用户资料、浏览器状态、课堂录音或本机数据库带入提交、日志、截图和测试样例。
 
 ## 子 Agent 派发规则
 

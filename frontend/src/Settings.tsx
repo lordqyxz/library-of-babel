@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
@@ -59,22 +60,32 @@ type Provider = keyof typeof providers
 
 function ProviderKeys({
   current,
-  registered,
+  library,
   busy,
   setBusy,
   rescan,
   choose,
 }: {
   current: string
-  registered: boolean
+  library: Library
   busy: boolean
   setBusy: (value: boolean) => void
   rescan: () => Promise<void>
   choose: (name: string) => void
 }) {
+  const storage = library.credentialStorage
+  const registered = library.generators.includes(current)
   const [provider, setProvider] = useState<Provider>(
-    cloudName(current) === "DeepSeek" ? "deepseek" : "openai",
+    cloudName(current) === "DeepSeek" ||
+      (!cloudName(current) && storage?.saved.includes("deepseek") && !storage.saved.includes("openai"))
+      ? "deepseek"
+      : "openai",
   )
+  const [remember, setRemember] = useState(true)
+  const persist = storage?.available && remember
+  const saved = storage?.saved.includes(provider)
+  const unreadable = storage?.unreadable.includes(provider)
+  const temporary = storage?.temporary.includes(provider)
   const [expanded, setExpanded] = useState(() => window.location.hash === "#models")
   const [notice, setNotice] = useState("")
   const [error, setError] = useState("")
@@ -86,6 +97,8 @@ function ProviderKeys({
   const modelInput = useRef<HTMLInputElement>(null)
   const password = useRef<HTMLInputElement>(null)
   const selected = providers[provider]
+  const configured = library.cloud.find((name) => cloudName(name) === selected.name)
+  const defaultModel = configured?.slice(selected.name.length + " · ".length) || selected.model
 
   useEffect(() => {
     const openKeys = () => {
@@ -98,14 +111,18 @@ function ProviderKeys({
     return () => window.removeEventListener("hashchange", openKeys)
   }, [])
 
-  useEffect(() => {
+  const resetModelOptions = useCallback(() => {
     requestVersion.current++
     setModels(null)
     setNextModel("")
+  }, [])
+
+  useEffect(() => {
+    resetModelOptions()
     return () => {
       requestVersion.current++
     }
-  }, [current, provider, registered])
+  }, [current, provider, registered, resetModelOptions])
 
   async function listModels() {
     if (busy || provider !== "openai" || cloudName(current) !== "OpenAI" || !registered) return
@@ -179,8 +196,15 @@ function ProviderKeys({
     if (password.current) password.current.value = ""
   }
 
-  async function configure(clear: boolean) {
+  async function configure(action: "load" | "clear" | "forget") {
     if (busy) return
+    const clear = action !== "load"
+    const forget = action === "forget"
+    if (
+      forget &&
+      !window.confirm(`删除此电脑上已保存的 ${selected.name} 密钥？这也会清除本次载入的密钥，环境变量不受影响。`)
+    )
+      return
     const key = clear ? "" : password.current?.value.trim() || ""
     erase()
     setNotice("")
@@ -188,7 +212,7 @@ function ProviderKeys({
     const model = modelInput.current?.value.trim() || ""
     if (!clear) {
       if (!model || /^sk-/i.test(model) || model === key) {
-        if (modelInput.current) modelInput.current.value = selected.model
+        if (modelInput.current) modelInput.current.value = defaultModel
         setError("请检查模型名，密钥只能填在下方的密码框。")
         return
       }
@@ -202,23 +226,41 @@ function ProviderKeys({
       }
     }
     setBusy(true)
+    let updated = false
     try {
       if (clear) {
-        await request("provider", { provider, clear: true })
+        await request("provider", { provider, clear: true, ...(forget && { forget: true }) })
+        resetModelOptions()
+        updated = true
         await rescan()
         if (cloudName(current) === selected.name) choose("")
-        setNotice("已清除 " + selected.name + " 临时密钥。环境变量中的配置仍可使用。")
+        setNotice(
+          forget
+            ? `已删除 ${selected.name} 的已保存密钥，并清除本次配置。环境变量不受影响。`
+            : `已清除 ${selected.name} 临时密钥。` + (saved ? "" : "环境变量中的配置仍可使用。"),
+        )
       } else {
-        const { name } = await request<{ name: string }>("provider", { provider, model, key })
+        const { name } = await request<{ name: string }>("provider", {
+          provider,
+          model,
+          key,
+          ...(persist && { remember: true }),
+        })
+        // 即使型号不变，新密钥的可用模型也可能不同。
+        resetModelOptions()
+        updated = true
         await rescan()
         choose(name)
-        setNotice("已载入 " + selected.name + "，尚未验证密钥。点击「应用设置」选用该模型。")
+        const status = persist ? "已保存并载入" : "已载入"
+        setNotice(`${status} ${selected.name}，尚未验证密钥。点击「应用设置」选用该模型。`)
       }
     } catch {
       // 只显示固定文案，避免异常响应把提交的内容带回页面。
-      setError(
-        clear ? "未能清除密钥，请检查本机服务后重试。" : "载入失败，请检查本机服务、模型名和密钥是否完整。",
-      )
+      if (updated) setError("配置已更新，但状态刷新失败。请重新扫描模型。")
+      else if (forget) setError("未能删除已保存的密钥，请检查 Windows 凭据管理器后重试。")
+      else if (clear) setError("未能清除密钥，请检查本机服务后重试。")
+      else if (persist) setError("保存失败，请检查模型名、密钥和 Windows 凭据管理器后重试。")
+      else setError("载入失败，请检查本机服务、模型名和密钥是否完整。")
     } finally {
       erase()
       setBusy(false)
@@ -244,7 +286,7 @@ function ProviderKeys({
         className="mt-3 grid min-w-0 gap-3"
         onSubmit={(e) => {
           e.preventDefault()
-          void configure(false)
+          void configure("load")
         }}
       >
         <div className="grid min-w-0 gap-3 sm:grid-cols-[145px_minmax(0,1fr)]">
@@ -269,9 +311,9 @@ function ProviderKeys({
           <label className="grid min-w-0 gap-1.5">
             模型名
             <Input
-              key={provider}
+              key={provider + ":" + defaultModel}
               ref={modelInput}
-              defaultValue={selected.model}
+              defaultValue={defaultModel}
               spellCheck={false}
               autoComplete="off"
               disabled={busy}
@@ -279,6 +321,19 @@ function ProviderKeys({
             />
           </label>
         </div>
+        {unreadable && (
+          <p role="alert" className="text-xs leading-5 text-amber-800">
+            无法读取已保存的 {selected.name} 密钥。请检查 Windows 凭据管理器，或重新保存密钥。
+          </p>
+        )}
+        {(temporary || saved) && (
+          <p className="text-xs leading-5 text-muted-foreground [overflow-wrap:anywhere]">
+            {configured || selected.name} ·{" "}
+            {temporary
+              ? "仅本次使用" + (saved ? "，已保存的配置仍保留" : "")
+              : "密钥已保存，重启服务后自动载入"}
+          </p>
+        )}
         <label className="grid gap-1.5">
           {selected.name} API 密钥
           <Input
@@ -287,27 +342,59 @@ function ProviderKeys({
             autoComplete="off"
             spellCheck={false}
             disabled={busy}
-            placeholder={provider === "openai" ? "粘贴 OpenAI Platform 密钥" : "粘贴 DeepSeek 密钥"}
+            placeholder={
+              saved && persist
+                ? "输入新密钥以替换已保存的密钥"
+                : provider === "openai" ? "粘贴 OpenAI Platform 密钥" : "粘贴 DeepSeek 密钥"
+            }
           />
         </label>
+        {storage?.available && (
+          <label className="flex items-center gap-2">
+            <Checkbox
+              checked={remember}
+              onCheckedChange={(value) => setRemember(value === true)}
+              disabled={busy}
+            />
+            在此电脑上记住密钥
+          </label>
+        )}
         <p className="text-xs leading-5 text-muted-foreground">
-          OpenAI 和 DeepSeek 各用自己的密钥。临时密钥仅存于本机服务内存，重启服务即清除。
-          载入时不会请求云端，只有主动提交分析或问题时才会调用所选服务。
+          {!storage?.available && "此处无法使用 Windows 凭据管理器。"}
+          {!persist && saved && "不会覆盖已保存的密钥。"}
+          {persist
+            ? "密钥仅保存在当前用户的 Windows 凭据管理器中。"
+            : "临时密钥仅存于本机服务内存，重启服务即清除。"}
+          载入时不会请求云端。
         </p>
         <div className="flex flex-wrap gap-2">
           <Button type="submit" disabled={busy} size="sm" className="rounded-full">
-            载入本次服务
+            {persist ? (saved || unreadable ? "替换已保存的密钥" : "保存并载入") : "载入本次服务"}
           </Button>
-          <Button
-            type="button"
-            disabled={busy}
-            size="sm"
-            variant="ghost"
-            className="rounded-full"
-            onClick={() => void configure(true)}
-          >
-            清除临时密钥
-          </Button>
+          {(temporary || !storage?.available) && (
+            <Button
+              type="button"
+              disabled={busy}
+              size="sm"
+              variant="ghost"
+              className="rounded-full"
+              onClick={() => void configure("clear")}
+            >
+              清除临时密钥
+            </Button>
+          )}
+          {storage?.available && (saved || unreadable) && (
+            <Button
+              type="button"
+              disabled={busy}
+              size="sm"
+              variant="ghost"
+              className="rounded-full text-destructive"
+              onClick={() => void configure("forget")}
+            >
+              删除已保存的密钥
+            </Button>
+          )}
         </div>
         {provider === "openai" && cloudName(current) === "OpenAI" && registered && (
           <div className="grid gap-2 border-t pt-3">
@@ -548,7 +635,7 @@ export function Preferences({
             </p>
             <ProviderKeys
               current={form.generator}
-              registered={library.generators.includes(form.generator)}
+              library={library}
               busy={configuring}
               setBusy={setConfiguring}
               rescan={rescan}

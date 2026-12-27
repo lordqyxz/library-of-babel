@@ -406,7 +406,8 @@ class Workspace:
                           ("store", {"kind":"news", "space":_space(data)})])["result"]
         if path == "/api/knowledge/update":
             return {"item": self.store.update(data.get("id"), title=data.get("title"), tags=data.get("tags"),
-                                    space=_space(data), revision=data.get("revision"), text=data.get("text"))}
+                                    space=_space(data), revision=data.get("revision"), text=data.get("text"),
+                                    **({'published': data['published']} if 'published' in data else {}))}
         if path == "/api/knowledge/archive":
             return {"item": self.store.archive(data.get("id"), data.get("archived"))}
         if path == "/api/knowledge/link":
