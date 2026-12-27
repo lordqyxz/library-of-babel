@@ -21,6 +21,10 @@ _SENSITIVE = re.compile(
 )
 
 
+def _kernels(key):
+    return ("native", "pi", "dsh", "deep") if key == "domain_study" else ("native", "pi", "dsh")
+
+
 def _now() -> str:
     return datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="seconds")
 
@@ -107,7 +111,7 @@ class Runtime:
             row = db.execute("SELECT enabled FROM terra_plugins WHERE id=?", (key,)).fetchone()
             enabled = not optional or row is None or bool(row["enabled"])
             selected = db.execute("SELECT kernel FROM terra_kernels WHERE id=?", (key,)).fetchone()
-            selected_kernel = selected["kernel"] if selected and selected["kernel"] in ("native", "pi", "dsh") else "native"
+            selected_kernel = selected["kernel"] if selected and selected["kernel"] in _kernels(key) else "native"
             self._tools[key] = _Tool(key, _public(title, "内部工具", 80), description,
                                      handler, access, optional, enabled, switchable, selected_kernel)
 
@@ -123,6 +127,7 @@ class Runtime:
             return [
                 {"id": t.id, "title": t.title, "description": t.description,
                  "access": t.access, "optional": t.optional, "enabled": t.enabled,
+                 **({"deepAvailable": kernel.deep_available()} if t.id == "domain_study" else {}),
                  **({"kernel": t.kernel, "piAvailable": available[1], "dshAvailable": available[2]} if t.switchable else {})}
                 for t in self._tools.values()
             ]
@@ -130,8 +135,10 @@ class Runtime:
     def set_kernel(self, key: str, selected: str) -> None:
         with self._lock:
             tool = self._tools.get(key) if isinstance(key, str) else None
-            if not tool or not tool.switchable or selected not in ("native", "pi", "dsh"):
+            if not tool or not tool.switchable or selected not in _kernels(key):
                 raise ValueError("插件或内核选择无效。")
+            if selected == "deep" and not kernel.deep_available():
+                raise ValueError("Deep Agents 未安装，请检查独立运行环境。")
             if selected == "pi" and not kernel.pi_available():
                 raise ValueError("Pi 内核不可用，请检查依赖。")
             if selected == "dsh" and not kernel.dsh_available():

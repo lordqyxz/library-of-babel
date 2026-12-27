@@ -53,10 +53,11 @@
 | 启动、HTTP、应用编排、工具与任务记录 | `__main__.py`、`server.py`、`workspace.py`、`runtime.py` | `main.tsx`、`Automation.tsx` |
 | 文件提取、知识条目、版本与关系 | `importer.py`、`knowledge.py` | `Vault.tsx`、`ItemEditor.tsx`、`ItemPanel.tsx`、`RelationMap.tsx` |
 | 多轮问答、逐条核验、自动跟踪与变更提醒 | `qa_evidence.py` 处理检索候选、原文与模型核验，`qa_service.py` 在独立 SQLite 文件保存会话及跟踪状态 | `Conversation.tsx` 从知识库或提醒打开，`MinimalApp.tsx` 在动态读取提醒。旧版问答保留在 `Vault.tsx` |
+| 领域研究与论文核查 | `domain_study.py` 管问题、证据与版本，`academic.py`、`open_news.py` 和 `open_arxiv.py` 读取公开资料，`paper_integrity.py` 核对登记和更新方向 | `DomainStudy.tsx` 从回答展开，`PaperCheck.tsx` 从资料详情展开。只有明确查询才外发编号，核对题名在本机进行 |
 | 主动研究与研究版本 | `active_research.py` 编排可选插件，`research_search.py` 检索公开摘要，`research_sources.py` 分组，`research_reasoning.py` 生成和核验，`research_memory.py` 在知识库内保存可回查的版本 | `Conversation.tsx` 和 `ResearchResult.tsx`。旧回答只作对照，个人判断不自动修改 |
 | 动态、共享关注与研究脉络 | `stream.py` 使用知识库快照和关注匹配生成动态，`topics.py` 负责范围 | `stream.ts`、`ActivityFeed.tsx`、`TraceView.tsx`。保留每个来源，明确区分同源线索、手动关联、判断引用 |
 | 模型自动构图 | `trace_service.py` 校验范围与版本并冻结基线，`trace_inference.py` 准备选段、推断与核验 | `TraceInference.tsx` 和 `TraceView.tsx` 显示机器判断及来源。与人工关联、个人判断分开保存 |
-| 执行内核与插件 | `runtime.py` 保存每个插件的选择，`kernel.py` 隔离执行上下文，`agent_loop.py` 与 `research_loop.py` 执行多轮任务，`sdk_bridge.py` 负责单次模型桥接 | `PluginKernels.tsx` 位于设置内。可选依赖与 SDK 实现在根目录 `pi-runtime/` 和 `dsh-runtime/`，各自维护锁文件 |
+| 执行内核与插件 | `runtime.py` 保存每个插件的选择，`kernel.py` 隔离执行上下文，`agent_loop.py` 与 `research_loop.py` 执行主动研究，`open_loop.py` 执行开放研究循环，`sdk_bridge.py` 负责单次模型桥接 | `PluginKernels.tsx` 位于设置内。可选依赖与 SDK 实现在根目录 `pi-runtime/`、`dsh-runtime/`、`deep-runtime/`，各自维护锁文件 |
 | 持续追踪 | `tracking.py` 管版本、范围与旧依据，`tracking_reasoning.py` 提取、比较和核验 | `Tracking.tsx` 嵌入有依据的问答，`MinimalApp.tsx` 在动态中提示候选 |
 | 主动复核 | `review.py` 抽取和比较原句，`active_review.py` 限定时序、范围与版本 | `review.ts`、`ResearchSpace.tsx`、`TopicMemory.tsx`。资料发现与已保存判断分开，只有确认后才能写入 |
 | 模型复核、全文预测与证据校验 | `semantic_topics.py`、`semantic_review.py`、`paper_passages.py`、`paper_review.py`、`semantic_transport.py` | `SemanticReview.tsx`，文件发表日期在 `ItemEditor.tsx` |
@@ -101,6 +102,7 @@ npm --prefix frontend run build
 ```
 
 - `npm ci` 用于首次安装或锁文件变更。前端修改后构建并核对当前首页引用的脚本、样式都存在。桌面验收覆盖 1440 × 900 和 1280 × 800，检查长标题、空状态、错误恢复、键盘操作与横向溢出。
+- `tools/check_domain_study.py` 与 `tools/check_paper_status.py` 使用隔离库验证逐句引用、风险展示和单篇查证。`tools/compare_open.py` 是显式授权的联网对照，可能产生模型费用、收录和提问。离线检查使用 `tools/audit_open.py` 与 `tools/render_open.py`，条件见[实测记录](docs/开放研究实测.md)。
 - `tools/check_stream.py` 使用临时库核验同源折叠、范围隔离、判断引用和返回位置。真实材料回放及其限制见[两入口实测](docs/两入口实测.md)。
 - `tools/check_qa.py` 验收固定版本的多轮问答、引用定位、自动跟踪、更新复核、研究回看和取消外发。普通提问与错误注入须分开计分。详见[可信问答实测](docs/可信问答实测.md)。不要将对话历史、个人确认或相同来源的重复片段当作新的独立证据。
 - `tools/check_trace.py` 用模拟模型检查自动梳理。参阅[盲测记录](docs/自动脉络盲测.md)区分引用定位、模型关系和经核实的判断修订。问答与业务资料扩展见[知识底座与问答](docs/知识底座与问答.md)，可选数据库实验只在临时环境运行。

@@ -263,3 +263,33 @@ class WorkspaceHttpTests(unittest.TestCase):
         self.assertEqual([row["id"] for row in catalog["archived"]], [item["id"]])
         self.download.assert_called_once_with("qbitai")
 
+
+    def test_paper_status_only_sends_identifier_and_respects_plugin_toggle(self):
+        payload = {"identifier": "10.1038/nature14539", "title": "Private example"}
+        with patch("lab.paper_integrity._json", return_value={}) as lookup:
+            self.api("knowledge/paper-status", {**payload, "identifier": "https://invalid.test/abc"}, 400)
+            lookup.assert_not_called()
+            status = self.api("knowledge/paper-status", payload)
+            self.assertEqual(status["integrity"]["status"], "unknown")
+            self.assertEqual(lookup.call_count, 2)
+            self.assertNotIn("Private", repr(lookup.call_args_list))
+            self.api("runtime/toggle", {"id": "paper_status", "enabled": False})
+            self.api("knowledge/paper-status", payload, 400)
+            self.assertEqual(lookup.call_count, 2)
+            self.assertNotIn("Private", repr(self.api("runtime")))
+            self.assertEqual(self.api("knowledge")["items"], [])
+
+    def test_synthesis_needs_consent_and_deep_is_plugin_specific(self):
+        path = "knowledge/synthesis?threadId=before&turnId=answer"
+        self.assertEqual(self.api(path), {"history": []})
+        self.api(path + "&turnId=again", expected=400)
+        self.api("knowledge/synthesis", {"threadId": "before", "turnId": "answer"}, 400)
+        with patch("lab.kernel.deep_available", return_value=True):
+            self.api("runtime/kernel", {"id": "qa_ask", "kernel": "deep"}, 400)
+            tools = self.api("runtime/kernel", {"id": "domain_study", "kernel": "deep"})["tools"]
+            enabled = {t["id"]: t["kernel"] for t in tools if t.get("deepAvailable")}
+            self.assertEqual(enabled, {"domain_study": "deep"})
+            self.api("runtime/toggle", {"id": "domain_study", "enabled": False})
+            self.api("knowledge/synthesis", {"threadId": "before", "turnId": "answer"}, 400)
+            self.assertEqual(self.api(path), {"history": []})
+

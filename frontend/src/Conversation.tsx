@@ -10,6 +10,7 @@ import type { Catalog, KnowledgeDetail } from "./knowledge"
 import type { ResearchProps } from "./Research"
 import { ResearchResult } from "./ResearchResult"
 import { Tracking, type Track } from "./Tracking"
+import { DomainStudy } from "./DomainStudy"
 import type { Study } from "./ResearchResult"
 
 type Evidence = { id: string; revision: number; title: string; page: number | null; excerpt: string; published?: string | null }
@@ -582,6 +583,7 @@ export function Conversation({
               }))}
             />
           )}
+          <DomainStudy threadId={thread.id} turnId={turn.id} generator={settings.generator} busy={busy} />
           {turn.warnings?.map((w, i) => (
             <p key={i} className="mt-2 text-neutral-500">
               {w}

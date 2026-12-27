@@ -9,6 +9,11 @@ from . import kernel
 _LIMIT = 2_000_000
 
 
+class TemporaryModelError(ChatError):
+    """No usable reply arrived. Never replay a tool as part of recovery."""
+
+
+
 def complete(backend, system, user):
     """Route through the selected kernel using the existing transport."""
     return kernel.complete(system, user, lambda s, u: _native_complete(backend, s, u))
@@ -55,7 +60,8 @@ def _responses(backend, request):
         connection.request("POST", "/v1/responses", json.dumps(request).encode("utf-8"), headers)
         response = connection.getresponse()
         if response.status != 200:
-            raise ChatError(f"生成模型请求失败（HTTP {response.status}），请检查模型和服务配置。")
+            failure = TemporaryModelError if 500 <= response.status < 600 else ChatError
+            raise failure(f"生成模型请求失败（HTTP {response.status}），请检查模型和服务配置。")
         data = response.read(_LIMIT + 1)
         if len(data) > _LIMIT:
             raise ChatError("生成模型返回的内容过长，请缩小提问范围。")
@@ -64,9 +70,9 @@ def _responses(backend, request):
             raise ValueError
         return result
     except TimeoutError:
-        raise ChatError("生成模型响应超时，请稍后重试。") from None
+        raise TemporaryModelError("生成模型响应超时，请稍后重试。") from None
     except (OSError, HTTPException):
-        raise ChatError("无法连接生成模型，请检查模型服务和网络。") from None
+        raise TemporaryModelError("无法连接生成模型，请检查模型服务和网络。") from None
     except (ValueError, IndexError, KeyError, TypeError, RecursionError, UnicodeError):
         raise ChatError("生成模型返回的回答格式异常。") from None
     finally:

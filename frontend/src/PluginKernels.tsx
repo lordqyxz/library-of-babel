@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { problem, request } from "./desk"
 
-type Kernel = "native" | "pi" | "dsh"
+type Kernel = "native" | "pi" | "dsh" | "deep"
 type Tool = {
   id: string
   title: string
@@ -9,6 +9,7 @@ type Tool = {
   kernel?: Kernel
   piAvailable?: boolean
   dshAvailable?: boolean
+  deepAvailable?: boolean
 }
 type Runtime = { tools: Tool[] }
 
@@ -46,7 +47,7 @@ export function PluginKernels() {
     <details className="border-t border-neutral-200 py-4 text-sm">
       <summary className="cursor-pointer font-medium">插件内核</summary>
       <p className="mt-3 text-neutral-500">
-        模型沿用拾页设置。主动研究可切换工具循环，其余插件可切换单次调用的执行方式。
+        领域研究和主动研究可切换工具循环。其余插件切换单次模型调用方式。
       </p>
       {error && (
         <p role="alert" className="mt-2 text-red-700">
@@ -77,6 +78,11 @@ export function PluginKernels() {
             <option value="dsh" disabled={!tool.dshAvailable}>
               DSH{!tool.dshAvailable ? "（未安装）" : ""}
             </option>
+            {tool.deepAvailable !== undefined && (
+              <option value="deep" disabled={!tool.deepAvailable}>
+                Deep Agents{!tool.deepAvailable ? "（未安装）" : ""}
+              </option>
+            )}
           </select>
         </label>
       ))}

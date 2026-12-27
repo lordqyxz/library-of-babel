@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react"
+import { lazy, Suspense, useEffect, useId, useRef, useState } from "react"
 import {
   Archive, ArchiveRestore, ArrowUpRight, Check, FileText, History, Link2, LoaderCircle,
   MessageCircle, Newspaper, NotebookPen, Pencil, Plus, Search, Unlink, X,
@@ -14,6 +14,8 @@ import {
 import { problem, request } from "./desk"
 import { draftFor, ItemEditor, tagsOf, validateDraft, type Draft } from "./ItemEditor"
 import { kinds, sharedTags, type KnowledgeDetail, type KnowledgeItem } from "./knowledge"
+
+const PaperCheck = lazy(() => import("./PaperCheck").then((m) => ({ default: m.PaperCheck })))
 
 type ItemPanelProps = {
   itemId: string | null
@@ -305,6 +307,11 @@ export function ItemPanel({
           ) : item ? (
             <>
               <Metadata item={item} />
+              {item.id === itemId && (
+                <Suspense fallback={null}>
+                  <PaperCheck key={item.id + ":" + item.revision} item={item} />
+                </Suspense>
+              )}
               {(!item.archived || !!related.length) && (
                 <div className="mt-5 flex flex-wrap items-center gap-2">
                   {item.archived ? <span className="text-xs text-muted-foreground">关联材料</span> :

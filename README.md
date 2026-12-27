@@ -14,7 +14,16 @@
 
 **持续追踪**　在有引文的回答下打开「持续追踪」，检查推断、假设和条件。动态会提示新增或修订的资料，选中后再复核。系统分开显示结论修正、补充检验条件与证据不足，保留旧版和原句。详见[三内核对照和两批时间盲测](docs/内核与追踪实测.md)。
 
-**切换执行内核**　在「设置 → 插件内核」按插件选择拾页、Pi 或 DSH。默认使用拾页。主动研究可切换多轮工具循环，其余四个插件可切换单次模型调用的执行方式。模型连接仍由「模型与检索」统一管理。可选 SDK 使用 Node.js 22.19 或更高版本，在根目录分别运行 `npm --prefix pi-runtime ci` 和 `npm --prefix dsh-runtime ci` 安装。未安装的选项会显示为不可用。
+**领域研究**　在知识库的问答下展开「领域研究」，选用拾页的 OpenAI Terra，确认后联网。沿时间看变化，按同一维度比较概念，逐句打开原文，核对实验条件和证据缺口。研究结果保存在本机，可回看历史。资料详情里的「核查论文」可单独查询 DOI 或 arXiv 编号，无需模型。见[四内核开放研究实测](docs/开放研究实测.md)。
+
+**切换执行内核**　在「设置 → 插件内核」按插件选择拾页、Pi 或 DSH。默认使用拾页。主动研究和领域研究可以切换多轮工具循环。领域研究还可选择 LangChain Deep Agents。其余支持切换的插件只切换单次模型调用的执行方式。模型连接仍由「模型与检索」统一管理。可选 SDK 使用 Node.js 22.19 或更高版本，在根目录分别运行 `npm --prefix pi-runtime ci` 和 `npm --prefix dsh-runtime ci` 安装。未安装的选项会显示为不可用。
+
+Deep Agents 在独立的 Python 3.13 环境中运行。只有需要此内核时才安装，在项目根目录使用 [uv](https://docs.astral.sh/uv/) 执行以下命令。
+
+```powershell
+uv venv --python 3.13 deep-runtime/.venv
+uv pip sync --python deep-runtime/.venv/Scripts/python.exe --require-hashes --only-binary :all: deep-runtime/requirements.lock
+```
 
 ## 启动
 

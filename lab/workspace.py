@@ -21,6 +21,8 @@ from .trace_service import TraceService
 from .research_memory import ResearchMemory
 from .active_research import ActiveResearch
 from .tracking import TrackingService
+from .domain_study import DomainStudy
+from .paper_integrity import inspect_paper
 from .concepts import Concepts, build_trace
 
 
@@ -47,6 +49,7 @@ class Workspace:
         self.research_memory = ResearchMemory(self.store)
         self.research = ActiveResearch(self)
         self.tracking = TrackingService(self)
+        self.domain_study = DomainStudy(self)
         self.concepts = Concepts(folder / "concepts.sqlite3", self.store)
         self._archive_lock = Lock()
         self._retrieval_lock = Lock()
@@ -71,6 +74,10 @@ class Workspace:
                     self.qa.ask, optional=False, switchable=True, access="按模型设置")
         rt.register("active_research", "主动研究", "按问题查找公开论文和反例，核验后保存依据及研究版本。",
                     self.research.run, switchable=True, access="联网及所选模型")
+        rt.register("paper_status", "核查论文", "仅用文献编号查询登记信息、撤稿与更正记录。",
+                    inspect_paper, access="公开网络")
+        rt.register("domain_study", "领域研究", "查阅公开文献与报道，沿原文梳理领域变化、概念与证据边界。",
+                    self.domain_study.run, switchable=True, access="公开检索及 OpenAI Terra")
         rt.register("tracking", "持续追踪", "从问答提取可检验的判断，用指定的新资料复核并保留旧版。",
                     self._track, switchable=True, access="按模型设置")
         rt.register("qa_confirm", "确认回答", "检查原文版本，仅记录用户选中的结论。",
@@ -295,6 +302,10 @@ class Workspace:
             return self.concepts.list()
         if path == "/api/knowledge/trace":
             return self.traces.get(params.get("focus", [""])[0])
+        if path == "/api/knowledge/synthesis":
+            if any(len(params.get(k, [])) != 1 for k in ("threadId", "turnId")):
+                raise ValueError("请选择一轮问答。")
+            return self.domain_study.history(params["threadId"][0], params["turnId"][0])
         if path == "/api/knowledge/tracking":
             if not params:
                 return self.tracking.list()
@@ -344,6 +355,10 @@ class Workspace:
         if path == "/api/runtime/kernel":
             self.runtime.set_kernel(data.get("id"), data.get("kernel"))
             return {"tools": self.runtime.tools()}
+        if path == "/api/knowledge/paper-status":
+            return run("知识库", "核查论文", [("paper_status", data)])["result"]
+        if path == "/api/knowledge/synthesis":
+            return run("知识库", "领域研究", [("domain_study", data)])["result"]
         if path == "/api/knowledge/tracking/pause":
             return self.tracking.pause(data)
         if path in ("/api/knowledge/tracking/start", "/api/knowledge/tracking/review"):

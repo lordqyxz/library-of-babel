@@ -25,7 +25,7 @@ export default defineConfig({
     emptyOutDir: true,
     sourcemap: false,
     rollupOptions: {
-      output: { manualChunks: { react: ["react", "react-dom/client"] } },
+      output: { manualChunks: { react: ["react", "react-dom/client"], icons: ["lucide-react"] } },
     },
   },
 })
