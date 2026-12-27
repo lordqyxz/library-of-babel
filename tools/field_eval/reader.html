@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"
+    />
+    <title>拾页 · Library of Babel | 匿名复评</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body,
+      button,
+      input,
+      select {
+        font:
+          15px/1.75 "Segoe UI",
+          "Microsoft YaHei UI",
+          sans-serif;
+        color: #222;
+        margin: 0;
+      }
+      body {
+        background: #fff;
+      }
+      button,
+      select,
+      input {
+        border: 1px solid #dededb;
+        background: #fff;
+        border-radius: 9px;
+        padding: 5px 12px;
+        cursor: pointer;
+      }
+      button:hover,
+      select:hover {
+        background: #efefec;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 2px solid #228064;
+        outline-offset: 2px;
+      }
+      header,
+      nav,
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      header {
+        height: 64px;
+        border-bottom: 1px solid #e9e9e7;
+        justify-content: space-between;
+        padding: 0 34px;
+      }
+      header strong {
+        font-size: 17px;
+        font-weight: 600;
+      }
+      small,
+      .muted {
+        color: #72736f;
+        font-size: 13px;
+      }
+      .row {
+        flex-wrap: wrap;
+      }
+      nav {
+        padding: 0 0 18px;
+      }
+      nav button {
+        min-width: 46px;
+      }
+      button[aria-pressed="true"],
+      .dark {
+        background: #222;
+        color: #fff;
+        border-color: #222;
+      }
+      button.dark:hover {
+        background: #484848;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(430px, 0.88fr);
+        max-width: 1650px;
+        margin: 0 auto;
+        height: calc(100vh - 64px);
+      }
+      article,
+      aside {
+        overflow-y: auto;
+        padding: 30px clamp(26px, 3.8vw, 68px) 64px;
+      }
+      aside {
+        background: #fafaf9;
+        border-left: 1px solid #eee;
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+      h1 {
+        font-size: 25px;
+        line-height: 1.45;
+        letter-spacing: -0.03em;
+        margin: 8px 0 16px;
+      }
+      h2 {
+        font-size: 18px;
+        margin: 5px 0 10px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 500;
+      }
+      details {
+        border: 1px solid #e8e8e5;
+        border-radius: 12px;
+        padding: 11px 16px;
+        margin-bottom: 22px;
+      }
+      details[open] summary {
+        margin-bottom: 14px;
+      }
+      .answer {
+        overflow-wrap: anywhere;
+        line-height: 1.95;
+      }
+      .answer table {
+        font-size: 14px;
+        line-height: 1.65;
+        border-collapse: collapse;
+        margin: 0 0 20px;
+        width: 100%;
+      }
+      .answer td,
+      .answer th {
+        font-weight: 400;
+        padding: 9px 7px;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1px solid #e7e7e4;
+      }
+      .answer th {
+        font-weight: 600;
+        background: #f8f8f7;
+      }
+      .answer td:first-child {
+        min-width: 85px;
+      }
+      .answer p {
+        white-space: pre-wrap;
+        margin: 0 0 12px;
+      }
+      .answer h3 {
+        margin: 18px 0 7px;
+        font-size: 16px;
+      }
+      .ref {
+        font:
+          600 12px/1.65 "Segoe UI",
+          sans-serif;
+        color: #286654;
+        background: #e8f2ed;
+        border: 0;
+        padding: 0 5px;
+        border-radius: 5px;
+        margin: 0 2px;
+      }
+      .ref:hover {
+        background: #d9e9de;
+      }
+      .ref.on {
+        outline: 1px solid #48826d;
+      }
+      .subtle {
+        font-size: 14px;
+        color: #676966;
+      }
+      a {
+        color: #266957;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .label {
+        font-size: 12px;
+        color: #6b706b;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+      }
+      .toolbar {
+        position: sticky;
+        top: -30px;
+        z-index: 2;
+        background: #fafaf9;
+        border-bottom: 1px solid #e0e0de;
+        padding: 12px 0;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 8px;
+        margin: 10px 0 18px;
+      }
+      input {
+        min-width: 90px;
+        cursor: text;
+      }
+      #passages section {
+        margin-bottom: 14px;
+        color: #303430;
+        white-space: pre-line;
+        font:
+          15px/1.72 "Segoe UI",
+          sans-serif;
+        overflow-wrap: anywhere;
+      }
+      #passages small {
+        display: block;
+        margin: 0 0 3px;
+        font-size: 12px;
+        color: #4c7160;
+      }
+      #passages section:target {
+        background: #f8f2d9;
+      }
+      mark {
+        background: #f8edc0;
+      }
+      .hint {
+        border-top: 1px solid #e4e5e1;
+        margin: 22px 0 16px;
+        padding-top: 18px;
+      }
+      .hint strong {
+        display: block;
+        margin-bottom: 4px;
+        font-weight: 600;
+      }
+      .spacer {
+        margin-top: 80px;
+      }
+      .empty {
+        margin: 72px auto;
+        max-width: 385px;
+      }
+      .placeholder {
+        font:
+          500 24px/1.3 Georgia,
+          serif;
+        color: #a7aaa4;
+      }
+      .score {
+        display: flex;
+        gap: 8px;
+        align-items: baseline;
+        font-size: 14px;
+      }
+      .score b {
+        font-size: 20px;
+      }
+      .metric {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      .metric span {
+        font-size: 13px;
+        color: #60635d;
+      }
+      .metric b {
+        color: #202220;
+      }
+      #ratings {
+        border-top: 1px solid #e2e5df;
+        margin: 25px 0;
+        padding-top: 15px;
+      }
+      ul {
+        padding-left: 20px;
+      }
+      .reading {
+        font-size: 13px;
+        color: #61635f;
+      }
+      #brief table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+        margin: 12px 0 18px;
+      }
+      #brief th,
+      #brief td {
+        font-weight: 400;
+        padding: 8px 4px;
+        text-align: right;
+        border-bottom: 1px solid #e6e7e4;
+      }
+      #brief th {
+        font-size: 12px;
+        color: #666;
+      }
+      #brief td:first-child,
+      #brief th:first-child {
+        text-align: left;
+      }
+      #brief button {
+        font-size: 14px;
+        padding: 2px 6px;
+        background: none;
+        border: none;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .pill {
+        padding: 4px 11px;
+        font-size: 12px;
+        border-radius: 9px;
+        background: #f2f2ef;
+        color: #565a57;
+      }
+      #scope {
+        font-size: 13px;
+      }
+      .small {
+        font-size: 13px;
+      }
+      .summaryLine {
+        border-top: 1px solid #e5e7e2;
+        padding-top: 12px;
+      }
+      #notice {
+        font-size: 14px;
+        color: #74532e;
+      }
+      .bodytext {
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="row">
+        <strong>拾页</strong><small>研究复评</small><span class="pill" id="state">匿名阅读</span>
+      </div>
+      <div class="row">
+        <span class="reading" id="clock"></span><button id="timer">开始计时</button
+        ><button id="reveal" class="dark" hidden>揭晓内核与评分</button>
+      </div>
+    </header>
+    <main>
+      <article>
+        <nav>
+          <select id="round" aria-label="选择轮次">
+            <option value="1">01　仓库拣选</option>
+            <option value="2">02　室内找物</option>
+            <option value="3">03　换机器人</option>
+            <option value="4">04　拣选复测</option>
+          </select>
+          <div id="tabs" class="row"></div>
+        </nav>
+        <div class="label" id="label"></div>
+        <h1 id="goal"></h1>
+        <details id="baseline">
+          <summary>查看截至 2024 年底的原判断</summary>
+          <div class="answer" id="old"></div>
+        </details>
+        <p class="subtle" id="newLabel">加入后续资料后的回答</p>
+        <div id="new" class="answer"></div>
+        <div id="ratings" hidden></div>
+      </article>
+      <aside>
+        <div id="brief" hidden></div>
+        <div id="intro" class="empty">
+          <div class="placeholder">§</div>
+          <h2>这条判断，原文支持吗？</h2>
+          <p class="subtle">
+            点击回答中的绿色编号，查看当时开放的原摘要、报道或论文页。可以切换页段，也可以在这份材料中检索。
+          </p>
+          <p class="subtle">每轮的 A–D 都重新打乱。计时只在此页运行，开始后可自行标记读完和查完。</p>
+        </div>
+        <div id="source" hidden>
+          <div class="row"><button class="small" id="back">← 返回</button><span id="scope"></span></div>
+          <h2 id="title"></h2>
+          <a id="origin" target="_blank" rel="noreferrer noopener">打开来源</a>
+          <div class="toolbar">
+            <select id="position" aria-label="页段"></select
+            ><input id="find" placeholder="在这份资料中查找" aria-label="查找原句" /><button id="go">
+              查找
+            </button>
+          </div>
+          <p class="small" id="notice" role="status"></p>
+          <div id="passages"></div>
+        </div>
+      </aside>
+    </main>
+    <script type="application/json" id="field-data">
+      __FIELD_DATA__
+    </script>
+    <script>
+      "use strict";
+      const DATA = JSON.parse(document.getElementById("field-data").textContent);
+      const el = (id) => document.getElementById(id);
+      const node = (tag, value, cls) => {
+        const n = document.createElement(tag);
+        if (value !== undefined) n.textContent = value;
+        if (cls) n.className = cls;
+        return n;
+      };
+      const append = (parent, tag, value, cls) => {
+        const n = node(tag, value, cls);
+        parent.append(n);
+        return n;
+      };
+      const sourceIndex = new Map(DATA.sources.map((s) => [s.id, s]));
+      let current,
+        opened,
+        unmasked = false,
+        hitList = [],
+        cursor = 0,
+        begun = 0,
+        readAt = 0,
+        actions = 0;
+      const timeStr = (ms) => (ms / 1000).toFixed(1) + " 秒";
+      function resetTime() {
+        begun = readAt = actions = 0;
+        el("timer").textContent = "开始计时";
+        el("clock").textContent = "";
+      }
+      el("timer").onclick = () => {
+        if (!begun) {
+          begun = performance.now();
+          actions = readAt = 0;
+          el("timer").textContent = "读完判断";
+          el("clock").textContent = "计时中";
+        } else if (!readAt) {
+          readAt = performance.now();
+          el("timer").textContent = "核对完成";
+          el("clock").textContent = "读完用时 " + timeStr(readAt - begun);
+        } else {
+          el("clock").textContent =
+            "阅读 " +
+            timeStr(readAt - begun) +
+            "　核对 " +
+            timeStr(performance.now() - readAt) +
+            "　资料操作 " +
+            actions +
+            " 次";
+          begun = 0;
+          el("timer").textContent = "重新计时";
+        }
+      };
+      function formatted(parent, text) {
+        parent.replaceChildren();
+        let table = null;
+        for (const line of text.split("\n")) {
+          if (!line.trim()) continue;
+          if (line.startsWith("|") && line.endsWith("|")) {
+            if (/^[\s:|-]+$/.test(line)) continue;
+            const tag = table ? "td" : "th";
+            if (!table) table = append(parent, "table");
+            const tr = append(table, "tr");
+            for (const value of line.slice(1, -1).split("|")) inline(append(tr, tag), value.trim());
+            continue;
+          }
+          table = null;
+          const p = append(parent, /^#{1,4} /.test(line) ? "h3" : "p");
+          inline(p, line);
+        }
+      }
+      function inline(p, line) {
+        // Preserve labels, with links produced only by the allowlisted source directory.
+        line = line.replace(/\[([^\]]+)\]\(https?:\/\/[^)]+\)/g, "$1").replace(/[［\[](S\d+)[］\]]/g, "$1");
+        let out = p;
+        for (const s of line.replace(/^#{1,4} +/, "").split(/(S\d+|\*\*)/g)) {
+          if (s === "**") {
+            out = out === p ? append(p, "strong") : p;
+            continue;
+          }
+          if (/^S\d+$/.test(s) && sourceIndex.has(s)) {
+            const b = append(out, "button", s, "ref");
+            b.dataset.id = s;
+            b.title = sourceIndex.get(s).title;
+            b.onclick = () => openSource(s, b);
+          } else out.append(document.createTextNode(s));
+        }
+      }
+      function home() {
+        el("source").hidden = true;
+        el("intro").hidden = unmasked;
+        el("brief").hidden = !unmasked;
+        document.querySelector("aside").scrollTop = 0;
+        for (const b of document.querySelectorAll(".ref.on")) b.classList.remove("on");
+      }
+      function positionList(row) {
+        const list = row.body.map((text, i) => ({
+          key: "s" + (i + 1),
+          name: row.kind === "papers" ? "摘要" : "第 " + (i + 1) + " 段",
+          text,
+        }));
+        for (const [i, text] of (row.pages || []).entries())
+          list.push({ key: "p" + (i + 1), name: "第 " + (i + 1) + " 页", text });
+        return list;
+      }
+      function displaySource(loc, term, offset = 0) {
+        const box = el("passages");
+        box.replaceChildren();
+        const docs = positionList(opened);
+        const part = docs.find((v) => v.key === loc);
+        if (!part) return;
+        const p = append(box, "section");
+        p.dataset.loc = loc;
+        append(p, "small", part.name);
+        if (term && offset >= 0) {
+          p.append(document.createTextNode(part.text.slice(0, offset)));
+          append(p, "mark", part.text.slice(offset, offset + term.length));
+          p.append(document.createTextNode(part.text.slice(offset + term.length)));
+        } else p.append(document.createTextNode(part.text || "此页未抽取到可读文字。"));
+        if (opened.kind === "news")
+          for (const more of docs.slice(docs.indexOf(part) + 1)) {
+            const other = append(box, "section");
+            other.dataset.loc = more.key;
+            append(other, "small", more.name);
+            other.append(document.createTextNode(more.text));
+          }
+        el("position").value = loc;
+        const url = loc.startsWith("p")
+          ? opened.url.replace("/abs/", "/pdf/") + "#page=" + loc.slice(1)
+          : opened.url;
+        const u = new URL(url);
+        if (
+          u.protocol !== "https:" ||
+          !["arxiv.org", "news.mit.edu", "www.aboutamazon.com", "ai.meta.com", "deepmind.google"].includes(
+            u.hostname,
+          )
+        )
+          throw Error("来源不在范围内");
+        el("origin").href = u.href;
+        el("origin").textContent = loc.startsWith("p")
+          ? "打开原论文第 " + loc.slice(1) + " 页 ↗"
+          : "打开原始来源 ↗";
+        document.querySelector("aside").scrollTop = 0;
+        if (term) p.querySelector("mark")?.scrollIntoView({ block: "center" });
+      }
+      function openSource(id, b) {
+        actions++;
+        home();
+        opened = sourceIndex.get(id);
+        el("source").hidden = false;
+        el("brief").hidden = true;
+        el("intro").hidden = true;
+        b?.classList.add("on");
+        el("title").textContent = opened.title;
+        el("scope").textContent =
+          id +
+          "  ·  " +
+          opened.provider +
+          "  ·  " +
+          opened.published +
+          (opened.version && opened.version !== opened.published ? "  ·  修订 " + opened.version : "");
+        el("find").value = "";
+        el("notice").textContent = opened.kind === "papers" && !opened.pages.length ? "仅有摘要" : "";
+        hitList = [];
+        cursor = 0;
+        el("position").replaceChildren();
+        for (const v of positionList(opened)) {
+          const o = append(el("position"), "option", v.name);
+          o.value = v.key;
+        }
+        displaySource("s1");
+      }
+      el("position").onchange = () => {
+        actions++;
+        el("notice").textContent = "";
+        displaySource(el("position").value);
+      };
+      el("back").onclick = home;
+      function find() {
+        const t = el("find").value.trim();
+        if (!t) return;
+        actions++;
+        if (!hitList.length || t !== hitList[0].term) {
+          cursor = 0;
+          hitList = [];
+          for (const v of positionList(opened)) {
+            let i = 0;
+            while ((i = v.text.toLowerCase().indexOf(t.toLowerCase(), i)) !== -1) {
+              hitList.push({ term: t, key: v.key, i });
+              i += t.length;
+            }
+          }
+        }
+        if (!hitList.length) {
+          el("notice").textContent = "未找到原句，可试更短的片段。";
+          return;
+        }
+        const hit = hitList[cursor];
+        displaySource(hit.key, hit.term, hit.i);
+        el("notice").textContent = "命中 " + (cursor + 1) + " / " + hitList.length + "　再按回车看下一处";
+        cursor = (cursor + 1) % hitList.length;
+      }
+      el("go").onclick = find;
+      el("find").onkeydown = (e) => {
+        if (e.key === "Enter") find();
+      };
+
+      const fmt = (n) => (n === null ? "—" : n.toFixed(2));
+      function paintBrief() {
+        const box = el("brief");
+        box.replaceChildren();
+        if (!unmasked) return;
+        append(box, "div", "三个问题 · 四轮研究 · 两次独立评分", "label");
+        append(box, "h2", "先看研究判断，再看查证成本");
+        append(box, "p", DATA.report.summary, "bodytext");
+        const table = append(box, "table");
+        const tr = append(append(table, "thead"), "tr");
+        for (const t of ["内核", "交付", "研究 /6", "理解与查证 /4", "直达"]) append(tr, "th", t);
+        const tb = append(table, "tbody");
+        for (const r of DATA.report.summaryRows) {
+          const row = append(tb, "tr");
+          const b = append(append(row, "td"), "button", r.name);
+          b.onclick = () => {
+            const found = Object.entries(DATA.cases).find(
+              ([code, s]) => code[0] === current[0] && s.name === r.name,
+            );
+            if (found) show(found[0]);
+          };
+          for (const text of [r.delivered + "/4", fmt(r.quality), fmt(r.ease), r.direct + "/" + r.delivered])
+            append(row, "td", text);
+        }
+        append(
+          box,
+          "p",
+          "点内核名切换本轮答复。研究分合计证据、反例、修正。拣选两轮先平均，再对各题等权。每份更新抽查一条主证据。",
+          "muted",
+        );
+        append(
+          box,
+          "p",
+          "只评本批资料下的表现。两位评阅者均为模型，独立评阅后才揭晓身份。研究统一使用拾页的 Terra。研究来源限定于共同快照，最多展示论文前 24 页。",
+          "muted",
+        );
+        const selected = DATA.cases[current];
+        if (selected.proof) {
+          const info = append(box, "div", undefined, "hint");
+          append(info, "div", "揭名后附加的原文定位 · 不计入盲测", "label");
+          append(info, "strong", selected.grades[0].claim);
+          const b = append(info, "button", "核对 " + selected.proof.source + " 原文 ↗", "small");
+          b.id = "inspect";
+          b.onclick = () => {
+            const probe = selected.proof;
+            openSource(probe.source);
+            const entry = positionList(opened).find((v) => v.key === probe.location);
+            const escape = (text) => text.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&");
+            const re = new RegExp(probe.needle.trim().split(/\s+/).map(escape).join("\\s+"), "i");
+            const hit = re.exec(entry.text);
+            if (hit) displaySource(probe.location, hit[0], hit.index);
+            else displaySource(probe.location);
+          };
+        }
+        const detail = append(box, "details");
+        append(detail, "summary", "本轮两份评分");
+
+        if (selected.axes) {
+          for (const [i, g] of selected.grades.entries()) {
+            append(
+              detail,
+              "p",
+              (i === 0 ? "原文核查" : "Terra 独立评阅") + "　" + g.scores.join(" / "),
+              "subtle",
+            );
+            const list = append(detail, "ul", undefined, "bodytext");
+            for (const [n, s] of g.reasons.entries()) append(list, "li", DATA.labels[n] + "　" + s);
+          }
+        } else append(detail, "p", "本轮缺稿。");
+        append(box, "p", DATA.report.footer, "muted");
+      }
+      function show(key) {
+        resetTime();
+        current = key;
+        el("round").value = key[0];
+        const item = DATA.cases[key];
+        const tabs = el("tabs");
+        tabs.replaceChildren();
+        for (const q of "ABCD") {
+          const b = append(tabs, "button", q);
+          b.dataset.slot = q;
+          b.setAttribute("aria-pressed", String(q === key[1]));
+          b.onclick = () => show(key[0] + q);
+        }
+        el("label").textContent = unmasked ? item.name + "  /  " + key : "匿名答复 " + key;
+        el("goal").textContent = item.goal;
+        el("baseline").open = false;
+        el("newLabel").textContent = "加入 2025 年以来的资料后";
+        formatted(el("old"), item.old || "没有可对照的旧答。");
+        formatted(el("new"), item.new || (unmasked ? item.why : "本轮没有可供评阅的更新稿。"));
+        const scores = el("ratings");
+        scores.hidden = !unmasked;
+        scores.replaceChildren();
+        if (unmasked && item.axes) {
+          const c = append(scores, "div", undefined, "metric");
+          for (const [i, v] of item.axes.entries()) {
+            const bin = append(c, "span", DATA.labels[i] + " ");
+            append(bin, "b", v.toFixed(1));
+          }
+          append(scores, "strong", "这条判断值得核对");
+          append(scores, "p", item.grades[0].claim, "bodytext");
+          append(scores, "p", item.cost, "subtle");
+        }
+        paintBrief();
+        home();
+        document.querySelector("article").scrollTop = 0;
+      }
+      el("round").onchange = () => show(el("round").value + "A");
+      el("reveal").hidden = !DATA.report;
+      el("reveal").onclick = () => {
+        unmasked = !unmasked;
+        el("reveal").textContent = unmasked ? "返回匿名模式" : "揭晓内核与评分";
+        el("state").textContent = unmasked ? "评审结果" : "匿名阅读";
+        show(current);
+      };
+      show("1A");
+    </script>
+  </body>
+</html>
