@@ -18,6 +18,8 @@ from .topics import Topics
 from .topic_memory import TopicMemory
 from .qa_service import QAService
 from .trace_service import TraceService
+from .research_memory import ResearchMemory
+from .active_research import ActiveResearch
 from .concepts import Concepts, build_trace
 
 
@@ -41,6 +43,8 @@ class Workspace:
         self.semantic_topics = SemanticTopics(self)
         self.traces = TraceService(self, folder)
         self.qa = QAService(self, folder)
+        self.research_memory = ResearchMemory(self.store)
+        self.research = ActiveResearch(self)
         self.concepts = Concepts(folder / "concepts.sqlite3", self.store)
         self._archive_lock = Lock()
         self._retrieval_lock = Lock()
@@ -63,6 +67,8 @@ class Workspace:
                     self._trace, access="按模型设置")
         rt.register("qa_ask", "知识库问答", "在固定资料版本中查找依据，逐项核对回答。",
                     self.qa.ask, optional=False, access="按模型设置")
+        rt.register("active_research", "主动研究", "按问题查找公开论文和反例，核验后保存依据及研究版本。",
+                    self.research.run, access="联网及所选模型")
         rt.register("qa_confirm", "确认回答", "检查原文版本，仅记录用户选中的结论。",
                     self.qa.confirm, optional=False)
         rt.register("qa_review", "复核回答", "按已核对的变更范围重新查证，保留原来的确认。",
@@ -281,7 +287,10 @@ class Workspace:
         if path == "/api/knowledge/trace":
             return self.traces.get(params.get("focus", [""])[0])
         if path == "/api/knowledge/qa":
-            return self.qa.get(params)
+            result = self.research_memory.attach(self.qa.get(params))
+            if 'threads' in result and (studies := self.research_memory.latest()):
+                result['studies'] = studies
+            return result
         if path == "/api/knowledge/stream":
             from .stream import build
             return build(self)
@@ -316,13 +325,15 @@ class Workspace:
     def post(self, path: str, data: dict[str, Any]) -> dict:
         run = self.runtime.run
         qa_step = {
+            "/api/knowledge/qa/research": ("active_research", "主动研究"),
             "/api/knowledge/qa/ask": ("qa_ask", "提问与核验"),
             "/api/knowledge/qa/confirm": ("qa_confirm", "确认回答"),
             "/api/knowledge/qa/review": ("qa_review", "变更复核"),
         }.get(path)
         if qa_step:
             name, label = qa_step
-            return run("知识库问答", label, [(name, data)])["result"]
+            result = run("知识库问答", label, [(name, data)])["result"]
+            return result if name == 'active_research' else self.research_memory.attach(result)
         if path == "/api/knowledge/trace":
             return run("研究脉络", "自动梳理", [("trace", data)])["result"]
         if path == "/api/knowledge/models":

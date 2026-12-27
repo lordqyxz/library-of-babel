@@ -41,6 +41,10 @@ CREATE TABLE IF NOT EXISTS kb_links (
     a TEXT NOT NULL REFERENCES kb_items(id), b TEXT NOT NULL REFERENCES kb_items(id),
     PRIMARY KEY (a, b), CHECK (a < b)
 );
+CREATE TABLE IF NOT EXISTS kb_studies (
+    thread_id TEXT NOT NULL, turn_id TEXT NOT NULL, version INTEGER NOT NULL,
+    body TEXT NOT NULL, PRIMARY KEY(thread_id, turn_id, version)
+);
 """
 _COLUMNS = """i.id, i.kind, v.title, v.tags, v.space, i.source, i.url, i.origin,
               COALESCE((SELECT pd.published FROM kb_publication_dates pd
@@ -285,6 +289,13 @@ class KnowledgeStore:
                space: str = "默认空间", source: str = "", url: str = "", origin: str = "",
                published: str = "") -> dict:
         """创建首个版本。非空来源标识和文件的提取文本各自唯一。"""
+        with self._db(write=True) as db:
+            return self._insert(db, kind=kind, title=title, pages=pages, tags=tags, space=space,
+                                source=source, url=url, origin=origin, published=published)
+
+    @staticmethod
+    def _insert(db, *, kind, title, pages, tags, space, source, url, origin, published):
+        """Insert using a caller-owned transaction, including multi-item intake."""
         if kind not in ("note", "file", "news"):
             raise ValueError("资料类型应为 note、file 或 news。")
         metadata = _metadata(title, tags, space)
@@ -297,21 +308,20 @@ class KnowledgeStore:
             plain = "\n".join(p["text"].strip() for p in body).replace("\r\n", "\n")
             checksum = hashlib.sha256(plain.encode("utf-8")).hexdigest()
         key = uuid4().hex
-        with self._db(write=True) as db:
-            now = _now()
-            try:
-                db.execute(
-                    "INSERT INTO kb_items VALUES (?,?,?,?,?,?,?,?,1)",
-                    (key, kind, source, url, origin, published, now, checksum),
-                )
-            except sqlite3.IntegrityError as exc:
-                field = "相同内容的文件" if "checksum" in str(exc) else "同一来源的资料"
-                raise ValueError(f"已收录{field}，请检查知识库及归档。") from None
+        now = _now()
+        try:
             db.execute(
-                "INSERT INTO kb_versions VALUES (?,?,?,?,?,?,?,?)",
-                (key, 1, *metadata, now, False, _content(db, body)),
+                "INSERT INTO kb_items VALUES (?,?,?,?,?,?,?,?,1)",
+                (key, kind, source, url, origin, published, now, checksum),
             )
-            return _get(db, key)
+        except sqlite3.IntegrityError as exc:
+            field = "相同内容的文件" if "checksum" in str(exc) else "同一来源的资料"
+            raise ValueError(f"已收录{field}，请检查知识库及归档。") from None
+        db.execute(
+            "INSERT INTO kb_versions VALUES (?,?,?,?,?,?,?,?)",
+            (key, 1, *metadata, now, False, _content(db, body)),
+        )
+        return _get(db, key)
 
     def update(self, key: str, *, title: str, tags: list[str], space: str,
                revision: int, text: str | None = None, published=_MISSING) -> dict:

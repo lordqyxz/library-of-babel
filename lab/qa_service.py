@@ -240,7 +240,7 @@ class QAService:
             for index, claim in enumerate(turn['claims']):
                 claim['canResolveReview'] = self._can_resolve(turn, claim)
                 claim['superseded'] = bool(claim.get('_superseded'))
-                claim['needsReview'] = any(r['threadId'] == out['id'] and r['turnId'] == turn['id'] and r['index'] == index for r in reviews)
+                claim['needsReview'] = any(r['threadId'] == out['id'] and r['turnId'] == turn['id'] and index in r.get('indexes', [r['index']]) for r in reviews)
                 for k in list(claim):
                     if k.startswith('_'):
                         del claim[k]
@@ -261,7 +261,7 @@ class QAService:
         return any(catalog.get(k) != v for k, v in thread['versions'].items())
 
     def _reviews(self, threads):
-        if not any(c.get('confirmed') and not c.get('_superseded') and not c.get('_pendingReview') for t in threads for turn in t['turns'] for c in turn['claims']):
+        if not any((c.get('confirmed') or c.get('_tracked')) and not c.get('_superseded') and not c.get('_pendingReview') for t in threads for turn in t['turns'] for c in turn['claims']):
             return []
         snapshot = self.workspace.store.stream_snapshot()
         active = {i['id']: i for i in snapshot['active']}
@@ -273,7 +273,7 @@ class QAService:
         for thread in threads:
             for turn in thread['turns']:
                 for index, claim in enumerate(turn['claims']):
-                    if not claim.get('confirmed') or claim.get('_superseded') or claim.get('_pendingReview'):
+                    if not (claim.get('confirmed') or claim.get('_tracked')) or claim.get('_superseded') or claim.get('_pendingReview'):
                         continue
                     refs = {ev['id']: ev for ev in claim['evidence']}
                     changes = []
@@ -294,6 +294,8 @@ class QAService:
                                         if key in active and active[key]['revision'] != revision}
                     for key in sorted((set(active) - known) | changed_reviewed):
                         item = details[key]
+                        if str(item.get('origin') or '').startswith('research:'):
+                            continue
                         connected = any((a == key and b in refs) or (b == key and a in refs) for a, b in edges)
                         if key not in candidates:
                             candidates[key] = (_terms(_match_text(item)), _source_ids(item.get('url'), item.get('origin'), item['title']), _title_entities(item['title']))
@@ -321,7 +323,20 @@ class QAService:
                     changes.sort(key=lambda c: (c['id'], c['kind']))
                     signature = json.dumps(changes, ensure_ascii=False, sort_keys=True)
                     if changes and signature != claim.get('_resolved'):
-                        reviews.append({'threadId': thread['id'], 'turnId': turn['id'], 'index': index, 'query': turn['query'], 'text': claim['text'], 'reason': '；'.join(dict.fromkeys(reasons)), 'changes': changes})
+                        entry = {'threadId': thread['id'], 'turnId': turn['id'], 'index': index, 'query': turn['query'], 'text': claim['text'], 'reason': '；'.join(dict.fromkeys(reasons)), 'changes': changes}
+                        if claim.get('_tracked') and not claim.get('confirmed'):
+                            existing = next((r for r in reviews if r.get('_auto') and r['threadId'] == thread['id'] and r['turnId'] == turn['id']), None)
+                            if existing:
+                                existing['indexes'].append(index)
+                                existing['text'] += '；' + claim['text']
+                                existing['reason'] = '；'.join(dict.fromkeys((existing['reason'] + '；' + entry['reason']).split('；')))
+                                existing['changes'] = sorted({c['id']: c for c in existing['changes'] + changes}.values(), key=lambda c: (c['id'], c['kind']))
+                                continue
+                            entry['_auto'] = True
+                            entry['indexes'] = [index]
+                        reviews.append(entry)
+        for entry in reviews:
+            entry.pop('_auto', None)
         return reviews
 
     def _all(self, db):
@@ -355,6 +370,11 @@ class QAService:
                 thread = {'id': uuid4().hex, 'keys': data['keys'], 'versions': data['versions'], 'turns': []}
         turn = self._answer(data, items, copy.deepcopy(thread['turns']))
         turn['_known'] = known
+        if turn['status'] == 'answered' and turn.get('assessment') != 'conflict':
+            for claim in turn['claims']:
+                if claim['evidence']:
+                    claim['_tracked'] = True
+                    claim['_known'] = known
         # Serialize with knowledge writes only for the final validation and commit.
         with self.workspace.store._db(write=True), self._db(write=True) as db:
             self._scope(data)
@@ -423,6 +443,7 @@ class QAService:
             claim['_reviewResolved'] = True
             claim.pop('_pendingReview', None)
         claim['confirmed'] = True
+        claim.pop('_tracked', None)
         claim['_known'] = turn.get('_known', [])
         if turn.get('_review') and not turn.get('_keptOriginal') and not any(c.get('_reviewResolved') for c in turn['claims']):
             claim['_pendingReview'] = True
@@ -462,7 +483,7 @@ class QAService:
             return {'threads': summaries, 'reviews': reviews}
 
     def review(self, data):
-        if not isinstance(data, dict):
+        if not isinstance(data, dict) or ('autoReview' in data and type(data['autoReview']) is not bool):
             raise ValueError('请求格式无效。')
         with self._db() as db:
             original = self._load(db, data.get('threadId'))
@@ -498,5 +519,21 @@ class QAService:
             current = next((r for r in self._reviews(self._all(db)) if (r['threadId'], r['turnId'], r['index']) == (original['id'], turn['id'], data['index'])), None)
             if not current or not _same_changes(current['changes'], review['changes']):
                 raise ValueError('复核材料已变化，请刷新并重新确认范围。')
+            changed = {c['id'] for c in current['changes'] if c['kind'] != 'archived'}
+            cited = {e['id'] for c in new_turn['claims'] for e in c['evidence']}
+            valid = (data.get('autoReview') is True and new_turn['status'] == 'answered'
+                     and new_turn.get('assessment') != 'conflict' and cited
+                     and changed <= cited)
+            if valid:
+                original = self._load(db, original['id'])
+                for index in current.get('indexes', [current['index']]):
+                    _, previous = self._claim(original, turn['id'], index)
+                    previous['_superseded'] = True
+                for claim in new_turn['claims']:
+                    if claim['evidence']:
+                        claim['_tracked'] = True
+                        claim['_known'] = known
+                new_turn['claims'][0]['_reviewResolved'] = True
+                self._save(db, original)
             self._save(db, thread)
         return self.get({'id': [thread['id']]})

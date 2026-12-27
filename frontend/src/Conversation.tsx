@@ -8,6 +8,8 @@ import { Textarea } from "@/components/ui/textarea"
 import { cloudName, problem, request } from "./desk"
 import type { Catalog, KnowledgeDetail } from "./knowledge"
 import type { ResearchProps } from "./Research"
+import { ResearchResult } from "./ResearchResult"
+import type { Study } from "./ResearchResult"
 
 type Evidence = { id: string; revision: number; title: string; page: number | null; excerpt: string; published?: string | null }
 type Claim = {
@@ -29,6 +31,7 @@ type Turn = {
   generator: string
   warnings: string[]
   created: string
+  studies?: Study[]
   reviewOf?: string
   reviewSource?: QAReview
   reviewResolved?: boolean
@@ -63,6 +66,7 @@ type Props = {
   backLabel?: string
   threadId?: string
   review?: { turnId: string; index: number }
+  onResearchSaved?: () => void
 }
 
 const publicationDate = (value?: string | null) => {
@@ -80,6 +84,7 @@ export function Conversation({
   backLabel,
   threadId,
   review,
+  onResearchSaved,
 }: Props) {
   const [thread, setThread] = useState<Thread | null>(null)
   const [listing, setListing] = useState<Listing>({ threads: [], reviews: [] })
@@ -95,11 +100,14 @@ export function Conversation({
   const citationMark = useRef<HTMLElement>(null)
   const scrollNext = useRef(false)
   const persistThread = (id?: string, selected?: { turnId: string; index: number }) => {
-    if (location.hash.split("/")[0] === "#answer")
+    if (location.hash.split("/")[0] === "#answer") {
+      const scope = location.hash.split("/")[1] || ""
       history.replaceState(
         { ...history.state, threadId: id, review: selected, ...(id ? {} : { question: "" }) },
         "",
+        id ? `#answer/${scope}/${id}` : (scope ? `#answer/${scope}` : "#answer"),
       )
+    }
   }
   const evidenceRequest = useRef(0)
   const [citation, setCitation] = useState<{
@@ -187,45 +195,26 @@ export function Conversation({
       setBusy(false)
     }
   }
-  const confirm = async (turnId: string, index: number, resolveReview: boolean) => {
-    if (!thread || thread.stale || submitting.current || busy) return
-    submitting.current = true
-    setBusy(true)
-    setError("")
-    try {
-      const data = await request<{ thread: Thread }>("knowledge/qa/confirm", {
-        threadId: thread.id,
-        turnId,
-        index,
-        ...(resolveReview ? { resolveReview: true } : {}),
-      })
-      setThread(data.thread)
-      await refreshList()
-    } catch (e) {
-      setError(problem(e))
-    } finally {
-      submitting.current = false
-      setBusy(false)
+  const runStudy = async (turn: Turn) => {
+    if (!thread || submitting.current || busy) return
+    if (!settings.generator) {
+      setError("请先在设置中选择生成模型，再进行主动研究。")
+      return
     }
-  }
-  const keepOriginal = async (turn: Turn) => {
-    if (!thread || thread.stale || busy || submitting.current || !turn.reviewSource ||
-        turn.reviewResolved || !turn.canKeepOriginal || turn.status !== "answered" ||
-        turn.assessment === "conflict") return
-    if (!window.confirm("确认保留原结论，并结束本次复核？")) return
+    if (!window.confirm(`主动研究将把本轮问题、旧结论、所选资料的必要片段和新摘要交给所选模型（${settings.generator}）；公开文献服务会收到检索词及公开论文编号。最多进行三次推理、检索 16 篇公开摘要。结果和实际引用的资料将自动保存在本机，不改写原文和个人判断。继续吗？`)) return
     submitting.current = true
     setBusy(true)
     setError("")
     try {
-      const data = await request<{ thread: Thread }>("knowledge/qa/confirm", {
-        threadId: thread.id,
-        turnId: turn.id,
-        keepOriginal: true,
+      const data = await request<{ thread: Thread }>("knowledge/qa/research", {
+        threadId: thread.id, turnId: turn.id, generator: settings.generator, cloudConfirmed: true,
+        expectedVersion: turn.studies?.at(-1)?.version ?? 0,
       })
       setThread(data.thread)
+      onResearchSaved?.()
       await refreshList()
     } catch (e) {
-      setError(problem(e))
+      setError(`主动研究未完成：${problem(e)}。请检查主动研究插件是否启用及模型设置，然后刷新对话后重试。`)
     } finally {
       submitting.current = false
       setBusy(false)
@@ -243,6 +232,7 @@ export function Conversation({
     try {
       const data = await request<{ thread: Thread }>("knowledge/qa/review", {
         threadId: item.threadId,
+        autoReview: true,
         turnId: item.turnId,
         index: item.index,
         method: settings.method,
@@ -407,7 +397,7 @@ export function Conversation({
       {activeReview && (
         <section className="mb-8 rounded-2xl bg-neutral-50 p-5 text-sm" aria-label="待复核">
           <h2 className="font-medium">待复核：{activeReview.query}</h2>
-          <p className="mt-2">已确认：{activeReview.text}</p>
+          <p className="mt-2">原回答：{activeReview.text}</p>
           <p className="mt-2 text-neutral-600">{cleanReason(activeReview.reason)}</p>
           <ul className="mt-2 list-inside list-disc text-neutral-600">
             {activeReview.changes.map((c, i) => (
@@ -491,14 +481,12 @@ export function Conversation({
               {turn.keptOriginal && turn.reviewResolved && (
                 <span className="ml-2 text-xs text-neutral-500">已保留原结论</span>
               )}
-              {turn.canKeepOriginal === true && !turn.reviewResolved && !thread.stale &&
-                turn.status === "answered" && turn.assessment !== "conflict" && (
-                  <Button variant="ghost" size="sm" disabled={busy} onClick={() => void keepOriginal(turn)}>
-                    保留原结论
-                  </Button>
-                )}
             </div>
           )}
+          {!!turn.studies?.length && <ResearchResult studies={turn.studies} showCitation={showCitation} />}
+          <details className={turn.studies?.length ? "mt-4" : ""} open={turn.studies?.length ? undefined : true}>
+            <summary className={turn.studies?.length ? "cursor-pointer text-xs text-neutral-500" : "hidden"}>查看原回答</summary>
+            <div className={turn.studies?.length ? "mt-3" : ""}>
           {(turn.status !== "answered" ||
             !turn.claims.length ||
             ![
@@ -557,19 +545,6 @@ export function Conversation({
                     </blockquote>
                   </details>
                 ))}
-                {turn.status === "answered" && turn.assessment !== "conflict" &&
-                  (claim.kind === "fact" || claim.kind === "excerpt") && claim.evidence.length > 0 &&
-                  !claim.confirmed && !(turn.reviewSource && !turn.reviewResolved && claim.canResolveReview === false) && (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="h-auto p-0 text-xs text-neutral-600"
-                      disabled={busy || thread.stale}
-                      onClick={() => void confirm(turn.id, index, !!turn.reviewSource && !turn.reviewResolved)}
-                    >
-                      {turn.reviewSource && !turn.reviewResolved ? "确认复核结论" : "确认此条"}
-                    </Button>
-                  )}
                 {claim.needsReview &&
                   listing.reviews.some(
                     (r) => r.threadId === thread.id && r.turnId === turn.id && r.index === index,
@@ -590,11 +565,11 @@ export function Conversation({
               </div>
             </div>
           ))}
-          {turn.status === "answered" && turn.assessment !== "conflict" && turn.reviewSource &&
-            !turn.reviewResolved && turn.claims.some((claim) =>
-              (claim.kind === "fact" || claim.kind === "excerpt") && claim.evidence.length > 0 &&
-              !claim.confirmed && claim.canResolveReview === false,
-            ) && <p className="mt-2 text-xs text-neutral-500">部分结论未引用变更材料，无法确认复核结论</p>}
+            </div>
+          </details>
+          <Button variant="ghost" size="sm" className="mt-3 px-0 text-xs text-neutral-500" disabled={busy} onClick={() => void runStudy(turn)}>
+            {turn.studies?.length ? "再次主动研究 · 联网" : "主动研究 · 联网"}
+          </Button>
           {turn.warnings?.map((w, i) => (
             <p key={i} className="mt-2 text-neutral-500">
               {w}

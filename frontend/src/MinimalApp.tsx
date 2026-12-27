@@ -29,6 +29,11 @@ import { spacesOf, type Catalog } from "./knowledge"
 type Topic = Follow
 type Screen = "vault" | "inbox" | "space" | "answer" | "compare" | "concepts" | "graph"
 type Destination = { page: Screen; id: string; state: any }
+type StudyLink = {
+  threadId: string; turnId: string; question: string; keys: string[]
+  status: "revised" | "retained" | "uncertain"; stale: boolean
+}
+const linkedThread = () => location.hash.match(/^#answer\/[^/]*\/([a-f0-9]{32})$/)?.[1]
 const screen = (): Screen => {
   const id = location.hash.slice(1).split("/")[0]
   if (id === "activity") return "inbox"
@@ -75,18 +80,21 @@ export function MinimalApp() {
     [compareIds, setCompareIds] = useState<string[]>(() => history.state?.ids || []),
     [conceptName, setConceptName] = useState(() => history.state?.name || "")
   const [qaReviews, setQaReviews] = useState<QAReview[]>([])
+  const [studyLinks, setStudyLinks] = useState<StudyLink[]>([])
   const [qaFailed, setQaFailed] = useState(false)
   const [qaRetry, setQaRetry] = useState(0)
   useEffect(() => {
     if (page !== "inbox" || !stream) return
     let current = true
     setQaReviews([])
-    void request<{ reviews: QAReview[]; threads: { id: string; keys: string[] }[] }>("knowledge/qa")
-      .then(({ reviews, threads }) => {
+    setStudyLinks([])
+    void request<{ reviews: QAReview[]; threads: { id: string; keys: string[] }[]; studies?: StudyLink[] }>("knowledge/qa")
+      .then(({ reviews, threads, studies = [] }) => {
         if (!current) return
         const members = new Set(stream.views.find((v) => v.topic.id === topicId)?.materialIds)
         const matches = new Set(threads.filter((t) => t.keys.some((k) => members.has(k))).map((t) => t.id))
         setQaReviews(topicId ? reviews.filter((r) => matches.has(r.threadId)) : reviews)
+        setStudyLinks(studies.filter((s) => !topicId || matches.has(s.threadId) || s.keys.some((k) => members.has(k))).slice(0, 3))
         setQaFailed(false)
       })
       .catch(() => {
@@ -607,6 +615,19 @@ export function MinimalApp() {
               )}
               {page === "inbox" && stream && (!topicId || selectedView) && (
                 <>
+                {studyLinks.length > 0 && (
+                  <section className="mb-6 border-b border-neutral-200 pb-4" aria-label="近期研究">
+                    <h2 className="mb-2 text-xs text-neutral-500">近期研究</h2>
+                    {studyLinks.map((study) => (
+                      <button key={study.turnId} className="flex w-full items-baseline gap-4 py-1.5 text-left text-sm hover:underline"
+                        onClick={() => go("answer", topicId, { threadId: study.threadId, from: current() })}>
+                        <span className="shrink-0 text-neutral-500">{study.stale ? "依据有变化" :
+                          { revised: "认识有变化", retained: "暂维持原结论", uncertain: "尚不确定" }[study.status]}</span>
+                        <span className="truncate">{study.question}</span>
+                      </button>
+                    ))}
+                  </section>
+                )}
                 {qaFailed ? (
                   <Button variant="ghost" size="sm" onClick={() => setQaRetry((n) => n + 1)}>
                     未能读取复核提醒，点击重试
@@ -702,7 +723,8 @@ export function MinimalApp() {
                     backLabel={backLabel}
                     settings={sets}
                     initialQuery={askQuestion}
-                    threadId={history.state?.threadId}
+                    threadId={history.state?.threadId || linkedThread()}
+                    onResearchSaved={refresh}
                     review={history.state?.review}
                   />
                 </>

@@ -24,6 +24,7 @@ REQUIRED = (
     "tools/check_stream.py", "tools/stream_ui.py", "tools/evaluate_stream.py", "docs/两入口实测.md",
     "tools/check_qa.py", "tools/evaluate_qa.py", "docs/可信问答实测.md", "docs/fixtures/qa-p0.json",
     "tools/evaluate_qa_change.py", "docs/跨来源问答盲测.md", "docs/fixtures/qa-change.json",
+    "docs/主动研究实测.md",
     "tools/check_trace.py", "tools/evaluate_trace.py", "tools/demo_papers.py", "tools/benchmark_embedded.py",
     "tools/compress_walkthroughs.py",
     "docs/自动脉络盲测.md", "docs/Agent架构.svg", "docs/知识底座与问答.md", "docs/嵌入式数据库评估.md",

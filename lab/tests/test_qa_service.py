@@ -61,6 +61,47 @@ class QATest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.service.ask(dict(self.request(), generator='cloud'))
 
+    def test_automatic_tracking_aggregates_and_resolves(self):
+        def multiple(ws, data, items, history):
+            result = response(ws, data, items, history)
+            second = dict(result['claims'][0], kind='inference', text='A second conclusion')
+            result['claims'].append(second)
+            return result
+        with patch('lab.qa_evidence.answer', side_effect=multiple):
+            thread = self.service.ask(self.request())['thread']
+            self.assertTrue(all(not c['confirmed'] for c in thread['turns'][0]['claims']))
+            added = self.create('Atlas9 update', 'Atlas9 newer evidence')
+            reminders = self.service.get({})['reviews']
+            self.assertEqual(len(reminders), 1)
+            reminder = reminders[0]
+            self.assertEqual(reminder['indexes'], [0, 1])
+            changes = [{k: c[k] for k in ('id', 'revision', 'kind')} for c in reminder['changes']]
+            draft = self.service.review(dict(threadId=thread['id'], turnId=reminder['turnId'], index=reminder['index'], changes=changes, autoReview=True))['thread']
+            self.assertTrue(draft['turns'][0]['reviewResolved'])
+            self.assertTrue(all(not c['confirmed'] for c in draft['turns'][0]['claims']))
+            self.assertEqual(self.service.get({})['reviews'], [])
+            self.assertTrue(all(c['superseded'] for c in self.service.get({'id': [thread['id']]})['thread']['turns'][0]['claims']))
+            self.assertIn(added['id'], draft['keys'])
+
+    def test_auto_review_conflict_does_not_resolve(self):
+        thread = self.service.ask(self.request())['thread']
+        self.create('Atlas9 update', 'Atlas9 newer evidence')
+        reminder = self.service.get({})['reviews'][0]
+        changes = [{k: c[k] for k in ('id', 'revision', 'kind')} for c in reminder['changes']]
+        def conflict(ws, data, items, history):
+            result = response(ws, data, items, history)
+            result['assessment'] = 'conflict'
+            return result
+        with patch('lab.qa_evidence.answer', side_effect=conflict):
+            draft = self.service.review(dict(threadId=thread['id'], turnId=reminder['turnId'], index=reminder['index'], changes=changes, autoReview=True))['thread']
+        self.assertFalse(draft['turns'][0]['reviewResolved'])
+        self.assertEqual(len(self.service.get({})['reviews']), 1)
+
+    def test_research_import_does_not_create_new_reminder(self):
+        self.service.ask(self.request())
+        self.ws.store.create(kind='note', title='Atlas9 update', pages=[(1, 'Atlas9 additional observation')], tags=['robot'], origin='research:example')
+        self.assertEqual(self.service.get({})['reviews'], [])
+
     def test_fake_evidence_rejected(self):
         def fake(ws, data, items, history):
             result = response(ws, data, items, history)
@@ -338,7 +379,10 @@ class QATest(unittest.TestCase):
         self.assertLessEqual(len(_terms(chinese)), 8192)
 
     def test_empty_reviews_skip_snapshot_and_candidates_are_cached(self):
-        self.service.ask(self.request())
+        def insufficient(ws, data, items, history):
+            return {'status': 'insufficient', 'message': '', 'method': 'bm25', 'warnings': [], 'claims': []}
+        with patch('lab.qa_evidence.answer', side_effect=insufficient):
+            self.service.ask(self.request())
         with patch.object(self.ws.store, 'stream_snapshot', side_effect=AssertionError('unexpected full read')):
             self.assertEqual(self.service.get({})['reviews'], [])
         first = self.service.ask(self.request())['thread']

@@ -148,7 +148,8 @@ class QAHttpTests(unittest.TestCase):
         self.update()
         self.api("qa/confirm", self.target(thread), 400)
         self.assertFalse(self.fetch(thread)["turns"][0]["claims"][0]["confirmed"])
-        self.assertEqual(self.api()["reviews"], [])
+        reviews = self.api()["reviews"]
+        self.assertEqual({r["turnId"] for r in reviews}, {t["id"] for t in next_thread["turns"]})
 
     def test_confirm_review_and_explicit_resolution_survive_restart(self):
         thread = self.api("qa/ask", self.ask)["thread"]
