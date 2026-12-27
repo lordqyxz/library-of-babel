@@ -71,3 +71,20 @@ def complete(system, user, invoke):
 
         return dsh_bridge.complete(system, user, counted)
     return counted(system, user)
+
+
+def deep_python():
+    import os
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1] / 'deep-runtime'
+    return root / '.venv' / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
+
+
+def deep_available():
+    return deep_python().is_file() and (deep_python().parents[2] / 'loop.py').is_file()
+
+
+def record_request():
+    state = _state.get()
+    if state is not None:
+        state['calls'] += 1

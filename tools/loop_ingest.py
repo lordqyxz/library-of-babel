@@ -139,7 +139,10 @@ def import_paper(page, base: str, title: str, body: str, published: str) -> dict
         or _text(updated) != text
     ):
         raise RuntimeError("资料保存后未通过复查。")
+    # The page keeps this dialog locked while refreshing its catalog.
+    dialog.get_by_text("成功导入 1 份", exact=False).wait_for(state="visible")
     page.keyboard.press("Escape")
+    dialog.wait_for(state="detached")
     return _summary(updated, True)
 
 

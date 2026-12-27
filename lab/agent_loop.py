@@ -55,7 +55,7 @@ class _Channel:
         self._io(self.process.stdin.write, line)
         self._io(self.process.stdin.flush)
 
-    def expect(self, expected):
+    def receive(self):
         line = self._io(self.process.stdout.readline, _LIMIT + 1)
         if len(line) > _LIMIT or not line.endswith(b"\n"):
             raise RuntimeError("研究内核的消息不完整或过长。")
@@ -63,6 +63,12 @@ class _Channel:
             message = json.loads(line.decode("utf-8"), object_pairs_hook=_object)
         except (ValueError, RecursionError):
             raise RuntimeError("研究内核的消息格式无效。") from None
+        if not isinstance(message, dict):
+            raise RuntimeError("研究内核没有返回对象。")
+        return message
+
+    def expect(self, expected):
+        message = self.receive()
         # JSON booleans and floats can compare equal to integers in Python.
         if message != expected or any(type(message[key]) is not type(value) for key, value in expected.items()):
             raise RuntimeError("研究内核的动作或结果与任务记录不符。")
@@ -79,9 +85,15 @@ def _sdk(engine):
     script = _ROOT / f"{engine}-runtime" / "loop.mjs"
     if not node or not script.is_file() or not _SDKS[engine].available():
         raise RuntimeError(f"{engine} 研究内核不可用，请检查本机依赖。")
+    with _process([node, str(script)]) as channel:
+        yield channel
+
+
+@contextmanager
+def _process(command):
     try:
         process = subprocess.Popen(
-            [node, str(script)],
+            command,
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL,
