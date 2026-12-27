@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react"
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react"
 import { BookOpenText, LibraryBig, PanelLeft, Plus, Settings2, UserMinus } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -26,7 +26,11 @@ import {
 } from "./desk"
 import { spacesOf, type Catalog } from "./knowledge"
 
+import type { Track } from "./Tracking"
+
+const PluginKernels = lazy(() => import("./PluginKernels").then((m) => ({ default: m.PluginKernels })))
 type Topic = Follow
+
 type Screen = "vault" | "inbox" | "space" | "answer" | "compare" | "concepts" | "graph"
 type Destination = { page: Screen; id: string; state: any }
 type StudyLink = {
@@ -80,6 +84,7 @@ export function MinimalApp() {
     [compareIds, setCompareIds] = useState<string[]>(() => history.state?.ids || []),
     [conceptName, setConceptName] = useState(() => history.state?.name || "")
   const [qaReviews, setQaReviews] = useState<QAReview[]>([])
+  const [tracks, setTracks] = useState<Track[]>([])
   const [studyLinks, setStudyLinks] = useState<StudyLink[]>([])
   const [qaFailed, setQaFailed] = useState(false)
   const [qaRetry, setQaRetry] = useState(0)
@@ -87,12 +92,15 @@ export function MinimalApp() {
     if (page !== "inbox" || !stream) return
     let current = true
     setQaReviews([])
+    setTracks([])
     setStudyLinks([])
-    void request<{ reviews: QAReview[]; threads: { id: string; keys: string[] }[]; studies?: StudyLink[] }>("knowledge/qa")
-      .then(({ reviews, threads, studies = [] }) => {
+    void request<{ reviews: QAReview[]; threads: { id: string; keys: string[] }[]; tracks?: Track[]; studies?: StudyLink[] }>("knowledge/qa")
+      .then(({ reviews, threads, studies = [], tracks = [] }) => {
         if (!current) return
         const members = new Set(stream.views.find((v) => v.topic.id === topicId)?.materialIds)
         const matches = new Set(threads.filter((t) => t.keys.some((k) => members.has(k))).map((t) => t.id))
+        const active = tracks.filter((t) => t.active && (!topicId || matches.has(t.threadId)))
+        setTracks(active)
         setQaReviews(topicId ? reviews.filter((r) => matches.has(r.threadId)) : reviews)
         setStudyLinks(studies.filter((s) => !topicId || matches.has(s.threadId) || s.keys.some((k) => members.has(k))).slice(0, 3))
         setQaFailed(false)
@@ -615,6 +623,20 @@ export function MinimalApp() {
               )}
               {page === "inbox" && stream && (!topicId || selectedView) && (
                 <>
+                {tracks.length > 0 && (
+                  <section className="mb-6 border-b border-neutral-200 pb-4" aria-label="追踪中的问题">
+                    <h2 className="mb-2 text-xs text-neutral-500">追踪中的问题</h2>
+                    {tracks.map((track) => (
+                      <button key={track.turnId} className="flex w-full items-center gap-4 rounded-lg py-2 text-left text-sm hover:bg-neutral-50"
+                        onClick={() => go("answer", topicId, { threadId: track.threadId, trackingTurn: track.turnId, from: current() })}>
+                        <span className="min-w-0 flex-1 truncate">{track.question}</span>
+                        <span className="shrink-0 text-xs text-neutral-500">
+                          {track.stale ? "旧依据已变化" : track.changed ? `${track.changed} 份资料待复核` : "暂无新资料"}
+                        </span>
+                      </button>
+                    ))}
+                  </section>
+                )}
                 {studyLinks.length > 0 && (
                   <section className="mb-6 border-b border-neutral-200 pb-4" aria-label="近期研究">
                     <h2 className="mb-2 text-xs text-neutral-500">近期研究</h2>
@@ -960,6 +982,9 @@ export function MinimalApp() {
                 模型与检索
               </Button>
             </div>
+            <Suspense fallback={<p className="text-sm text-neutral-500">载入插件设置…</p>}>
+              <PluginKernels />
+            </Suspense>
           </DialogContent>
         </Dialog>
       )}

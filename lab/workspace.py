@@ -20,6 +20,7 @@ from .qa_service import QAService
 from .trace_service import TraceService
 from .research_memory import ResearchMemory
 from .active_research import ActiveResearch
+from .tracking import TrackingService
 from .concepts import Concepts, build_trace
 
 
@@ -45,6 +46,7 @@ class Workspace:
         self.qa = QAService(self, folder)
         self.research_memory = ResearchMemory(self.store)
         self.research = ActiveResearch(self)
+        self.tracking = TrackingService(self)
         self.concepts = Concepts(folder / "concepts.sqlite3", self.store)
         self._archive_lock = Lock()
         self._retrieval_lock = Lock()
@@ -64,15 +66,17 @@ class Workspace:
                     self._curate)
         rt.register("compare", "研究对照", "逐项对照所选资料的原文证据。", self._compare, access="按模型设置")
         rt.register("trace", "自动梳理", "冻结早期判断，用较晚的材料检查变化并校验两端原句。",
-                    self._trace, access="按模型设置")
+                    self._trace, switchable=True, access="按模型设置")
         rt.register("qa_ask", "知识库问答", "在固定资料版本中查找依据，逐项核对回答。",
-                    self.qa.ask, optional=False, access="按模型设置")
+                    self.qa.ask, optional=False, switchable=True, access="按模型设置")
         rt.register("active_research", "主动研究", "按问题查找公开论文和反例，核验后保存依据及研究版本。",
-                    self.research.run, access="联网及所选模型")
+                    self.research.run, switchable=True, access="联网及所选模型")
+        rt.register("tracking", "持续追踪", "从问答提取可检验的判断，用指定的新资料复核并保留旧版。",
+                    self._track, switchable=True, access="按模型设置")
         rt.register("qa_confirm", "确认回答", "检查原文版本，仅记录用户选中的结论。",
                     self.qa.confirm, optional=False)
         rt.register("qa_review", "复核回答", "按已核对的变更范围重新查证，保留原来的确认。",
-                    self.qa.review, optional=False, access="按模型设置")
+                    self.qa.review, optional=False, switchable=True, access="按模型设置")
 
     def _trace(self, data: dict) -> dict:
         result = self.traces.run(data)
@@ -278,6 +282,11 @@ class Workspace:
                 added += 1
         return {"added": added}
 
+    def _track(self, data):
+        if data["_action"] == "start":
+            return self.tracking.start(data)
+        return self.tracking.review(data)
+
     def get(self, path: str, params: dict) -> dict:
         key = params.get("id", [""])[0]
         if path == "/api/knowledge":
@@ -286,8 +295,16 @@ class Workspace:
             return self.concepts.list()
         if path == "/api/knowledge/trace":
             return self.traces.get(params.get("focus", [""])[0])
+        if path == "/api/knowledge/tracking":
+            if not params:
+                return self.tracking.list()
+            if any(len(params.get(k, [])) != 1 for k in ("threadId", "turnId")):
+                raise ValueError("请选择一轮问答。")
+            return self.tracking.get(params["threadId"][0], params["turnId"][0])
         if path == "/api/knowledge/qa":
             result = self.research_memory.attach(self.qa.get(params))
+            if 'threads' in result and (tracks := self.tracking.list()['tracks']):
+                result['tracks'] = tracks
             if 'threads' in result and (studies := self.research_memory.latest()):
                 result['studies'] = studies
             return result
@@ -324,6 +341,15 @@ class Workspace:
 
     def post(self, path: str, data: dict[str, Any]) -> dict:
         run = self.runtime.run
+        if path == "/api/runtime/kernel":
+            self.runtime.set_kernel(data.get("id"), data.get("kernel"))
+            return {"tools": self.runtime.tools()}
+        if path == "/api/knowledge/tracking/pause":
+            return self.tracking.pause(data)
+        if path in ("/api/knowledge/tracking/start", "/api/knowledge/tracking/review"):
+            action = path.rsplit("/", 1)[1]
+            return run("知识库", "开始追踪" if action == "start" else "复核追踪",
+                       [("tracking", {**data, "_action": action})])["result"]
         qa_step = {
             "/api/knowledge/qa/research": ("active_research", "主动研究"),
             "/api/knowledge/qa/ask": ("qa_ask", "提问与核验"),

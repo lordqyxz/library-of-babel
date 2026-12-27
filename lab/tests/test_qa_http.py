@@ -69,6 +69,30 @@ class QAHttpTests(unittest.TestCase):
         self.api("update", dict(self.note, id=self.key, revision=1,
                                 text="Atlas9 试验的采样频率修订为 500 Hz。该数字只描述采样频率。"))
 
+    def test_tracking_uses_the_selected_turn_and_rejects_stale_or_unauthorized_requests(self):
+        self.api("tracking", expected=404, headers={})
+        self.api("tracking?threadId=x", expected=400)
+        self.api("tracking/start", {}, expected=403, headers={})
+        self.assertEqual(self.api("tracking"), {"tracks": []})
+        t = self.api("qa/ask", self.ask)["thread"]
+        key = {"threadId": t["id"], "turnId": t["turns"][0]["id"]}
+        data = dict(key, generator="cloud", expectedVersion=0)
+        self.api("tracking/start", data, 400)
+        self.complete.assert_not_called()
+        ev = t["turns"][0]["claims"][0]["evidence"][0]
+        draft = {"id":"b1", "text":"预期复测采样频率相同", "kind":"hypothesis", "condition":"条件相同",
+                 "reason":"已有采样记录", "test":"复测是否相同", "status":"baseline",
+                 "evidence":[{"key":"O1", "quote":ev["excerpt"]}]}
+        self.complete.side_effect = [json.dumps({"beliefs":[draft]}), json.dumps({"approved":["b1"]})]
+        started = self.api("tracking/start", dict(data, cloudConfirmed=True))
+        self.assertEqual(started["history"][0]["kernel"], "native")
+        self.assertEqual(self.api()["tracks"][0]["turnId"], key["turnId"])
+        self.api("tracking/start", dict(data, cloudConfirmed=True), 400)
+        self.api("tracking/pause", dict(key, expectedVersion=0, active=False), 400)
+        paused = self.api("tracking/pause", dict(key, expectedVersion=1, active=False))
+        self.assertFalse(paused["track"]["active"])
+        self.assertEqual(self.complete.call_count, 2)
+
     def test_local_access_and_invalid_input_leave_no_threads(self):
         self.api("qa", expected=404, headers={})
         self.api("qa/ask", self.ask, 403, headers={})

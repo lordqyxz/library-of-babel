@@ -5,6 +5,8 @@ __pycache__/
 .pytest_cache/
 .playwright-cli/
 frontend/node_modules/
+pi-runtime/node_modules/
+dsh-runtime/node_modules/
 .newsroom/
 tmp/
 .env

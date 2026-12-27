@@ -4,11 +4,17 @@ import json
 from http.client import HTTPException, HTTPSConnection
 
 from .chat import ChatBackend, ChatError
+from . import kernel
 
 _LIMIT = 2_000_000
 
 
 def complete(backend, system, user):
+    """Route through the selected kernel using the existing transport."""
+    return kernel.complete(system, user, lambda s, u: _native_complete(backend, s, u))
+
+
+def _native_complete(backend, system, user):
     """Use Responses for OpenAI GPT-6; leave all other backends unchanged."""
     if not (isinstance(backend, ChatBackend) and backend.cloud
             and backend._provider == "openai" and isinstance(backend.model, str)

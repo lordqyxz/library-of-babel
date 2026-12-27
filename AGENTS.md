@@ -56,6 +56,8 @@
 | 主动研究与研究版本 | `active_research.py` 编排可选插件，`research_search.py` 检索公开摘要，`research_sources.py` 分组，`research_reasoning.py` 生成和核验，`research_memory.py` 在知识库内保存可回查的版本 | `Conversation.tsx` 和 `ResearchResult.tsx`。旧回答只作对照，个人判断不自动修改 |
 | 动态、共享关注与研究脉络 | `stream.py` 使用知识库快照和关注匹配生成动态，`topics.py` 负责范围 | `stream.ts`、`ActivityFeed.tsx`、`TraceView.tsx`。保留每个来源，明确区分同源线索、手动关联、判断引用 |
 | 模型自动构图 | `trace_service.py` 校验范围与版本并冻结基线，`trace_inference.py` 准备选段、推断与核验 | `TraceInference.tsx` 和 `TraceView.tsx` 显示机器判断及来源。与人工关联、个人判断分开保存 |
+| 执行内核与插件 | `runtime.py` 保存每个插件的选择，`kernel.py` 隔离执行上下文，`agent_loop.py` 与 `research_loop.py` 执行多轮任务，`sdk_bridge.py` 负责单次模型桥接 | `PluginKernels.tsx` 位于设置内。可选依赖与 SDK 实现在根目录 `pi-runtime/` 和 `dsh-runtime/`，各自维护锁文件 |
+| 持续追踪 | `tracking.py` 管版本、范围与旧依据，`tracking_reasoning.py` 提取、比较和核验 | `Tracking.tsx` 嵌入有依据的问答，`MinimalApp.tsx` 在动态中提示候选 |
 | 主动复核 | `review.py` 抽取和比较原句，`active_review.py` 限定时序、范围与版本 | `review.ts`、`ResearchSpace.tsx`、`TopicMemory.tsx`。资料发现与已保存判断分开，只有确认后才能写入 |
 | 模型复核、全文预测与证据校验 | `semantic_topics.py`、`semantic_review.py`、`paper_passages.py`、`paper_review.py`、`semantic_transport.py` | `SemanticReview.tsx`，文件发表日期在 `ItemEditor.tsx` |
 | 云端型号与本机凭据 | `chat.py`、`model_options.py`、`credential_store.py` | `Settings.tsx` |
@@ -83,6 +85,7 @@
 .\.venv\Scripts\python.exe -m unittest discover -s lab/tests
 npm --prefix frontend ci
 npm --prefix frontend run check
+.\.venv\Scripts\python.exe tools/check_tracking.py
 npm --prefix frontend run build
 .\.venv\Scripts\python.exe tools/check_minimal.py
 .\.venv\Scripts\python.exe tools/check_stream.py

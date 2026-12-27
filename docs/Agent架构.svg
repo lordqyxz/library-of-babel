@@ -29,8 +29,8 @@ text{font-family:"Segoe UI","Microsoft YaHei",Arial,sans-serif;fill:#202523}
 <path d="M679 282 h41" fill="none" stroke="#83918e"  stroke-width="1.7" marker-end="url(#arr)"/>
 <rect x="1053" y="220" width="292" height="124" rx="14" fill="#f2faf7" stroke="#b9dbce" stroke-width="1.4"/>
 <text class="h" x="1074" y="256">Runtime</text>
-<text class="b" x="1074" y="289">检查工具、执行并记录状态</text>
-<text class="c" x="1074" y="321">runtime.py</text>
+<text class="b" x="1074" y="289">按插件选择内核，检查权限</text>
+<text class="c" x="1074" y="321">拾页 · Pi · DSH</text>
 <path d="M1012 282 h41" fill="none" stroke="#83918e"  stroke-width="1.7" marker-end="url(#arr)"/>
 <path d="M1199 344 V409 H195 V455" fill="none" stroke="#83918e"  stroke-width="1.7" marker-end="url(#arr)"/>
 <text class="k" x="54" y="386">02   自动梳理工作流</text>
@@ -72,5 +72,5 @@ text{font-family:"Segoe UI","Microsoft YaHei",Arial,sans-serif;fill:#202523}
 <text class="h" x="1019" y="746">本机分析记录</text>
 <text class="b" x="1019" y="779">封存早期结果，保留最近一次分析</text>
 <text class="c" x="1019" y="811">trace.sqlite3  /  runtime.sqlite3</text>
-<text class="b" x="54" y="893">访问云模型前确认发送范围。模型只返回候选结果，不持有数据库写入权限，也不能指定工具或浏览器目标。</text>
+<text class="b" x="54" y="893">按插件切换执行内核，沿用拾页的模型连接。工具范围和数据写入由本机服务控制，使用云端模型前确认发送范围。</text>
 </svg>

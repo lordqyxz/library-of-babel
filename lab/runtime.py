@@ -3,6 +3,7 @@
 import json
 import re
 import sqlite3
+import time
 from collections.abc import Callable
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -10,6 +11,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from threading import RLock, Thread
 from uuid import uuid4
+
+from . import kernel
 
 _MAX_STEPS = 16
 _SENSITIVE = re.compile(
@@ -38,6 +41,8 @@ class _Tool:
     access: str
     optional: bool
     enabled: bool
+    switchable: bool
+    kernel: str
 
 
 def _finish(db, key: str, steps: list[dict], status: str, error: str = "") -> None:
@@ -60,11 +65,15 @@ class Runtime:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self._lock = RLock()
         self._tools: dict[str, _Tool] = {}
+        self._availability = None
         self._active: dict[str, bool] = {}  # True 表示已请求取消。
         with self._db() as db:
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS terra_plugins (
                     id TEXT PRIMARY KEY, enabled INTEGER NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS terra_kernels (
+                    id TEXT PRIMARY KEY, kernel TEXT NOT NULL
                 );
                 CREATE TABLE IF NOT EXISTS terra_runs (
                     id TEXT PRIMARY KEY, app TEXT, label TEXT, status TEXT,
@@ -86,27 +95,50 @@ class Runtime:
             db.close()
 
     def register(self, key: str, title: str, description: str, handler: Callable[[dict], dict],
-                 *, optional: bool = True, access: str = "本机") -> None:
+                 *, optional: bool = True, access: str = "本机", switchable: bool = False) -> None:
         """注册可信内置函数，按稳定 ID 恢复上次的开关状态。"""
         if (not isinstance(key, str) or not re.fullmatch(r"[\w.:-]{1,80}", key)
-                or not _public(key, "") or not callable(handler) or type(optional) is not bool):
+                or not _public(key, "") or not callable(handler) or type(optional) is not bool
+                or type(switchable) is not bool):
             raise ValueError("请检查插件标识和执行函数。")
         with self._lock, self._db() as db:
             if key in self._tools:
                 raise ValueError("该插件已注册。")
             row = db.execute("SELECT enabled FROM terra_plugins WHERE id=?", (key,)).fetchone()
             enabled = not optional or row is None or bool(row["enabled"])
+            selected = db.execute("SELECT kernel FROM terra_kernels WHERE id=?", (key,)).fetchone()
+            selected_kernel = selected["kernel"] if selected and selected["kernel"] in ("native", "pi", "dsh") else "native"
             self._tools[key] = _Tool(key, _public(title, "内部工具", 80), description,
-                                     handler, access, optional, enabled)
+                                     handler, access, optional, enabled, switchable, selected_kernel)
 
     def tools(self) -> list[dict]:
         """只返回可展示的插件信息。"""
         with self._lock:
+            available = None
+            if any(t.switchable for t in self._tools.values()):
+                now = time.monotonic()
+                if self._availability is None or now - self._availability[0] >= 2:
+                    self._availability = (now, kernel.pi_available(), kernel.dsh_available())
+                available = self._availability
             return [
                 {"id": t.id, "title": t.title, "description": t.description,
-                 "access": t.access, "optional": t.optional, "enabled": t.enabled}
+                 "access": t.access, "optional": t.optional, "enabled": t.enabled,
+                 **({"kernel": t.kernel, "piAvailable": available[1], "dshAvailable": available[2]} if t.switchable else {})}
                 for t in self._tools.values()
             ]
+
+    def set_kernel(self, key: str, selected: str) -> None:
+        with self._lock:
+            tool = self._tools.get(key) if isinstance(key, str) else None
+            if not tool or not tool.switchable or selected not in ("native", "pi", "dsh"):
+                raise ValueError("插件或内核选择无效。")
+            if selected == "pi" and not kernel.pi_available():
+                raise ValueError("Pi 内核不可用，请检查依赖。")
+            if selected == "dsh" and not kernel.dsh_available():
+                raise ValueError("DSH 内核不可用，请检查依赖。")
+            with self._db() as db:
+                db.execute("INSERT OR REPLACE INTO terra_kernels VALUES (?,?)", (key, selected))
+            tool.kernel = selected
 
     def enable(self, key: str, enabled: bool) -> None:
         """持久修改可选工具的开关，不强制中断当前已经开始的调用。"""
@@ -185,6 +217,9 @@ class Runtime:
                         status = "cancelled"
                         break
                     step["status"] = "running"
+                    selected_kernel = tool.kernel if tool.switchable else "native"
+                    if tool.switchable:
+                        step.update(kernel=selected_kernel, kernelCalls=0)
                     if not tool.enabled:
                         raise ValueError(f"插件「{tool.title}」已停用。")
                     with self._db() as db:
@@ -195,7 +230,12 @@ class Runtime:
                     if not changed:
                         raise ValueError("工作流已中断。")
                 # 业务调用期间不持锁，另一个任务可以并发执行或提出取消请求。
-                output = tool.handler({**params, "_previous": previous})
+                with kernel.execution(selected_kernel) as kernel_state:
+                    try:
+                        output = tool.handler({**params, "_previous": previous})
+                    finally:
+                        if tool.switchable:
+                            step["kernelCalls"] = kernel_state["calls"]
                 if not isinstance(output, dict):
                     raise ValueError("插件没有返回有效结果。")
                 previous = dict(output)

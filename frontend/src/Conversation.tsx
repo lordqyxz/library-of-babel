@@ -9,6 +9,7 @@ import { cloudName, problem, request } from "./desk"
 import type { Catalog, KnowledgeDetail } from "./knowledge"
 import type { ResearchProps } from "./Research"
 import { ResearchResult } from "./ResearchResult"
+import { Tracking, type Track } from "./Tracking"
 import type { Study } from "./ResearchResult"
 
 type Evidence = { id: string; revision: number; title: string; page: number | null; excerpt: string; published?: string | null }
@@ -52,6 +53,7 @@ export type QAReview = {
   draftId?: string
 }
 type Listing = {
+  tracks?: Track[]
   threads: { id: string; title: string; updated: string; keys: string[]; stale: boolean; isReview: boolean }[]
   reviews: QAReview[]
 }
@@ -570,6 +572,16 @@ export function Conversation({
           <Button variant="ghost" size="sm" className="mt-3 px-0 text-xs text-neutral-500" disabled={busy} onClick={() => void runStudy(turn)}>
             {turn.studies?.length ? "再次主动研究 · 联网" : "主动研究 · 联网"}
           </Button>
+          {turn.claims.some((c) => c.evidence.length) && turn.status !== "conflict" && (
+            <Tracking threadId={thread.id} turnId={turn.id} generator={settings.generator}
+              busy={busy} stale={thread.stale} showCitation={showCitation}
+              autoOpen={history.state?.trackingTurn === turn.id}
+              initial={listing.tracks?.find((t) => t.threadId === thread.id && t.turnId === turn.id)}
+              onChange={(track) => setListing((prev) => ({
+                ...prev, tracks: [track, ...(prev.tracks || []).filter((t) => t.turnId !== track.turnId)],
+              }))}
+            />
+          )}
           {turn.warnings?.map((w, i) => (
             <p key={i} className="mt-2 text-neutral-500">
               {w}

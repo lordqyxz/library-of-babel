@@ -2,7 +2,7 @@
 from threading import Lock
 from urllib.parse import urlsplit
 
-from . import research_reasoning, research_search, research_sources
+from . import research_loop, research_reasoning, research_search, research_sources
 from .knowledge import _url
 
 
@@ -116,26 +116,9 @@ class ActiveResearch:
                     else [c['text'] for c in turn['claims']])
         old, limited = _originals(ws.store, thread, turn, studies[-1] if studies else None)
         question = turn['query']
-        queries = research_reasoning.plan(backend, question, baseline, old)
-        found, warnings = research_search.discover(queries)
-        if not found:
-            raise ValueError('公开文献检索未取得可用的摘要，请稍后重试。原回答未改变。')
-        known = {s['url'].casefold() for study in studies for s in study['sources'] if s['url']}
-        candidates = [r for r in _prepare_candidates(found) if r['url'].casefold() not in known]
-        old, candidates, notices = research_sources.prepare(old, candidates)
-        warnings.extend(notices)
-        if limited:
-            warnings.append('比较使用最多五份原始材料和前次研究引文的相关片段，合计不超过十份。')
-        if studies:
-            original_groups = {d['group'] for d in old if d['id'] in thread['versions']}
-            for d in old:
-                if d['id'] not in thread['versions'] and d['group'] in original_groups:
-                    warnings.append('复查署名时发现来源重叠，不作为独立验证：' + d['title'])
-        if not candidates:
-            raise ValueError('去重后没有可用的新资料，保留上次结果。')
-        new = [dict(row, key=f'N{i}') for i, row in enumerate(candidates, 1)]
-        result = research_reasoning.synthesize(backend, question, baseline, old, new)
+        result, old, new, queries, warnings = research_loop.investigate(
+            backend, question, baseline, old, studies, limited, thread)
         added = ws.research_memory.save(thread, turn, version, result, old, new, queries=queries,
-                                        searched=len(candidates), warnings=warnings, model=model)
+                                        searched=len(new), warnings=warnings, model=model)
         response = ws.research_memory.attach(ws.qa.get({'id': [thread_id]}))
-        return dict(response, _summary=f'查阅 {len(candidates)} 份摘要，新增 {added} 份引用资料')
+        return dict(response, _summary=f'查阅 {len(new)} 份摘要，新增 {added} 份引用资料')

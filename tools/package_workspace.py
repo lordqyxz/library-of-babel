@@ -26,7 +26,11 @@ REQUIRED = (
     "tools/evaluate_qa_change.py", "docs/跨来源问答盲测.md", "docs/fixtures/qa-change.json",
     "docs/主动研究实测.md",
     "tools/check_trace.py", "tools/evaluate_trace.py", "tools/demo_papers.py", "tools/benchmark_embedded.py",
-    "tools/compress_walkthroughs.py",
+    "tools/compress_walkthroughs.py", "tools/check_tracking.py",
+    "tools/compare_loops.py", "tools/loop_browser.py", "tools/loop_ingest.py",
+    "tools/benchmark_loop_overhead.py", "tools/render_loop_results.py", "docs/内核与追踪实测.md",
+    *(f"{sdk}-runtime/{name}" for sdk in ("pi", "dsh")
+      for name in ("package.json", "package-lock.json", "bridge.mjs", "loop.mjs", "loop.test.mjs")),
     "docs/自动脉络盲测.md", "docs/Agent架构.svg", "docs/知识底座与问答.md", "docs/嵌入式数据库评估.md",
     "docs/fixtures/trace-a.json", "docs/fixtures/trace-b.json",
     "examples/papers/manifest.json", "examples/papers/README.md",
@@ -59,7 +63,7 @@ TREES = {
     "frontend/public": {".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico"},
     "lab/workspace_static": {".html", ".js", ".css", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico"},
 }
-TEXT_EXTENSIONS = {".py", ".md", ".txt", ".ps1", ".json", ".html", ".ts", ".tsx", ".js", ".css", ".svg"}
+TEXT_EXTENSIONS = {".py", ".md", ".txt", ".ps1", ".json", ".html", ".ts", ".tsx", ".js", ".mjs", ".css", ".svg"}
 SECRET = re.compile(rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|\bsk-(?:proj-)?[A-Za-z0-9_-]{24,}")
 
 
