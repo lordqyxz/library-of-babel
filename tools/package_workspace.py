@@ -18,6 +18,7 @@ WALKTHROUGHS = (
     "订阅来源", "模型与检索", "跨领域检索实验",
     "极简版收录", "极简版研究复核", "极简版证据问答", "极简版沿革与对照", "极简版自建专题",
     "主动复核", "研究工具", "模型复核范围", "语义更新实测", "论文全文预测", "密钥保存与清除",
+    "动态与关注", "研究脉络",
 )
 REQUIRED = (
     "README.md", "start.ps1", "requirements.txt", ".gitignore", "news.md",
@@ -29,6 +30,7 @@ REQUIRED = (
     "tools/evaluate_documents.py", "tools/evaluate_transfer.py", "tools/check_concepts.py",
     "tools/evaluate_blind.py", "docs/检索盲测.md", "docs/fixtures/holdout.json",
     "docs/fixtures/reserve.json", "docs/fixtures/natural.json", "docs/fixtures/retrieval-results.tsv",
+    "tools/check_stream.py", "tools/stream_ui.py", "tools/evaluate_stream.py", "docs/两入口实测.md",
     "tools/check_minimal.py", "tools/replay_minimal.py", "docs/极简版实测.md",
     "tools/check_review.py", "tools/evaluate_review.py", "docs/主动复核盲测.md",
     "docs/fixtures/review-a.json", "docs/fixtures/review-b.json",

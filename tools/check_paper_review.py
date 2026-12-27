@@ -10,6 +10,7 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools.replay_minimal import isolated, layout
+from tools.stream_ui import open_research
 
 
 def button(scope, name):
@@ -79,7 +80,7 @@ def run(browser, width, height):
             expect(sheet.get_by_text('发布于 2024-01-01')).to_be_visible()
             button(sheet, '关闭面板').click()
 
-            page.goto(base + '#space/embodied', wait_until='networkidle')
+            open_research(page, base)
             button(page, '模型复核').click()
             dialog = page.get_by_role('dialog')
             button(dialog, '前往模型与检索').click()

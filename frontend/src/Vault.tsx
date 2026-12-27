@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 import { ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, FileText, FileUp, FolderOpen, LoaderCircle, MessageCircle, Newspaper, NotebookPen, Plus, Search, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -22,10 +22,10 @@ export function SpaceField({space, setSpace, catalog}:{space:string;setSpace:(s:
 type Props={
  catalog:Catalog; open:(id:string|null)=>void; refresh:()=>Promise<void>; notify:(s:string)=>void
  ask:(ids:string[])=>void; compare:(ids:string[])=>void; news:Story[]; goNews:()=>void; story:(s:Story)=>void
- space:string; setSpace:(s:string)=>void; minimal?:boolean;onAdd?:()=>void
+ space:string; setSpace:(s:string)=>void; minimal?:boolean;onAdd?:()=>void; scoped?:boolean; headerActions?:ReactNode
 }
 
-export function Vault({catalog,open,refresh,notify,ask,compare,news,goNews,story,space,setSpace,minimal,onAdd}:Props){
+export function Vault({catalog,open,refresh,notify,ask,compare,news,goNews,story,space,setSpace,minimal,onAdd,scoped,headerActions}:Props){
  const [filter,setFilter]=useState("all"),[search,setSearch]=useState(""),[limit,setLimit]=useState(35)
  const [checked,setChecked]=useState<string[]>([]),[samples,setSamples]=useState(false)
  const [files,setFiles]=useState<File[]>([]),[target,setTarget]=useState("默认空间"),[busy,setBusy]=useState(false),[errors,setErrors]=useState<string[]>([])
@@ -33,7 +33,8 @@ export function Vault({catalog,open,refresh,notify,ask,compare,news,goNews,story
  const [matches,setMatches]=useState<{key:string; ids:string[]}|null>(null)
  const [searchError,setSearchError]=useState("")
  const query=search.trim()
- const searchKey=filter==="archived"?"1":"0"
+ const activeFilter=scoped&&filter==="archived"?"all":filter
+ const searchKey=activeFilter==="archived"?"1":"0"
  useEffect(()=>{
   if(!query){setMatches(null);setSearchError("");return}
   let active=true
@@ -46,14 +47,15 @@ export function Vault({catalog,open,refresh,notify,ask,compare,news,goNews,story
   return ()=>{active=false;window.clearTimeout(timer)}
  },[query,searchKey,catalog])
  const matched=matches?.key===query+"\0"+searchKey?new Set(matches.ids):null
- const all=filter==="archived"?catalog.archived:catalog.items
- const list=all.filter(i=>(!space||i.space===space)&&(filter==="all"||filter==="archived"||i.kind===filter)&&
+ const all=activeFilter==="archived"?catalog.archived:catalog.items
+ const list=all.filter(i=>(!space||i.space===space)&&(activeFilter==="all"||activeFilter==="archived"||i.kind===activeFilter)&&
   (!query||!!matched?.has(i.id)))
  const ids=list.filter(i=>checked.includes(i.id)&&!i.archived).map(i=>i.id)
  const initial=!catalog.items.length&&!catalog.archived.length
  const visible=new Set([...catalog.items,...catalog.archived].map(i=>i.origin))
  const suggestions=news.filter(s=>!visible.has("news:"+s.articles[0].id)).slice(0,3)
- useEffect(()=>{setLimit(35);setChecked([])},[space,filter,search])
+ useEffect(()=>{setLimit(35);setChecked([])},[space,activeFilter,search,scoped])
+ useEffect(()=>{if(scoped&&filter==="archived")setFilter("all")},[scoped,filter])
  function toggle(id:string){
    if(!checked.includes(id)&&checked.length>=100){notify("一次最多选择 100 条");return}
    setChecked(old=>old.includes(id)?old.filter(k=>k!==id):[...old,id])
@@ -80,7 +82,8 @@ export function Vault({catalog,open,refresh,notify,ask,compare,news,goNews,story
  }
  return <>
   <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-    <h1 className="text-[30px] leading-tight font-medium tracking-tight sm:text-[32px]">知识库</h1>
+    <h1 className={minimal?"text-[28px] leading-[36px] font-semibold":"text-[30px] leading-tight font-medium tracking-tight sm:text-[32px]"}>知识库</h1>
+    {minimal&&headerActions&&<div className="flex min-w-0 flex-wrap items-center gap-2">{headerActions}</div>}
     {!minimal&&<div className="flex gap-2">
     <input ref={ref} className="hidden" type="file" multiple accept=".pdf,.md,.txt" onChange={e=>{setFiles(Array.from(e.target.files||[]));setTarget(space||"默认空间");setErrors([]);e.target.value=""}}/>
     <Button variant="outline" className="rounded-full" onClick={()=>ref.current?.click()}><FileUp/>导入文件</Button>
@@ -89,9 +92,9 @@ export function Vault({catalog,open,refresh,notify,ask,compare,news,goNews,story
   </div>
   {initial&&!minimal&&<div className="mb-7 border-y border-neutral-200 py-5"><div className="flex flex-wrap items-center justify-between gap-4"><div><p className="font-medium">从资料开始</p><p className="mt-1 text-sm leading-6 text-neutral-500">导入文件、新建笔记，或试用机器人研究示例。</p></div><Button variant="outline" className="rounded-full" onClick={example} disabled={samples}>{samples?<LoaderCircle className="animate-spin"/>:null}导入示例资料<ArrowRight/></Button></div></div>}
   <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-   <div className="flex flex-wrap gap-1">
-    {Object.entries({all:"全部",...kinds,archived:"已归档"}).map(([k,v])=>
-     <button key={k} className={cn("rounded-full px-3 py-1.5 text-sm transition-colors",filter===k?"bg-neutral-900 text-white":"text-neutral-600 hover:bg-neutral-100")} aria-pressed={filter===k} onClick={()=>setFilter(k)}>{v}</button>)}
+   <div className={minimal?"flex flex-wrap gap-6":"flex flex-wrap gap-1"}>
+    {Object.entries({all:"全部",...kinds,...(minimal&&scoped?{}:{archived:"已归档"})}).map(([k,v])=>
+     <button key={k} className={minimal?cn("border-b-2 px-0 py-2 text-sm transition-colors",activeFilter===k?"border-neutral-800 font-medium text-neutral-900":"border-transparent text-neutral-500 hover:text-neutral-900"):cn("rounded-full px-3 py-1.5 text-sm transition-colors",activeFilter===k?"bg-neutral-900 text-white":"text-neutral-600 hover:bg-neutral-100")} aria-pressed={activeFilter===k} onClick={()=>setFilter(k)}>{v}</button>)}
    </div>
    <div className="flex max-w-full items-center gap-2">
     <DropdownMenu><DropdownMenuTrigger asChild><Button className="max-w-[128px] rounded-full font-normal" size="sm" variant="ghost"><FolderOpen/><span className="truncate">{space||"全部空间"}</span><ChevronDown/></Button></DropdownMenuTrigger>
@@ -101,10 +104,10 @@ export function Vault({catalog,open,refresh,notify,ask,compare,news,goNews,story
   </div>
   {searchError?<p role="alert" className="border-y py-8 text-sm text-red-700">搜索失败：{searchError}</p>:query&&!matched?<p role="status" className="border-y py-8 text-sm text-neutral-500">正在搜索知识库…</p>:list.length>0?<div>
    <div className="flex min-h-12 flex-wrap items-center gap-2 border-y px-2 py-2 text-xs text-neutral-500">
-   {filter!=="archived"&&<Checkbox aria-label="选择当前列表" checked={ids.length===Math.min(100,list.length)?true:ids.length?"indeterminate":false} onCheckedChange={()=>setChecked(ids.length?[]:list.slice(0,100).map(i=>i.id))}/>}
+   {activeFilter!=="archived"&&<Checkbox aria-label="选择当前列表" checked={ids.length===Math.min(100,list.length)?true:ids.length?"indeterminate":false} onCheckedChange={()=>setChecked(ids.length?[]:list.slice(0,100).map(i=>i.id))}/>}
    {ids.length?<><span>已选 {ids.length} 条</span><button onClick={()=>setChecked([])} className="underline">清空</button></>:<span>{list.length} 条资料 · 最近更新</span>}
    {ids.length>=2&&ids.length<=4&&<Button size="sm" variant="outline" className="rounded-full" onClick={()=>compare(ids)}>研究对照</Button>}
-   {filter!=="archived"&&<Button size="sm" variant={ids.length?"default":"outline"} className="ml-auto rounded-full" onClick={()=>ask(ids.length?ids:list.slice(0,100).map(i=>i.id))}><MessageCircle/>{ids.length?"向选中资料提问":list.length>100?"向前 100 条提问":"向这些资料提问"}</Button>}
+   {activeFilter!=="archived"&&<Button size="sm" variant={ids.length?"default":"outline"} className="ml-auto rounded-full" onClick={()=>ask(ids.length?ids:list.slice(0,100).map(i=>i.id))}><MessageCircle/>{ids.length?"向选中资料提问":list.length>100?"向前 100 条提问":"向这些资料提问"}</Button>}
    </div>
    {list.slice(0,limit).map(i=>{
      const Icon=icons[i.kind]
@@ -120,14 +123,14 @@ export function Vault({catalog,open,refresh,notify,ask,compare,news,goNews,story
        <ArrowUpRight size={18} className="mt-1 shrink-0 text-neutral-400 group-hover:text-black"/>
        </button></div>})}
     {list.length>limit&&<Button className="mx-auto mt-6 flex rounded-full" variant="outline" onClick={()=>setLimit(limit+35)}>加载更多</Button>}
-  </div>:initial&&!search&&filter==="all"&&!space&&minimal?<div className="border-t py-24 text-center"><p className="text-neutral-600">还没有资料</p><p className="mt-2 text-sm text-neutral-500">添加文件或笔记，开始建立知识库。</p><div className="mt-5 flex justify-center gap-2"><Button onClick={onAdd}>添加资料</Button><Button variant="outline" onClick={goNews}>进入待阅读</Button></div></div>:initial&&!search&&filter==="all"&&!space?<section className="mt-7">
+  </div>:initial&&!search&&activeFilter==="all"&&!space&&minimal&&scoped?<div className="border-t py-16 text-center text-sm text-neutral-500">当前关注暂无资料。可以从动态收录，或在知识库中关联已有资料。</div>:initial&&!search&&activeFilter==="all"&&!space&&minimal?<div className="border-t py-24 text-center"><p className="text-neutral-600">还没有资料</p><p className="mt-2 text-sm text-neutral-500">添加文件或笔记，开始建立知识库。</p><div className="mt-5 flex justify-center gap-2"><Button onClick={onAdd}>添加资料</Button><Button variant="outline" onClick={goNews}>进入动态</Button></div></div>:initial&&!search&&activeFilter==="all"&&!space?<section className="mt-7">
     <div className="flex items-center justify-between border-b pb-3"><h2 className="text-base font-semibold">来自新闻情报</h2><Button size="sm" variant="ghost" className="rounded-full font-normal" onClick={goNews}>浏览全部<ArrowRight/></Button></div>
     {suggestions.map(s=><button key={s.id} className="group flex w-full items-center gap-4 border-b py-5 text-left" onClick={()=>story(s)}>
       <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#f5f5f4]"><Newspaper size={19}/></span>
       <span className="min-w-0 flex-1"><span className="mb-1 block text-xs text-neutral-500">{s.articles[0].source}　·　{dateText(s.published)}　·　{s.topic}</span><span className="line-clamp-2 font-medium group-hover:underline">{s.title}</span></span><ArrowUpRight size={18} className="text-neutral-500"/>
     </button>)}
     {!suggestions.length&&<p className="py-6 text-sm leading-6 text-neutral-500">这里会展示订阅中的近期研究。打开报道后，可将其保存到知识库。</p>}
-  </section>:<div className="border-y py-16 text-center text-sm text-neutral-500">{filter==="archived"&&!search?"这个范围暂时没有归档资料。":"没有匹配的资料。"}<button className="ml-2 underline" onClick={()=>{setSearch("");setFilter("all");setSpace("")}}>查看全部资料</button></div>}
+  </section>:<div className="border-y py-16 text-center text-sm text-neutral-500">{activeFilter==="archived"&&!search?"这个范围暂时没有归档资料。":"没有匹配的资料。"}<button className="ml-2 underline" onClick={()=>{setSearch("");setFilter("all");setSpace("")}}>查看全部资料</button></div>}
   <Dialog open={files.length>0} onOpenChange={v=>{if(!v&&!busy)setFiles([])}}><DialogContent>
     <DialogHeader><DialogTitle>导入知识库</DialogTitle><DialogDescription>保存文字和原页码，原文件留在原处。文本型 PDF 每份上限 40 MiB，TXT 和 Markdown 每份上限 10 MiB。</DialogDescription></DialogHeader>
     <div className="max-h-36 overflow-y-auto text-sm">{files.map((f,i)=><div key={i} className="truncate py-1">{f.name}</div>)}</div>

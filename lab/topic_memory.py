@@ -110,27 +110,29 @@ class TopicMemory:
                        statement, reason, impact, _now(), json.dumps(snapshots, ensure_ascii=False)))
         return memory_id
 
-    def list(self, key, materials, asof, *, compute_pending=True):
+    def list(self, key, materials, asof, *, compute_pending=True, states=None):
         with closing(self.topics._connect()) as db:
             records = db.execute("SELECT id,revision FROM topic_memories WHERE topic=? ORDER BY rowid DESC", (key,)).fetchall()
-            result = [self._get(db, key, row["id"], row["revision"], materials, asof, compute_pending=compute_pending) for row in records]
+            result = [self._get(db, key, row["id"], row["revision"], materials, asof, compute_pending=compute_pending, states=states) for row in records]
         return result
 
-    def _get(self, db, key, memory_id, revision, materials, asof, *, compute_pending=True):
+    def _get(self, db, key, memory_id, revision, materials, asof, *, compute_pending=True, states=None):
         rows = db.execute("SELECT * FROM topic_memory_entries WHERE memory=? ORDER BY revision DESC", (memory_id,)).fetchall()
         history, reviewed, features, dates = [], set(), set(), []
-        states = {item["id"]: item for item in self.topics.store.list_items() + self.topics.store.list_items(archived=True)}
+        if states is None:
+            states = {item["id"]: item for item in self.topics.store.list_items() + self.topics.store.list_items(archived=True)}
         for row in rows:
             entry = {k: row[k] for k in ("revision", "statement", "reason", "impact", "created")}
             entry["evidence"] = json.loads(row["evidence"])
             for e in entry["evidence"]:
                 reviewed.add((e["id"], e["revision"]))
-                if e["published"]:
+                if compute_pending and e["published"]:
                     dates.append(datetime.fromisoformat(e["published"]))
                 state = states.get(e["id"])
                 e["stale"] = not state or state["revision"] != e["revision"]
                 e["archived"] = bool(state and state["archived"])
-                features.update(_material_words({"title": e["title"], "pages": [{"text": e["excerpt"]}]}))
+                if compute_pending:
+                    features.update(_material_words({"title": e["title"], "pages": [{"text": e["excerpt"]}]}))
             history.append(entry)
         pending = []
         if not compute_pending:

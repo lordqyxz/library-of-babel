@@ -255,6 +255,9 @@ class Workspace:
             return self.catalog()
         if path == "/api/knowledge/concepts":
             return self.concepts.list()
+        if path == "/api/knowledge/stream":
+            from .stream import build
+            return build(self)
         if path == "/api/knowledge/topics":
             return self.topics.all(index=params.get("index") == ["1"])
         if path == "/api/knowledge/topic":
@@ -296,6 +299,9 @@ class Workspace:
         if path == "/api/knowledge/topic/create":
             key = self.topics.create(data)
             return self.get("/api/knowledge/topic", {"id": [key]})
+        if path == "/api/knowledge/topic/follow":
+            self.topics.set_following(data.get("id"), data.get("revision"), data.get("following"))
+            return {"ok": True}
         if path == "/api/knowledge/topic/link":
             from .knowledge import _get
             key, item, revision = data.get("id"), data.get("item"), data.get("itemRevision")

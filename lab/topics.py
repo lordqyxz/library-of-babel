@@ -214,6 +214,7 @@ class Topics:
                 CREATE TABLE IF NOT EXISTS topics (id TEXT PRIMARY KEY, name TEXT NOT NULL,
                     question TEXT NOT NULL, keywords TEXT NOT NULL, feeds TEXT NOT NULL,
                     revision INTEGER NOT NULL, updated TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS topic_unfollowed (topic TEXT PRIMARY KEY);
                 CREATE TABLE IF NOT EXISTS topic_dismissed (topic TEXT NOT NULL, article TEXT NOT NULL,
                     PRIMARY KEY(topic, article));
                 CREATE TABLE IF NOT EXISTS topic_materials (topic TEXT NOT NULL, item TEXT NOT NULL,
@@ -309,6 +310,24 @@ class Topics:
             if not changed:
                 raise ValueError("专题设置已更新，请刷新后重试。")
 
+    def set_following(self, key, revision, following):
+        if type(following) is not bool:
+            raise ValueError("关注状态须为布尔值。")
+        with self.guard(key, revision) as db:
+            stopped = db.execute("SELECT 1 FROM topic_unfollowed WHERE topic=?", (key,)).fetchone()
+            if following and stopped:
+                db.execute("DELETE FROM topic_unfollowed WHERE topic=?", (key,))
+            elif not following and not stopped:
+                db.execute("INSERT INTO topic_unfollowed VALUES (?)", (key,))
+            else:
+                return
+            db.execute("UPDATE topics SET revision=revision+1, updated=? WHERE id=?", (_now(), key))
+
+    def unfollowed(self):
+        with closing(self._connect()) as db:
+            return [dict(row) for row in db.execute(
+                "SELECT t.id,t.name,t.revision FROM topics t JOIN topic_unfollowed u ON u.topic=t.id ORDER BY t.rowid")]
+
     def dismiss(self, key: str, article: str, remove: bool = False) -> None:
         with closing(self._connect()) as db, db:
             if remove:
@@ -320,12 +339,12 @@ class Topics:
         with closing(self._connect()) as db, db:
             db.execute("INSERT OR IGNORE INTO topic_materials VALUES (?,?)", (key, item))
 
-    def view(self, key: str, *, include_known: bool = False, with_baselines: bool = True) -> dict:
+    def view(self, key: str, *, include_known: bool = False, with_baselines: bool = True, snapshot=None) -> dict:
         topic = self.settings(key)
         with closing(self._connect()) as db:
             dismissed = {r[0] for r in db.execute("SELECT article FROM topic_dismissed WHERE topic=?", (key,))}
             linked = {r[0] for r in db.execute("SELECT item FROM topic_materials WHERE topic=?", (key,))}
-        active, archived = self.store.list_items(), self.store.list_items(archived=True)
+        active, archived = (snapshot["active"], snapshot["archived"]) if snapshot is not None else (self.store.list_items(), self.store.list_items(archived=True))
         known_origins = {item["origin"] for item in active + archived if item["origin"]}
         known_urls = {item["url"] for item in active + archived if item["url"]}
         end = date.fromisoformat(today())
@@ -333,7 +352,7 @@ class Topics:
         start = end - timedelta(days=29)
         candidates, hidden = [], []
         default_profile = _default_profile(key, topic)
-        for article in self.news.ledger.articles():
+        for article in (snapshot["articles"] if snapshot is not None else self.news.ledger.articles()):
             try:
                 day = date.fromisoformat(article["published"][:10])
             except (TypeError, ValueError):
@@ -392,7 +411,7 @@ class Topics:
         materials = []
         details = {}
         for item in active:
-            full = self.store.get(item["id"])
+            full = snapshot["details"][item["id"]] if snapshot is not None else self.store.get(item["id"])
             hits = _topic_hits(key, topic, " ".join([full["title"], *full["tags"], full["space"],
                                       *(page["text"] for page in full["pages"])]), default_profile)
             if hits or item["id"] in linked:

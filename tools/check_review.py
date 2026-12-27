@@ -11,6 +11,7 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools.replay_minimal import isolated, layout
+from tools.stream_ui import open_research
 
 
 OLD = "温室番茄在模拟条件下测得叶片温度为 24℃。"
@@ -36,7 +37,7 @@ def run(browser, width, height):
         proposal = next(p for p in initial['proposals'] if p['evidence']['id'] == old['id'])
         assert any(e['id'] == new['id'] for e in proposal['pending']), '真实复核接口未生成合成材料对照'
         assert not initial['memories']
-        page.goto(base + '#space/embodied', wait_until='networkidle')
+        open_research(page, base)
         expect(page.get_by_role('heading', name='主动复核', exact=True)).to_be_visible()
         section = page.locator('section').filter(has=page.get_by_role('heading', name='主动复核', exact=True))
         card = section.locator('article').first
@@ -87,22 +88,20 @@ def run(browser, width, height):
         expect(page.get_by_text('第 1 版', exact=False).first).to_be_visible()
         aside = page.locator('aside')
         expect(button(aside, '知识库')).to_be_visible()
-        expect(button(aside, '待阅读')).to_be_visible()
-        tools = button(aside, '研究工具')
-        expect(tools).to_have_attribute('aria-expanded', 'false')
-        expect(button(aside, '概念沿革')).to_have_count(0)
-        expect(button(aside, '知识图谱')).to_have_count(0)
-        expect(button(aside, '研究对照')).to_have_count(0)
-        tools.focus()
-        page.keyboard.press('Enter')
-        expect(tools).to_have_attribute('aria-expanded', 'true')
-        for name, route in [('概念沿革', '#concepts'), ('知识图谱', '#graph'), ('研究对照', '#compare')]:
-            button(aside, name).click()
-            expect(page).to_have_url(re.compile(re.escape(route)))
-            layout(page)
-            button(aside, '具身智能').click()
-            expect(page).to_have_url(re.compile(r'#space/embodied'))
-            expect(page.get_by_role('heading', name='主动复核', exact=True)).to_be_visible()
+        expect(button(aside, '动态')).to_be_visible()
+        expect(button(aside, '研究工具')).to_have_count(0)
+        button(aside, '知识库').click()
+        expect(page).to_have_url(re.compile(r'#vault/embodied'))
+        expect(page.get_by_role('main')).to_contain_text('关注：具身智能')
+        button(page.get_by_role('main'), '研究脉络').click()
+        expect(page.get_by_role('heading', name='研究脉络', exact=True)).to_be_visible()
+        expect(page.get_by_label('关注范围')).to_contain_text('具身智能')
+        layout(page)
+        button(page.get_by_role('main'), '返回').click()
+        button(aside, '动态').click()
+        expect(page).to_have_url(re.compile(r'#inbox/embodied'))
+        button(page.get_by_role('main'), '研究判断').click()
+        expect(page.get_by_role('heading', name='主动复核', exact=True)).to_be_visible()
         layout(page)
         print(json.dumps({'viewport': [width, height], 'review': 'passed', 'cancel': 'passed',
                           'save_and_history': 'passed', 'navigation': 'passed'}, ensure_ascii=False), flush=True)

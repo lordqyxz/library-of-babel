@@ -220,6 +220,26 @@ class KnowledgeStore:
             )
             return [_unpack(row) for row in rows]
 
+    def stream_snapshot(self) -> dict:
+        """Read the catalog, active pages and active links in one snapshot."""
+        with self._db() as db:
+            active_details = [_unpack(row) for row in db.execute(
+                _CURRENT + " AND v.archived=0 ORDER BY v.updated DESC, v.rowid DESC")]
+            archived = [_unpack(row) for row in db.execute(
+                f"SELECT {_COLUMNS} {_FROM} WHERE v.revision=i.current AND v.archived=1 "
+                "ORDER BY v.updated DESC, v.rowid DESC")]
+            edges = [(row[0], row[1]) for row in db.execute("""
+                WITH active AS (
+                    SELECT i.id FROM kb_items i JOIN kb_versions v
+                    ON i.id=v.id AND i.current=v.revision WHERE v.archived=0
+                )
+                SELECT a,b FROM kb_links WHERE a IN active AND b IN active ORDER BY a,b
+            """)]
+        active = [{key: value for key, value in item.items() if key != 'pages'}
+                  for item in active_details]
+        return {'active': active, 'archived': archived,
+                'details': {item['id']: item for item in active_details}, 'edges': edges}
+
     def get(self, key: str) -> dict:
         """返回一份资料的当前详情，含已归档资料。"""
         with self._db() as db:

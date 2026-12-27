@@ -1,15 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react"
-import {
-  BookOpenText,
-  ChevronDown,
-  LibraryBig,
-  Network,
-  PanelLeft,
-  Plus,
-  Route,
-  Settings2,
-  Layers,
-} from "lucide-react"
+import { BookOpenText, LibraryBig, PanelLeft, Plus, Settings2, UserMinus } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
@@ -18,55 +8,48 @@ import { ItemPanel } from "./ItemPanel"
 import { Compare } from "./Compare"
 import { Concepts } from "./Concepts"
 import { ResearchSpace } from "./ResearchSpace"
-import { RelationMap } from "./RelationMap"
-import { reviewRows, type Proposal } from "./review"
-import type { Memory } from "./TopicMemory"
+import { ActivityFeed } from "./ActivityFeed"
+import { TraceView } from "./TraceView"
+import type { StreamData, Follow } from "./stream"
 import { Preferences, type Prefs } from "./Settings"
-import { bjDay, checkFileSize, cloudName, problem, request, read, keep, type Desk, type Library } from "./desk"
+import {
+  bjDay,
+  checkFileSize,
+  cloudName,
+  problem,
+  request,
+  read,
+  keep,
+  type Desk,
+  type Library,
+  type Sync,
+} from "./desk"
 import { spacesOf, type Catalog } from "./knowledge"
 
-type Topic = { id: string; name: string; question: string; revision: number; pending?: number }
-type Candidate = {
-  id: string
-  title: string
-  source: string
-  published: string
-  summary: string
-  url: string
-  feed?: string
-  reasons: string[]
-}
-type TopicView = {
-  topic: Topic
-  candidates: Candidate[]
-  dismissed: Candidate[]
-  memories?: Memory[]
-  proposals?: Proposal[]
-}
+type Topic = Follow
 type Screen = "vault" | "inbox" | "space" | "answer" | "compare" | "concepts" | "graph"
 type Destination = { page: Screen; id: string; state: any }
 const screen = (): Screen => {
   const id = location.hash.slice(1).split("/")[0]
-  if (id === "topics")
-    return location.hash.split("/")[1] && location.hash.split("/")[1] !== "all" ? "space" : "inbox"
-  return (["inbox", "space", "answer", "compare", "concepts", "graph"] as string[]).includes(id)
+  if (id === "activity") return "inbox"
+  if (id === "topics") return "inbox"
+  return (["vault", "inbox", "space", "answer", "compare", "concepts", "graph"] as string[]).includes(id)
     ? (id as Screen)
-    : "vault"
+    : "inbox"
 }
 const hashId = () => {
   try {
     const id = decodeURIComponent(location.hash.split("/")[1] || "")
     return location.hash.startsWith("#topics/") && id === "all" ? "" : id
   } catch {
-    return ""
+    return "__invalid_focus__"
   }
 }
-const safe = (url: string) => (/^https?:\/\/[^\s<>]+$/i.test(url) ? url : undefined)
 export function MinimalApp() {
   const [page, setPage] = useState<Screen>(screen),
     [topicId, setTopicId] = useState(hashId),
     [topics, setTopics] = useState<Topic[]>([]),
-    [views, setViews] = useState<TopicView[]>([])
+    [stream, setStream] = useState<StreamData | null>(null)
   const [catalog, setCatalog] = useState<Catalog>({ items: [], archived: [], edges: [] }),
     [loaded, setLoaded] = useState(false),
     [error, setError] = useState(""),
@@ -82,7 +65,6 @@ export function MinimalApp() {
   const [panel, setPanel] = useState<string | null | undefined>(),
     [modal, setModal] = useState<"add" | "topic" | "link" | "settings" | "models" | null>(null),
     [collapsed, setCollapsed] = useState(false)
-  const [toolsOpen, setToolsOpen] = useState(() => ["concepts", "graph", "compare"].includes(screen()))
   const [space, setSpace] = useState(""),
     [newName, setNewName] = useState(""),
     [newQuestion, setNewQuestion] = useState(""),
@@ -97,8 +79,9 @@ export function MinimalApp() {
   const [compareFocus, setCompareFocus] = useState(() => history.state?.focus || "")
   const [compareQuestion, setCompareQuestion] = useState(() => history.state?.compareQuestion || "")
   const [importResult, setImportResult] = useState<{ count: number; failures: string[] } | null>(null)
-  const [initialGenerate, setInitialGenerate] = useState(false),
-    [loadingTopics, setLoadingTopics] = useState(true)
+  const [initialGenerate, setInitialGenerate] = useState(false)
+  const locationRef = useRef({ page, topicId, returnTo })
+  locationRef.current = { page, topicId, returnTo }
   const file = useRef<HTMLInputElement>(null),
     seq = useRef(0),
     toast = useRef(0)
@@ -109,50 +92,30 @@ export function MinimalApp() {
   }
   const load = useCallback(async () => {
     const token = ++seq.current
-    setLoadingTopics(true)
-    const [catalogResult, topicsResult] = await Promise.allSettled([
-      request<Catalog>("knowledge"),
-      request<{ topics: Topic[] }>("knowledge/topics?index=1"),
-    ])
-    if (token !== seq.current) return
-    if (catalogResult.status === "fulfilled") setCatalog(catalogResult.value)
-    else setError(problem(catalogResult.reason))
-    setLoaded(true)
-    if (topicsResult.status === "rejected") {
-      setError(problem(topicsResult.reason))
-      setLoadingTopics(false)
-      setFailedTopics(["全部专题"])
-      return
-    }
-    setTopics(topicsResult.value.topics)
-    const results = await Promise.allSettled(
-      topicsResult.value.topics.map((x) =>
-        request<TopicView>("knowledge/topic?id=" + encodeURIComponent(x.id) + "&compact=1"),
-      ),
-    )
-    if (token !== seq.current) return
-    setLoadingTopics(false)
-    setViews(results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : [])))
-    setFailedTopics(
-      results.flatMap((r, i) => (r.status === "rejected" ? [topicsResult.value.topics[i].id] : [])),
-    )
-    if (catalogResult.status === "fulfilled") setError("")
-  }, [])
-  const retryTopic = async (id: string) => {
-    setError("")
-    if (id === "全部专题") {
-      await load()
-      return
-    }
-    const token = seq.current
     try {
-      const view = await request<TopicView>("knowledge/topic?id=" + encodeURIComponent(id) + "&compact=1")
+      const data = await request<StreamData>("knowledge/stream")
       if (token !== seq.current) return
-      setViews((current) => [...current.filter((v) => v.topic.id !== id), view])
-      setFailedTopics((current) => current.filter((x) => x !== id))
+      setStream(data)
+      setCatalog(data.catalog)
+      setTopics([
+        ...data.views.map((v) => v.topic),
+        ...data.failed.map((f) => ({ ...f, question: "", revision: 0, keywords: [], feeds: [] })),
+      ])
+      setFailedTopics(data.failed.map((x) => x.id))
+      setError("")
     } catch (e) {
+      if (token !== seq.current) return
+      setStream(null)
       setError(problem(e))
+      setFailedTopics(["全部关注"])
+    } finally {
+      if (token === seq.current) {
+        setLoaded(true)
+      }
     }
+  }, [])
+  const retryTopic = async (_id: string) => {
+    await load()
   }
   useEffect(() => {
     void load()
@@ -170,7 +133,6 @@ export function MinimalApp() {
       setCompareFocus(history.state?.focus || "")
       setCompareQuestion(history.state?.compareQuestion || "")
       setPage(p)
-      if (["concepts", "graph", "compare"].includes(p)) setToolsOpen(true)
       setTopicId(hashId())
       setPanel(undefined)
       if (p === "answer") {
@@ -190,13 +152,8 @@ export function MinimalApp() {
   }, [load])
   const go = (p: Screen, id = "", state: any = {}) => {
     setError("")
-    history.pushState(
-      state,
-      "",
-      p === "vault" ? "#vault" : "#" + p + (id ? "/" + encodeURIComponent(id) : ""),
-    )
+    history.pushState(state, "", "#" + p + (id ? "/" + encodeURIComponent(id) : ""))
     setPage(p)
-    if (["concepts", "graph", "compare"].includes(p)) setToolsOpen(true)
     setTopicId(id)
     setReturnTo(state.from || null)
     if (p === "answer") {
@@ -212,17 +169,30 @@ export function MinimalApp() {
     if (p === "concepts") setConceptName(state.name || "")
     setPanel(undefined)
     window.scrollTo(0, 0)
+    if (state.scroll) window.requestAnimationFrame(() => window.scrollTo(0, state.scroll))
   }
-  const current = (): Destination => ({ page, id: topicId, state: history.state || {} })
-  const back = () => (returnTo ? go(returnTo.page, returnTo.id, returnTo.state) : go("vault"))
+  const chooseFocus = (id: string) => {
+    if (page === "graph") {
+      const previous = returnTo?.page === "vault" ? "vault" : "inbox"
+      go("graph", id, { from: { page: previous, id, state: {} } })
+    } else go(page === "vault" ? "vault" : "inbox", id)
+  }
+  const current = (): Destination => ({
+    page,
+    id: topicId,
+    state: { ...history.state, scroll: window.scrollY },
+  })
+  const back = () => (returnTo ? go(returnTo.page, returnTo.id, returnTo.state) : go("inbox", topicId))
   const backLabel =
     returnTo?.page === "space"
-      ? `返回${topics.find((t) => t.id === returnTo.id)?.name || "专题"}`
+      ? `返回${topics.find((t) => t.id === returnTo.id)?.name || "关注"}`
       : returnTo?.page === "concepts"
         ? "返回概念沿革"
         : returnTo?.page === "graph"
-          ? "返回知识图谱"
-          : "返回知识库"
+          ? "返回研究脉络"
+          : returnTo?.page === "inbox"
+            ? "返回动态"
+            : "返回知识库"
   const openModal = (name: "add" | "topic" | "link" | "settings" | "models") => {
     setError("")
     setImportResult(null)
@@ -235,31 +205,17 @@ export function MinimalApp() {
   const ask = (ids: string[], question: string) => {
     const cloud = cloudName(options.generator)
     if (question.trim() && cloud && !window.confirm(`提问会将问题和命中片段发送至 ${cloud}。继续吗？`)) return
-    go("answer", "", { ids: ids.slice(0, 100), question, from: current() })
+    go("answer", topicId, { ids: ids.slice(0, 100), question, from: current() })
     setInitialGenerate(true)
   }
   const compare = (ids: string[], focus = "", question = "", conceptName = "") => {
     const from = current()
     if (from.page === "concepts" && conceptName) from.state = { ...from.state, name: conceptName }
-    go("compare", "", { ids: ids.slice(0, 4), focus, compareQuestion: question, from })
+    go("compare", topicId, { ids: ids.slice(0, 4), focus, compareQuestion: question, from })
   }
   const concept = (name?: string) => {
-    go("concepts", "", { name: name || "", from: current() })
+    go("concepts", topicId, { name: name || "", from: current() })
   }
-  const candidateViews = topicId && page === "inbox" ? views.filter((v) => v.topic.id === topicId) : views
-  const merge = (key: "candidates" | "dismissed") => {
-    const found = new Map<string, { item: Candidate; scopes: Topic[] }>()
-    candidateViews.forEach((v) =>
-      v[key].forEach((item) => {
-        const entry = found.get(item.id)
-        if (entry) entry.scopes.push(v.topic)
-        else found.set(item.id, { item, scopes: [v.topic] })
-      }),
-    )
-    return [...found.values()]
-  }
-  const rows = merge("candidates"),
-    hidden = merge("dismissed").filter((x) => !rows.some((y) => y.item.id === x.item.id))
   async function action(t: Topic, id: string, op: "save" | "dismiss" | "restore") {
     setPending(id + op)
     setError("")
@@ -274,6 +230,10 @@ export function MinimalApp() {
     }
   }
   async function update(t: Topic) {
+    if (!t.feeds.length) {
+      setError("请先在关注设置中选择订阅来源。")
+      return
+    }
     setPending(t.id)
     setError("")
     try {
@@ -283,9 +243,67 @@ export function MinimalApp() {
       )
       await load()
       notify(
-        `新增 ${r.addedCandidates} 条候选` +
-          (r.errors.length ? ` · ${r.errors.length} 个来源未完整更新` : ""),
+        `新增 ${r.addedCandidates} 条候选` + (r.errors.length ? ` · ${r.errors.length} 个来源未完整更新` : ""),
       )
+    } catch (e) {
+      setError(problem(e))
+    } finally {
+      setPending("")
+    }
+  }
+  async function updateAll() {
+    if (failedTopics.length) {
+      setError("部分关注未能读取，请先重试，再更新全部来源。")
+      return
+    }
+    const ids = [...new Set(topics.flatMap((t) => t.feeds))]
+    if (!ids.length) {
+      setError("尚未为关注配置订阅来源，请先打开关注设置。")
+      return
+    }
+    setPending("sync")
+    setError("")
+    try {
+      const result = await request<Sync>("sync", { ids })
+      await load()
+      if (result.errors.length)
+        setError(
+          `新增 ${result.added} 篇报道；${result.errors.length} 个来源更新失败：${result.errors.map((e) => `${e.id} · ${e.error}`).join("；")}`,
+        )
+      else notify(`新增 ${result.added} 篇报道`)
+    } catch (e) {
+      setError(problem(e))
+    } finally {
+      setPending("")
+    }
+  }
+  async function setFollowing(t: { id: string; name: string; revision: number }, following: boolean) {
+    if (pending) return
+    if (
+      !following &&
+      !window.confirm(`取消关注「${t.name}」？已收录的资料和研究判断会保留，可在添加关注中重新关注。`)
+    )
+      return
+    setPending("follow:" + t.id)
+    setError("")
+    try {
+      const result = await request<{ ok: boolean }>("knowledge/topic/follow", {
+        id: t.id,
+        revision: t.revision,
+        following,
+      })
+      if (!result.ok) throw new Error("关注状态未更新，请重试。")
+      const now = locationRef.current
+      if (!following && now.topicId === t.id) {
+        const destination = now.page === "vault" || now.returnTo?.page === "vault" ? "vault" : "inbox"
+        go(destination)
+      }
+      if (following) {
+        setModal(null)
+        if (!now.topicId || now.topicId === t.id) go(now.page === "vault" ? "vault" : "inbox", t.id)
+      }
+      await load()
+      notify(following ? "已重新关注，原资料和判断已保留" : "已取消关注，资料和判断仍保留")
     } catch (e) {
       setError(problem(e))
     } finally {
@@ -304,7 +322,7 @@ export function MinimalApp() {
       setNewName("")
       setNewQuestion("")
       await load()
-      go("space", r.topic.id)
+      go("inbox", r.topic.id)
     } catch (e) {
       setError(problem(e))
     } finally {
@@ -324,7 +342,7 @@ export function MinimalApp() {
       })
       setModal(null)
       refresh()
-      notify("已关联专题")
+      notify("已关联关注")
     } catch (e) {
       setError(problem(e))
     } finally {
@@ -360,16 +378,22 @@ export function MinimalApp() {
     setPending("")
   }
   const sets = { generator: options.generator, method: options.method, limit: options.limit, notify }
-  const allCount = new Set(views.flatMap((v) => v.candidates.map((c) => c.id))).size
+  const selectedView = stream?.views.find((v) => v.topic.id === topicId)
+  const memberIds = new Set(selectedView?.materialIds)
+  const scopedCatalog: Catalog = topicId
+    ? {
+        items: catalog.items.filter((i) => memberIds.has(i.id)),
+        archived: [],
+        edges: catalog.edges.filter(([a, b]) => memberIds.has(a) && memberIds.has(b)),
+      }
+    : catalog
   return (
     <>
-      <aside
-        className={"fixed inset-y-0 left-0 z-10 border-r bg-neutral-50 " + (collapsed ? "w-16" : "w-60")}
-      >
+      <aside className={"fixed inset-y-0 left-0 z-10 border-r bg-neutral-50 " + (collapsed ? "w-16" : "w-60")}>
         <div className="flex h-full flex-col p-3">
           <div className={"flex items-center gap-2 px-2 py-3 " + (collapsed ? "flex-col" : "")}>
             <button
-              onClick={() => go("vault")}
+              onClick={() => go("inbox", topicId)}
               aria-label="拾页首页"
               className="flex min-w-0 flex-1 items-center gap-2"
             >
@@ -387,123 +411,69 @@ export function MinimalApp() {
           </div>
           <nav className="mt-3 min-h-0 flex-1 overflow-y-auto">
             <button
-              className="nav-item"
-              aria-label="添加资料"
-              title="添加资料"
-              onClick={() => openModal("add")}
+              className="nav-item aria-[current=page]:bg-neutral-200"
+              aria-current={page === "inbox" ? "page" : undefined}
+              onClick={() => go("inbox", topicId)}
+              title="动态"
             >
-              <Plus />
-              {!collapsed && "添加资料"}
+              <BookOpenText />
+              {!collapsed && "动态"}
             </button>
             <button
               className="nav-item aria-[current=page]:bg-neutral-200"
-              aria-label="知识库"
-              title="知识库"
               aria-current={page === "vault" ? "page" : undefined}
-              onClick={() => go("vault")}
+              onClick={() => go("vault", topicId)}
+              title="知识库"
             >
               <LibraryBig />
               {!collapsed && "知识库"}
             </button>
             <button
-              className="nav-item aria-[current=page]:bg-neutral-200"
-              aria-label="待阅读"
-              title="待阅读"
-              aria-current={page === "inbox" ? "page" : undefined}
-              onClick={() => go("inbox")}
+              className="nav-item mt-2 !h-9 !text-sm text-neutral-500"
+              onClick={() => openModal("add")}
+              title="添加资料"
             >
-              <BookOpenText />
-              {!collapsed && (
-                <>
-                  待阅读
-                  <span className="ml-auto text-xs text-neutral-500">
-                    {loaded && !loadingTopics && !failedTopics.length ? allCount : "…"}
-                  </span>
-                </>
-              )}
+              <Plus />
+              {!collapsed && "添加资料"}
             </button>
             {!collapsed && (
               <>
                 <div className="mt-6 flex items-center justify-between px-3 text-xs text-neutral-500">
-                  研究专题
-                  <button aria-label="新建专题" onClick={() => openModal("topic")}>
+                  关注
+                  <button aria-label="添加关注" onClick={() => openModal("topic")}>
                     <Plus size={16} />
                   </button>
                 </div>
                 {topics.map((t) => (
-                  <button
-                    key={t.id}
-                    className="nav-item mt-1 min-w-0 aria-[current=page]:bg-neutral-200"
-                    title={t.name}
-                    aria-current={page === "space" && topicId === t.id ? "page" : undefined}
-                    onClick={() => go("space", t.id)}
-                  >
-                    <span className="min-w-0 flex-1 truncate">{t.name}</span>
-                    {reviewRows(views.find((v) => v.topic.id === t.id) || {}).length > 0 && (
-                      <span
-                        className="ml-auto shrink-0 text-xs text-neutral-500"
-                        aria-label={`待复核 ${reviewRows(views.find((v) => v.topic.id === t.id) || {}).length} 条`}
-                      >
-                        {reviewRows(views.find((v) => v.topic.id === t.id) || {}).length} 待复核
-                      </span>
-                    )}
-                  </button>
+                  <div key={t.id} className="group relative mt-1 min-w-0">
+                    <button
+                      className="nav-item min-w-0 pr-10 aria-[current=true]:bg-neutral-200"
+                      title={t.name}
+                      aria-current={topicId === t.id ? "true" : undefined}
+                      onClick={() => chooseFocus(t.id)}
+                    >
+                      <span className="min-w-0 flex-1 truncate">{t.name}</span>
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={"取消关注 " + t.name}
+                      title="取消关注（资料和判断保留）"
+                      disabled={!!pending || failedTopics.includes(t.id)}
+                      onClick={() => void setFollowing(t, false)}
+                      className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-neutral-500 opacity-0 hover:bg-neutral-300 hover:text-neutral-900 focus:opacity-100 focus-visible:outline-2 group-hover:opacity-100 group-focus-within:opacity-100 disabled:cursor-not-allowed"
+                    >
+                      <UserMinus size={15} />
+                    </button>
+                  </div>
                 ))}
+                {topicId && (
+                  <button className="nav-item text-neutral-500" onClick={() => chooseFocus("")}>
+                    清除关注筛选
+                  </button>
+                )}
               </>
             )}
           </nav>
-          <div className="shrink-0 border-t pt-2">
-            <button
-              className="nav-item text-neutral-500"
-              aria-label="研究工具"
-              aria-expanded={toolsOpen}
-              title="研究工具"
-              onClick={() => {
-                if (collapsed) {
-                  setCollapsed(false)
-                  setToolsOpen(true)
-                } else setToolsOpen(!toolsOpen)
-              }}
-            >
-              <Network />
-              {!collapsed && (
-                <>
-                  研究工具
-                  <ChevronDown
-                    className={"ml-auto transition-transform " + (toolsOpen ? "rotate-180" : "")}
-                  />
-                </>
-              )}
-            </button>
-            {!collapsed && toolsOpen && (
-              <div className="pl-3">
-                <button
-                  className="nav-item aria-[current=page]:bg-neutral-200"
-                  aria-current={page === "concepts" ? "page" : undefined}
-                  onClick={() => concept()}
-                >
-                  <Route />
-                  概念沿革
-                </button>
-                <button
-                  className="nav-item aria-[current=page]:bg-neutral-200"
-                  aria-current={page === "graph" ? "page" : undefined}
-                  onClick={() => go("graph")}
-                >
-                  <Network />
-                  知识图谱
-                </button>
-                <button
-                  className="nav-item aria-[current=page]:bg-neutral-200"
-                  aria-current={page === "compare" ? "page" : undefined}
-                  onClick={() => compare([])}
-                >
-                  <Layers />
-                  研究对照
-                </button>
-              </div>
-            )}
-          </div>
           <button
             className="nav-item shrink-0 border-t"
             aria-label="设置"
@@ -527,7 +497,7 @@ export function MinimalApp() {
           )}
           {failedTopics.length > 0 && (
             <div role="alert" className="mb-5 text-sm text-neutral-600">
-              专题读取失败，待阅读数量暂不完整。{" "}
+              关注读取失败，结果可能不完整。{" "}
               {failedTopics.map((id) => (
                 <span key={id} className="mr-2">
                   {topics.find((t) => t.id === id)?.name || id}{" "}
@@ -542,200 +512,148 @@ export function MinimalApp() {
             <p role="status">正在读取知识库…</p>
           ) : (
             <>
-              {page === "vault" && (
-                <Vault
-                  minimal
-                  catalog={catalog}
-                  open={setPanel}
-                  refresh={async () => {
-                    await load()
-                  }}
-                  notify={notify}
-                  ask={(ids) => ask(ids, "")}
-                  compare={compare}
-                  news={[]}
-                  goNews={() => go("inbox")}
-                  story={() => {}}
-                  space={space}
-                  setSpace={setSpace}
-                  onAdd={() => openModal("add")}
-                />
-              )}
-              {page === "inbox" && (
-                <>
-                  <style>{`.inbox-summary-preview:has(+ details[open]) { display: none; }`}</style>
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h1 className="text-[30px] font-medium">知识库</h1>
-                      <p className="mt-2 text-sm text-neutral-500">
-                        待阅读 ·{" "}
-                        {topicId
-                          ? `范围：${topics.find((t) => t.id === topicId)?.name || "专题"}`
-                          : "范围：全部专题 · 同一报道只显示一次"}
-                      </p>
-                    </div>
-                    <div className="ml-auto flex items-center gap-2">
-                      <Button variant="ghost" onClick={() => go("vault")}>
-                        全部资料
-                      </Button>
-                      <select
-                        aria-label="待阅读范围"
-                        value={topicId}
-                        onChange={(e) => go("inbox", e.target.value)}
-                        className="rounded-lg border px-3 py-2 text-sm"
-                      >
-                        <option value="">全部专题</option>
-                        {topics.map((t) => (
-                          <option key={t.id} value={t.id}>
-                            {t.name}
-                          </option>
-                        ))}
-                      </select>
-                      <span title={!topicId ? "请先选择要更新的专题" : undefined}>
+              {page === "vault" && !stream ? (
+                <div role="alert">
+                  知识库暂不可用。
+                  <Button variant="outline" size="sm" onClick={() => void load()}>
+                    重试
+                  </Button>
+                </div>
+              ) : page === "vault" && topicId && !selectedView ? (
+                <div role="alert">
+                  关注资料暂不可用，请重试。
+                  <Button variant="outline" size="sm" onClick={() => void retryTopic(topicId)}>
+                    重试
+                  </Button>
+                </div>
+              ) : (
+                page === "vault" && (
+                  <Vault
+                    headerActions={
+                      <div className="flex min-w-0 flex-wrap items-center justify-end gap-1.5">
+                        {selectedView && (
+                          <span
+                            className="mr-2 max-w-52 truncate text-sm text-neutral-600"
+                            title={selectedView.topic.name}
+                          >
+                            关注：{selectedView.topic.name}
+                          </span>
+                        )}
                         <Button
                           variant="outline"
-                          disabled={!topicId || !!pending}
-                          onClick={() => {
-                            const t = topics.find((x) => x.id === topicId)
-                            if (t) void update(t)
-                          }}
+                          size="sm"
+                          onClick={() => go("graph", topicId, { from: current() })}
                         >
-                          更新
+                          研究脉络
                         </Button>
-                      </span>
-                    </div>
-                  </div>
-                  <div className="mt-8 border-t">
-                    {rows.length ? (
-                      rows.map(({ item, scopes }) => (
-                        <article key={item.id} className="border-b py-5">
-                          <p className="text-xs text-neutral-500">
-                            {item.source} · {item.published?.slice(0, 10) || "日期未知"} ·{" "}
-                            {scopes.map((t) => t.name).join("、")}
-                          </p>
-                          <h2 className="mt-2 text-lg font-medium [overflow-wrap:anywhere]">{item.title}</h2>
-                          <p className="inbox-summary-preview mt-2 line-clamp-2 text-sm leading-6 text-neutral-600 [overflow-wrap:anywhere]">
-                            {item.summary || "订阅未附摘要，收录仅保留标题和出处。"}
-                          </p>
-                          {item.summary?.trim() && (
-                            <details className="mt-2 text-sm text-neutral-600">
-                              <summary className="cursor-pointer">查看原始摘要</summary>
-                              <p className="mt-2 whitespace-pre-wrap leading-6 [overflow-wrap:anywhere]">
-                                {item.summary}
-                              </p>
-                            </details>
-                          )}
-                          <div className="mt-3 flex flex-wrap items-center gap-2">
-                            {safe(item.url) && (
-                              <a
-                                className="mr-auto text-xs underline"
-                                href={safe(item.url)}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                              >
-                                打开来源
-                              </a>
-                            )}
-                            {scopes.map((t) => (
-                              <span
-                                key={t.id}
-                                role="group"
-                                aria-label={"课题操作 " + t.name}
-                                className="flex items-center gap-1 text-xs text-neutral-500"
-                              >
-                                {t.name}
-                                <Button
-                                  size="sm"
-                                  variant="ghost"
-                                  disabled={!!pending}
-                                  onClick={() => void action(t, item.id, "dismiss")}
-                                >
-                                  跳过
-                                </Button>
-                                <Button
-                                  size="sm"
-                                  variant="outline"
-                                  disabled={!!pending}
-                                  onClick={() => void action(t, item.id, "save")}
-                                >
-                                  收录
-                                </Button>
-                              </span>
-                            ))}
-                            {candidateViews
-                              .filter((v) => v.dismissed.some((c) => c.id === item.id))
-                              .map((v) => (
-                                <Button
-                                  key={v.topic.id}
-                                  size="sm"
-                                  variant="outline"
-                                  disabled={!!pending}
-                                  onClick={() => void action(v.topic, item.id, "restore")}
-                                >
-                                  {v.topic.name} · 恢复
-                                </Button>
-                              ))}
-                          </div>
-                        </article>
-                      ))
-                    ) : (
-                      <p className="py-12 text-sm text-neutral-500">
-                        当前范围没有待阅读候选。选择专题后可主动更新。
-                      </p>
-                    )}
-                  </div>
-                  {hidden.length > 0 && (
-                    <details className="mt-6">
-                      <summary>已跳过 {hidden.length}</summary>
-                      {hidden.map(({ item, scopes }) => (
-                        <div key={item.id} className="flex items-center gap-3 border-b py-3">
-                          <span className="min-w-0 flex-1">{item.title}</span>
-                          {scopes.map((t) => (
-                            <Button
-                              key={t.id}
-                              size="sm"
-                              variant="outline"
-                              disabled={!!pending}
-                              onClick={() => void action(t, item.id, "restore")}
-                            >
-                              {t.name} · 恢复
-                            </Button>
-                          ))}
-                        </div>
-                      ))}
-                    </details>
-                  )}
-                </>
+                        {topicId && (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => go("space", topicId, { from: current() })}
+                          >
+                            研究判断与关注设置
+                          </Button>
+                        )}
+                        <Button variant="ghost" size="sm" onClick={() => concept()}>
+                          概念沿革
+                        </Button>
+                      </div>
+                    }
+                    key={topicId}
+                    scoped={!!topicId}
+                    minimal
+                    catalog={scopedCatalog}
+                    open={setPanel}
+                    refresh={async () => {
+                      await load()
+                    }}
+                    notify={notify}
+                    ask={(ids) => ask(ids, "")}
+                    compare={compare}
+                    news={[]}
+                    goNews={() => go("inbox", topicId)}
+                    story={() => {}}
+                    space={space}
+                    setSpace={setSpace}
+                    onAdd={() => openModal("add")}
+                  />
+                )
+              )}
+              {page === "inbox" && topicId && !selectedView && (
+                <div role="alert">
+                  关注不存在或读取失败。
+                  <Button variant="outline" size="sm" onClick={() => void load()}>
+                    重试
+                  </Button>
+                  <Button variant="ghost" size="sm" onClick={() => go("inbox")}>
+                    清除筛选
+                  </Button>
+                </div>
+              )}
+              {page === "inbox" && stream && (!topicId || selectedView) && (
+                <ActivityFeed
+                  key={topicId}
+                  data={stream}
+                  focus={topicId}
+                  open={setPanel}
+                  research={(id) => go("space", id, { from: current() })}
+                  trace={(center) => go("graph", topicId, { from: current(), center })}
+                  action={action}
+                  pending={pending}
+                  update={update}
+                  updateAll={updateAll}
+                  manage={(id) => go("space", id, { from: current(), settings: true })}
+                  add={() => openModal("topic")}
+                  selectFocus={(id) => go("inbox", id)}
+                />
               )}
               {page === "space" && !topicId && (
                 <div role="alert" className="text-sm text-neutral-600">
-                  专题地址无效。{" "}
+                  关注地址无效。{" "}
                   <Button variant="outline" size="sm" onClick={() => go("vault")}>
                     返回知识库
                   </Button>
                 </div>
               )}
-              {page === "space" && topicId && (
-                <ResearchSpace
-                  topicId={topicId}
-                  refreshToken={refreshToken}
-                  generator={options.generator}
-                  openModelSettings={() => openModal("models")}
-                  open={setPanel}
-                  inbox={(id) => go("inbox", id)}
-                  ask={ask}
-                  compare={compare}
-                  concept={concept}
-                  refresh={refresh}
-                  notify={notify}
-                />
+              {page === "space" && topicId && !selectedView && (
+                <div role="alert">
+                  关注不存在、已取消关注或读取失败。
+                  <Button variant="outline" size="sm" onClick={() => void load()}>
+                    重试
+                  </Button>
+                  <Button variant="ghost" size="sm" onClick={() => go("inbox")}>
+                    返回动态
+                  </Button>
+                </div>
+              )}
+              {page === "space" && topicId && selectedView && (
+                <>
+                  <Button variant="ghost" className="mb-4" onClick={back}>
+                    {returnTo ? backLabel : "返回动态"}
+                  </Button>
+                  <ResearchSpace
+                    topicId={topicId}
+                    initialSettings={!!history.state?.settings}
+                    refreshToken={refreshToken}
+                    generator={options.generator}
+                    openModelSettings={() => openModal("models")}
+                    open={setPanel}
+                    inbox={(id) => go("inbox", id)}
+                    ask={ask}
+                    compare={compare}
+                    concept={concept}
+                    refresh={refresh}
+                    notify={notify}
+                  />
+                </>
               )}
               {page === "answer" && (
                 <>
                   <h1 className="mb-6 text-3xl font-medium">知识问答</h1>
                   <KnowledgeAsk
                     key={JSON.stringify([askIds, askQuestion])}
-                    catalog={catalog}
+                    catalog={scopedCatalog}
                     ids={askIds}
                     choose={(ids) => {
                       setInitialGenerate(false)
@@ -757,7 +675,7 @@ export function MinimalApp() {
                   </Button>
                   <h1 className="mb-6 text-3xl font-medium">研究对照</h1>
                   <Compare
-                    catalog={catalog}
+                    catalog={scopedCatalog}
                     initialIds={compareIds}
                     initialFocus={compareFocus}
                     initialQuestion={compareQuestion}
@@ -772,14 +690,28 @@ export function MinimalApp() {
                   />
                 </>
               )}
-              {page === "graph" && (
-                <>
-                  <h1 className="mb-3 text-3xl font-medium">知识图谱</h1>
-                  <p className="mb-7 text-sm text-neutral-500">
-                    连线表示手动关联或共同标签，是阅读线索，不代表事实推断。
-                  </p>
-                  <RelationMap catalog={catalog} open={setPanel} ask={(ids) => ask(ids, "")} />
-                </>
+              {page === "graph" && topicId && !selectedView && (
+                <div role="alert">
+                  关注不存在或读取失败。
+                  <Button variant="outline" size="sm" onClick={() => void load()}>
+                    重试
+                  </Button>
+                  <Button variant="ghost" size="sm" onClick={back}>
+                    返回
+                  </Button>
+                </div>
+              )}
+              {page === "graph" && stream && (!topicId || selectedView) && (
+                <TraceView
+                  data={stream}
+                  focus={topicId}
+                  center={history.state?.center || ""}
+                  open={setPanel}
+                  research={(id) => go("space", id, { from: current() })}
+                  back={back}
+                  ask={(ids) => ask(ids, "")}
+                  selectFocus={(id) => go("graph", id, { ...history.state })}
+                />
               )}
               {page === "concepts" && (
                 <Concepts
@@ -802,9 +734,9 @@ export function MinimalApp() {
           <ItemPanel
             key={panel || "new"}
             itemId={panel}
-            items={catalog.items}
-            edges={catalog.edges}
-            spaces={spacesOf(catalog.items)}
+            items={scopedCatalog.items}
+            edges={scopedCatalog.edges}
+            spaces={spacesOf(scopedCatalog.items)}
             initialSpace="默认空间"
             onClose={() => setPanel(undefined)}
             onChanged={async () => {
@@ -813,6 +745,7 @@ export function MinimalApp() {
             }}
             onAsk={(id) => ask([id], "")}
             onCompare={(id) => compare([id], id)}
+            onTrace={(id) => go("graph", topicId, { from: current(), center: "item:" + id })}
             onOpen={setPanel}
             notify={notify}
             onLinkTopic={() => openModal("link")}
@@ -840,14 +773,14 @@ export function MinimalApp() {
         >
           <DialogContent>
             <DialogTitle>
-              {modal === "add" ? "添加资料" : modal === "topic" ? "新建专题" : "关联专题"}
+              {modal === "add" ? "添加资料" : modal === "topic" ? "添加关注" : "关联关注"}
             </DialogTitle>
             <DialogDescription>
               {modal === "add"
                 ? "文本型 PDF 每份上限 40 MiB，TXT 和 Markdown 每份上限 10 MiB。"
                 : modal === "topic"
-                  ? "创建后可在专题中配置关键词和来源。"
-                  : "选择要关联当前资料的专题。"}
+                  ? "创建后可配置关键词和来源。"
+                  : "选择要关联当前资料的关注。"}
             </DialogDescription>
             {modal === "add" ? (
               <div className="flex gap-2">
@@ -866,26 +799,54 @@ export function MinimalApp() {
             ) : modal === "topic" ? (
               <div className="grid gap-3">
                 <Input
-                  aria-label="专题名称"
-                  placeholder="专题名称，例如机器人抓取"
+                  aria-label="关注名称"
+                  placeholder="关注名称，例如机器人抓取"
                   maxLength={64}
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
                 />
                 <Input
-                  aria-label="专题问题（可选）"
+                  aria-label="关注问题（可选）"
                   placeholder="关注的问题（可选）"
                   value={newQuestion}
                   onChange={(e) => setNewQuestion(e.target.value)}
                 />
                 <Button disabled={!!pending || !newName.trim()} onClick={() => void create()}>
-                  创建专题
+                  创建关注
                 </Button>
+                {!!stream?.unfollowed?.length && (
+                  <div className="mt-2 border-t pt-4">
+                    <p className="mb-2 text-sm font-medium">重新关注</p>
+                    <p className="mb-2 text-xs text-neutral-500">恢复原有关注，资料和判断继续保留。</p>
+                    <div className="max-h-44 space-y-1 overflow-y-auto">
+                      {stream.unfollowed.map((t) => (
+                        <div key={t.id} className="flex min-w-0 items-center gap-2 py-1">
+                          <span className="min-w-0 flex-1 break-all text-sm">{t.name}</span>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            disabled={!!pending}
+                            onClick={() => void setFollowing(t, true)}
+                            aria-label={"重新关注 " + t.name}
+                          >
+                            重新关注
+                          </Button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             ) : (
               <div className="grid gap-2">
                 {topics.map((t) => (
-                  <Button key={t.id} variant="outline" disabled={!!pending} onClick={() => void linkTopic(t)}>
+                  <Button
+                    key={t.id}
+                    variant="outline"
+                    className="h-auto whitespace-normal break-all"
+                    disabled={!!pending}
+                    onClick={() => void linkTopic(t)}
+                  >
                     {t.name}
                   </Button>
                 ))}
@@ -916,16 +877,16 @@ export function MinimalApp() {
           <DialogContent>
             <DialogTitle>设置</DialogTitle>
             <DialogDescription>
-              订阅来源由各专题分别配置，可进入专题后点击「专题设置」。模型和检索设置适用于知识问答与对照。
+              订阅来源由各关注分别配置，可进入关注后点击「关注设置」。模型和检索设置适用于知识问答与对照。
             </DialogDescription>
-            <div className="flex gap-2">
+            <div className="flex max-h-64 flex-wrap gap-2 overflow-y-auto">
               {topics.map((t) => (
                 <Button
                   key={t.id}
                   variant="outline"
                   onClick={() => {
                     setModal(null)
-                    go("space", t.id)
+                    go("space", t.id, { from: current(), settings: true })
                   }}
                 >
                   前往 {t.name}

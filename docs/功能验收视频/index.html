@@ -54,10 +54,10 @@ h2 { margin: 6px 0 5px; font-size: 19px; font-weight: 600; letter-spacing: -.02e
     <nav aria-label="选择演示视频" id="navigation"></nav>
   </aside>
   <main><div class="inner">
-    <div class="heading"><h1>功能验收视频</h1><div class="count"><a href="../语义复核盲测.md">语义复核盲测</a><span id="counter">01 / 32</span></div></div>
+    <div class="heading"><h1>功能验收视频</h1><div class="count"><a href="../两入口实测.md">两入口实测</a><span id="counter">01 / 34</span></div></div>
     <div class="stage">
-      <div class="player"><video id="player" controls preload="metadata" src="31-论文全文预测.mp4" aria-label="论文全文预测视频">浏览器无法播放此视频。</video></div>
-      <div class="detail"><div><div class="meta"><span id="number">31</span><span id="group" class="badge">极简版</span></div><h2 id="title">论文全文预测</h2><p id="description">离线回放 G 组封存的 OpenAI Terra 真实输出。核对旧预测和反证条件，证据不足时查看待验证草稿并取消。</p></div><button id="next" class="next" type="button">下一个　→</button></div>
+      <div class="player"><video id="player" controls preload="metadata" src="33-动态与关注.mp4" aria-label="动态与关注视频">浏览器无法播放此视频。</video></div>
+      <div class="detail"><div><div class="meta"><span id="number">33</span><span id="group" class="badge">最新演示</span></div><h2 id="title">动态与关注</h2><p id="description">在动态和知识库间沿用同一关注，演示收录、跳过与恢复，以及取消和重新关注。</p></div><button id="next" class="next" type="button">下一个　→</button></div>
       <p class="status" id="status" role="status" aria-live="polite"></p>
     </div>
   </div></main>
@@ -65,17 +65,19 @@ h2 { margin: 6px 0 5px; font-size: 19px; font-weight: 600; letter-spacing: -.02e
 <script>
 "use strict";
 const videos = [
-  {group:"极简版", title:"论文全文预测", file:"31-论文全文预测.mp4", description:"离线回放 G 组封存的 OpenAI Terra 真实输出。核对旧预测和反证条件，证据不足时查看待验证草稿并取消。"},
-  {group:"极简版", title:"密钥保存与清除", file:"32-密钥保存与清除.mp4", description:"用内存模拟凭据库，保存模拟密钥，重启测试服务后核对型号并删除配置。全程离线，未使用真实密钥。"},
-  {group:"极简版", title:"语义更新实测", file:"30-语义更新实测.mp4", description:"离线回放封存的真实 OpenAI Terra 模型输出，核对新旧依据；未自动保存判断。"},
-  {group:"极简版", title:"模型复核范围", file:"29-模型复核范围.mp4", description:"使用真实公开论文和模拟 401，离线展示明确授权、复核范围及失败后停止请求。"},
-  {group:"极简版", title:"哪些旧发现值得回看", file:"27-主动复核.mp4", description:"只导入论文原始摘要。加入后续论文后，核查 PhysBench 和 PhysNote 两侧来源，检查草稿后取消。"},
-  {group:"极简版", title:"按需展开研究工具", file:"28-研究工具.mp4", description:"展开左栏研究工具，追踪 PhysBench 的出处，进入知识图谱和研究对照，再返回专题。"},
-  {group:"极简版", title:"一篇报道，两个专题", file:"22-极简版收录.mp4", description:"从待阅读核对 AWKN-Mark 摘要，收录到物理 AI，再从具身智能找到同一条资料。"},
-  {group:"极简版", title:"新证据怎样改变判断（旧版）", file:"23-极简版研究复核.mp4", description:"用 COLD 复核此前基于 DexTrust 写下的判断，检查证据后保存第二版，再回看第一版。"},
-  {group:"极简版", title:"采样频率与真机成功率", file:"24-极简版证据问答.mp4", description:"在具身智能专题提问，核实 400 Hz 的出处。追问真机成功率时，检查证据不足的提示。"},
-  {group:"极简版", title:"灵巧操作的沿革与对照", file:"25-极简版沿革与对照.mp4", description:"沿三份资料梳理采集、估计和执行的差异，指定 COLD 为新材料并与 DexTrust 对照。"},
-  {group:"极简版", title:"给已有资料建新专题", file:"26-极简版自建专题.mp4", description:"创建“视频学习复核”，关联已有的 DexTrust 条目，保留原资料的版本与来源。"},
+  {group:"最新演示", title:"动态与关注", file:"33-动态与关注.mp4", description:"在动态和知识库间沿用同一关注，演示收录、跳过与恢复，以及取消和重新关注。"},
+  {group:"最新演示", title:"研究脉络", file:"34-研究脉络.mp4", description:"从同一工作的不同来源出发，追到人工关联、研究判断和原文证据。"},
+  {group:"历史版 · 极简版", title:"论文全文预测", file:"31-论文全文预测.mp4", description:"离线回放 G 组封存的 OpenAI Terra 真实输出。核对旧预测和反证条件，证据不足时查看待验证草稿并取消。"},
+  {group:"历史版 · 极简版", title:"密钥保存与清除", file:"32-密钥保存与清除.mp4", description:"用内存模拟凭据库，保存模拟密钥，重启测试服务后核对型号并删除配置。全程离线，未使用真实密钥。"},
+  {group:"历史版 · 极简版", title:"语义更新实测", file:"30-语义更新实测.mp4", description:"离线回放封存的真实 OpenAI Terra 模型输出，核对新旧依据；未自动保存判断。"},
+  {group:"历史版 · 极简版", title:"模型复核范围", file:"29-模型复核范围.mp4", description:"使用真实公开论文和模拟 401，离线展示明确授权、复核范围及失败后停止请求。"},
+  {group:"历史版 · 极简版", title:"哪些旧发现值得回看", file:"27-主动复核.mp4", description:"只导入论文原始摘要。加入后续论文后，核查 PhysBench 和 PhysNote 两侧来源，检查草稿后取消。"},
+  {group:"历史版 · 极简版", title:"按需展开研究工具", file:"28-研究工具.mp4", description:"展开左栏研究工具，追踪 PhysBench 的出处，进入知识图谱和研究对照，再返回专题。"},
+  {group:"历史版 · 极简版", title:"一篇报道，两个专题", file:"22-极简版收录.mp4", description:"从待阅读核对 AWKN-Mark 摘要，收录到物理 AI，再从具身智能找到同一条资料。"},
+  {group:"历史版 · 极简版", title:"新证据怎样改变判断（旧版）", file:"23-极简版研究复核.mp4", description:"用 COLD 复核此前基于 DexTrust 写下的判断，检查证据后保存第二版，再回看第一版。"},
+  {group:"历史版 · 极简版", title:"采样频率与真机成功率", file:"24-极简版证据问答.mp4", description:"在具身智能专题提问，核实 400 Hz 的出处。追问真机成功率时，检查证据不足的提示。"},
+  {group:"历史版 · 极简版", title:"灵巧操作的沿革与对照", file:"25-极简版沿革与对照.mp4", description:"沿三份资料梳理采集、估计和执行的差异，指定 COLD 为新材料并与 DexTrust 对照。"},
+  {group:"历史版 · 极简版", title:"给已有资料建新专题", file:"26-极简版自建专题.mp4", description:"创建“视频学习复核”，关联已有的 DexTrust 条目，保留原资料的版本与来源。"},
   {group:"经典版 · 知识组织", title:"知识库与修订", file:"01-知识库与修订.mp4", description:"使用教学记录，查看知识条目的创建、修订与历史版本。"},
   {group:"经典版 · 知识组织", title:"异构文档导入", file:"02-异构文档导入.mp4", description:"导入合成文件，查看不同文档的文字提取和来源定位。"},
   {group:"经典版 · 知识组织", title:"研究专题", file:"03-研究专题.mp4", description:"基于真实订阅快照与人工复核，筛选研究专题中的候选材料。"},

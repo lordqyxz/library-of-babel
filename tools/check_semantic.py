@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from lab.chat import ChatError
 from tools.replay_minimal import isolated, layout
+from tools.stream_ui import open_research
 
 
 def button(scope, name):
@@ -68,7 +69,7 @@ def run(browser, width, height):
             response.status = 200
             response.read.return_value = json.dumps({'data': [{'id': 'gpt-4.1'}, {'id': 'gpt-5.1'},
                                                              {'id': 'gpt-4o-audio-preview'}]}).encode()
-            page.goto(base + '#space/embodied', wait_until='networkidle')
+            open_research(page, base)
             expect(page.get_by_role('heading', name='主动复核')).to_be_visible()
             button(page, '模型复核').click()
             dialog = page.get_by_role('dialog')

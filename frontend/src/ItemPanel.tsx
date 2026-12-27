@@ -25,6 +25,7 @@ type ItemPanelProps = {
   onChanged: (id?: string) => Promise<void>
   onAsk: (id: string) => void
   onCompare: (id: string) => void
+  onTrace?: (id: string) => void
   onLinkTopic?: () => void
   onOpen: (id: string) => void
   notify: (text: string) => void
@@ -156,7 +157,7 @@ function Connections({
 }
 
 export function ItemPanel({
-  itemId, items, edges, spaces, initialSpace, onClose, onChanged, onAsk, onCompare, onLinkTopic, onOpen, notify,
+  itemId, items, edges, spaces, initialSpace, onClose, onChanged, onAsk, onCompare, onTrace, onLinkTopic, onOpen, notify,
 }: ItemPanelProps) {
   const [item, setItem] = useState<KnowledgeDetail | null>(null)
   const [draft, setDraft] = useState<Draft | null>(() => itemId ? null : draftFor(null, initialSpace))
@@ -336,7 +337,8 @@ export function ItemPanel({
                 variant="ghost" onClick={() => { setError(""); if (item.archived) archive(item); else setPopup("archive") }}>
                 {item.archived ? <><ArchiveRestore />恢复材料</> : <><Archive />归档</>}
               </Button>
-              {!item.archived && onLinkTopic && <Button disabled={!!busy} variant="outline" className="rounded-full" onClick={onLinkTopic}>关联专题</Button>}
+              {!item.archived && onLinkTopic && <Button disabled={!!busy} variant="outline" className="rounded-full" onClick={onLinkTopic}>{onTrace ? "关联关注" : "关联专题"}</Button>}
+              {onTrace && <Button disabled={!!busy} variant="outline" className="rounded-full" onClick={() => onTrace(item.id)}>研究脉络</Button>}
               {!item.archived && <Button disabled={!!busy} variant="outline" className="rounded-full" onClick={() => onCompare(item.id)}>以此作为新材料</Button>}
               {!item.archived && <Button disabled={!!busy} className="rounded-full" onClick={() => onAsk(item.id)}>
                 <MessageCircle />就此提问

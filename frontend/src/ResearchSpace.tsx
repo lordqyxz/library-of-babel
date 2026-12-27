@@ -56,6 +56,7 @@ type Concept = {
 }
 type Props = {
   topicId: string
+  initialSettings?: boolean
   refreshToken: number
   open: (id: string) => void
   inbox: (id: string) => void
@@ -86,6 +87,7 @@ function shortMatch(value?: string) {
 }
 export function ResearchSpace({
   topicId,
+  initialSettings = false,
   refreshToken,
   open,
   inbox,
@@ -239,6 +241,13 @@ export function ResearchSpace({
           : old,
     )
   }
+  const openedInitialSettings = useRef(false)
+  useEffect(() => {
+    if (initialSettings && data && data.topic.id === topicId && !openedInitialSettings.current) {
+      openedInitialSettings.current = true
+      startSettings()
+    }
+  }, [initialSettings, data, topicId])
   function startSettings() {
     if (!data) return
     setQuestion(data.topic.question)
@@ -266,7 +275,7 @@ export function ResearchSpace({
       if (activeTopic.current !== targetTopic) return
       setEditing(false)
       refresh()
-      notify("专题设置已保存")
+      notify("关注设置已保存")
     } catch (e) {
       if (activeTopic.current === targetTopic) setError(problem(e))
     } finally {
@@ -304,13 +313,13 @@ export function ResearchSpace({
   if (loading || (data && data.topic.id !== topicId))
     return (
       <div className="rs-loading" role="status">
-        正在读取研究空间…
+        正在读取研究判断…
       </div>
     )
   if (!data)
     return (
       <div className="rs-loading">
-        <p role="alert">{error || "无法读取研究空间。"}</p>
+        <p role="alert">{error || "无法读取研究判断。"}</p>
         <Button
           variant="outline"
           className="mt-4 rounded-full"
@@ -327,13 +336,13 @@ export function ResearchSpace({
     <div className="research-space">
       <header className="rs-header">
         <div>
-          <div className="rs-eyebrow">研究空间</div>
+          <div className="rs-eyebrow">研究判断</div>
           <h1>{data.topic.name}</h1>
           <p className="rs-question">{data.topic.question}</p>
         </div>
         <Button variant="ghost" size="sm" className="rounded-full" onClick={startSettings}>
           <Settings2 />
-          专题设置
+          关注设置
         </Button>
       </header>
       {error && !editing && (
@@ -355,7 +364,7 @@ export function ResearchSpace({
             ))}
           </ul>
           <button className="rs-link" onClick={() => inbox(topicId)}>
-            前往待阅读查看并重试
+            前往动态查看并重试
           </button>
         </details>
       )}
@@ -378,7 +387,7 @@ export function ResearchSpace({
               useDraft={(value) => setDraft({ token: ++draftSeq.current, ...value })}
             />
             <Button variant="ghost" size="sm" className="rounded-full" onClick={() => inbox(topicId)}>
-              待阅读 {data.topic.pending}
+              动态 {data.topic.pending}
               <ArrowRight />
             </Button>
           </div>
@@ -612,7 +621,7 @@ export function ResearchSpace({
           )}
         </div>
         {!items.length ? (
-          <p className="rs-empty">还没有专题材料。可从待阅读收录报道，或在知识库中关联资料。</p>
+          <p className="rs-empty">还没有关注资料。可从动态收录报道，或在知识库中关联资料。</p>
         ) : (
           <div className="rs-materials">
             {data.materials.map(({ item, reasons }) => (
@@ -660,10 +669,10 @@ export function ResearchSpace({
       <section className="rs-ask">
         <div className="rs-ask-head">
           <MessageCircle size={17} />
-          <strong>向专题材料提问</strong>
+          <strong>向关注资料提问</strong>
         </div>
         <Textarea
-          aria-label="向专题材料提问"
+          aria-label="向关注资料提问"
           placeholder="基于这组材料，你想了解什么？"
           value={askText}
           maxLength={400}
@@ -672,8 +681,8 @@ export function ResearchSpace({
         <div className="rs-ask-footer">
           <span>
             {items.length
-              ? `范围：${Math.min(items.length, 100)} 份专题材料${items.length > 100 ? "（前 100 份）" : ""}`
-              : "先添加专题材料，再开始提问。"}
+              ? `范围：${Math.min(items.length, 100)} 份关注资料${items.length > 100 ? "（前 100 份）" : ""}`
+              : "先添加关注资料，再开始提问。"}
           </span>
           <Button
             className="rounded-full"
@@ -718,7 +727,7 @@ export function ResearchSpace({
       >
         <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-xl">
           <DialogHeader>
-            <DialogTitle>专题设置</DialogTitle>
+            <DialogTitle>关注设置</DialogTitle>
             <DialogDescription>调整研究问题、关键词和来源，保存后重新匹配已有资料。</DialogDescription>
           </DialogHeader>
           <label className="grid gap-2 text-sm">
@@ -733,7 +742,7 @@ export function ResearchSpace({
           <label className="grid gap-2 text-sm">
             关键词 <span className="text-xs text-neutral-500">每行一项，也可用逗号分隔</span>
             <Textarea
-              aria-label="专题关键词"
+              aria-label="关注关键词"
               value={keywords}
               onChange={(e) => setKeywords(e.target.value)}
             />
