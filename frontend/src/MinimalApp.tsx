@@ -703,6 +703,9 @@ export function MinimalApp() {
               )}
               {page === "graph" && stream && (!topicId || selectedView) && (
                 <TraceView
+                  generators={library.generators}
+                  generator={options.generator}
+                  openModels={() => openModal("models")}
                   data={stream}
                   focus={topicId}
                   center={history.state?.center || ""}

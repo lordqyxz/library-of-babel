@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { streamGroups, streamNodes, type TraceProps, type StreamNode } from "./stream"
+import { TraceInference, type TraceAnalysis, type TraceEdge } from "./TraceInference"
 import "./trace-view.css"
 
 const PAGE_SIZE = 4
@@ -28,6 +29,14 @@ const dateOrder = (date: string) => {
   const value = Date.parse(date)
   return Number.isFinite(value) ? value : Infinity
 }
+const edgeLabels: Record<string, string> = {
+  reports: "报道",
+  supports: "支持",
+  limits: "限制",
+  contradicts: "反驳",
+  extends: "延伸",
+  related: "关联",
+}
 const impacts: Record<string, string> = {
   initial: "初始判断",
   support: "支持",
@@ -38,7 +47,22 @@ const impacts: Record<string, string> = {
 
 type Link = { node: StreamNode; labels: string[]; priority: number }
 
-export function TraceView({ data, focus, center, open, research, back, ask }: TraceProps) {
+export function TraceView({
+  data,
+  focus,
+  center,
+  open,
+  research,
+  back,
+  ask,
+  generators,
+  generator,
+  openModels,
+}: TraceProps) {
+  const [savedAnalysis, setSavedAnalysis] = useState<{ focus: string; value: TraceAnalysis } | null>(null)
+  const analysis = savedAnalysis?.focus === focus ? savedAnalysis.value : null
+  const setAnalysis = (value: TraceAnalysis | null) => setSavedAnalysis(value ? { focus, value } : null)
+  const [modelDetail, setModelDetail] = useState<TraceEdge | null>(null)
   const nodes = useMemo(() => streamNodes(data, focus), [data, focus])
   const groups = useMemo(() => streamGroups(data, focus), [data, focus])
   const judgments = useMemo(
@@ -99,6 +123,14 @@ export function TraceView({ data, focus, center, open, research, back, ask }: Tr
     }
     return { groupsByKey, neighbors, tags, judgmentsByItem }
   }, [groups, nodes, data.catalog.edges, judgments])
+  const validAnalysis =
+    analysis && analysis.items.every((item) => nodes.get("item:" + item.id)?.item?.revision === item.revision)
+      ? analysis
+      : null
+  const modelEdges = useMemo(
+    () => (validAnalysis ? [...validAnalysis.baseline.edges, ...(validAnalysis.later?.edges || [])] : []),
+    [validAnalysis],
+  )
   // Choose by evidence first. Group sizes and tag frequencies avoid expanding all pairs.
   const defaultKey = useMemo(() => {
     let best: StreamNode | undefined
@@ -106,6 +138,9 @@ export function TraceView({ data, focus, center, open, research, back, ask }: Tr
     for (const node of nodes.values()) {
       const rank = [
         node.item ? index.judgmentsByItem.get(node.id)?.length || 0 : 0,
+        index.judgmentsByItem.size
+          ? 0
+          : modelEdges.filter((edge) => edge.from === node.id || edge.to === node.id).length,
         index.neighbors.get(node.key)?.size || 0,
         (index.groupsByKey.get(node.key) || []).reduce((n, g) => n + Math.max(0, g.members.length - 1), 0),
         [...new Set(node.item?.tags.map((t) => t.toLowerCase()) || [])].reduce(
@@ -128,7 +163,7 @@ export function TraceView({ data, focus, center, open, research, back, ask }: Tr
       }
     }
     return best?.key || ""
-  }, [nodes, index])
+  }, [nodes, index, modelEdges])
   const [current, setCurrent] = useState(() => window.history.state?.traceSelection || center)
   const [history, setHistory] = useState<string[]>([])
   const [page, setPage] = useState(0)
@@ -142,6 +177,7 @@ export function TraceView({ data, focus, center, open, research, back, ask }: Tr
     setHistory([])
     setPage(0)
     setExpanded(null)
+    setModelDetail(null)
   }, [center, focus])
   // An explicitly supplied but invalid center remains visible as an error.
   const selected = nodes.get(current || defaultKey)
@@ -167,6 +203,18 @@ export function TraceView({ data, focus, center, open, research, back, ask }: Tr
       const node = nodes.get(key)
       if (node) add(node, "手动关联", 3)
     }
+    for (const edge of modelEdges) {
+      const other = edge.from === selected.id ? edge.to : edge.to === selected.id ? edge.from : ""
+      const node = nodes.get("item:" + other)
+      if (other && node)
+        add(
+          node,
+          edge.from === selected.id
+            ? `模型：${edgeLabels[edge.kind] || edge.kind} →`
+            : `模型：← ${edgeLabels[edge.kind] || edge.kind}`,
+          2,
+        )
+    }
     const tagMatches = new Set<string>()
     const selectedTags = new Set(selected.item?.tags.map((tag) => tag.toLowerCase()) || [])
     for (const tag of selectedTags) {
@@ -184,7 +232,7 @@ export function TraceView({ data, focus, center, open, research, back, ask }: Tr
         dateOrder(a.node.published) - dateOrder(b.node.published) ||
         a.node.title.localeCompare(b.node.title, "zh-CN"),
     )
-  }, [selected, index, nodes])
+  }, [selected, index, nodes, modelEdges])
   const directJudgments = selected?.item ? index.judgmentsByItem.get(selected.id) || [] : []
   const rows = [
     ...directJudgments.map((judgment) => ({ judgment, link: undefined as Link | undefined, direct: true })),
@@ -204,6 +252,7 @@ export function TraceView({ data, focus, center, open, research, back, ask }: Tr
     setHistory((h) => [...h.slice(-19), selectedKey].filter(Boolean))
     window.history.replaceState({ ...window.history.state, traceSelection: key }, "")
     setCurrent(key)
+    setModelDetail(null)
     setPage(0)
     setExpanded(null)
   }
@@ -243,6 +292,21 @@ export function TraceView({ data, focus, center, open, research, back, ask }: Tr
             : "全部关注"}
         </span>
       </div>
+      <TraceInference
+        focus={focus}
+        scope={focus ? data.views.find((v) => v.topic.id === focus)?.topic.name || "未加载" : "全库"}
+        nodes={nodes}
+        generators={generators}
+        generator={generator}
+        openModels={openModels}
+        analysis={validAnalysis}
+        onAnalysis={setAnalysis}
+        open={open}
+        selectNode={(id) => choose("item:" + id)}
+      />
+      {analysis && !validAnalysis && (
+        <p className="trace-notice">上次模型梳理所用资料的版本或范围已变化，请重新梳理。</p>
+      )}
       {!!data.failed.length && (
         <p className="trace-notice">
           部分关注加载失败：{data.failed.map((f) => f.name).join("、")}。图中仅包含已加载的资料。
@@ -401,6 +465,46 @@ export function TraceView({ data, focus, center, open, research, back, ask }: Tr
               )}
             </div>
           </div>
+          {modelEdges.filter((e) => e.from === selected.id || e.to === selected.id).length > 0 && (
+            <div className="trace-model-links">
+              {modelEdges
+                .filter((e) => e.from === selected.id || e.to === selected.id)
+                .map((edge, i) => (
+                  <button key={i} onClick={() => setModelDetail(edge)}>
+                    模型线索：{nodes.get("item:" + edge.from)?.title || edge.from}{" "}
+                    {edgeLabels[edge.kind] || edge.kind} → {nodes.get("item:" + edge.to)?.title || edge.to}
+                  </button>
+                ))}
+            </div>
+          )}
+          {modelDetail && modelEdges.includes(modelDetail) && (
+            <section className="trace-model-detail">
+              <button onClick={() => setModelDetail(null)}>收起</button>
+              <h2>
+                模型线索：{nodes.get("item:" + modelDetail.from)?.title || modelDetail.from}{" "}
+                {edgeLabels[modelDetail.kind] || modelDetail.kind} →{" "}
+                {nodes.get("item:" + modelDetail.to)?.title || modelDetail.to}
+              </h2>
+              <p>{modelDetail.reason}</p>
+              <div>
+                {[modelDetail.from, modelDetail.to].map((id) => (
+                  <button key={id} onClick={() => open(id)}>
+                    查看原材料：{nodes.get("item:" + id)?.title || id} ↗{" "}
+                  </button>
+                ))}
+              </div>
+              {modelDetail.evidence.map((e, i) => (
+                <div key={i}>
+                  <span>
+                    {nodes.get("item:" + e.id)?.title || e.id} · 版本 {e.revision}
+                    {e.page ? ` · 第 ${e.page} 页` : ""}
+                  </span>
+                  <blockquote>“{e.excerpt}”</blockquote>
+                  <button onClick={() => open(e.id)}>查看原材料 ↗</button>
+                </div>
+              ))}
+            </section>
+          )}
           {displayedJudgment && (
             <section ref={detailRef} className="trace-detail" aria-live="polite">
               <div className="trace-detail-head">

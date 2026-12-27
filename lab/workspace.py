@@ -16,6 +16,7 @@ from .runtime import Runtime
 from .signals import analyze
 from .topics import Topics
 from .topic_memory import TopicMemory
+from .trace_service import TraceService
 from .concepts import Concepts, build_trace
 
 
@@ -37,6 +38,7 @@ class Workspace:
         self.memories = TopicMemory(self.topics)
         from .semantic_topics import SemanticTopics
         self.semantic_topics = SemanticTopics(self)
+        self.traces = TraceService(self, folder)
         self.concepts = Concepts(folder / "concepts.sqlite3", self.store)
         self._archive_lock = Lock()
         self._cache: dict[tuple[str, int], Document] = {}
@@ -54,6 +56,14 @@ class Workspace:
         rt.register("curate", "研究选题", "从本机近七天的订阅中筛选重点，跳过已入库和已归档的资料。",
                     self._curate)
         rt.register("compare", "研究对照", "逐项对照所选资料的原文证据。", self._compare, access="按模型设置")
+
+        rt.register("trace", "自动梳理", "冻结早期判断，用较晚的材料检查变化并校验两端原句。",
+                    self._trace, access="按模型设置")
+
+    def _trace(self, data: dict) -> dict:
+        result = self.traces.run(data)
+        count = len(result['baseline']['edges']) + len((result['later'] or {}).get('edges', []))
+        return {**result, "_summary": f"检查 {len(result['items'])} 份资料，保留 {count} 条模型线索"}
 
     def catalog(self) -> dict:
         return {"items": self.store.list_items(), "archived": self.store.list_items(archived=True),
@@ -255,6 +265,8 @@ class Workspace:
             return self.catalog()
         if path == "/api/knowledge/concepts":
             return self.concepts.list()
+        if path == "/api/knowledge/trace":
+            return self.traces.get(params.get("focus", [""])[0])
         if path == "/api/knowledge/stream":
             from .stream import build
             return build(self)
@@ -288,6 +300,8 @@ class Workspace:
 
     def post(self, path: str, data: dict[str, Any]) -> dict:
         run = self.runtime.run
+        if path == "/api/knowledge/trace":
+            return run("研究脉络", "自动梳理", [("trace", data)])["result"]
         if path == "/api/knowledge/models":
             from .model_options import list_models
             return list_models(self.library, data)

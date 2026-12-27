@@ -1,0 +1,112 @@
+.trace-inference-dialog {
+  max-width: 620px;
+  max-height: 85vh;
+  overflow: auto;
+}
+.trace-inference-form {
+  display: grid;
+  gap: 12px;
+  color: #596459;
+  font-size: 13px;
+}
+.trace-inference-form > label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.trace-inference-form p {
+  margin: 0;
+  line-height: 1.6;
+}
+.trace-inference-form button:not([data-slot]) {
+  border: 0;
+  background: none;
+  color: #536453;
+  cursor: pointer;
+}
+.trace-inference-list {
+  max-height: 220px;
+  overflow: auto;
+  border: 1px solid #e1e6df;
+  border-radius: 9px;
+}
+.trace-inference-list label {
+  display: flex;
+  gap: 9px;
+  padding: 9px 12px;
+  border-bottom: 1px solid #edf0ec;
+}
+.trace-inference-list small {
+  display: block;
+  margin-top: 3px;
+  color: #788178;
+}
+.trace-inference-results {
+  margin: 18px 0;
+  padding: 18px;
+  border: 1px solid #e0e6df;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.trace-inference-results h2 {
+  margin: 0;
+  font-size: 16px;
+}
+.trace-inference-results p {
+  color: #657065;
+}
+.trace-inference-results summary {
+  cursor: pointer;
+  color: #536453;
+}
+.trace-inference-change {
+  padding: 12px 0;
+  border-top: 1px solid #edf0ec;
+}
+.trace-inference-change small {
+  color: #637c60;
+}
+.trace-inference-change p {
+  margin: 6px 0;
+}
+.trace-inference-evidence {
+  margin-top: 8px;
+  padding: 9px 12px;
+  background: #f7f9f6;
+  border-left: 2px solid #b4c5b1;
+  color: #657065;
+}
+.trace-inference-evidence blockquote {
+  margin: 5px 0;
+}
+.trace-inference-evidence button {
+  border: 0;
+  background: none;
+  color: #536453;
+  cursor: pointer;
+}
+.trace-model-detail {
+  margin-top: 12px;
+  padding: 16px;
+  border: 1px solid #e0e6df;
+  border-radius: 12px;
+  font-size: 12px;
+}
+.trace-model-detail blockquote {
+  margin: 8px 0;
+  color: #657065;
+}
+.trace-inference-sources {
+  margin: 6px 0;
+  color: #788178;
+}
+.trace-inference-sources button {
+  margin-right: 8px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: #536453;
+  text-decoration: underline;
+  cursor: pointer;
+}

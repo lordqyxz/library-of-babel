@@ -375,3 +375,16 @@
     margin-left: 0;
   }
 }
+.trace-model-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.trace-model-links button {
+  border: 0;
+  background: none;
+  color: #536453;
+  font-size: 12px;
+  cursor: pointer;
+}

@@ -58,6 +58,9 @@ type CommonProps = {
   selectFocus: (id: string) => void
 }
 export type TraceProps = CommonProps & {
+  generators: string[]
+  generator: string
+  openModels: () => void
   center: string
   back: () => void
   ask: (ids: string[]) => void
