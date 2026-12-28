@@ -134,7 +134,8 @@ def command(engine, deep_python=None):
 
 
 def run(
-    engine, task, system, tools, model, execute, *, max_calls=18, max_tools=64, log=None, deep_python=None
+    engine, task, system, tools, model, execute, *, max_calls=18, max_tools=64, log=None, deep_python=None,
+    finish_when=None,
 ):
     """Let each runtime request its own next turn. No prescribed plan or automatic retry."""
     names = {t["name"] for t in tools}
@@ -215,8 +216,22 @@ def run(
 
     if engine == "native":
         messages = [dict(role="user", text=task)]
+        closing_instruction = (
+            "\n本次研究已到检索上限。仅根据已执行工具的结果总结已查实内容和未知之处。"
+            "未执行的请求不能作为证据。不要再请求工具。"
+        )
+        def limit_reached():
+            return operations >= max_tools or (finish_when is not None and finish_when())
+
         while True:
-            reply = decide(dict(system=system, messages=messages, tools=tools))
+            closing = rounds == max_calls - 1 or limit_reached()
+            reply = decide(dict(
+                system=system + closing_instruction if closing else system,
+                messages=messages,
+                tools=[] if closing else tools,
+            ))
+            if closing and reply["calls"]:
+                raise RuntimeError("达到本次工具调用上限。")
             if not reply["calls"]:
                 return reply["text"]
             messages.append(dict(role="assistant", **reply))
@@ -228,6 +243,8 @@ def run(
                     or not isinstance(args["query"], str)
                 ):
                     result = "工具名或参数无效。"
+                elif limit_reached():
+                    result = "已达到检索上限，此请求未执行，不能作为证据。"
                 else:
                     result = operation(call["name"], args["query"])
                 messages.append(dict(role="tool", callId=call["id"], text=result))

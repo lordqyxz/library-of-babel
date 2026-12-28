@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import json
+import os
+import re
+from unittest.mock import patch
 import sys
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -62,7 +65,17 @@ def study(version):
         "warnings": ["一个模拟索引未返回结果。"], "metrics": {"calls": 4, "tools": 7},
     }
     if version > 1:
+        result["sections"]["answer"] = [{"text": f"第 {version} 版的直接回答。", "refs": ["S1"], "citations": [{"id": "S1", **first}]}]
+        result["sections"]["next"] = [{"text": "下一步核查独立实验。", "refs": ["S2"], "citations": [{"id": "S2", **abstract}]}]
         source = result["sources"][0]
+        source["url"] = "https://arxiv.org/abs/2401.12345v2" if version == 2 else "https://doi.org/10.48550/arXiv.2401.12345v3"
+        result["sections"]["change"] = [{"text": "新版补充了实验条件。", "refs": ["S1"], "citations": [{"id": "S1", **first}]}]
+        if version == 3:
+            result["comparisonOverlap"] = "all"
+            result["sections"]["answer"] = []
+            result["sections"]["next"] = [{"text": "比较两个地点的测试次数。", "refs": ["S1"],
+                "citations": [{"id": "S1", "excerpt": "Trial count for each site.", "page": None,
+                               "level": "网页正文", "anchor": "S2.T3", "context": "Table 3. Trial count for each site."}]}]
         source.update(sameWork=["K1"], quotes=[first, second, abstract])
         result["sources"].append({**source, "id": "K1", "level": "知识库", "provider": "拾页",
                                   "sameWork": ["S1"], "quotes": [{**abstract, "level": "知识库"}]})
@@ -105,6 +118,15 @@ def run(browser, width, height):
         button(page, "向这些资料提问").click()
         question = page.get_by_label("输入问题", exact=True)
         question.fill(QUESTION)
+        # Hold the sidebar response until the second question is on its way.
+        # The submitted answer already contains the parent ID and version.
+        held_list = []
+        page.wait_for_load_state("networkidle")
+
+        def delay_list(route):
+            held_list.append((route, route.fetch()))
+
+        page.route(base + "api/knowledge/qa", delay_list, times=1)
         with page.expect_response("**/api/knowledge/qa/ask") as asked:
             question.press("Enter")
         assert asked.value.ok, asked.value.text()
@@ -112,10 +134,14 @@ def run(browser, width, height):
         ids = {"threadId": thread["id"], "turnId": thread["turns"][-1]["id"]}
         versions[ids["turnId"]] = history
         followup = page.get_by_label("继续追问", exact=True)
+        expect(followup).to_be_enabled()
         followup.fill(FOLLOWUP)
+        expect(button(page, "提交问题")).to_be_enabled()
         with page.expect_response("**/api/knowledge/qa/ask") as next_answer:
             followup.press("Enter")
         assert next_answer.value.ok, next_answer.value.text()
+        assert len(held_list) == 1 and next_answer.value.request.post_data_json["parentId"] == ids["turnId"]
+        held_list[0][0].fulfill(response=held_list[0][1])
         next_turn = next_answer.value.json()["thread"]["turns"][-1]
         second = page.locator("article").filter(has=page.get_by_role("heading", name=FOLLOWUP, exact=True))
         expect(button(second, "领域研究")).to_be_visible()
@@ -130,8 +156,20 @@ def run(browser, width, height):
         assert reads == [{key: [value] for key, value in ids.items()}]
         submit = button(panel, "生成新版 · 联网")
         expect(submit).to_be_disabled()
-        for heading in ("优先核查的论文", "历史脉络", "概念差异", "前沿与适用边界", "证据缺口"):
+        for heading in ("主要回答", "怎么理解", "适用条件与限制", "下一步核查", "优先核查的论文", "上版判断有何变化"):
             expect(panel.get_by_role("heading", name=heading)).to_be_visible()
+        expect(panel.get_by_role("region", name="主要回答").get_by_text("第 2 版的直接回答。", exact=True)).to_be_visible()
+        panel.get_by_text("对照上一版（第 1 版）", exact=True).click()
+        prior = panel.get_by_role("region", name="第 1 版")
+        expect(prior).to_contain_text("采样频率与成功率的单位不同")
+        button(prior, re.compile(r"^\[S2\]")).first.click()
+        expect(page.get_by_role("dialog").locator("mark")).to_have_text(NOTE)
+        page.keyboard.press("Escape")
+        panel.get_by_text("对照上一版（第 1 版）", exact=True).click()
+        panel.get_by_text("展开完整研究脉络", exact=True).click()
+        for heading in ("历史脉络", "证据缺口"):
+            expect(panel.get_by_role("heading", name=heading)).to_be_visible()
+        panel.get_by_text("展开完整研究脉络", exact=True).click()
         scope = panel.get_by_text("研究范围与限制（1）", exact=True)
         scope.click()
         expect(panel.get_by_text("一个模拟索引未返回结果。", exact=True)).to_be_visible()
@@ -144,38 +182,49 @@ def run(browser, width, height):
         frontier = panel.locator("p").filter(has_text="尚未在真机环境中验证")
         for n, risk in ((2, "标题不符"), (1, "已撤稿")):
             version.select_option(str(n))
+            panel.get_by_text("展开完整研究脉络", exact=True).click()
             expect(panel).to_contain_text(f"第 {n} 次回看采样试验")
+            if n == 1:
+                expect(panel.get_by_role("heading", name="主要回答")).to_be_visible()
+                expect(panel.get_by_role("region", name="主要回答")).to_contain_text("旧版未单列直接回答")
+                expect(panel.get_by_role("region", name="主要回答")).not_to_contain_text("采样频率")
+                expect(submit).to_have_count(0)
             button(panel, f"S3 · {risk} · 模拟风险论文").click()
             expect(dialog).to_contain_text("模拟登记标题")
             expect(dialog).to_contain_text("此来源没有保留引文")
             page.keyboard.press("Escape")
-            ref = button(timeline, "[S1]")
+            ref = button(timeline, re.compile(r"^\[S1\]"))
             ref.press("Enter")
             expect(dialog).to_contain_text("第 7 页")
             expect(dialog).to_contain_text("引文 1 · 全文片段 · 第 7 页")
             expected_quotes = [f"第 {n} 版原句。"] if n == 2 else ["第 1 版原句。", SECOND]
             expect(dialog.locator("mark")).to_have_text(expected_quotes)
             expect(dialog.get_by_role("link", name="核查依据 1")).to_have_attribute("href", REGISTRY)
-            expect(dialog.get_by_role("link")).to_have_count(2)
+            expect(dialog.get_by_role("link")).to_have_count(3 if n == 2 else 2)
+            if n == 2:
+                expect(dialog.get_by_role("link", name="打开 PDF 第 7 页")).to_have_attribute("href", "https://arxiv.org/pdf/2401.12345v2#page=7")
             check_width(page, dialog)
             page.keyboard.press("Escape")
             expect(ref).to_be_focused()
             if n == 2:
-                button(frontier, "[S1]").click()
+                expect(button(frontier, "[S1] 第 9 页")).to_be_visible()
+                expect(button(frontier, "[S2] 摘要")).to_be_visible()
+                button(frontier, re.compile(r"^\[S1\]")).click()
                 expect(dialog.locator("mark")).to_have_text([SECOND])
                 expect(dialog).to_contain_text("第 9 页")
                 page.keyboard.press("Escape")
-                button(frontier, "[S2]").click()
+                button(frontier, re.compile(r"^\[S2\]")).click()
                 expect(dialog.locator("mark")).to_have_text([NOTE])
                 page.keyboard.press("Escape")
-                button(concepts, "[S1]").click()
+                button(concepts, re.compile(r"^\[S1\]")).click()
                 expect(dialog.locator("mark")).to_have_text([NOTE])
                 expect(dialog).to_contain_text("摘要 · 模拟期刊")
                 expect(dialog).to_contain_text("引文 1 · 摘要")
+                expect(dialog.get_by_role("link", name="打开 PDF 第 7 页")).to_have_count(0)
                 expect(dialog).not_to_contain_text("全文片段")
                 expect(dialog).to_contain_text("与 K1 来自同一研究")
                 page.keyboard.press("Escape")
-                button(concepts, "[K1]").click()
+                button(concepts, re.compile(r"^\[K1\]")).click()
                 expect(dialog).to_contain_text("引文 1 · 知识库")
                 expect(dialog).to_contain_text("与 S1 来自同一研究")
                 page.keyboard.press("Escape")
@@ -187,12 +236,15 @@ def run(browser, width, height):
                 page.keyboard.press("Escape")
                 expect(panel.get_by_text("未查到登记", exact=True)).to_be_visible()
                 check_width(page, panel)
-        button(frontier, "[S2]").click()
+        button(frontier, re.compile(r"^\[S2\]")).click()
         expect(dialog).to_contain_text("不能据此认定论文造假")
         expect(dialog.locator("mark")).to_have_text(NOTE)
         page.keyboard.press("Escape")
         check_width(page, panel)
         assert not writes
+        button(panel, "回到最新版本").click()
+        expect(version).to_have_value("2")
+        expect(submit).to_be_disabled()
 
         button(page, "设置").click()
         button(page.get_by_role("dialog"), "模型与检索").click()
@@ -210,7 +262,7 @@ def run(browser, width, height):
         page.once("dialog", dismiss)
         submit.click()
         assert not writes and len(prompts) == 1
-        assert all(part in prompts[0] for part in (MODEL, "公开检索词", "必要片段", "14 次", "保存在本机"))
+        assert all(part in prompts[0] for part in (MODEL, "公开检索词", "必要片段", "14 次", "保存在本机", "第 2 版可核验的主要回答"))
         page.once("dialog", lambda dialog: dialog.accept())
         submit.click()
         expect(panel.get_by_role("alert")).to_contain_text("模拟版本冲突")
@@ -232,6 +284,28 @@ def run(browser, width, height):
         history.append(study(3))
         pending.pop().fulfill(json={"history": history})
         expect(version).to_have_value("3")
+        expect(panel.get_by_role("region", name="主要回答")).to_contain_text("还不足以直接回答")
+        expect(panel.get_by_role("heading", name="怎么理解")).to_be_visible()
+        expect(panel.get_by_role("region", name="主要回答")).to_contain_text("上一版的回答尚未重新证实")
+        button(panel, "[S1] 正文").click()
+        expect(dialog.get_by_role("link", name="跳到网页原文")).to_have_attribute(
+            "href", "https://arxiv.org/html/2401.12345v3#S2.T3")
+        expect(dialog.get_by_role("link", name=re.compile("打开 PDF"))).to_have_count(0)
+        dialog.get_by_text("查看引文前后文", exact=True).click()
+        expect(dialog.get_by_text("Table 3. Trial count for each site.", exact=True)).to_be_visible()
+        page.keyboard.press("Escape")
+        change = panel.locator("p").filter(has_text="新版补充了实验条件。")
+        expect(panel.get_by_text("这条对照沿用上版引用的研究，未增加独立验证。", exact=True)).to_be_visible()
+        button(change, re.compile(r"^\[S1\]")).click()
+        expect(dialog.locator("mark")).to_have_text(["第 3 版原句。"])
+        expect(dialog.get_by_role("link", name="打开 PDF 第 7 页")).to_have_attribute("href", "https://arxiv.org/pdf/2401.12345v3#page=7")
+        page.keyboard.press("Escape")
+        panel.get_by_text("对照上一版（第 2 版）", exact=True).click()
+        old = panel.get_by_role("region", name="第 2 版")
+        button(old, re.compile(r"^\[S1\]")).first.click()
+        expect(dialog.locator("mark")).to_have_text(["第 2 版原句。"])
+        expect(dialog.get_by_role("link", name="打开 PDF 第 7 页")).to_have_attribute("href", "https://arxiv.org/pdf/2401.12345v2#page=7")
+        page.keyboard.press("Escape")
         expect(button(panel, "S3 · 有更正通知 · 模拟风险论文")).to_be_visible()
         check_width(page, panel)
 
@@ -247,7 +321,8 @@ def run(browser, width, height):
 
 
 def main():
-    with sync_playwright() as playwright:
+    static = os.environ.get("DOMAIN_STUDY_STATIC")
+    with patch("lab.server.WEB", Path(static) if static else ROOT / "lab" / "workspace_static"), sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel="msedge", headless=True)
         try:
             for width, height in ((1440, 900), (1280, 800)):

@@ -158,12 +158,20 @@ class HostTests(unittest.TestCase):
             run("native", Mock(return_value=reply(text="无资料")), execute, max_calls=1), "无资料"
         )
 
-    def test_tool_budget_and_bad_tool_output_stop_without_retry(self):
+    def test_tool_budget_closes_and_bad_tool_output_stops_without_retry(self):
         execute = Mock(return_value="原文")
-        model = Mock(side_effect=[reply(call()), reply(call("b", "S2"))])
-        with self.assertRaisesRegex(RuntimeError, "工具调用上限"):
-            run("native", model, execute, max_tools=1)
+        model = Mock(side_effect=[reply(call(), call("b", "S2")), reply(text="只核对了 S1")])
+        events = []
+        self.assertEqual(run("native", model, execute, max_tools=1, log=events.append), "只核对了 S1")
         execute.assert_called_once_with("read_source", "S1")
+        system, messages, tools = model.call_args.args
+        self.assertEqual(tools, [])
+        self.assertIn("未知", system)
+        self.assertEqual(messages[-2], {"role": "tool", "callId": "a", "text": "原文"})
+        self.assertEqual(messages[-1]["callId"], "b")
+        self.assertIn("未执行", messages[-1]["text"])
+        self.assertEqual([e["event"] for e in events], ["model", "tool", "model"])
+        self.assertEqual(events[-1]["available"], [])
         for callback, error in (
             (Mock(return_value=None), ValueError),
             (Mock(side_effect=LookupError), LookupError),
@@ -171,6 +179,43 @@ class HostTests(unittest.TestCase):
             with self.subTest(error=error), self.assertRaises(error):
                 run("native", Mock(return_value=reply(call())), callback)
             callback.assert_called_once()
+
+    def test_closing_is_reserved_and_rejects_tool_requests(self):
+        execute = Mock(return_value="原文")
+        model = Mock(return_value=reply(text="目前没有已核实的资料"))
+        self.assertEqual(run("native", model, execute, max_calls=1), "目前没有已核实的资料")
+        self.assertEqual(model.call_args.args[2], [])
+        with self.assertRaisesRegex(RuntimeError, "模型调用上限"):
+            run("native", Mock(return_value=reply(call())), execute, max_calls=1)
+        execute.assert_not_called()
+        model = Mock(side_effect=[reply(call()), reply(call("b", "S2"))])
+        with self.assertRaisesRegex(RuntimeError, "工具调用上限"):
+            run("native", model, execute, max_tools=1)
+        execute.assert_called_once_with("read_source", "S1")
+
+    def test_soft_deadline_closes_between_actions_and_reports_unexecuted_requests(self):
+        model = Mock(side_effect=[reply(call("a"), call("b", "S2")), reply(text="只参考已查原文")])
+        execute = Mock(return_value="第一条原文")
+        self.assertEqual(run("native", model, execute, finish_when=lambda: bool(execute.call_count)),
+                         "只参考已查原文")
+        execute.assert_called_once_with("read_source", "S1")
+        _, messages, tools = model.call_args.args
+        self.assertEqual(tools, [])
+        self.assertEqual(messages[-2]["text"], "第一条原文")
+        self.assertIn("未执行", messages[-1]["text"])
+
+    def test_batch_invalid_and_duplicate_requests_count_only_execution(self):
+        invalid = call("invalid", name="unknown")
+        model = Mock(side_effect=[reply(invalid, call("a"), call("b"), call("c")), reply(text="完成")])
+        execute = Mock(return_value="原文")
+        events = []
+        self.assertEqual(run("native", model, execute, max_calls=2, max_tools=2, log=events.append), "完成")
+        self.assertEqual(execute.call_count, 2)
+        observations = model.call_args.args[1][-4:]
+        self.assertEqual([m["callId"] for m in observations], ["invalid", "a", "b", "c"])
+        self.assertIn("无效", observations[0]["text"])
+        self.assertIn("未执行", observations[-1]["text"])
+        self.assertEqual(sum(e["event"] == "tool" for e in events), 2)
 
     def test_unapproved_changed_or_replayed_sdk_request_never_executes(self):
         ask = {"type": "model", "system": SYSTEM, "messages": [USER], "tools": TOOLS}
@@ -221,9 +266,12 @@ class InstalledKernelTests(unittest.TestCase):
         def model(system, messages, tools):
             self.assertIn(SYSTEM, system)
             names = {tool["name"] for tool in tools}
-            self.assertIn("read_source", names)
+            if engine == "native" and len(messages) > 1:
+                self.assertEqual(names, set())
+            else:
+                self.assertIn("read_source", names)
             self.assertNotIn("execute", names)
-            if engine != "deep":
+            if engine not in ("deep", "native"):
                 self.assertEqual(names, {"read_source"})
             self.assertEqual(messages[0], USER)
             if len(messages) == 1:

@@ -23,10 +23,10 @@ export function SpaceField({space, setSpace, catalog}:{space:string;setSpace:(s:
 type Props={
  catalog:Catalog; open:(id:string|null)=>void; refresh:()=>Promise<void>; notify:(s:string)=>void
  ask:(ids:string[])=>void; compare:(ids:string[])=>void; news:Story[]; goNews:()=>void; story:(s:Story)=>void
- space:string; setSpace:(s:string)=>void; minimal?:boolean;onAdd?:()=>void; scoped?:boolean; headerActions?:ReactNode
+ space:string; setSpace:(s:string)=>void; minimal?:boolean;onAdd?:()=>void; onStudy?:()=>void; scoped?:boolean; headerActions?:ReactNode
 }
 
-export function Vault({catalog,open,refresh,notify,ask,compare,news,goNews,story,space,setSpace,minimal,onAdd,scoped,headerActions}:Props){
+export function Vault({catalog,open,refresh,notify,ask,compare,news,goNews,story,space,setSpace,minimal,onAdd,onStudy,scoped,headerActions}:Props){
  const [filter,setFilter]=useState("all"),[search,setSearch]=useState(""),[limit,setLimit]=useState(35)
  const [checked,setChecked]=useState<string[]>([]),[samples,setSamples]=useState(false)
  const [files,setFiles]=useState<File[]>([]),[target,setTarget]=useState("默认空间"),[busy,setBusy]=useState(false),[errors,setErrors]=useState<string[]>([])
@@ -124,7 +124,16 @@ export function Vault({catalog,open,refresh,notify,ask,compare,news,goNews,story
        <ArrowUpRight size={18} className="mt-1 shrink-0 text-neutral-400 group-hover:text-black"/>
        </button></div>})}
     {list.length>limit&&<Button className="mx-auto mt-6 flex rounded-full" variant="outline" onClick={()=>setLimit(limit+35)}>加载更多</Button>}
-  </div>:initial&&!search&&activeFilter==="all"&&!space&&minimal&&scoped?<div className="border-t py-16 text-center text-sm text-neutral-500">当前关注暂无资料。可以从动态收录，或在知识库中关联已有资料。</div>:initial&&!search&&activeFilter==="all"&&!space&&minimal?<div className="border-t py-24 text-center"><p className="text-neutral-600">还没有资料</p><p className="mt-2 text-sm text-neutral-500">添加文件或笔记，开始建立知识库。</p><div className="mt-5 flex justify-center gap-2"><Button onClick={onAdd}>添加资料</Button><Button variant="outline" onClick={goNews}>进入动态</Button></div></div>:initial&&!search&&activeFilter==="all"&&!space?<section className="mt-7">
+  </div>:initial&&!search&&activeFilter==="all"&&!space&&minimal&&scoped?<div className="border-t py-16 text-center text-sm text-neutral-500">当前关注暂无资料。可以从动态收录，或在知识库中关联已有资料。</div>:initial&&!search&&activeFilter==="all"&&!space&&minimal?(
+   <div className="border-t py-24 text-center">
+    <p className="text-neutral-700">还没有资料</p>
+    <p className="mt-2 text-sm text-neutral-500">让拾页帮你查找公开资料，或用自己的文件和笔记提问。</p>
+    <div className="mt-5 flex justify-center gap-2">
+     {onStudy && <Button onClick={onStudy}>从问题开始</Button>}
+     <Button variant="outline" onClick={onAdd}>添加资料</Button>
+    </div>
+   </div>
+  ):initial&&!search&&activeFilter==="all"&&!space?<section className="mt-7">
     <div className="flex items-center justify-between border-b pb-3"><h2 className="text-base font-semibold">来自新闻情报</h2><Button size="sm" variant="ghost" className="rounded-full font-normal" onClick={goNews}>浏览全部<ArrowRight/></Button></div>
     {suggestions.map(s=><button key={s.id} className="group flex w-full items-center gap-4 border-b py-5 text-left" onClick={()=>story(s)}>
       <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#f5f5f4]"><Newspaper size={19}/></span>

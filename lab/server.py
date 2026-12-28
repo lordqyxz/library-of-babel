@@ -69,8 +69,12 @@ class Handler(BaseHTTPRequestHandler):
                          "default-src 'self'; style-src 'self' 'unsafe-inline'; "
                          "img-src 'self' data: blob:; frame-ancestors 'none'; "
                          "base-uri 'none'; object-src 'none'; form-action 'self'")
-        self.end_headers()
-        self.wfile.write(data)
+        try:
+            self.end_headers()
+            self.wfile.write(data)
+        except (BrokenPipeError, ConnectionAbortedError, ConnectionResetError):
+            # Navigation can close a long research request after its result committed.
+            self.close_connection = True
 
     def _json(self, value: dict, status: int = 200) -> None:
         self._reply(json.dumps(value, ensure_ascii=False).encode(), "application/json", status)

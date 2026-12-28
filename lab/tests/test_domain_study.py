@@ -86,7 +86,7 @@ class DomainStudyTests(TestCase):
         self.assertEqual(result["sections"]["concepts"][0]["citations"][1]["excerpt"], NEW)
         self.assertEqual(result["sources"][0]["revision"], 1)
         self.assertNotIn(self.a, repr(self.infer.call_args_list))
-        self.assertTrue(result["warnings"])
+        self.assertTrue(any("仅有摘要" in item for item in result["warnings"]))
         self.assertEqual(len(self.store.list_items()), 1)
         self.assertEqual(DomainStudy(self.ws).history("thread", "turn"), {"history": [result]})
         with self.assertRaises(ValueError):
@@ -202,6 +202,22 @@ class DomainStudyTests(TestCase):
         self.assertIn("did not", proof["context"])
         self.assertEqual(proof["level"], "摘要")
 
+    def test_follow_up_is_checked_against_host_question_only(self):
+        from lab.domain_study import _ground
+
+        quote = "Observed in the laboratory only."
+        source = dict(title="A test", published="2025", level="摘要", quotes=[dict(page=None, excerpt=quote)])
+        question = "换到室外是否可靠？"
+        proposal = dict(text="能在室外复测吗？", evidence=[dict(id="S1", quote=quote)],
+                        question="模型自行替换的问题", previousAnswer="无效旧版")
+        rows = _ground([dict(proposal, section=s) for s in ("answer", "next")],
+                       {"S1": source}, question=question)
+        self.assertNotIn("question", rows[0])
+        self.assertEqual(rows[1]["question"], question)
+        self.assertNotIn("previousAnswer", rows[1])
+        self.assertNotIn(question, str(rows[1]["evidence"]))
+        self.assertEqual(rows[1]["evidence"][0]["quote"], quote)
+
     def test_same_work_across_doi_and_version(self):
         from lab.domain_study import _group_works
 
@@ -247,7 +263,7 @@ class DomainStudyTests(TestCase):
 
         error = TemporaryModelError("HTTP 520")
         self.infer.side_effect = [error]
-        with self.assertRaises(TemporaryModelError):
+        with self.assertRaisesRegex(ValueError, "公开检索时模型连接中断"):
             self.service.run(self.data)
         self.infer.side_effect = [*plan()[:2], error, *plan()[3:]]
         saved = self.service.run(self.data)["history"][0]
@@ -255,3 +271,48 @@ class DomainStudyTests(TestCase):
         self.assertEqual(saved["metrics"]["tools"], 2)
         self.assertTrue(any("中断" in w for w in saved["warnings"]))
         self.web.assert_called_once()
+
+    def test_retry_tool_free_review_only_does_not_replay_tools_or_accept_unreviewed_claims(self):
+        from lab.semantic_transport import TemporaryModelError
+
+        transient = TemporaryModelError("temporary transport problem")
+        self.infer.side_effect = [*plan()[:4], transient, plan()[4]]
+        with kernel.execution("native") as run:
+            result = self.service.run(self.data)["history"][0]
+        self.assertEqual(run["calls"], 6)
+        self.assertEqual((result["metrics"]["calls"], result["metrics"]["tools"]), (6, 2))
+        self.assertEqual(self.infer.call_args_list[-1], self.infer.call_args_list[-2])
+        self.assertTrue(any("证据核验时连接中断" in w for w in result["warnings"]))
+        self.web.assert_called_once()
+        self.infer.side_effect = [*plan()[:4], transient, transient]
+        with self.assertRaisesRegex(ValueError, "证据核验时模型连接中断"):
+            self.service.run({**self.data, "expectedVersion": 1})
+        self.assertEqual(len(self.service.history("thread", "turn")["history"]), 1)
+
+    def test_generation_retry_never_spends_the_reserved_verification_call(self):
+        from lab.semantic_transport import TemporaryModelError
+
+        error = TemporaryModelError("temporary transport problem")
+        self.infer.side_effect = [plan()[0], *([plan()[1]] * 10), plan()[2], error]
+        with self.assertRaisesRegex(ValueError, "归纳时模型连接中断"):
+            self.service.run(self.data)
+        self.assertEqual(self.infer.call_count, 13)
+        self.assertFalse(self.service.history("thread", "turn")["history"])
+
+    def test_safe_failures_keep_stage_without_provider_details_or_replaying_requests(self):
+        from lab.chat import ChatError
+
+        for steps, error, expected in [
+            (0,"生成模型请求失败（HTTP 429），请检查模型和服务配置。","公开检索时服务返回 HTTP 429"),
+            (3,"模型返回的工具请求无法解析。","归纳时模型响应格式不完整"),
+            (4,"返回模型与所选模型不一致。","证据核验时返回的模型与所选模型不一致"),
+            (4,"upstream returned untrusted private request body","证据核验时未获得有效模型响应"),
+        ]:
+            with self.subTest(stage=steps):
+                self.infer.reset_mock()
+                self.infer.side_effect = [*plan()[:steps], ChatError(error)]
+                with self.assertRaisesRegex(ValueError, expected) as failure:
+                    self.service.run(self.data)
+                self.assertNotIn("untrusted", str(failure.exception))
+                self.assertEqual(self.infer.call_count, steps + 1)
+                self.assertFalse(self.service.history("thread", "turn")["history"])

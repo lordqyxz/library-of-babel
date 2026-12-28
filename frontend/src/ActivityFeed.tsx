@@ -32,6 +32,7 @@ export function ActivityFeed({
   update,
   updateAll,
   manage,
+  startStudy,
 }: ActivityProps) {
   const [filter, setFilter] = useState<Filter>(() => history.state?.feed?.filter ?? "all")
   const [limit, setLimit] = useState(() => Number(history.state?.feed?.limit) || 30)
@@ -213,7 +214,12 @@ export function ActivityFeed({
               ? "当前关注范围还没有入库资料。"
               : filter === "unsaved"
                 ? "当前关注范围没有待收录的报道。"
-                : "这里还没有动态。更新关注，或从知识库导入资料。"}
+                : (
+                  <>
+                    <p>这里还没有动态。可以更新关注，也可以先问一个你关心的问题。</p>
+                    <Button className="mt-4" onClick={startStudy}>从问题开始</Button>
+                  </>
+                )}
         </div>
       ) : (
         <div className="feed-list">

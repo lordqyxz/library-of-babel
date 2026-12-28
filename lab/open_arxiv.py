@@ -24,6 +24,8 @@ _ID = re.compile(
 )
 _MAX_PDF = 20 * 1024 * 1024
 _MAX_PAGE_CHARS = 20_000
+_QUEUE_TIMEOUT = 30
+_RATE_TIMEOUT = 30
 _lock = Lock()
 _next_request = 0.0
 
@@ -39,18 +41,16 @@ _opener = build_opener(_NoRedirect)
 def _download(url: str, accept: str, limit: int) -> bytes:
     """One connection at a time, at least three seconds between request starts."""
     global _next_request
-    deadline = time.monotonic() + 10
-    if not _lock.acquire(timeout=10):
+    if not _lock.acquire(timeout=_QUEUE_TIMEOUT):
         raise RuntimeError("arXiv 请求繁忙，请稍后重试。")
     try:
         delay = _next_request - time.monotonic()
-        if _next_request >= deadline:
+        if delay > _RATE_TIMEOUT:
             raise RuntimeError("arXiv 正在限流，请稍后重试。")
         if delay > 0:
             time.sleep(delay)
-        timeout = deadline - time.monotonic()
-        if timeout <= 0:
-            raise RuntimeError("arXiv 请求超时。")
+        timeout = 25 if accept == "application/pdf" else 10
+        deadline = time.monotonic() + timeout
         headers = {"User-Agent": "LibraryOfBabel/1.0", "Accept": accept}
         _next_request = time.monotonic() + 3
         with _opener.open(Request(url, headers=headers), timeout=timeout) as response:
@@ -86,7 +86,25 @@ def search(query: str) -> list[dict]:
     terms = re.findall(r"[^\W_]+(?:[.-][^\W_]+)*", query)
     if not terms:
         raise ValueError("请提供检索词。")
-    params = {"search_query": " AND ".join("all:" + term for term in terms), "start": 0, "max_results": 8}
+    return _search(" AND ".join("all:" + term for term in terms))
+
+
+def _title_words(text):
+    return re.findall(r"[^\W_]+", text.casefold())
+
+
+def titles(query: str) -> list[dict]:
+    """Search a plain title phrase; never accept an arXiv query expression."""
+    if (not isinstance(query, str) or len(query) > 120
+            or not re.fullmatch(r"[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*(?:\s+[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)*", query.strip())
+            or any(w.upper() in {"AND", "OR", "NOT"} for w in query.split())):
+        raise ValueError("请输入简短的标题词组，不要使用查询语法或网址。")
+    phrase = " ".join(query.strip().split())
+    return _search('ti:"' + phrase + '"', title_phrase=phrase)
+
+
+def _search(expression, title_phrase=None):
+    params = {"search_query": expression, "start": 0, "max_results": 8}
     data = _download("https://export.arxiv.org/api/query?" + urlencode(params), "application/atom+xml", 1_000_000)
     try:
         feed = ElementTree.fromstring(data)
@@ -109,6 +127,10 @@ def search(query: str) -> list[dict]:
             published = date.fromisoformat(entry.findtext(_ATOM + "published", "")[:10]).isoformat()
         except ValueError:
             published = ""
+        if title_phrase is not None:
+            words, wanted = _title_words(title), _title_words(title_phrase)
+            if not any(words[i:i + len(wanted)] == wanted for i in range(len(words) - len(wanted) + 1)):
+                continue
         results.append({
             "title": title, "url": _ABS + identifier, "published": published,
             "text": abstract, "provider": "arXiv",
@@ -116,7 +138,7 @@ def search(query: str) -> list[dict]:
         seen.add(identifier)
         if len(results) == 8:
             break
-    if entries and not results:
+    if entries and not results and title_phrase is None:
         raise RuntimeError("arXiv 未返回可核对的论文摘要。")
     return results
 
@@ -130,6 +152,15 @@ def pages(url: str) -> list[str]:
         raise RuntimeError("arXiv 未返回 PDF 文件。")
     try:
         reader = PdfReader(BytesIO(data), strict=True)
-        return [(page.extract_text() or "")[:_MAX_PAGE_CHARS] for page in islice(reader.pages, 24)]
+        result = [(page.extract_text() or "")[:_MAX_PAGE_CHARS] for page in islice(reader.pages, 24)]
     except Exception:
         raise RuntimeError("arXiv 论文 PDF 无法读取。") from None
+    identifier = url[len(_ABS):]
+    requested = re.fullmatch(r"(.+?)(v[1-9][0-9]{0,3})", identifier)
+    if requested and result:
+        # A reference embedded in the first page is not the PDF's version stamp.
+        stamps = re.findall(r"(?im)^\s*arxiv\s*:\s*(" + _ID.pattern + r")\s*\[[^\]\n]{1,32}\]", result[0])
+        versions = [stamp.casefold() for stamp in stamps if re.search(r"v\d+$", stamp, re.I)]
+        if versions and identifier.casefold() not in versions:
+            raise RuntimeError("arXiv PDF 版本与请求不一致。")
+    return result

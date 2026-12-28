@@ -91,6 +91,7 @@ export function Conversation({
 }: Props) {
   const [thread, setThread] = useState<Thread | null>(null)
   const [listing, setListing] = useState<Listing>({ threads: [], reviews: [] })
+  const listingRequest = useRef(0)
   const [query, setQuery] = useState(initialQuery)
   const [picker, setPicker] = useState(false)
   const [keyword, setKeyword] = useState("")
@@ -134,8 +135,13 @@ export function Conversation({
   }
   const selected = catalog.items.filter((i) => ids.includes(i.id))
   const refreshList = async () => {
-    const data = await request<Listing>("knowledge/qa")
-    setListing(data)
+    const requestId = ++listingRequest.current
+    try {
+      const data = await request<Listing>("knowledge/qa")
+      if (requestId === listingRequest.current) setListing(data)
+    } catch (e) {
+      if (requestId === listingRequest.current) throw e
+    }
   }
   const load = async (id: string, selected?: { turnId: string; index: number }) => {
     if (submitting.current) return
@@ -189,8 +195,10 @@ export function Conversation({
       scrollNext.current = true
       setThread(data.thread)
       persistThread(data.thread.id)
-      setQuery("")
-      await refreshList()
+      setQuery((draft) => (draft === text ? "" : draft))
+      // The answer fixes the parent turn. A slow sidebar refresh must not
+      // swallow Enter on the next question, or overwrite a newer list.
+      void refreshList().catch((e) => setError("回答已保存，会话列表更新失败。" + problem(e)))
     } catch (e) {
       setError(problem(e))
     } finally {
@@ -578,9 +586,12 @@ export function Conversation({
               busy={busy} stale={thread.stale} showCitation={showCitation}
               autoOpen={history.state?.trackingTurn === turn.id}
               initial={listing.tracks?.find((t) => t.threadId === thread.id && t.turnId === turn.id)}
-              onChange={(track) => setListing((prev) => ({
-                ...prev, tracks: [track, ...(prev.tracks || []).filter((t) => t.turnId !== track.turnId)],
-              }))}
+              onChange={(track) => {
+                listingRequest.current++
+                setListing((prev) => ({
+                  ...prev, tracks: [track, ...(prev.tracks || []).filter((t) => t.turnId !== track.turnId)],
+                }))
+              }}
             />
           )}
           <DomainStudy threadId={thread.id} turnId={turn.id} generator={settings.generator} busy={busy} />

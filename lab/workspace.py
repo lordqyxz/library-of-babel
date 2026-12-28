@@ -303,7 +303,15 @@ class Workspace:
         if path == "/api/knowledge/trace":
             return self.traces.get(params.get("focus", [""])[0])
         if path == "/api/knowledge/synthesis":
-            if any(len(params.get(k, [])) != 1 for k in ("threadId", "turnId")):
+            if "studyId" in params or "scope" in params:
+                from . import public_study
+                if set(params) == {"studyId"} and len(params["studyId"]) == 1:
+                    return public_study.history(self.domain_study, params["studyId"][0])
+                if params == {"scope": ["public"]}:
+                    return public_study.recent(self.domain_study)
+                raise ValueError("公开研究查询参数无效。")
+            if (any(len(params.get(k, [])) != 1 for k in ("threadId", "turnId"))
+                    or params.get("threadId") == ["public"]):
                 raise ValueError("请选择一轮问答。")
             return self.domain_study.history(params["threadId"][0], params["turnId"][0])
         if path == "/api/knowledge/tracking":

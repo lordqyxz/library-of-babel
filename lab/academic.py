@@ -2,6 +2,7 @@
 
 from hashlib import sha256
 import re
+import time
 from urllib.parse import urlsplit
 
 from .open_loop import tool
@@ -17,6 +18,7 @@ TOOLS = sorted(
             "preprints",
             "在 arXiv 检索预印本。query 是自选检索词。返回来源编号、题名、日期和摘要开头，支持按页读 PDF。",
         ),
+        tool("titles", "按论文标题中的短语检索。query 只填写简短英文词组，不使用查询语法。"),
         tool("literature", "从 Europe PMC 检索文献和摘要。query 是自选检索词。"),
         tool("news", "在 MIT News 站内检索机构新闻。query 是自选英文关键词。"),
         tool(
@@ -33,7 +35,7 @@ TOOLS = sorted(
     ],
     key=lambda t: t["name"],
 )
-SEARCH = {"papers", "preprints", "literature", "news"}
+SEARCH = {"papers", "preprints", "titles", "literature", "news"}
 
 
 def normalize(s):
@@ -51,6 +53,8 @@ def sources(kind, query):
         return _europe_pmc(query)
     if kind == "news":
         from .open_news import search
+    elif kind == "titles":
+        from .open_arxiv import titles as search
     else:
         from .open_arxiv import search
     return search(query)
@@ -70,6 +74,8 @@ class Academic:
         self.excluded = set(excluded)
         self.catalog = {}
         self.pages = {}
+        self.pdf_failures = {}
+        self.articles = {}
         self.news = {}
         self.fetch = fetch or (lambda fn, *args: fn(*args))
 
@@ -119,14 +125,40 @@ class Academic:
             self.news[key] = self.fetch(read, row["url"])
         return self.news[key]
 
+    def article(self, key, term):
+        from . import arxiv_text
+
+        url = arxiv_url(self.catalog[key]["url"])
+        if not url or not re.search(r"v[1-9][0-9]*$", url):
+            return dict(error="此记录没有明确的 arXiv 版本，不能读取网页正文。")
+        if not 1 <= len(term) <= 150:
+            return dict(error="请提供正文中要查找的简短英文原词。")
+        if url not in self.articles:
+            try:
+                self.articles[url] = self.fetch(arxiv_text.read, url)
+            except (RuntimeError, ValueError, OSError):
+                self.articles[url] = []
+        if not self.articles[url]:
+            return dict(error="没有取得该版本的网页正文，可按需查 PDF 或摘要。")
+        return dict(id=key, matches=arxiv_text.search(self.articles[url], term))
+
     def pdf(self, key, term):
         url = arxiv_url(self.catalog[key]["url"])
         if not url:
             return dict(error="此记录没有可安全读取的 arXiv PDF")
         if key not in self.pages:
             from .open_arxiv import pages
-
-            self.pages[key] = self.fetch(pages, url)
+            if time.monotonic() < self.pdf_failures.get(url.casefold(), 0):
+                return dict(error="该版本全文暂不可读，请稍后重试；可以先读摘要。")
+            try:
+                data = self.fetch(pages, url)
+                if not data or not any(text.strip() for text in data):
+                    raise RuntimeError("没有可读文本页")
+            except (RuntimeError, ValueError, OSError):
+                self.pdf_failures[url.casefold()] = time.monotonic() + 60
+                return dict(error="该版本全文暂不可读，请稍后重试；可以先读摘要。")
+            self.pdf_failures.pop(url.casefold(), None)
+            self.pages[key] = data
         data = self.pages[key]
         if not data:
             return dict(error="没有可读文本页")
@@ -156,11 +188,15 @@ class Academic:
         if key not in self.catalog:
             return dict(error="无此来源编号")
         row = self.catalog[key]
+        if kind == "read_html":
+            return self.article(key, term)
         if kind == "read_pdf":
             return self.pdf(key, term)
         if kind == "read_source":
             body = self.body(key)
             start = int(term or "0")
+            if not 0 <= start <= len(body):
+                return dict(error="字符起点超出原文范围")
             return dict(
                 id=key,
                 title=row["title"],
@@ -170,6 +206,7 @@ class Academic:
                 start=start,
                 total=len(body),
                 text=body[start : start + 4000],
+                **({"firstParagraph": body.count("\n\n", 0, start) + 1} if key in self.news else {}),
             )
         if kind == "verify":
             needle = normalize(term.strip('“”"'))

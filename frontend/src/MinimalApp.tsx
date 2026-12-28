@@ -28,6 +28,7 @@ import { spacesOf, type Catalog } from "./knowledge"
 
 import type { Track } from "./Tracking"
 
+const PublicStudy = lazy(() => import("./PublicStudy").then((m) => ({ default: m.PublicStudy })))
 const PluginKernels = lazy(() => import("./PluginKernels").then((m) => ({ default: m.PluginKernels })))
 type Topic = Follow
 
@@ -36,6 +37,10 @@ type Destination = { page: Screen; id: string; state: any }
 type StudyLink = {
   threadId: string; turnId: string; question: string; keys: string[]
   status: "revised" | "retained" | "uncertain"; stale: boolean
+}
+const publicRoute = () => {
+  const match = location.hash.match(/^#answer\/[^/]*\/public(?:\/([a-f0-9]{32}))?$/)
+  return match ? match[1] || "" : null
 }
 const linkedThread = () => location.hash.match(/^#answer\/[^/]*\/([a-f0-9]{32})$/)?.[1]
 const screen = (): Screen => {
@@ -79,6 +84,7 @@ export function MinimalApp() {
     [newQuestion, setNewQuestion] = useState(""),
     [pending, setPending] = useState(""),
     [refreshToken, setRefreshToken] = useState(0)
+  const [publicId, setPublicId] = useState(publicRoute)
   const [askIds, setAskIds] = useState<string[]>(() => history.state?.ids || []),
     [askQuestion, setAskQuestion] = useState(() => history.state?.question || ""),
     [compareIds, setCompareIds] = useState<string[]>(() => history.state?.ids || []),
@@ -167,6 +173,7 @@ export function MinimalApp() {
       setCompareFocus(history.state?.focus || "")
       setCompareQuestion(history.state?.compareQuestion || "")
       setPage(p)
+      setPublicId(publicRoute())
       setTopicId(hashId())
       setPanel(undefined)
       if (p === "answer") {
@@ -188,6 +195,7 @@ export function MinimalApp() {
     setError("")
     history.pushState(state, "", "#" + p + (id ? "/" + encodeURIComponent(id) : ""))
     setPage(p)
+    setPublicId(null)
     setTopicId(id)
     setReturnTo(state.from || null)
     if (p === "answer") {
@@ -234,6 +242,17 @@ export function MinimalApp() {
   const refresh = () => {
     setRefreshToken((x) => x + 1)
     void load()
+  }
+  const openPublic = (studyId = "", replace = false) => {
+    const from = publicId === null ? current() : returnTo
+    const url = "#answer/" + encodeURIComponent(topicId) + "/public" + (studyId ? "/" + studyId : "")
+    if (replace) history.replaceState({ from }, "", url)
+    else history.pushState({ from }, "", url)
+    setReturnTo(from)
+    setError("")
+    setPage("answer")
+    setPublicId(studyId)
+    window.scrollTo(0, 0)
   }
   const ask = (ids: string[], question: string) => {
     go("answer", topicId, { ids: ids.slice(0, 100), question, from: current() })
@@ -569,6 +588,11 @@ export function MinimalApp() {
                             关注：{selectedView.topic.name}
                           </span>
                         )}
+                        {(!!topicId || !!scopedCatalog.items.length || !!scopedCatalog.archived.length) && (
+                          <Button size="sm" onClick={() => openPublic()}>
+                            从问题开始
+                          </Button>
+                        )}
                         <Button
                           variant="outline"
                           size="sm"
@@ -602,6 +626,7 @@ export function MinimalApp() {
                     ask={(ids) => ask(ids, "")}
                     compare={compare}
                     news={[]}
+                    onStudy={() => openPublic()}
                     goNews={() => go("inbox", topicId)}
                     story={() => {}}
                     space={space}
@@ -674,6 +699,7 @@ export function MinimalApp() {
                   </section>
                 )}
                 <ActivityFeed
+                  startStudy={() => openPublic()}
                   key={topicId}
                   data={stream}
                   focus={topicId}
@@ -730,7 +756,21 @@ export function MinimalApp() {
                   />
                 </>
               )}
-              {page === "answer" && (
+              {page === "answer" && publicId !== null && (
+                <Suspense fallback={<p role="status">正在读取研究记录…</p>}>
+                  <PublicStudy
+                    key={publicId}
+                    studyId={publicId}
+                    terraAvailable={library.generators.includes("OpenAI · gpt-6.1-terra")}
+                    generator={options.generator}
+                    openModelSettings={() => openModal("models")}
+                    back={() => returnTo ? back() : go("vault", topicId)}
+                    backLabel={backLabel}
+                    navigate={openPublic}
+                  />
+                </Suspense>
+              )}
+              {page === "answer" && publicId === null && (
                 <>
                   <h1 className="mx-auto mb-6 max-w-[760px] text-3xl font-medium">知识问答</h1>
                   <KnowledgeAsk

@@ -14,6 +14,26 @@
 
 验收时从一个具体问题出发。**看到人形机器人进厂的新闻，我以前对它的判断还有依据吗？** 读者应能沿关系图找到相关论文、判断和引用时的原文，返回后继续阅读。首批关注为物理 AI 与具身智能，通用知识层不依赖领域关键词。
 
+## 先从读者的任务验收
+
+主 Agent 负责扮演读者、规划和验收，开发者按复现步骤改进。先从用户能看到的页面走完整条路径，不能预设用户读过文档、知道术语或已经收集了一批论文。
+
+| 读者 | 用自己的话提出的问题 | 完成任务的标志 |
+| --- | --- | --- |
+| 科研新手、跨领域读者 | 我只有一个问题，先弄懂什么？ | 空库也能找到起点。能用一个具体例子复述核心区别，知道下一步查什么 |
+| 工程师 | 这项成果在我的条件下能用吗？ | 分清已验证条件与外推，能指出还缺哪项测试，找到对应的原始实验 |
+| 持续跟进的研究者 | 哪条新证据改变了原来的认识？ | 能复核正反证据、口径和版本，说明应修正什么，或为何保留、暂缓判断 |
+
+每轮先记下卡点、误解、查证动作和缺失依据，再交给开发者修复。用原任务复测，换一个问题检查能否迁移。若仍需猜入口、自己拼结论或翻全文寻找已读过的限定条件，继续改。记录尚未通过的场景。角色模拟不能当作真实用户满意度。记录方法和已发现的失败场景见[领域入门验收](docs/领域入门验收.md)。
+
+## 内核演进
+
+**优先优化拾页自研内核 `native`，保留 Pi、DSH 和 Deep Agents 的插件级选择。**
+
+- 未指定时使用自研内核，保留用户已保存的选择。Pi、DSH 和 Deep Agents 按插件能力开放，Deep Agents 目前仅用于领域研究。可选依赖缺失时明确说明，不静默改用另一内核或模型。
+- 宿主统一管理工具权限、模型连接、引用核验、版本和写入。自研循环优先改进资料选择、同口径反例、判断修订和受限时的收尾。只读到摘要时明示限制。公开研究要能从空库发起，无需读者先把问题变成一份资料。共用的证据与阅读改进让各内核受益。
+- 以内核帮助读者完成任务的程度验收。对照时使用相同的模型、目标和工具权限，隐去内核名称再评审。阅读篇数、工具次数和输出长度只记录成本。已看过的样本只做回归，方法见[四内核匿名复评](docs/四内核匿名复评.md)。
+
 ## 工程约束
 
 1. **让资料比应用活得更久。** 知识库统一管理条目、正文、来源、修订、归档和人工关联。关注复用原有专题 ID、条目引用和单独的处理状态。关闭插件或订阅源失效后，已收录资料仍可查阅。
@@ -53,7 +73,8 @@
 | 启动、HTTP、应用编排、工具与任务记录 | `__main__.py`、`server.py`、`workspace.py`、`runtime.py` | `main.tsx`、`Automation.tsx` |
 | 文件提取、知识条目、版本与关系 | `importer.py`、`knowledge.py` | `Vault.tsx`、`ItemEditor.tsx`、`ItemPanel.tsx`、`RelationMap.tsx` |
 | 多轮问答、逐条核验、自动跟踪与变更提醒 | `qa_evidence.py` 处理检索候选、原文与模型核验，`qa_service.py` 在独立 SQLite 文件保存会话及跟踪状态 | `Conversation.tsx` 从知识库或提醒打开，`MinimalApp.tsx` 在动态读取提醒。旧版问答保留在 `Vault.tsx` |
-| 领域研究与论文核查 | `domain_study.py` 管问题、证据与版本，`academic.py`、`open_news.py` 和 `open_arxiv.py` 读取公开资料，`paper_integrity.py` 核对登记和更新方向 | `DomainStudy.tsx` 从回答展开，`PaperCheck.tsx` 从资料详情展开。只有明确查询才外发编号，核对题名在本机进行 |
+| 领域研究与论文核查 | `domain_study.py` 管归纳与核验，`public_study.py` 管独立问题、进度和历史，`study_comparison.py` 核对所选基线与同源依据，`native_evidence.py` 为自研内核选段、限定补答可用的原句 | `PublicStudy.tsx` 从空库或知识库发起公开研究，`DomainStudy.tsx` 从问答进入并复用结果阅读器。对照版本须与确认框一致，未通过核验时说明不确定性 |
+| 公开材料与原文定位 | `academic.py`、`open_news.py`、`open_arxiv.py` 和 `arxiv_text.py` 读取公开资料，`paper_integrity.py` 核对登记与更新方向 | `DomainStudy.tsx` 保留版本、页码或网页锚点。`PaperCheck.tsx` 从资料详情展开，只有明确查询才外发编号，题名在本机核对 |
 | 主动研究与研究版本 | `active_research.py` 编排可选插件，`research_search.py` 检索公开摘要，`research_sources.py` 分组，`research_reasoning.py` 生成和核验，`research_memory.py` 在知识库内保存可回查的版本 | `Conversation.tsx` 和 `ResearchResult.tsx`。旧回答只作对照，个人判断不自动修改 |
 | 动态、共享关注与研究脉络 | `stream.py` 使用知识库快照和关注匹配生成动态，`topics.py` 负责范围 | `stream.ts`、`ActivityFeed.tsx`、`TraceView.tsx`。保留每个来源，明确区分同源线索、手动关联、判断引用 |
 | 模型自动构图 | `trace_service.py` 校验范围与版本并冻结基线，`trace_inference.py` 准备选段、推断与核验 | `TraceInference.tsx` 和 `TraceView.tsx` 显示机器判断及来源。与人工关联、个人判断分开保存 |
@@ -73,10 +94,11 @@
 
 以下是迭代方向。当前关注依靠用户点击更新，尚无后台定时调度。
 
-1. **验证两种关注能否降低查证成本。** 用同一批真实材料记录误收和漏收，覆盖世界模型、仿真迁移、VLA、灵巧操作以及无关报道。检查匹配理由、单专题跳过与恢复、跨专题去重、重启后设置保留。
-2. **让新旧证据更容易复核。** 优先改进历史基线推荐和条件缺失提示。读者应能从推荐回到原文，修改判断后另存笔记，保留旧版和来源。
-3. **再扩展自动化。** 先支持保存任务配置、预览候选和去重结果，再评估按需启用的定时更新与提醒。每次执行都要能追溯范围、部分失败和实际写入。
-4. **最后整理课程交付物。** 日常开发只更新必要的技术文档与实验记录。待用户明确进入交付阶段后再生成工程 ZIP 和作业报告。
+1. **先走通从陌生领域到有据判断的路径。** 用上面的三类读者任务验收自研内核，保留其他内核的切换和回归测试。
+2. **验证两种关注能否降低查证成本。** 用同一批真实材料记录误收和漏收，覆盖世界模型、仿真迁移、VLA、灵巧操作以及无关报道。检查匹配理由、单专题跳过与恢复、跨专题去重、重启后设置保留。
+3. **让新旧证据更容易复核。** 优先改进历史基线推荐和条件缺失提示。读者应能从推荐回到原文，修改判断后另存笔记，保留旧版和来源。
+4. **再扩展自动化。** 先支持保存任务配置、预览候选和去重结果，再评估按需启用的定时更新与提醒。每次执行都要能追溯范围、部分失败和实际写入。
+5. **最后整理课程交付物。** 日常开发只更新必要的技术文档与实验记录。待用户明确进入交付阶段后再生成工程 ZIP 和作业报告。
 
 ## 开发与验收
 
@@ -91,6 +113,8 @@ npm --prefix frontend run build
 .\.venv\Scripts\python.exe tools/check_minimal.py
 .\.venv\Scripts\python.exe tools/check_stream.py
 .\.venv\Scripts\python.exe tools/check_qa.py
+.\.venv\Scripts\python.exe tools/check_public_study.py
+.\.venv\Scripts\python.exe tools/check_domain_study.py
 .\.venv\Scripts\python.exe tools/evaluate_qa.py
 .\.venv\Scripts\python.exe tools/evaluate_qa_change.py
 .\.venv\Scripts\python.exe tools/check_trace.py
@@ -102,6 +126,7 @@ npm --prefix frontend run build
 ```
 
 - `npm ci` 用于首次安装或锁文件变更。前端修改后构建并核对当前首页引用的脚本、样式都存在。桌面验收覆盖 1440 × 900 和 1280 × 800，检查长标题、空状态、错误恢复、键盘操作与横向溢出。
+- `tools/check_public_study.py` 覆盖空库提问、取消、重查、离开、刷新、失败恢复和旧版保护。刷新或返回只读本机进度，不可重复发起联网请求。
 - `tools/check_domain_study.py` 与 `tools/check_paper_status.py` 使用隔离库验证逐句引用、风险展示和单篇查证。`tools/compare_open.py` 是显式授权的联网对照，可能产生模型费用、收录和提问。离线检查使用 `tools/audit_open.py` 与 `tools/render_open.py`，条件见[实测记录](docs/开放研究实测.md)。
 - `tools/check_stream.py` 使用临时库核验同源折叠、范围隔离、判断引用和返回位置。真实材料回放及其限制见[两入口实测](docs/两入口实测.md)。
 - `tools/check_qa.py` 验收固定版本的多轮问答、引用定位、自动跟踪、更新复核、研究回看和取消外发。普通提问与错误注入须分开计分。详见[可信问答实测](docs/可信问答实测.md)。不要将对话历史、个人确认或相同来源的重复片段当作新的独立证据。

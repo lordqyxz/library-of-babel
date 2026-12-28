@@ -66,6 +66,7 @@ export type TraceProps = CommonProps & {
   ask: (ids: string[]) => void
 }
 export type ActivityProps = CommonProps & {
+  startStudy: () => void
   trace: (center: string) => void
   action: (topic: Follow, id: string, op: "save" | "dismiss" | "restore") => Promise<void>
   pending: string
